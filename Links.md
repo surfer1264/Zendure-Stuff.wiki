@@ -2,3 +2,31 @@
 
 
 [AB2000](https://www.zendure.de/products/zendure-solarflow-ab2000-batterie?srsltid=AfmBOorCdgZ3LYEK1loGA_H1pJjoVNPuWtGbzT4kcrqRYLaVjKCERZ-3)
+
+
+**AB2000S Batterie**
+Modell ZDAB2000S
+Kapazität 1920Wh(40Ah 48V)
+Akku-Typ LiFePO₄
+Zyklenanzahl 3000 Zyklen (Nutzkapazität≥80%)/ 6000 Zyklen(Nutzkapazität≥70%)
+Eingangsleistung 1200W Max
+Ausgangsleistung 1200W Max
+Max. Anzahl Erweiterungsakkus 4
+Max. Erweiterungskapazität 1920 x 4=7680 Wh
+Selbsterhitzungsfunktion Ja
+Aerosol-Brandunterdrückungssystem Ja
+Überspannungsschutz Aufladen und Entladen
+Überstromschutz Aufladen und Entladen
+Kurzschlussschutz Ja
+Überhitzungsschutz Ja
+IP-Schutzart IP65
+Ladetemperatur 0℃~55℃
+Entladetemperatur -20℃~60℃
+Automatische Selbsterhitzungsfunktion -20℃~0℃
+Aktivierungstemperatur des Aerosol-Brandunterdrückungssystems 170℃±10℃
+Kompatibilität AB1000, AB2000, AB1000S
+Oberfläche Integrierte Druckguss-Konstruktion
+Abmessungen (BxTxH) 350×200×298mm
+Nettogewicht 22,1kg
+
+**AB2000**
