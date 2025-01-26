@@ -13,6 +13,7 @@ Wenn man auf die Ladekurven einzelner Akkuzellen schaut, dann liegt bei Standard
 `Spannung (v) * Strom (A) = Leistung (W) * Zeit (h) = Arbeit gemessen in Wh`
 
 **Fakt 3:** Die Zellchemie
+
 In einem Akku sind viele Akkuzellen verbaut. Die Zellen in einer Batterie sind nie zu 100 % gleich. Aus diesem Grund sind einige Zellen früher voll aufgeladen bzw. entladen, als andere. Hier greift das BMS (Batteriemanagementsystem) ein und versucht einen Ausgleich herzustellen. Man unetrscheidet hier passive Balancer und aktive Balancer.
 
 passive Balancer "verbrennen" über vorgeschaltete Widerstände an den Zellen Energie, die schon besonders gut geladen sind, bis die anderen Zellen aufgeholt haben. Das BMS misst dabei kontinuierlich die Zellspannungen.
