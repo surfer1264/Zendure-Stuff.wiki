@@ -15,13 +15,16 @@ Was ist so besonders?
 LiFePo-Zellen haben eine Besonderheit….nämlich eine extrem flache Lade und Entladekurve.
 Der Ladezustand einer Zelle wird über Ihre Spannung ermittelt. Das ist allerdings nicht so einfach, wie folgende zwei Bilder zeigen
 
+
 **Siehe Bild2:** Ladekurve
 ![Bild2](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild2_HA.jpeg)
+
 
 Zwischen 09 und 12:30 steigt die Zellspannung um 0,1 V und der SOC Level steigt um 50% (von 40% auf 90%). Anders gesprochen…0,01 V machen hier 5% Anstieg SOC aus.
 
 **Siehe Bild3:** Entladekurve (bei konstant 60 W)
 ![Bild3](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild3_HA.jpeg)
+
 
 Zwischen 15:30 und 09:00 nächster Morgen fällt die Zellspannung von 3,33V auf 3,23V. Der SOC Level fällt in der Zeit um 65% (von 100 auf 35%), 0,01V machen hier einen Sprung von 6,5% aus
 Noch krasser: zw. 15:30 und 24:00 war der Spannungsabfall bei 0,02V bei 30% Verlust von Akkukapazität.
