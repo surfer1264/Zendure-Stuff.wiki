@@ -77,5 +77,10 @@ Aus diesem Verhalten heraus ergeben sich Empfehlungen insbesondere für die kalt
 All diese Empfehlungen verhindern nicht, dass der SoC ungenau ist und bleibt. Es verbleibt viel Unsicherheit. 
 Wer hierfür Zeit hat, sollte sich die Zellspannungen organisieren, die standardmäßig von Zendure nicht mitgeliefert werden in der App.
 **Genau hier greift [mein Projekt](https://github.com/surfer1264/Zendure-Stuff) an.**
- 
 
+Der Blick auf die untere Zellspannung hilft sehr zu verstehen, wie der Akku bei den eigenen Lastszenarien tickt, was geht und ws nicht geht.
+Im Winter versuche ich den Akku über 3,2V zu halten (Komfortzone) 
+
+Folgendes Bild zeigt den Verlauf der unteren Zellspannung über einen Zeitraum von knapp 4 Wochen. Der Akku wurde über 20 Tage nicht auf 100% gebracht und war trotzdem jederzeit erreichbar, ansprechbar und einsatzbereit.
+
+![Min_Vol](https://github.com/surfer1264/Zendure-Stuff/blob/main/min_vol.jpeg)
