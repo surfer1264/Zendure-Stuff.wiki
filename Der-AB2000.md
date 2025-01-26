@@ -55,6 +55,8 @@ Dies wirkts sich in jede Richtung aus:
 
 Diese Sprünge werden oft beobachtet von Nutzern.
 
+Hier hilft auch die konfigurierte Entladegrenze wenig, die ja einen verlässlichen SoC-Wert voraussetzt.
+
 ### Kalibrierung
 Um den SoC wieder genau zu machen, braucht es den Zellausgleich und das Herstellen der maximalen Zellspannung, also Laden auf 100%.
 
