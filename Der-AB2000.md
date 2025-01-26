@@ -58,7 +58,9 @@ Diese Sprünge werden oft beobachtet von Nutzern.
 Hier hilft auch die konfigurierte Entladegrenze wenig, die ja einen verlässlichen SoC-Wert voraussetzt.
 
 ### Kalibrierung
-Um den SoC wieder genau zu machen, braucht es den Zellausgleich und das Herstellen der maximalen Zellspannung, also Laden auf 100%.
+Um den SoC wieder genau zu machen, braucht es den Zellausgleich und das Herstellen der maximalen Zellspannung, also Laden auf 100%. 
+
+Viele User setzen die Ladegrenze auf 90% oder 95% oder 98%. Dies erfüllt **NICHT **den Zwecke des Zellabgleichs, verstätkz ggf. sogar die Zelldrift (also den Spannungsunterschied der Zellen.
 
 ### Empfehlungen 
 Aus diesem Verhalten heraus ergeben sich Empfehlungen insbesondere für die kalte und dunkle Jahreszeit.
