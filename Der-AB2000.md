@@ -1,4 +1,6 @@
-# Allgemeines zu LiFePO Akkus und dem Ladezustand (SoC)
+# Allgemeines zu LiFePO Akkus 
+
+## Der Ladezustand (SoC)
 
 Üblicherweise wird der Ladezustand (SoC = State of Charge) von Akkus über die Batteriespannung ermittelt.
 Je höher die Nennspannung der Batterie, desto vollständiger ist die Batterie geladen und umgekehrt.
@@ -27,7 +29,7 @@ Es hat drei Aufgaben:
 **Fakt 5:** LiFePO-Zellen sind temperaturfühlig. Die Zellspannungen sind bei unterschiedlichen Temperaturen und gleichem Ladezustand eben nicht gleich. Den SoC nur aus der Spannung abzuleiten reicht also auch hier nicht.
 
 **Fazit:**
-* Der Ladezustand einer Batterie ist abhängig von:
+Der Ladezustand einer Batterie ist abhängig von:
 * Zellspannung
 * Temperatur
 * Belastung (schnelle versus langsames Laden/Entladen), die Belastung hat Einfluss auf die Zelldrift
@@ -36,46 +38,35 @@ Es hat drei Aufgaben:
 ## Der AB2000
 * Der AB2000 ist ein Akku mit 15 klassischen 3,2V LiFePO-Zellen (15*3,2V = 48V).
 * Der Zellabgleich wird über einen passiven Balancer beim Ladevorgang hergestellt, Wichtig ist, dass der Zellabgleich nur erreicht wird beim Aufladen auf 100%.
-* Das BMS des Akkus ist durchschnittlich:
+Das BMS des Akkus ist durchschnittlich:
 * Es verhindert das Überladen, Die obere Zellspannung von 3,6 V darf nie überschritten werden. Dies zerstört die Zellen.
 * Es orchestriert den Zellabgleich.
+* Es verhindert (nach Erfahrung vieler Nutzer) nicht effektiv die Tiefentladung.
 
+### Größte Schwäche des AB2000
+Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).
+Der SoC wird offensichtlich messtechnisch ermittelt (siehe oben Fakt 2). Dies aber eben nicht sehr genau. Insbesondere nach langen Dunkelphasen und sehr unterschiedlichen Lastphasen (Laden und Entladen) verliert der SoC extrem an Genauigkeit.
 
-Die Messung oder soll ich sagen die Interpretation einer Zellspannung kann dann eben um x% daneben liegen. Die Ausgabe eines SoC von 25% kann in Wahrheit der realen Zellchemie auch nur ein SoC von 5% sein. Für das Aufladen gilt hier das Gleiche. Der SoC springt von 70% auf 100%, weil die letzte Zelle sich nun auch überlegt hat, Ihre max. Zielspannung zu erreichen.
+Dies wirkts sich in jede Richtung aus:
+* Der SoC fällt von 30% auf 0%
+* Der SoC steigt von 80% auf 100%
 
-Kalibrierung
+Diese Sprünge werden oft beobachtet von Nutzern.
+
+### Kalibrierung
 Um den SoC wieder genau zu machen, braucht es den Zellausgleich und das Herstellen der maximalen Zellspannung, also Laden auf 100%.
 
-Mit dem Wissen muss man in der kalten Jahreszeit ein paar Vorkehrungen treffen, wenn man seinen Akku schützen will, u.a. die Entladegrenze nach oben schrauben 20% oder auch gerne 30%.
+### Empfehlungen 
+Aus diesem Verhalten heraus ergeben sich Empfehlungen insbesondere für die kalte und dunkle Jahreszeit.
 
-Der Betriebsmodus. 
-Der Betriebsmodus spielt auch eine Rolle für die Genauigkeit des SoC. Ständige Micro Lade- und Entladezyklen (Smart CT forciert das) beschleunigen unausgewogene Zellspannungen und foppen das BMS schneller, als ein kontinuierliches Laden und Entladen. 
+* Entladegrenze **mind. 30% (oder höher)**
+* Der Betriebsmodus spielt auch eine Rolle für die Genauigkeit des SoC. Ständige Micro Lade- und Entladezyklen (Smart CT forciert das) beschleunigen unausgewogene Zellspannungen und foppen das BMS schneller, als ein **kontinuierliches Laden und Entladen**. 
+* **regelmäßiges Aufladen auf 100%** ermöglichen
+* den Akku im Winter **verpacken (Thermobox)**
 
+### Alternative Empfehlungen
+All diese Empfehlungen verhindern nicht, dass der SoC ungenau ist und bleibt. Es verbliebt viel Unsicherheit. 
+Wer hierfür Zeit hat, sollte sich die Zellspannungen organisieren, die standardmäßig von Zendure nicht mitgeliefert werden in der App.
+Genau hier greift mein Projekt an.
+ 
 
-Was ist nun also optimale Betriebsbedingungen? Optimal bezieht sich dabei auf das Ziel einer langen Lebensdauer !!
-
-Wohlfühltemperatur 5…25 Grad
-Betriebsbereich: SoC zw. (10%) 20% - 80% (90%)
-konstantes Betriebsmodell (versus Flippern Laden/Entladen)
-Regelmäßiges Aufladen auf 100%, auf jeden Fall.
-
-Diese optimalen Bedingungen können oder wollen wir nicht immer bieten. Das ist auch fein und kann der Akku auch bis zu einem gewissen Grad aushalten. Nur wissen muss man das und würdigen muss man das. 
-
-Wenn Eure Akkus also die Hufe heben, dann ist (meist) nicht Zendure schuld, sondern dann habt Ihr Eure Akkus schlecht behandelt. Und JA Überraschung: Akkus sind keine Plug und Play Geräte die man in allen möglichen und unmöglichen Betriebsbedingungen einsetzt und dann einfach 10 Jahre laufen lässt. Leider Nein! Ein wenig Aufmerksamkeit und Wissen ist angebracht.
-
-
-Wie betreibe ich meinen Akku (einen AB2000)?
-ideralerweise läuft der 24h (Strom fließt, Strom erzeugt Wärme, besonders im WInter fein)
-
-Sommer:
-Entladegrenze 15% (manchmal auch 10%)
-Intelligenter Abgleich mit 6..8 Plugs
-Max. 400W vom Hub zum WR, damit befindet sich der Akku sehr, sehr oft im Laden von Überschuss
-100% Ladegrenze
-
-Winter:
-Entladegrenze: 20..30%
-Intelligenter Abgleich mit eher 2..4 Plugs oder sogar ganz
-gedrosselt auf konstante Grundeinspeisung
-Akku verpackt in Thermobox (Siehe Hintergrundbild Profil)
-100% Ladegrenze
