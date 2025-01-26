@@ -21,10 +21,10 @@
 * Kurzschlussschutz Ja
 * Überhitzungsschutz Ja
 * IP-Schutzart IP65
-* Ladetemperatur 0℃~55℃
-* Entladetemperatur -20℃~60℃
-* Automatische Selbsterhitzungsfunktion -20℃~0℃
-* Aktivierungstemperatur des Aerosol-Brandunterdrückungssystems 170℃±10℃
+* Ladetemperatur `0℃~55℃`
+* Entladetemperatur `-20℃~60℃`
+* Automatische Selbsterhitzungsfunktion `-20℃~0℃`
+* Aktivierungstemperatur des Aerosol-Brandunterdrückungssystems `170℃±10℃`
 * Kompatibilität AB1000, AB2000, AB1000S
 * Oberfläche Integrierte Druckguss-Konstruktion
 * Abmessungen (BxTxH) 350×200×298mm
@@ -48,9 +48,9 @@
 * Selbsterwärmungsfunktion Ja
 * IP-Schutzart IP65
 * Garantie 10 Jahre
-* Ladetemperatur -20℃~55℃ (32~131℉)
-* Entladetemperatur -20℃~60℃ (-4~140℉)
-* Automatische Selbsterwärmungsfunktion -20℃~0℃ (-4℉~32℉)
+* Ladetemperatur `-20℃~55℃ (32~131℉)`
+* Entladetemperatur `-20℃~60℃ (-4~140℉)`
+* Automatische Selbsterwärmungsfunktion `-20℃~0℃ (-4℉~32℉)`
 * Kompatibilität mit AB1000 Ja
 * Oberfläche Integrierte Druckguss-Konstruktion
 * Abmessungen (LxBxH) 35×20×29,8cm (13,78×7,87×11,73 Zoll)
