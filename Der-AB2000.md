@@ -39,7 +39,7 @@ Es hat drei Aufgaben:
 Der Ladezustand einer Batterie ist abhängig von:
 * Zellspannung
 * Temperatur
-* Belastung (schnelle versus langsames Laden/Entladen), die Belastung hat Einfluss auf die Zelldrift
+* Belastung (schnelles versus langsames Laden/Entladen), die Belastung hat Einfluss auf die Zelldrift
 * der Intelligenz des BMS und der verbauten Messtechnik
 
 ## Der AB2000
