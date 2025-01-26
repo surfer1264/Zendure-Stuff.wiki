@@ -83,4 +83,4 @@ Im Winter versuche ich den Akku über 3,2V zu halten (Komfortzone)
 
 Folgendes Bild zeigt den Verlauf der unteren Zellspannung über einen Zeitraum von knapp 4 Wochen. Der Akku wurde über 20 Tage nicht auf 100% gebracht und war trotzdem jederzeit erreichbar, ansprechbar und einsatzbereit.
 
-![Min_Vol](https://github.com/surfer1264/Zendure-Stuff/blob/main/minvol.jpeg)
+![Min_Vol](https://github.com/surfer1264/Zendure-Stuff/blob/main/minVol.jpeg)
