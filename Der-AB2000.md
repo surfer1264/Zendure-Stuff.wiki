@@ -18,7 +18,7 @@ In einem Akku sind viele Akkuzellen verbaut. Die Zellen in einer Batterie sind n
 
 passive Balancer "verbrennen" über vorgeschaltete Widerstände an den Zellen Energie, die schon besonders gut geladen sind, bis die anderen Zellen aufgeholt haben. Das BMS misst dabei kontinuierlich die Zellspannungen.
 
-aktive Balancer verteilen die Energie von gute geladenen Zellen auf die noch schwachen Zellen aktiv.
+aktive Balancer verteilen die Energie von gut geladenen Zellen auf die noch schwachen Zellen aktiv.
 
 **Fakt 4:** Zuständig für das Ermitteln eines zuverlässigen SoC ist das Batteriemanagementsystem (BMS). 
 
