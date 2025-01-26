@@ -17,12 +17,14 @@ Der Ladezustand einer Zelle wird über Ihre Spannung ermittelt. Das ist allerdin
 
 
 **Siehe Bild2:** Ladekurve
+
 ![Bild2](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild2_HA.jpeg)
 
 
 Zwischen 09 und 12:30 steigt die Zellspannung um 0,1 V und der SOC Level steigt um 50% (von 40% auf 90%). Anders gesprochen…0,01 V machen hier 5% Anstieg SOC aus.
 
 **Siehe Bild3:** Entladekurve (bei konstant 60 W)
+
 ![Bild3](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild3_HA.jpeg)
 
 
@@ -53,12 +55,15 @@ Leider sind die Zellspannungswerte nur mit etwas Aufwand zu ermitteln. Ein ioBro
 Noch nie war Überwachung so einfach. 
 
 **Bild 1** zeigt mein Überwachungs-Dashboard. Statistik inclusive.
+
 ![Bild1](https://github.com/surfer1264/Zendure-Stuff/blob/main/BIld1_HA.jpeg)
 
 
 **Bild 4** zeigt die Temperaturkurve meines Akkus (eingepackt in einer Thermobox) im Vergleich zur Außentemperatur (ein Netatmo-Sensor)
+
 ![Bild4](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild4_HA.jpeg)
 
 **Bild 5 **zeigt nochmal in Gänze die Zellspannungskurve (min und max). Die Zelldrift ist absolut minimal. Nicht der Rede wert.
+
 ![Bild5](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild5_HA.jpeg)
 
