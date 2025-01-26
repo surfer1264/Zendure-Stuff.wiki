@@ -32,3 +32,27 @@
 
 
 **AB2000**
+
+* Modell ZDAB2000
+* Kapazität 1920Wh(40Ah 48V)
+* Akku LiFePO₄
+* Zyklenanzahl 3000 Zyklen (Nutzkapazität≥80%)/ 6000 Zyklen(Nutzkapazität≥70%)
+* Eingang 48V⎓25A, 1200W Max
+* Ausgang 48V⎓25A, 1200W Max
+* Erweiterbare Akkumenge 4
+* Maximale ausbaufähige Kapazität 1920 x 4=7680 Wh
+* Überspannungsschutz Aufladen und Entladen
+* Überstromschutz Aufladen und Entladen
+* Kurzschlussschutz Ja
+* Überhitzungsschutz Ja
+* Selbsterwärmungsfunktion Ja
+* IP-Schutzart IP65
+* Garantie 10 Jahre
+* Ladetemperatur -20℃~55℃ (32~131℉)
+* Entladetemperatur -20℃~60℃ (-4~140℉)
+* Automatische Selbsterwärmungsfunktion -20℃~0℃ (-4℉~32℉)
+* Kompatibilität mit AB1000 Ja
+* Oberfläche Integrierte Druckguss-Konstruktion
+* Abmessungen (LxBxH) 35×20×29,8cm (13,78×7,87×11,73 Zoll)
+* Nettogewicht 21,62KG (47,62 Pfd.)
+
