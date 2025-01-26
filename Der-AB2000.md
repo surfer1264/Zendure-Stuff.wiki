@@ -67,6 +67,6 @@ Aus diesem Verhalten heraus ergeben sich Empfehlungen insbesondere für die kalt
 ### Alternative Empfehlungen
 All diese Empfehlungen verhindern nicht, dass der SoC ungenau ist und bleibt. Es verbliebt viel Unsicherheit. 
 Wer hierfür Zeit hat, sollte sich die Zellspannungen organisieren, die standardmäßig von Zendure nicht mitgeliefert werden in der App.
-Genau hier greift mein Projekt an.
+**Genau hier greift mein Projekt an.**
  
 
