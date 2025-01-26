@@ -32,6 +32,9 @@ Es hat drei Aufgaben:
 
 **Fakt 5:** LiFePO-Zellen sind temperaturfühlig. Die Zellspannungen sind bei unterschiedlichen Temperaturen und gleichem Ladezustand eben nicht gleich. Den SoC nur aus der Spannung abzuleiten reicht also auch hier nicht.
 
+![Temp](https://github.com/surfer1264/Zendure-Stuff/blob/main/temp.jpeg)
+
+
 **Fazit:**
 Der Ladezustand einer Batterie ist abhängig von:
 * Zellspannung
