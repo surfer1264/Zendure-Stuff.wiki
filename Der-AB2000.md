@@ -63,7 +63,7 @@ Diese Sprünge werden oft beobachtet von Nutzern.
 
 Hier hilft auch die konfigurierte Entladegrenze wenig, die ja einen verlässlichen SoC-Wert voraussetzt.
 
-Dieses Verhalten erzeigt auch die Inkonsistenzen die zw. Kapaztität und (Auf-)Ladung führen.
+Dieses Verhalten erzeugt auch die Inkonsistenzen die zw. Kapaztität (SoC in %) und (Auf-)Ladeleistung (in kwH) führen.
 
 User schreiben: "Mein AB2000 meldet einen SoC von 50%, müsste also ca. 1,0kwh laden, lädt aber schon 1,5kwH und ist immer noch nicht voll. WAs soll ich tun?"
 
