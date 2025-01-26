@@ -63,6 +63,15 @@ Diese Sprünge werden oft beobachtet von Nutzern.
 
 Hier hilft auch die konfigurierte Entladegrenze wenig, die ja einen verlässlichen SoC-Wert voraussetzt.
 
+Dieses Verhalten erzeigt auch die Inkonsistenzen die zw. Kapaztität und (Auf-)Ladung führen.
+
+User schreiben: "Mein AB2000 meldet einen SoC von 50%, müsste also ca. 1,0kwh laden, lädt aber schon 1,5kwH und ist immer noch nicht voll. WAs soll ich tun?"
+
+Ich hatte den gegenteiligen Effekt: Der Akku meldetee 50% und schaltete nach 0,5kwH Ladung in den Bypass.
+
+**Wiederholung: Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).**
+
+
 ### Kalibrierung
 Um den SoC wieder genau zu machen, braucht es den Zellausgleich und das Herstellen der maximalen Zellspannung, also Laden auf 100%. 
 
