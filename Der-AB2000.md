@@ -8,6 +8,9 @@ Je höher die Nennspannung der Batterie, desto vollständiger ist die Batterie g
 **Fakt1:** LiFePo Akkus haben aber eine extrem flache Lade und Entladekurve. Die Kurve kann stundenlang (je nach Belastung) auf dem gleichen Spannungslevel verweilen. Das bedeutet, der Spannungslevel allein reicht nicht, um den Ladezustand zu bestimmen.
 Wenn man auf die Ladekurven einzelner Akkuzellen schaut, dann liegt bei Standard 3,2V Zellen der Unterschied zw. SoC 80% und SoC 20% vielleicht bei ca. 0,2V.
 
+![Delta](https://github.com/surfer1264/Zendure-Stuff/blob/main/delta_soc.jpeg)
+
+
 **Fakt 2:** Alternativ kann der SoC über das Messen der Lade- und Entladeströme gemessen werden. Hierfür braucht es gute Messtechnik im Akku. Dem liegt zu Grunde:
 
 `Spannung (v) * Strom (A) = Leistung (W) * Zeit (h) = Arbeit gemessen in Wh`
