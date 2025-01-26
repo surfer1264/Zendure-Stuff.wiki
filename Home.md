@@ -4,4 +4,14 @@ Auf dieser Seite teile ich mein [Wissen](https://github.com/surfer1264/Zendure-S
 
 Darüber hinaus stelle ich hier [mein Projekt](https://github.com/surfer1264/Zendure-Stuff) vor, mit dem ich eine Überwachung realisiert habe.
 
+Meine Anlage:
+
+* SF1200
+* AB2000
+* Hoymiles HMS8002T
+* Shelly 3EM
+* zwei 370W Panels
+* diverse ShellyPlugs erste und zweite Generation
+
+
 ![Meine Anlage](https://github.com/surfer1264/Zendure-Stuff/blob/main/meineAnlage.jpeg)
