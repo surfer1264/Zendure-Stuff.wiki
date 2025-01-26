@@ -48,7 +48,8 @@ Leider sind die Zellspannungswerte nur mit etwas Aufwand zu ermitteln. Ein ioBro
 Noch nie war Überwachung so einfach. 
 
 Bild 1 zeigt mein Überwachungs-Dashboard. Statistik inclusive.
-![Bild1](BIld1_HA.jpeg)
+![Bild1](/BIld1_HA.jpeg)
+![Flow](/Flows_kalibrierung.JPG)
 
 
 Bild 4 zeigt die Temperaturkurve meines Akkus (eingepackt in einer Thermobox) im Vergleich zur Außentemperatur (ein Netatmo-Sensor)
