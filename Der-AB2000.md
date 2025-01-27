@@ -60,7 +60,7 @@ Dies wirkts sich in jede Richtung aus:
 * Der SoC fällt von 30% auf 0%
 * Der SoC steigt von 80% auf 100%
 
-Diese Sprünge werden oft beobachtet von Nutzern.
+Diese Sprünge werden oft beobachtet von Nutzern. (siehe auch [Lademanagement und Kalibrierung](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung))
 
 Bei Nutzung des SmartCT (häufiger Wechsel von Laden und Entladen) scheint sich dieser Rechenfehler sogar schnell zu potenzieren.
 
