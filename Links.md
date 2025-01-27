@@ -4,7 +4,10 @@
 [AB2000](https://www.zendure.de/products/zendure-solarflow-ab2000-batterie?srsltid=AfmBOorCdgZ3LYEK1loGA_H1pJjoVNPuWtGbzT4kcrqRYLaVjKCERZ-3)
 
 
-**AB2000S Batterie**
+Im folgenden sind die Daten der Originaldatenblätter abgebildet:
+
+
+**AB2000S**
 
 * Modell ZDAB2000S
 * Kapazität 1920Wh(40Ah 48V)
