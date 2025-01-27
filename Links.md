@@ -51,7 +51,7 @@ Im folgenden sind die Daten der Originaldatenblätter abgebildet:
 * Selbsterwärmungsfunktion Ja
 * IP-Schutzart IP65
 * Garantie 10 Jahre
-* Ladetemperatur `-20℃~55℃ (32~131℉)`
+* Ladetemperatur `-20℃~55℃ (32~131℉)` (*1)
 * Entladetemperatur `-20℃~60℃ (-4~140℉)`
 * Automatische Selbsterwärmungsfunktion `-20℃~0℃ (-4℉~32℉)`
 * Kompatibilität mit AB1000 Ja
