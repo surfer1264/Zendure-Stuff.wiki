@@ -85,9 +85,9 @@ Einen Blick in die Kalibrierung und Ladekurve findet Ihr unter folgendem Link: [
 ### Empfehlungen 
 Aus diesem Verhalten heraus ergeben sich Empfehlungen insbesondere für die kalte und dunkle Jahreszeit.
 
-* Entladegrenze **mind. 30% (oder höher)**
+* Entladegrenze **mind. 30% (oder höher)**, im Sommer kann dieser Wert gerne bei 15% stehen.
 * Der Betriebsmodus spielt auch eine Rolle für die Genauigkeit des SoC. Ständige Micro Lade- und Entladezyklen (Smart CT forciert das) beschleunigen unausgewogene Zellspannungen und foppen das BMS schneller, als ein **kontinuierliches Laden und Entladen**. 
-* **regelmäßiges Aufladen auf 100%** ermöglichen
+* **regelmäßiges Aufladen auf 100%** ermöglichen, (das passiert im Sommer ja eher regelmäßig)
 * den Akku im Winter **verpacken (Thermobox)**
 
 ### Alternative Empfehlungen
