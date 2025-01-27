@@ -45,6 +45,7 @@ Der Ladezustand einer Batterie ist abhängig von:
 ## Der AB2000
 * Der AB2000 ist ein Akku mit 15 klassischen 3,2V LiFePO-Zellen (15*3,2V = 48V).
 * Der Zellabgleich wird über einen passiven Balancer beim Ladevorgang hergestellt, Wichtig ist, dass der Zellabgleich nur erreicht wird beim Aufladen auf 100%.
+* Der Akku ist wintertauglich, hier gehts zum [Wintertest (externer Link)](https://www.smartzone.de/zendure-ab2000-akku-test/)
 
 Das BMS des Akkus ist durchschnittlich:
 * Es verhindert das Überladen, Die obere Zellspannung von 3,6 V darf nie überschritten werden. Dies zerstört die Zellen.
