@@ -9,6 +9,8 @@ Um 13:00 ging der SF1200 in den Bypass über. Der Akku wird von der Ladespannung
 
 Gegen 16:00 wird der Bypass beendet. Der Entladevorgang setzt ein. 
 
+Ein Blick auf die letzte Stunde in der Grafik zeigt, dass die Zellspannung waagerecht verläuft, während die Kapazität um 10% sinkt. Das BMS errechnet/ misst die Kapazität (SoC) anhand der abfließenden Ströme, die Spannung kann hier nicht verwendet werden, weil in dieser Phase konstant. 
+
 ![Ladekurve](https://github.com/surfer1264/Zendure-Stuff/blob/main/Ladekurve.PNG)
 
 
