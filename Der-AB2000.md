@@ -53,7 +53,7 @@ Das BMS des Akkus ist durchschnittlich:
 
 ### Größte Schwäche des AB2000
 Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).
-Der SoC wird offensichtlich messtechnisch ermittelt (siehe oben Fakt 2). Dies aber eben nicht sehr genau. Insbesondere nach langen Dunkelphasen und sehr unterschiedlichen Lastphasen (Laden und Entladen) verliert der SoC extrem an Genauigkeit.
+Der SoC wird offensichtlich messtechnisch/ rechnerisch ermittelt (siehe oben Fakt 2). Dies  eben nicht sehr genau. Insbesondere nach langen Dunkelphasen und sehr unterschiedlichen Lastphasen (Laden und Entladen) verliert der SoC extrem an Genauigkeit.
 
 Dies wirkts sich in jede Richtung aus:
 * Der SoC fällt von 30% auf 0%
@@ -61,7 +61,9 @@ Dies wirkts sich in jede Richtung aus:
 
 Diese Sprünge werden oft beobachtet von Nutzern.
 
-Hier hilft auch die konfigurierte Entladegrenze wenig, die ja einen verlässlichen SoC-Wert voraussetzt.
+Bei Nutzung des SmartCT (häufiger Wechsel von Laden und Entladen) scheint sich dieser Rechenfehler sogar schnell zu potenzieren.
+
+Hier hilft auch die konfigurierte Entladegrenze wenig, die ja einen verlässlichen SoC-Wert für ein korrektes Funktionieren voraussetzt.
 
 Dieses Verhalten erzeugt auch die Inkonsistenzen die zw. Kapaztität (SoC in %) und (Auf-)Ladeleistung (in kwH) führen.
 
