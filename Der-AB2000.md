@@ -79,6 +79,8 @@ Um den SoC wieder genau zu machen, braucht es den Zellausgleich und das Herstell
 
 Viele User setzen die Ladegrenze auf 90% oder 95% oder 98%. Dies erfüllt **NICHT** den Zweck des Zellabgleichs, verstärkt ggf. sogar die Zelldrift (also den Spannungsunterschied der Zellen.
 
+Einen Blick in die Kalibrierung und Ladekurve findet Ihr unter folgendem Link: [Lademanagement und Kalibrierung](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung)
+
 ### Empfehlungen 
 Aus diesem Verhalten heraus ergeben sich Empfehlungen insbesondere für die kalte und dunkle Jahreszeit.
 
