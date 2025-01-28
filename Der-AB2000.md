@@ -8,6 +8,8 @@ Je höher die Nennspannung der Batterie, desto vollständiger ist die Batterie g
 **Fakt1:** LiFePo Akkus haben aber eine extrem flache Lade und Entladekurve. Die Kurve kann stundenlang (je nach Belastung) auf dem gleichen Spannungslevel verweilen. Das bedeutet, der Spannungslevel allein reicht nicht, um den Ladezustand zu bestimmen.
 Wenn man auf die Ladekurven einzelner Akkuzellen schaut, dann liegt bei Standard 3,2V Zellen der Unterschied zw. SoC 80% und SoC 20% vielleicht bei ca. 0,2V.
 
+Das folgende Bild zeigt, dass über mehrere Stunden der SoC um ca. 10% fällt, während die Zellspannung konstant bleibt.
+
 ![Delta](https://github.com/surfer1264/Zendure-Stuff/blob/main/delta_soc.jpeg)
 
 
@@ -44,6 +46,7 @@ Der Ladezustand einer Batterie ist abhängig von:
 
 ## Der AB2000
 * Der AB2000 ist ein Akku mit 15 klassischen 3,2V LiFePO-Zellen (15*3,2V = 48V).
+* Der AB2000 verfügt über einen passiven Balancer.
 * Der Zellabgleich wird über einen passiven Balancer beim Ladevorgang hergestellt, Wichtig ist, dass der Zellabgleich nur erreicht wird beim Aufladen auf 100%.
 * Der Akku ist wintertauglich, hier gehts zum [Wintertest (externer Link)](https://www.smartzone.de/zendure-ab2000-akku-test/)
 
@@ -54,19 +57,19 @@ Das BMS des Akkus ist durchschnittlich:
 
 ### Größte Schwäche des AB2000
 Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).
-Der SoC wird offensichtlich messtechnisch/ rechnerisch ermittelt (siehe oben Fakt 2). Dies  eben nicht sehr genau. Insbesondere nach langen Dunkelphasen und sehr unterschiedlichen Lastphasen (Laden und Entladen) verliert der SoC extrem an Genauigkeit.
+Der SoC wird offensichtlich messtechnisch/ rechnerisch ermittelt (siehe oben Fakt 2). Dies eben nicht sehr genau. Insbesondere nach langen Dunkelphasen und sehr unterschiedlichen Lastphasen (Laden und Entladen) verliert der SoC extrem an Genauigkeit.
 
-Dies wirkts sich in jede Richtung aus:
+Dies wirkt sich in jede Richtung aus:
 * Der SoC fällt von 30% auf 0%
 * Der SoC steigt von 80% auf 100%
 
-Diese Sprünge werden oft beobachtet von Nutzern. (siehe auch [Lademanagement und Kalibrierung](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung))
+Diese Sprünge werden oft von Nutzern beobachtet. (siehe auch [Lademanagement und Kalibrierung](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung))
 
 Bei Nutzung des SmartCT (häufiger Wechsel von Laden und Entladen) scheint sich dieser Rechenfehler sogar schnell zu potenzieren.
 
 Hier hilft auch die konfigurierte Entladegrenze wenig, die ja einen verlässlichen SoC-Wert für ein korrektes Funktionieren voraussetzt.
 
-Dieses Verhalten erzeugt auch die Inkonsistenzen die zw. Kapaztität (SoC in %) und (Auf-)Ladeleistung (in kwH) führen.
+Dieses Verhalten erzeugt auch die Inkonsistenzen, die zw. Kapaztität (SoC in %) und (Auf-)Ladeleistung (in kwH) führen.
 
 User schreiben: "Mein AB2000 meldet einen SoC von 50%, müsste also ca. 1,0kwh laden, lädt aber schon 1,5kwH und ist immer noch nicht voll. Was soll ich tun?" Antwort: Warten!
 
