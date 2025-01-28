@@ -17,13 +17,15 @@ Das folgende Bild zeigt, dass über mehrere Stunden der SoC um ca. 10% fällt, w
 
 `Spannung (v) * Strom (A) = Leistung (W) * Zeit (h) = Arbeit gemessen in Wh`
 
+Die AB2000 verfügen über eine Kapazität von 40Ah. Lade- und Entladeströme können gemessen und zu einer Bestimmung des SoC herangezogen werden. 
+
 **Fakt 3:** Die Zellchemie
 
 In einem Akku sind viele Akkuzellen verbaut. Die Zellen in einer Batterie sind nie zu 100 % gleich. Aus diesem Grund sind einige Zellen früher voll aufgeladen bzw. entladen, als andere. Hier greift das BMS (Batteriemanagementsystem) ein und versucht einen Ausgleich herzustellen. Man unetrscheidet hier passive Balancer und aktive Balancer.
 
-passive Balancer "verbrennen" über vorgeschaltete Widerstände an den Zellen Energie, die schon besonders gut geladen sind, bis die anderen Zellen aufgeholt haben. Das BMS misst dabei kontinuierlich die Zellspannungen.
+Passive Balancer "verbrennen" über vorgeschaltete Widerstände an den Zellen Energie, die schon besonders gut geladen sind, bis die anderen Zellen aufgeholt haben. Das BMS misst dabei kontinuierlich die Zellspannungen.
 
-aktive Balancer verteilen die Energie von gut geladenen Zellen auf die noch schwachen Zellen aktiv.
+Aktive Balancer verteilen die Energie von gut geladenen Zellen auf die noch schwachen Zellen aktiv.
 
 **Fakt 4:** Zuständig für das Ermitteln eines zuverlässigen SoC ist das Batteriemanagementsystem (BMS). 
 
@@ -57,7 +59,7 @@ Das BMS des Akkus ist durchschnittlich:
 
 ### Größte Schwäche des AB2000
 Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).
-Der SoC wird offensichtlich messtechnisch/ rechnerisch ermittelt (siehe oben Fakt 2). Dies eben nicht sehr genau. Insbesondere nach langen Dunkelphasen und sehr unterschiedlichen Lastphasen (Laden und Entladen) verliert der SoC extrem an Genauigkeit.
+Der SoC wird offensichtlich messtechnisch/ rechnerisch ermittelt (siehe oben Fakt 2). Dies leider nicht sehr genau. Insbesondere nach langen Dunkelphasen und sehr unterschiedlichen Lastphasen (Laden und Entladen) **verliert der SoC extrem an Genauigkeit**.
 
 Dies wirkt sich in jede Richtung aus:
 * Der SoC fällt von 30% auf 0%
