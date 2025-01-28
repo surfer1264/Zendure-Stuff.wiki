@@ -32,7 +32,7 @@ Es hat drei Aufgaben:
 * das Tiefentladen zu verhindern
 * den Zellabgleich herbeizuführen (das Ausgleichen der Ladezustände der Akkuzellen eines Akkus)
 
-**Fakt 5:** LiFePO-Zellen sind temperaturfühlig. Die Zellspannungen sind bei unterschiedlichen Temperaturen und gleichem Ladezustand eben nicht gleich. Den SoC nur aus der Spannung abzuleiten reicht also auch hier nicht.
+**Fakt 5:** LiFePO-Zellen sind temperaturfühlig. Die Zellspannungen sind bei unterschiedlichen Temperaturen und gleichem Ladezustand eben nicht gleich. Den SoC nur aus der Spannung abzuleiten, reicht also auch hier nicht.
 
 ![Temp](https://github.com/surfer1264/Zendure-Stuff/blob/main/temp.jpeg)
 
@@ -42,13 +42,13 @@ Der Ladezustand einer Batterie ist abhängig von:
 * Zellspannung
 * Temperatur
 * Belastung (schnelles versus langsames Laden/Entladen), die Belastung hat Einfluss auf die Zelldrift
-* der Intelligenz des BMS und der verbauten Messtechnik
+* der Intelligenz des BMS und der verbauten Messtechnik.
 
 ## Der AB2000
 * Der AB2000 ist ein Akku mit 15 klassischen 3,2V LiFePO-Zellen (15*3,2V = 48V).
 * Der AB2000 verfügt über einen passiven Balancer.
 * Der Zellabgleich wird über einen passiven Balancer beim Ladevorgang hergestellt, Wichtig ist, dass der Zellabgleich nur erreicht wird beim Aufladen auf 100%.
-* Der Akku ist wintertauglich, hier gehts zum [Wintertest (externer Link)](https://www.smartzone.de/zendure-ab2000-akku-test/)
+* Der Akku ist wintertauglich, hier geht es zum [Wintertest (externer Link)](https://www.smartzone.de/zendure-ab2000-akku-test/)
 
 Das BMS des Akkus ist durchschnittlich:
 * Es verhindert das Überladen, Die obere Zellspannung von 3,6 V darf nie überschritten werden. Dies zerstört die Zellen.
@@ -69,7 +69,7 @@ Bei Nutzung des SmartCT (häufiger Wechsel von Laden und Entladen) scheint sich 
 
 Hier hilft auch die konfigurierte Entladegrenze wenig, die ja einen verlässlichen SoC-Wert für ein korrektes Funktionieren voraussetzt.
 
-Dieses Verhalten erzeugt auch die Inkonsistenzen, die zw. Kapaztität (SoC in %) und (Auf-)Ladeleistung (in kwH) führen.
+Dieses Verhalten erzeugt auch die Inkonsistenzen, die zw. Kapazität (SoC in %) und (Auf-)Ladeleistung (in kwH) führen.
 
 User schreiben: "Mein AB2000 meldet einen SoC von 50%, müsste also ca. 1,0kwh laden, lädt aber schon 1,5kwH und ist immer noch nicht voll. Was soll ich tun?" Antwort: Warten!
 
@@ -86,7 +86,7 @@ Viele User setzen die Ladegrenze auf 90% oder 95% oder 98%. Dies erfüllt **NICH
 Einen Blick in die Kalibrierung und Ladekurve findet Ihr unter folgendem Link: [Lademanagement und Kalibrierung](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung)
 
 ### Empfehlungen 
-Aus diesem Verhalten heraus ergeben sich Empfehlungen insbesondere für die kalte und dunkle Jahreszeit.
+Aus diesem Verhalten heraus ergeben sich Empfehlungen, insbesondere für die kalte und dunkle Jahreszeit.
 
 * Entladegrenze **mind. 30% (oder höher)**, im Sommer kann dieser Wert gerne bei 15% stehen.
 * Der Betriebsmodus spielt auch eine Rolle für die Genauigkeit des SoC. Ständige Micro Lade- und Entladezyklen (Smart CT forciert das) beschleunigen unausgewogene Zellspannungen und foppen das BMS schneller, als ein **kontinuierliches Laden und Entladen**. 
@@ -95,7 +95,7 @@ Aus diesem Verhalten heraus ergeben sich Empfehlungen insbesondere für die kalt
 
 ### Alternative Empfehlungen
 All diese Empfehlungen verhindern nicht, dass der SoC ungenau ist und bleibt. Es verbleibt viel Unsicherheit. 
-Wer hierfür Zeit hat, sollte sich die Zellspannungen organisieren, die standardmäßig von Zendure nicht mitgeliefert werden in der App.
+Wer hierfür Zeit hat, sollte sich die Zellspannungen organisieren, die standardmäßig von Zendure nicht in der App mitgeliefert werden.
 **Genau hier greift [mein Projekt](https://github.com/surfer1264/Zendure-Stuff) an.**
 
 Der Blick auf die untere Zellspannung hilft sehr zu verstehen, wie der Akku bei den eigenen Lastszenarien tickt, was geht und was nicht geht.
