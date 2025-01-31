@@ -94,6 +94,7 @@ Aus diesem Verhalten heraus ergeben sich Empfehlungen, insbesondere für die kal
 * Der Betriebsmodus spielt auch eine Rolle für die Genauigkeit des SoC. Ständige Micro Lade- und Entladezyklen (Smart CT forciert das) beschleunigen unausgewogene Zellspannungen und foppen das BMS schneller, als ein **kontinuierliches Laden und Entladen**. 
 * **regelmäßiges Aufladen auf 100%** ermöglichen, (das passiert im Sommer ja eher regelmäßig)
 * den Akku im Winter **verpacken (Thermobox)**
+* [Winterbetrieb](https://github.com/surfer1264/Zendure-Stuff/wiki/Winterbetrieb)
 
 ### Alternative Empfehlungen
 All diese Empfehlungen verhindern nicht, dass der SoC ungenau ist und bleibt. Es verbleibt viel Unsicherheit. 
