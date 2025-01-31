@@ -11,5 +11,27 @@ Die Betriebsbereiche sind wie folgt definiert:
 * Entladetemperatur `-20℃~60℃`
 * Automatische Selbsterhitzungsfunktion `-20℃~0℃`
 
-Wiederholung: die Heizung wird nicht mit Akkuenergie betrieben, sondern nur mit Energie von den Panels.
+Die Heizung wird **nicht** mit Akkuenergie betrieben, sondern nur mit Energie von den Panels.
+
+
+**Wie betreibt man den Akku im Winter?**
+
+Wiederholung: Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).
+
+Damit funktioniert auch die eingestellte Entladegrenze nicht immer korrekt. Ein schneller Spannungsabfall führt offensichtlich im BMS zu einer Neubewertung des SoC, der eben mal schnell von 30% auf Null fallen kann, wie oft geschrieben wird von Usern.
+
+Was kann man tun?
+Ich gebe hier nur meine Erfahrungen wieder, die durchweg positiv ausfallen.
+
+* Ich verzichte auf den Smart CT Modus, das Wechseln zw. niedrigen und hohen Lasten, der Wechsel zw. Laden und Entladen verstärkt den BMS Fehler zur Bewertung des SoC.
+* Ich nutze nur Grundeinspeisung, ggf. ergänzt um den Intelligenten Abgleich mit max. 2 ShellyPlugs.
+* Ich entlade den Akku mit max. 400 W.
+* der Akku steht in einer Thermobox auf dem Balkon.
+* die Entladegrenze hoch gesetzt (Dezember 50%, Januar 35%)
+* auf Grund der Unzuverlässigkeit des SoC überwache ich die minimale Zellspannung mit dem HomeAssistent und stoppe automatisiert jeden Entladevorgang bei Unterschreiten eines kritischen Wertes (das ist noch nicht einmal passiert) 
+
+
+
+
+
 
