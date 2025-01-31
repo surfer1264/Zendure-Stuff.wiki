@@ -99,6 +99,11 @@ All diese Empfehlungen verhindern nicht, dass der SoC ungenau ist und bleibt. Es
 Wer hierfür Zeit hat, sollte sich die Zellspannungen organisieren, die standardmäßig von Zendure nicht in der App mitgeliefert werden. Die untere Zellspannung gibt den ehrlichen Blick auf den Gesundheitszustand des Akkus.
 **Genau hier greift [mein Projekt](https://github.com/surfer1264/Zendure-Stuff) an.**
 
+Mit HomeAssistent überwache ich die relevanten Parameter der Solaranlage und greife im Notfall automatisiert ein.
+
+![Bild1](https://github.com/surfer1264/Zendure-Stuff/blob/main/BIld1_HA.jpeg)
+
+
 Der Blick auf die untere Zellspannung hilft sehr zu verstehen, wie der Akku bei den eigenen Lastszenarien tickt, was geht und was nicht geht, wie er sich bei Kälte verhält, usw. 
 Im Winter versuche ich den Akku über 3,2V zu halten (Komfortzone).
 
