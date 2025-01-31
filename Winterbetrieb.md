@@ -34,7 +34,7 @@ Der wirkliche Mehrwert dieser Überwachung ist, dass man seinen Akku wirklich ke
 
 Folgendes Bild gibt die untere Zellspannung im Dezember wieder. 25 Tage ohne Kalibrierung. Keine Probleme. Der SoC spielt überhaupt keine Rolle mehr.
 
-Frühmorgens beim Kaffee gibt es eine Mail (exakt eine Stunde nach Sonnenaufgang) mit den Schlüsselparametern des Akkus. Das war’s. Der Rest läuft ohne mein Eingreifen. 
+Frühmorgens beim Kaffee gibt es eine Mail (exakt eine Stunde nach Sonnenaufgang) mit den Schlüsselparametern des Akkus. Das war’s. Der Rest läuft ohne mein Eingreifen. Alles unter 3V wäre kritisch. Die Kurve ist davon weit weg. 
 
 ![Min_Vol](https://github.com/surfer1264/Zendure-Stuff/blob/main/minVol.jpeg)
 
