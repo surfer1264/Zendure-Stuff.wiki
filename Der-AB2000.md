@@ -43,6 +43,7 @@ Es hat drei Aufgaben:
 Der Ladezustand einer Batterie ist abhängig von:
 * Zellspannung
 * Temperatur
+* Lade- und Entladeströmen
 * Belastung (schnelles versus langsames Laden/Entladen), die Belastung hat Einfluss auf die Zelldrift
 * der Intelligenz des BMS und der verbauten Messtechnik.
 
