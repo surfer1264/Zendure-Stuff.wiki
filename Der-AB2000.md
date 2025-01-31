@@ -34,7 +34,7 @@ Es hat drei Aufgaben:
 * das Tiefentladen zu verhindern
 * den Zellabgleich herbeizuführen (das Ausgleichen der Ladezustände der Akkuzellen eines Akkus)
 
-**Fakt 5:** LiFePO-Zellen sind temperaturfühlig. Die Zellspannungen sind bei unterschiedlichen Temperaturen und gleichem Ladezustand eben nicht gleich. Den SoC nur aus der Spannung abzuleiten, reicht also auch hier nicht.
+**Fakt 5:** LiFePO-Zellen sind temperaturfühlig. Die Zellspannungen sind bei unterschiedlichen Temperaturen und gleichem Ladezustand eben nicht gleich. Den SoC nur aus der Spannung abzuleiten, reicht also auch hier nicht. Bei tiefen Temperaturen kann es zu stärkeren Spannungsabfällen kommen. Dies wirkt sich offensichtlich auch im BMS zu einer Neubewertung des SoC aus.
 
 ![Temp](https://github.com/surfer1264/Zendure-Stuff/blob/main/temp.jpeg)
 
