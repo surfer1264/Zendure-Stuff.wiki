@@ -30,6 +30,14 @@ Ich gebe hier nur meine Erfahrungen wieder, die durchweg positiv ausfallen.
 * die Entladegrenze hoch gesetzt (Dezember 50%, Januar 35%)
 * auf Grund der Unzuverlässigkeit des SoC überwache ich die minimale Zellspannung mit dem HomeAssistent und stoppe automatisiert jeden Entladevorgang bei Unterschreiten eines kritischen Wertes (das ist noch nicht einmal passiert) 
 
+Der wirkliche Mehrwert dieser Überwachung ist, dass man seinen Akku wirklich kennenlernt. Wie verhält sich der Akku in dem Umfeld bei den entsprechenden Betriebs- und Lastbedingungen.
+
+Folgendes Bild gibt die untere Zellspannung im Dezember wieder. 25 Tage ohne Kalibrierung. Keine Probleme. Der SoC spielt überhaupt keine Rolle mehr.
+
+Frühmorgens beim Kaffee gibt es eine Mail (exakt eine Stunde nach Sonnenaufgang) mit den Schlüsselparametern des Akkus. Das war’s. Der Rest läuft ohne mein Eingreifen. 
+
+![Min_Vol](https://github.com/surfer1264/Zendure-Stuff/blob/main/minVol.jpeg)
+
 
 
 
