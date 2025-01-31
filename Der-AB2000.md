@@ -21,7 +21,7 @@ Die AB2000 verfügen über eine Kapazität von 40Ah. Lade- und Entladeströme k�
 
 **Fakt 3:** Die Zellchemie
 
-In einem Akku sind viele Akkuzellen verbaut. Die Zellen in einer Batterie sind nie zu 100 % gleich. Aus diesem Grund sind einige Zellen früher voll aufgeladen bzw. entladen, als andere. Hier greift das BMS (Batteriemanagementsystem) ein und versucht einen Ausgleich herzustellen. Man unetrscheidet hier passive Balancer und aktive Balancer.
+In einem Akku sind viele Akkuzellen verbaut. Die Zellen in einer Batterie sind nie zu 100 % gleich. Aus diesem Grund sind einige Zellen früher voll aufgeladen bzw. entladen, als andere. Hier greift das BMS (Batteriemanagementsystem) ein und versucht einen Ausgleich herzustellen. Man unterscheidet hier passive Balancer und aktive Balancer.
 
 Passive Balancer "verbrennen" über vorgeschaltete Widerstände an den Zellen Energie, die schon besonders gut geladen sind, bis die anderen Zellen aufgeholt haben. Das BMS misst dabei kontinuierlich die Zellspannungen.
 
@@ -48,7 +48,6 @@ Der Ladezustand einer Batterie ist abhängig von:
 
 ## Der AB2000
 * Der AB2000 ist ein Akku mit 15 klassischen 3,2V LiFePO-Zellen (15*3,2V = 48V).
-* Der AB2000 verfügt über einen passiven Balancer.
 * Der Zellabgleich wird über einen passiven Balancer beim Ladevorgang hergestellt, Wichtig ist, dass der Zellabgleich nur erreicht wird beim Aufladen auf 100%.
 * Der Akku ist wintertauglich, hier geht es zum [Wintertest (externer Link)](https://www.smartzone.de/zendure-ab2000-akku-test/)
 
@@ -58,7 +57,7 @@ Das BMS des Akkus ist durchschnittlich:
 * Es verhindert (nach Erfahrung vieler Nutzer) nicht effektiv die Tiefentladung.
 
 ### Größte Schwäche des AB2000
-Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).
+Das BMS ermittelt **nicht zuverlässig** den State of Charge (SOC).
 Der SoC wird offensichtlich messtechnisch/ rechnerisch ermittelt (siehe oben Fakt 2). Dies leider nicht sehr genau. Insbesondere nach langen Dunkelphasen und sehr unterschiedlichen Lastphasen (Laden und Entladen) **verliert der SoC extrem an Genauigkeit**.
 
 Dies wirkt sich in jede Richtung aus:
@@ -80,7 +79,7 @@ Ich hatte den gegenteiligen Effekt: Der Akku meldete 50% und schaltete nach 0,5k
 **Wiederholung: Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).**
 
 
-### Kalibrierung
+### Kalibrierung, laden auf 100%
 Um den SoC wieder genau zu machen, braucht es den Zellausgleich und das Herstellen der maximalen Zellspannung, also Laden auf 100%. 
 
 Viele User setzen die Ladegrenze auf 90% oder 95% oder 98%. Dies erfüllt **NICHT** den Zweck des Zellabgleichs, verstärkt ggf. sogar die Zelldrift (also den Spannungsunterschied der Zellen.
@@ -97,11 +96,11 @@ Aus diesem Verhalten heraus ergeben sich Empfehlungen, insbesondere für die kal
 
 ### Alternative Empfehlungen
 All diese Empfehlungen verhindern nicht, dass der SoC ungenau ist und bleibt. Es verbleibt viel Unsicherheit. 
-Wer hierfür Zeit hat, sollte sich die Zellspannungen organisieren, die standardmäßig von Zendure nicht in der App mitgeliefert werden.
+Wer hierfür Zeit hat, sollte sich die Zellspannungen organisieren, die standardmäßig von Zendure nicht in der App mitgeliefert werden. Die untere Zellspannung gibt den ehrlichen Blick auf den Gesundheitszustand des Akkus.
 **Genau hier greift [mein Projekt](https://github.com/surfer1264/Zendure-Stuff) an.**
 
-Der Blick auf die untere Zellspannung hilft sehr zu verstehen, wie der Akku bei den eigenen Lastszenarien tickt, was geht und was nicht geht.
-Im Winter versuche ich den Akku über 3,2V zu halten (Komfortzone) 
+Der Blick auf die untere Zellspannung hilft sehr zu verstehen, wie der Akku bei den eigenen Lastszenarien tickt, was geht und was nicht geht, wie er sich bei Kälte verhält, usw. 
+Im Winter versuche ich den Akku über 3,2V zu halten (Komfortzone).
 
 Folgendes Bild zeigt den Verlauf der unteren Zellspannung über einen Zeitraum von knapp 4 Wochen. Der Akku wurde über 20 Tage nicht auf 100% gebracht und war trotzdem jederzeit erreichbar, ansprechbar und einsatzbereit.
 
