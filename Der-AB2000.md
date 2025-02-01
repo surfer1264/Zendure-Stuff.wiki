@@ -111,7 +111,7 @@ Mit HomeAssistent überwache ich die relevanten Parameter der Solaranlage und gr
 
 
 Der Blick auf die untere Zellspannung hilft sehr zu verstehen, wie der Akku bei den eigenen Lastszenarien tickt, was geht und was nicht geht, wie er sich bei Kälte verhält, usw. 
-Im Winter versuche ich den Akku über 3,2V zu halten (Komfortzone).
+Im Winter halte ich den Akku über 3,2V. (Komfortzone).
 
 Folgendes Bild zeigt den Verlauf der unteren Zellspannung über einen Zeitraum von knapp 4 Wochen. Der Akku wurde über 20 Tage nicht auf 100% gebracht und war trotzdem jederzeit erreichbar, ansprechbar und einsatzbereit.
 
