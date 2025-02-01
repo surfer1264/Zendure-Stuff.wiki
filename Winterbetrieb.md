@@ -21,6 +21,9 @@ Die Heizung wird **nicht** mit Akkuenergie betrieben, sondern nur mit Energie vo
 Damit funktioniert auch die eingestellte Entladegrenze nicht immer korrekt. Ein schneller Spannungsabfall führt offensichtlich im BMS zu einer Neubewertung des SoC, der eben mal schnell von 30% auf Null fallen kann, wie oft geschrieben wird von Usern.
 
 **Was kann man tun?**
+**Ein Tipp vorweg:** 
+Überflüssige Akkukapazität abbauen (vorher auf 80% Laden und in den Keller), Warum sollten 3 oder 4 AB2000 im Winter draußen stehen, wenn sie nie voll werden. Aber der eine, der stehen bleibt, wird eben bestmöglich bedient.
+
 Ich gebe hier nur meine Erfahrungen wieder, die durchweg positiv ausfallen.
 
 * Ich verzichte im Winter auf den Smart CT Modus, das Wechseln zw. niedrigen und hohen Lasten, der Wechsel zw. Laden und Entladen verstärkt den BMS Fehler zur Bewertung des SoC.
