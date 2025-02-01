@@ -16,11 +16,11 @@ Die Heizung wird **nicht** mit Akkuenergie betrieben, sondern nur mit Energie vo
 
 **Wie betreibt man den Akku im Winter?**
 
-Wiederholung: Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).
+**Wiederholung**: Das BMS ermittelt nicht zuverlässig den State of Charge (SOC)!
 
 Damit funktioniert auch die eingestellte Entladegrenze nicht immer korrekt. Ein schneller Spannungsabfall führt offensichtlich im BMS zu einer Neubewertung des SoC, der eben mal schnell von 30% auf Null fallen kann, wie oft geschrieben wird von Usern.
 
-Was kann man tun?
+**Was kann man tun?**
 Ich gebe hier nur meine Erfahrungen wieder, die durchweg positiv ausfallen.
 
 * Ich verzichte im Winter auf den Smart CT Modus, das Wechseln zw. niedrigen und hohen Lasten, der Wechsel zw. Laden und Entladen verstärkt den BMS Fehler zur Bewertung des SoC.
@@ -39,6 +39,11 @@ Frühmorgens beim Kaffee gibt es eine Mail (exakt eine Stunde nach Sonnenaufgang
 ![Min_Vol](https://github.com/surfer1264/Zendure-Stuff/blob/main/minVol.jpeg)
 
 
+Folgendes Bild gibt den Status des Akkus im Januar 2025 wieder. Zwei Werte werden hier wiedergegeben.
+Der SoC Level und die minimale Zellspannung eine Stunde nach Sonnenaufgang.
+Falls der Akku an einem Tag auf 100% geladen werden konnte, werden stattdessen diese Werte angezeigt.
+
+![Akkustatus](https://github.com/surfer1264/Zendure-Stuff/blob/main/akkustatus.jpeg)
 
 
 
