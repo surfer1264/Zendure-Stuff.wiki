@@ -87,7 +87,7 @@ Ich hatte den gegenteiligen Effekt: Der Akku meldete 50% und schaltete nach 0,5k
 ### Kalibrierung, laden auf 100%
 Um den SoC wieder genau zu machen, braucht es den Zellausgleich und das Herstellen der maximalen Zellspannung, also Laden auf 100%. 
 
-Viele User setzen die Ladegrenze auf 90% oder 95% oder 98%. Dies erfüllt **NICHT** den Zweck des Zellabgleichs, verstärkt ggf. sogar die Zelldrift (also den Spannungsunterschied der Zellen.
+Viele User setzen die Ladegrenze auf 90% oder 95% oder 98%. Dies erfüllt **NICHT** den Zweck des Zellabgleichs, verstärkt ggf. sogar die Zelldrift (also den Spannungsunterschied der Zellen).
 
 Einen Blick in die Kalibrierung und Ladekurve findet Ihr unter folgendem Link: [Lademanagement und Kalibrierung](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung)
 
