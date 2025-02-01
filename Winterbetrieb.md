@@ -26,7 +26,7 @@ Ich gebe hier nur meine Erfahrungen wieder, die durchweg positiv ausfallen.
 * Ich verzichte im Winter auf den Smart CT Modus, das Wechseln zw. niedrigen und hohen Lasten, der Wechsel zw. Laden und Entladen verstärkt den BMS Fehler zur Bewertung des SoC.
 * Ich nutze nur Grundeinspeisung, ggf. ergänzt um den Intelligenten Abgleich mit max. 2 ShellyPlugs. Konstantes Entladen ist hier der Fokus.
 * Ich entlade den Akku mit max. 400 W.
-* der Akku steht in einer Thermobox auf dem Balkon. Das kann 5 bis 10 Grad Unterschied ausmachen. Ist der Akku aktiv, erzeugen die Ströme Wärme. Die Box hält die Wärme fest.
+* der Akku steht in einer Thermobox ([Link](https://amzn.eu/d/94CFyX5) ) auf dem Balkon. Das kann 5 bis 10 Grad Unterschied ausmachen. Ist der Akku aktiv, erzeugen die Ströme Wärme. Die Box hält die Wärme fest.
 * Die Entladegrenze hoch gesetzt auf mindestens 30%. Damit spiele ich allerdings, z.B. Dezember 50%, Januar 35%
 * Den Hub Nachts bei Erreichen der Entladegrenze abschalten lassen (und nicht nur Entladung stoppen)
 * Auf Grund der Unzuverlässigkeit des SoC überwache ich die minimale Zellspannung mit dem HomeAssistent, hole die Daten per MQTT und stoppe automatisiert jeden Entladevorgang bei Unterschreiten eines kritischen Wertes (das ist noch nicht einmal passiert).
