@@ -20,12 +20,12 @@ Das Laden auf 100% kalibriert den Akku. Das BMS weiß wieder Bescheid, wieviel i
 
 Tatsächlich habe ich das Laden auf 100% noch nie erzwungen. 
 
-Ohne Zellspannung: ist das ein wenig wie Blindflug, dann bringt das Laden auf 100% Sicherheit. Im Winter kann das lange dauern. 
+Ohne Zellspannung: ist das ein wenig wie Blindflug, dann bringt das Laden auf 100% Sicherheit. Im Winter kann das lange dauern. Maßnahmen sind: 
 
-* Daher sollte die Hauseinspeisung gestoppt werden. 
-* Jegliche Energiemodi sollten deaktiviert werden. 
+* Hauseinspeisung stoppen.
+* Jegliche Energiemodi deaktivieren. 
 * Die Entladegrenze sollte auf 50% gehen.
-* Manche nutzen ein externes Ladegerät (gibt es bei Zendure, ich halte davon nix.)
+* Manche nutzen ein externes Ladegerät (gibt es bei Zendure, ich halte davon nix)
 * Hyper Nutzer können AC Laden einsetzen.
 
 # Automatik?
