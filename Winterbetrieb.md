@@ -23,12 +23,12 @@ Damit funktioniert auch die eingestellte Entladegrenze nicht immer korrekt. Ein 
 Was kann man tun?
 Ich gebe hier nur meine Erfahrungen wieder, die durchweg positiv ausfallen.
 
-* Ich verzichte auf den Smart CT Modus, das Wechseln zw. niedrigen und hohen Lasten, der Wechsel zw. Laden und Entladen verstärkt den BMS Fehler zur Bewertung des SoC.
-* Ich nutze nur Grundeinspeisung, ggf. ergänzt um den Intelligenten Abgleich mit max. 2 ShellyPlugs.
+* Ich verzichte im Winter auf den Smart CT Modus, das Wechseln zw. niedrigen und hohen Lasten, der Wechsel zw. Laden und Entladen verstärkt den BMS Fehler zur Bewertung des SoC.
+* Ich nutze nur Grundeinspeisung, ggf. ergänzt um den Intelligenten Abgleich mit max. 2 ShellyPlugs. Konstantes Entladen ist hier der Fokus.
 * Ich entlade den Akku mit max. 400 W.
-* der Akku steht in einer Thermobox auf dem Balkon.
-* die Entladegrenze hoch gesetzt (Dezember 50%, Januar 35%)
-* auf Grund der Unzuverlässigkeit des SoC überwache ich die minimale Zellspannung mit dem HomeAssistent und stoppe automatisiert jeden Entladevorgang bei Unterschreiten eines kritischen Wertes (das ist noch nicht einmal passiert) 
+* der Akku steht in einer Thermobox auf dem Balkon. Das kann 5 bis 10 Grad Unterschied ausmachen. Ist der Akku aktiv, erzeugen die Ströme Wärme. Die Box hält die Wärme fest.
+* Die Entladegrenze hoch gesetzt auf mindestens 30%. Damit spiele ich allerdings, z.B. Dezember 50%, Januar 35%
+* Auf Grund der Unzuverlässigkeit des SoC überwache ich die minimale Zellspannung mit dem HomeAssistent, hole die Daten per MQTT und stoppe automatisiert jeden Entladevorgang bei Unterschreiten eines kritischen Wertes (das ist noch nicht einmal passiert).
 
 Der wirkliche Mehrwert dieser Überwachung ist, dass man seinen Akku wirklich kennenlernt. Wie verhält sich der Akku in dem Umfeld bei den entsprechenden Betriebs- und Lastbedingungen.
 
