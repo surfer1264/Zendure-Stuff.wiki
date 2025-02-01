@@ -27,3 +27,10 @@ Ohne Zellspannung: ist das ein wenig wie Blindflug, dann bringt das Laden auf 10
 * Die Entladegrenze sollte auf 50% gehen.
 * Manche nutzen ein externes Ladegerät (gibt es bei Zendure, ich halte davon nix.)
 * Hyper Nutzer können AC Laden einsetzen.
+
+# Automatik?
+In Zusammenarbeit mit einem SF1200 oder SF2000 gibt es keine automatische Prozedur zur Kalibrierung des Akkus. Die Hubs stoßen das nicht an und der Akku von allein schon mal gleich gar nicht.
+
+Der Grund ist ganz einfach. Das schnelle Laden auf 100% kann im Winter nicht sichergestellt werden. In der genannten Kombi braucht es immer Sonne, also PV Leistung, die es im Winter im Zweifel über Wochen nicht gibt. 
+
+Im Zusammenspiel mit dem Hyper und AC Laden sieht das anders aus. Ich hörte, dass hier Kalibrierungsläufe stattfinden. Der Ladezyklus kann per AC Laden sichergestellt werden.
