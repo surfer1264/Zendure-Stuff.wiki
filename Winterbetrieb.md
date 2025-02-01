@@ -28,6 +28,7 @@ Ich gebe hier nur meine Erfahrungen wieder, die durchweg positiv ausfallen.
 * Ich entlade den Akku mit max. 400 W.
 * der Akku steht in einer Thermobox auf dem Balkon. Das kann 5 bis 10 Grad Unterschied ausmachen. Ist der Akku aktiv, erzeugen die Ströme Wärme. Die Box hält die Wärme fest.
 * Die Entladegrenze hoch gesetzt auf mindestens 30%. Damit spiele ich allerdings, z.B. Dezember 50%, Januar 35%
+* Den Hub Nachts bei Erreichen der Entladegrenze abschalten lassen (und nicht nur Entladung stoppen)
 * Auf Grund der Unzuverlässigkeit des SoC überwache ich die minimale Zellspannung mit dem HomeAssistent, hole die Daten per MQTT und stoppe automatisiert jeden Entladevorgang bei Unterschreiten eines kritischen Wertes (das ist noch nicht einmal passiert).
 
 Der wirkliche Mehrwert dieser Überwachung ist, dass man seinen Akku wirklich kennenlernt. Wie verhält sich der Akku in dem Umfeld bei den entsprechenden Betriebs- und Lastbedingungen.
@@ -39,9 +40,16 @@ Frühmorgens beim Kaffee gibt es eine Mail (exakt eine Stunde nach Sonnenaufgang
 ![Min_Vol](https://github.com/surfer1264/Zendure-Stuff/blob/main/minVol.jpeg)
 
 
-Folgendes Bild gibt den Status des Akkus im Januar 2025 wieder. Zwei Werte werden hier wiedergegeben.
+Folgendes Bild gibt den Status des Akkus im Januar 2025 wieder. Zwei Werte werden hier angezeigt.
 Der SoC Level und die minimale Zellspannung eine Stunde nach Sonnenaufgang.
 Falls der Akku an einem Tag auf 100% geladen werden konnte, werden stattdessen diese Werte angezeigt.
+
+Aus der Kurve lässt sich ableiten:
+
+* welche Entladegrenze aktiv war
+* wie die Zellspannung sich am Morgen verhält, mein System ist nachts immer AUS, wenn Entladegrenze erreicht, was im Winter fast täglich der Fall ist. Die untere Zellspannung lag keinen Tag unter 3,2V. Das ist Komfortzone !
+
+
 
 ![Akkustatus](https://github.com/surfer1264/Zendure-Stuff/blob/main/akkustatus.jpg)
 
