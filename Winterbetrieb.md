@@ -43,7 +43,7 @@ Folgendes Bild gibt den Status des Akkus im Januar 2025 wieder. Zwei Werte werde
 Der SoC Level und die minimale Zellspannung eine Stunde nach Sonnenaufgang.
 Falls der Akku an einem Tag auf 100% geladen werden konnte, werden stattdessen diese Werte angezeigt.
 
-![Akkustatus](https://github.com/surfer1264/Zendure-Stuff/blob/main/akkustatus.jpeg)
+![Akkustatus](https://github.com/surfer1264/Zendure-Stuff/blob/main/akkustatus.jpg)
 
 
 
