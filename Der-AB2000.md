@@ -21,7 +21,7 @@ Die AB2000 verfügen über eine Kapazität von 40Ah. Lade- und Entladeströme k�
 
 **Fakt 3:** Die Zellchemie
 
-In einem Akku sind viele Akkuzellen verbaut. Die Zellen in einer Batterie sind nie zu 100 % gleich. Aus diesem Grund sind einige Zellen früher voll aufgeladen bzw. entladen, als andere. Hier greift das BMS (Batteriemanagementsystem) ein und versucht einen Ausgleich herzustellen. Man unterscheidet hier passive Balancer und aktive Balancer.
+In einem Akku sind viele Akkuzellen verbaut. Die Zellen in einer Batterie sind nie zu 100 % gleich. Aus diesem Grund sind einige Zellen früher voll aufgeladen bzw. entladen, als andere. Hier greift das BMS (Batteriemanagementsystem) (nur) im Ladevorgang ein und versucht einen Ausgleich herzustellen. Man unterscheidet hier passive Balancer und aktive Balancer.
 
 Passive Balancer "verbrennen" über vorgeschaltete Widerstände an den Zellen Energie, die schon besonders gut geladen sind, bis die anderen Zellen aufgeholt haben. Das BMS misst dabei kontinuierlich die Zellspannungen.
 
