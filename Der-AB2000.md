@@ -102,7 +102,7 @@ Aus diesem Verhalten heraus ergeben sich Empfehlungen, insbesondere für die kal
 
 ### Alternative Empfehlungen
 All diese Empfehlungen verhindern nicht, dass der SoC ungenau ist und bleibt. Es verbleibt viel Unsicherheit. 
-Wer hierfür Zeit hat, sollte sich die Zellspannungen organisieren, die standardmäßig von Zendure nicht in der App mitgeliefert werden. Die untere Zellspannung gibt den ehrlichen Blick auf den Gesundheitszustand des Akkus.
+Wer hierfür Zeit hat, sollte sich die Zellspannungen organisieren, die standardmäßig von Zendure nicht in der App mitgeliefert werden. Nur die untere Zellspannung gibt den ehrlichen Blick auf den Gesundheitszustand des Akkus wieder.
 **Genau hier greift [mein Projekt](https://github.com/surfer1264/Zendure-Stuff) an.**
 
 Mit HomeAssistent überwache ich die relevanten Parameter der Solaranlage und greife im Notfall automatisiert ein.
