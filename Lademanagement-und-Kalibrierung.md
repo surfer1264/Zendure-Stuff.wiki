@@ -28,7 +28,7 @@ Ohne Zellspannung: ist das ein wenig wie Blindflug, dann bringt das Laden auf 10
 * Manche nutzen ein externes Ladegerät (gibt es bei Zendure, ich halte davon nix)
 * Hyper Nutzer können AC Laden einsetzen.
 
-**Übrigens**das Laden auf 100% kann auch mal (gefühlt) lange dauern. Da der SoC nicht korrekt berechnet wird (ich wiederhole mich hier), kann die Anzeige schon mal bei 99% stehen (obwohl sie real nicht bei 99% ist) und dann lädt der Akku und lädt und lädt. **_Akku voll_** wird durch die erreichte Ladespannung von knapp unter 3,6 V bestimmt. Der passiver Balancer orchestriert den Zellabgleich.   
+**Übrigens** das Laden auf 100% kann auch mal (gefühlt) lange dauern. Da der SoC nicht korrekt berechnet wird (ich wiederhole mich hier), kann die Anzeige schon mal bei 99% stehen (obwohl sie real nicht bei 99% ist) und dann lädt der Akku und lädt und lädt. **_Akku voll_** wird durch die erreichte Ladespannung von knapp unter 3,6 V bestimmt. Der passiver Balancer orchestriert den Zellabgleich.   
 
 # Automatik?
 In Zusammenarbeit mit einem SF1200 oder SF2000 gibt es keine automatische Prozedur zur Kalibrierung des Akkus. Die Hubs stoßen das nicht an und der Akku von allein schon mal gleich gar nicht.
