@@ -1,3 +1,5 @@
+# Eine typische Ladekurve
+
 Die Kalibrierung erfolgt bei der maximalen Ladespannung. Diese liegt bei max. 3,6V einer Zelle. Ich habe hier eine typische Ladekurve mitgebracht.
 
 Der passive Balancer versucht alle Zellen auf dieses Niveau zu bringen. Dieser Schritt ist gegen 13:00 erreicht. Das gelingt nicht perfekt wie man an der Differenz der beiden Kurven _maxVol_ und _minVol_ erkennt. 
@@ -13,4 +15,13 @@ Ein Blick auf die letzten knapp zwei Stunden in der Grafik zeigt, dass die Zells
 
 ![Ladekurve](https://github.com/surfer1264/Zendure-Stuff/blob/main/Ladekurve.PNG)
 
+# Laden auf 100%
+Das Laden auf 100% kalibriert den Akku. Das BMS weiß wieder Bescheid, wieviel im Akku noch steckt. Den Weg habe ich auch lange verfolgt und spielt seit der Überwachung der Zellspannung eine untergeordnete Rolle.
 
+Ich habe in diesem Winter das Laden auf 100% noch nicht einmal erzwungen.
+
+Ohne Zellspannung: ist das ein wenig wie Blindflug, dann bringt das Laden auf 100% Sicherheit. Im Winter kann das lange dauern. * Daher sollte die Hauseinspeisung gestoppt werden. 
+* Jegliche Energiemodi sollten deaktiviert werden. 
+* Die Entladegrenze sollte auf 50% gehen.
+* Manche nutzen ein externes Ladegerät (gibt es bei Zendure, ich halte davon nix.)
+* Hyper Nutzer können AC Laden einsetzen.
