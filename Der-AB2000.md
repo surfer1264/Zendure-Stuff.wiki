@@ -97,8 +97,8 @@ Aus diesem Verhalten heraus ergeben sich Empfehlungen, insbesondere für die kal
 * Entladegrenze **mind. 30% (oder höher)**, im Sommer kann dieser Wert gerne bei 15% stehen.
 * Der Betriebsmodus spielt auch eine Rolle für die Genauigkeit des SoC. Ständige Micro Lade- und Entladezyklen (Smart CT forciert das) beschleunigen unausgewogene Zellspannungen und foppen das BMS schneller, als ein **kontinuierliches Laden und Entladen**. 
 * **regelmäßiges Aufladen auf 100%** ermöglichen, (das passiert im Sommer ja eher regelmäßig)
-* den Akku im Winter **verpacken (Thermobox)**
-* [Winterbetrieb](https://github.com/surfer1264/Zendure-Stuff/wiki/Winterbetrieb)
+* den Akku im Winter **verpacken (Thermobox)** ([Link](https://amzn.eu/d/94CFyX5) )
+* hier für mehr Details vorbei schauen [Winterbetrieb](https://github.com/surfer1264/Zendure-Stuff/wiki/Winterbetrieb)
 
 ### Alternative Empfehlungen
 All diese Empfehlungen verhindern nicht, dass der SoC ungenau ist und bleibt. Es verbleibt viel Unsicherheit. 
