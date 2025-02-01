@@ -46,13 +46,13 @@ Frühmorgens beim Kaffee gibt es eine Mail (exakt eine Stunde nach Sonnenaufgang
 
 
 Folgendes Bild gibt den Status des Akkus im Januar 2025 wieder. Zwei Werte werden hier angezeigt.
-Der SoC Level und die minimale Zellspannung eine Stunde nach Sonnenaufgang.
+Der SoC Level in % (linke Skala) und die minimale Zellspannung in Volt (rechte Skala) täglich eine Stunde nach Sonnenaufgang.
 Falls der Akku an einem Tag auf 100% geladen werden konnte, werden stattdessen diese Werte angezeigt.
 
 Aus der Kurve lässt sich ableiten:
 
 * Wir oft der Akku die 100% ereicht hat (3 mal)
-* welche Entladegrenze aktiv war
+* welche Entladegrenze aktiv war (anfangs 40%, später 35%)
 * wie die Zellspannung sich am Morgen verhält (mein System ist nachts immer AUS, wenn Entladegrenze erreicht, was im Winter fast täglich der Fall ist.) Die untere Zellspannung lag keinen Tag unter 3,2V. Das ist Komfortzone !
 
 
