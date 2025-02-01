@@ -3,7 +3,7 @@ Ein Aufladen der AB2000/2000S/1000S bei negativen Temperaturen erfolgt nicht. Di
 
 Die Selbserwärmungsfunktion bringt das Innere des Akkus in den Plusbereich. Dies erfolgt nur mit PV Leistung in Kombination mit SF1200 und SF2000. Der Ladevorgang startet bei beiden Akkus nur im Plusbereich. Die Erwärmungsfunktion bringt das Innere auf +8 Grad. Erst danach startet die Ladefunktion. Erwärmen und Laden erfolgt nicht parallel.
 
-Zusammengefasst: Keine PV Leistung, keine Erwärmung. Keine Plusgrade, keine Ladung.
+**Zusammengefasst: Keine PV Leistung => keine Erwärmung. Keine Plusgrade (im Akku) => keine Ladung.**
 
 Die Betriebsbereiche sind wie folgt definiert: 
 
