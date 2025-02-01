@@ -5,7 +5,7 @@ Die Kalibrierung erfolgt bei der maximalen Ladespannung. Diese liegt bei max. 3,
 Der passive Balancer versucht alle Zellen auf dieses Niveau zu bringen. Dieser Schritt ist gegen 13:00 erreicht. Das gelingt nicht perfekt wie man an der Differenz der beiden Kurven _maxVol_ und _minVol_ erkennt. 
 
 Gegen 12:30 kann man schön sehen, wie der State of Charge (SoC) einen Sprung um gut 20% nach oben macht.
-Wie mehrfach beschrieben ist das BMS des AB2000 nach längeren Dunkelphasen und längerer Nicht-Kalibrierung und diversen Mikro-Lade- und Entladezyklen nicht mehr in der Lage den Ladezustand exakt zu bestimmen. Diese Sprünge sind daher nicht zu vermeiden und damit keine Besonderheit.
+Wie mehrfach beschrieben ist das BMS des AB2000 nach längeren Dunkelphasen und längerer Nicht-Kalibrierung und diversen Mikro-Lade- und Entladezyklen nicht mehr in der Lage den Ladezustand exakt zu bestimmen. Vermutlich wird hier auch die Zellspannung mit in die SoC Bewertung einbezogen, also das Überschreiten eines bestimmten Wertes forciert die Neubewertung. Diese Sprünge sind nicht zu vermeiden und damit keine Besonderheit.
 
 Um 13:00 ging der SF1200 in den Bypass über. Der Akku wird von der Ladespannung getrennt. Der Spannungslevel fällt in Folge auf ca. 3,33V ab, ohne das eine Entladung stattfindet. (Auch das ist ganz normal)
 
