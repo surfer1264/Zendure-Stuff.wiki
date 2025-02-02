@@ -1,5 +1,5 @@
 
-Wichtig ist vorher die Grundlagen zu kennen. [Grundlagenwissen](https://github.com/surfer1264/Zendure-Stuff/wiki/Der-AB2000)
+## Was macht der Akku bei Minusgraden?
 
 Ein Aufladen der AB2000/2000S/1000S bei negativen Temperaturen erfolgt nicht. Die Darstellung im Datenblatt des AB2000 ist nicht korrekt und wurde von Zendure für das Folgemodell AB2000S korrigiert.
 
@@ -16,9 +16,9 @@ Die Betriebsbereiche sind wie folgt definiert:
 Die Heizung wird **nicht** mit Akkuenergie betrieben, sondern nur mit Energie von den Panels.
 
 
-**Wie betreibt man den Akku im Winter?**
+## Wie betreibt man den Akku im Winter?**
 
-**Wiederholung**: Das BMS ermittelt nicht zuverlässig den State of Charge (SOC)!
+**Wiederholung**: Das BMS ermittelt nicht zuverlässig den State of Charge (SOC)! [Grundlagenwissen](https://github.com/surfer1264/Zendure-Stuff/wiki/Der-AB2000)
 
 Damit funktioniert auch die eingestellte Entladegrenze nicht immer korrekt. Ein schneller Spannungsabfall führt offensichtlich im BMS zu einer Neubewertung des SoC, der eben mal schnell von 30% auf Null fallen kann, wie oft geschrieben wird von Usern.
 
