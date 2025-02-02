@@ -16,7 +16,7 @@ Die Betriebsbereiche sind wie folgt definiert:
 Die Heizung wird **nicht** mit Akkuenergie betrieben, sondern nur mit Energie von den Panels.
 
 
-## Wie betreibt man den Akku im Winter?**
+## Wie betreibt man den Akku im Winter?
 
 **Wiederholung**: Das BMS ermittelt nicht zuverlässig den State of Charge (SOC)! [Grundlagenwissen](https://github.com/surfer1264/Zendure-Stuff/wiki/Der-AB2000)
 
