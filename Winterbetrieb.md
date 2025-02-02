@@ -53,7 +53,7 @@ Aus der Kurve lässt sich ableiten:
 
 * Wir oft der Akku die 100% ereicht hat (3 mal)
 * welche Entladegrenze aktiv war (anfangs 40%, später 35%)
-* wie die Zellspannung sich am Morgen verhält (mein System ist nachts immer AUS, wenn Entladegrenze erreicht, was im Winter fast täglich der Fall ist.) Die untere Zellspannung lag keinen Tag unter 3,2V. Das ist Komfortzone !
+* wie die Zellspannung sich am Morgen verhält (mein System ist nachts immer AUS, wenn Entladegrenze erreicht, was im Winter fast täglich der Fall ist.) Die untere Zellspannung lag keinen Tag unter 3,2V. Das ist Komfortzone! Genau da will ich den Akku haben. 
 
 
 ![Akkustatus](https://github.com/surfer1264/Zendure-Stuff/blob/main/akkustatus.jpg)
