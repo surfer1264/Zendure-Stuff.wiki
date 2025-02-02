@@ -36,7 +36,10 @@ Ich gebe hier nur meine Erfahrungen wieder, die durchweg positiv ausfallen.
 * Die Entladegrenze hoch gesetzt auf mindestens 30%. Damit spiele ich allerdings, z.B. Dezember 50%, Januar 35%
 * Hin und wieder kalibrieren lassen ([Kalibrieren](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung)), auch wenn ich das noch nicht einmal erzwungen habe (für mich ist die untere Zellspannung ausschlaggebend), es liefert aber mehr Sicherheit.
 * Den Hub Nachts bei Erreichen der Entladegrenze abschalten lassen (und nicht nur Entladung stoppen)
-* Auf Grund der Unzuverlässigkeit des SoC überwache ich die minimale Zellspannung mit dem HomeAssistent, hole die Daten per MQTT und stoppe automatisiert jeden Entladevorgang bei Unterschreiten eines kritischen Wertes (das ist noch nicht einmal passiert).
+
+## Andere Überwachung
+
+Auf Grund der Unzuverlässigkeit des SoC überwache ich die minimale Zellspannung mit dem HomeAssistent, hole die Daten per MQTT und stoppe automatisiert jeden Entladevorgang bei Unterschreiten eines kritischen Wertes (das ist noch nicht einmal passiert).
 
 Der wirkliche Mehrwert dieser Überwachung ist, dass man seinen Akku wirklich kennenlernt. Wie verhält sich der Akku in dem Umfeld bei den entsprechenden Betriebs- und Lastbedingungen. **Diese machen wirklich den Unterschied.** Das macht es kompliziert.
 
