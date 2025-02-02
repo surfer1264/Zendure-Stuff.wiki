@@ -1,6 +1,6 @@
 # Eine typische Ladekurve
 
-Die Kalibrierung erfolgt bei der maximalen Ladespannung. Diese liegt bei max. 3,6V einer Zelle. Ich habe hier eine typische Ladekurve mitgebracht.
+Die Kalibrierung erfolgt bei der maximalen Ladespannung. Diese liegt bei max. 3,6V einer Zelle. Folgendes Bild zeigt eine typische Ladekurve.
 
 Der passive Balancer versucht alle Zellen auf dieses Niveau zu bringen. Dieser Schritt ist gegen 13:00 erreicht. Das gelingt nicht perfekt wie man an der Differenz der beiden Kurven _maxVol_ und _minVol_ erkennt. 
 
