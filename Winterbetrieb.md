@@ -23,7 +23,7 @@ Damit funktioniert auch die eingestellte Entladegrenze nicht immer korrekt. Ein 
 **Was kann man tun?**
 
 **Ein Tipp vorweg:** 
-Überflüssige Akkukapazität abbauen (vorher auf 80% Laden und in den Keller), Warum sollten 3 oder 4 AB2000 im Winter draußen stehen, wenn sie nie voll werden. Aber der eine, der stehen bleibt, wird eben bestmöglich bedient.
+Überflüssige Akkukapazität abbauen (vorher auf 100% Laden, auf 80% Entladen und ab in den warmen Keller), Warum sollten 3 oder 4 AB2000 im Winter draußen stehen, wenn sie nie voll werden. Aber der eine, der stehen bleibt, wird eben bestmöglich bedient.
 
 Ich gebe hier nur meine Erfahrungen wieder, die durchweg positiv ausfallen.
 
