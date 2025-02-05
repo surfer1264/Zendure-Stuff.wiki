@@ -27,12 +27,12 @@ Damit funktioniert auch die eingestellte Entladegrenze nicht immer korrekt. Ein 
 **Ein Tipp vorweg:** 
 Überflüssige Akkukapazität abbauen (vorher auf 100% Laden, auf 80% Entladen und ab in den warmen Keller), Warum sollten 3 oder 4 AB2000 im Winter draußen stehen, wenn sie nie voll werden. Aber der eine, der stehen bleibt, wird eben bestmöglich bedient.
 
-Ich gebe hier nur meine Erfahrungen wieder, die durchweg positiv ausfallen.
+Ich gebe hier nur meine Erfahrungen wieder, die für mich so gut funktionieren:
 
 * Ich verzichte im Winter auf den Smart CT Modus, das Wechseln zw. niedrigen und hohen Lasten, der Wechsel zw. Laden und Entladen verstärkt den BMS Fehler zur Bewertung des SoC.
-* Ich nutze nur Grundeinspeisung, ggf. ergänzt um den Intelligenten Abgleich mit max. 2 ShellyPlugs. Konstantes Entladen ist hier der Fokus.
+* Ich nutze im Winter nur Grundeinspeisung, ggf. ergänzt um den Intelligenten Abgleich mit max. 2 ShellyPlugs. Konstantes Entladen ist hier der Fokus.
 * Ich entlade den Akku mit max. 400 W.
-* der Akku steht in einer Thermobox ([Link](https://amzn.eu/d/94CFyX5) ) auf dem Balkon. Das kann 5 bis 10 Grad Unterschied ausmachen. Ist der Akku aktiv, erzeugen die Ströme Wärme. Die Box hält die Wärme fest.
+* der Akku steht in einer Thermobox ([Link](https://amzn.eu/d/94CFyX5) ) auf dem Balkon. Das kann 5 bis 15 Grad Unterschied ausmachen. Ist der Akku aktiv, erzeugen die Ströme Wärme. Die Box hält die Wärme fest.
 * Die Entladegrenze hoch gesetzt auf mindestens 30%. Damit spiele ich allerdings, z.B. Dezember 50%, Januar 35%
 * Hin und wieder kalibrieren lassen ([Kalibrieren](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung)), auch wenn ich das noch nicht einmal erzwungen habe (für mich ist die untere Zellspannung ausschlaggebend), es liefert aber mehr Sicherheit.
 * Den Hub Nachts bei Erreichen der Entladegrenze abschalten lassen (und nicht nur Entladung stoppen)
