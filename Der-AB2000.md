@@ -48,7 +48,7 @@ Der Ladezustand einer Batterie wird beeinflusst von:
 * der Intelligenz des BMS und der verbauten Messtechnik.
 * Temperatur
 
-Dies alles bat Einfluss auf die Zellspannung.
+Dies alles hat Einfluss auf die Zellspannung.
 
 
 Das Verhalten ist wirklich sehr beeinflusst von Betriebs- und Umgebungsbedingungen.
