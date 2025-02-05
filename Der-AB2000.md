@@ -38,13 +38,14 @@ Es hat drei Aufgaben:
 
 ![Temp](https://github.com/surfer1264/Zendure-Stuff/blob/main/temp.jpeg)
 
+**Fakt 6:** Der Spannungslevel ist Lastabhängig. Grosse Entnahmen, großer Spannungsabfall. Kleine Entnahmen, kleiner Spannungsabfall. Nutzt man den CT-Modus mit wechselnden Lasten, wird man auch ein JoJo des Spannungslevel sehen. Normales Verhalten.
+
 
 **Fazit:**
 Der Ladezustand einer Batterie ist abhängig von:
-* Zellspannung
+* Zellspannung, die ist maßgeblich beeinflusst von:
 * Temperatur
-* Lade- und Entladeströmen
-* Belastung (schnelles versus langsames Laden/Entladen), die Belastung hat Einfluss auf die Zelldrift
+* Lade- und Entladeströmen, Belastung (schnelles versus langsames Laden/Entladen), die Belastung hat Einfluss auf die Zelldrift
 * der Intelligenz des BMS und der verbauten Messtechnik.
 
 Das Verhalten ist wirklich sehr beeinflusst von Betriebs- und Umgebungsbedingungen.
@@ -56,8 +57,8 @@ Das Verhalten ist wirklich sehr beeinflusst von Betriebs- und Umgebungsbedingung
 * Der Akku ist wintertauglich, hier geht es zum [Wintertest (externer Link)](https://www.smartzone.de/zendure-ab2000-akku-test/)
 
 Das BMS des Akkus ist durchschnittlich:
-* Es verhindert das Überladen, Die obere Zellspannung von 3,6 V darf nie überschritten werden. Dies zerstört die Zellen.
-* Es orchestriert den Zellabgleich.
+* Es verhindert das Überladen, Die obere Zellspannung von 3,6 V soll nie überschritten werden. Dies zerstört die Zellen, obwohl einige User auch schon 3,65V (volMax) gesehen haben.
+* Es orchestriert den Zellabgleich. (Nicht besonders effizient, mglw. zu schwach ausgelegt)
 * Es verhindert (nach Erfahrung vieler Nutzer) nicht effektiv die Tiefentladung.
 
 ### Größte Schwäche des AB2000
