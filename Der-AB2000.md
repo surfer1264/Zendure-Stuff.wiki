@@ -48,7 +48,7 @@ Der Ladezustand einer Batterie wird beeinflusst von:
 * der Intelligenz des BMS und der verbauten Messtechnik.
 * Temperatur
 
-Dies alles hat Einfluss auf die Zellspannung.
+Dies alles hat Einfluss auf die Zellspannung und taugt deshalb nicht für die Ermittlung des SoC.
 
 
 Das Verhalten ist wirklich sehr beeinflusst von Betriebs- und Umgebungsbedingungen.
