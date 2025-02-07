@@ -35,7 +35,9 @@ Ich gebe hier nur meine Erfahrungen wieder, die für mich so gut funktionieren:
 * der Akku steht in einer Thermobox ([Link](https://amzn.eu/d/94CFyX5) ) auf dem Balkon. Das kann 5 bis 15 Grad Unterschied ausmachen. Ist der Akku aktiv, erzeugen die Ströme Wärme. Die Box hält die Wärme fest.
 * Die Entladegrenze hoch gesetzt auf mindestens 30%. Damit spiele ich allerdings, z.B. Dezember 50%, Januar 35%
 * Hin und wieder kalibrieren lassen ([Kalibrieren](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung)), auch wenn ich das noch nicht einmal erzwungen habe (für mich ist die untere Zellspannung ausschlaggebend), es liefert aber mehr Sicherheit.
-* Den Hub Nachts bei Erreichen der Entladegrenze abschalten lassen (und nicht nur Entladung stoppen)
+* Den Hub Nachts bei Erreichen der Entladegrenze **Abschalten** lassen (und nicht nur Entladung stoppen)
+** “Entladen stoppen” bedeutet: keine Einspeisung mehr, ABER der Hub wird weiter versorgt, damit findet eine Entladung statt und hier spielt die eingestellte Entladegrenze keine Rolle mehr!!
+
 
 ## Andere Überwachung
 
