@@ -60,7 +60,7 @@ Das Verhalten ist wirklich sehr beeinflusst von Betriebs- und Umgebungsbedingung
 * Der Akku ist wintertauglich, hier geht es zum [Wintertest (externer Link)](https://www.smartzone.de/zendure-ab2000-akku-test/)
 
 Das BMS des Akkus ist durchschnittlich:
-* Es verhindert das Überladen, Die obere Zellspannung von 3,6 V soll nie überschritten werden. Dies zerstört die Zellen, obwohl einige User auch schon 3,65V (volMax) gesehen haben.
+* Es verhindert das Überladen. Die obere Zellspannung von 3,6 V ist so eine magische Grenze, die nicht überschritten werden sollte, obwohl einige User auch schon 3,65V (volMax) gesehen haben.
 * Es orchestriert den Zellabgleich. (Nicht besonders effizient, mglw. zu schwach ausgelegt)
 * Es verhindert (nach Erfahrung vieler Nutzer) nicht effektiv die Tiefentladung.
 
