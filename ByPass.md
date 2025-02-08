@@ -16,6 +16,9 @@ Der Akku ist im Prinzip **abgeklemmt**. Es wird **keine Energie im Akku zwischen
 
 ## Bypass Automatik
 
+Bis zum vollständigen Aufladen des Akkus erfolgt die Einspeisung ins Hausnetz gemäß Energieplan.
+Ist der Akku aufgeladen (100%) wird sämtliche Energie von den Solarpanelen direkt ins Hausnetz eingespeist.
+
 ![Ladekurve Bypass Automatik](https://github.com/surfer1264/Zendure-Stuff/blob/main/Ladekurve%20_%20Bypass%20AUTOMATIK.JPG)
 
 ## Bypass AUS
