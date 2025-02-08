@@ -16,7 +16,9 @@ Der Akku ist im Prinzip **abgeklemmt**. Es wird **keine Energie im Akku zwischen
 
 ## Bypass Automatik
 
-Bis zum vollständigen Aufladen des Akkus erfolgt eine Einspeisung ins Hausnetz **gemäß Energieplan** (Termin, Grundeinspeisung, Intelligenter Abgleich, etc.). Erreicht der Akku die Ladegrenze (100%), wird sämtliche Energie von den Solarpanelen direkt ins Hausnetz eingespeist. Auch hier wird der Akku von der Ladespannung getrennt. Erst wenn die PV-Leistung unter ca. 20W fällt, wird der Bypassmodus beendet, der Akku wieder "angeklemmt" und an der Energieeinspeisung beteiligt. (siehe Bild)
+Bis zum vollständigen Aufladen des Akkus erfolgt eine Einspeisung ins Hausnetz **gemäß Energieplan** (Termin, Grundeinspeisung, Intelligenter Abgleich, etc.). Erreicht der Akku die Ladegrenze (100%), wird sämtliche Energie von den Solarpanelen direkt ins Hausnetz eingespeist. Auch hier wird der Akku von der Ladespannung getrennt (siehe Bild). Im Bild kann man sehen, wie nach der Trennung von den Solarmodulen die Spannung der Zellen abfällt auf ca. 3,3V.  
+
+Erst wenn die PV-Leistung unter ca. 20W fällt, wird der Bypassmodus beendet, der Akku wieder "angeklemmt" und an der Energieeinspeisung beteiligt. 
 
 ![Ladekurve Bypass Automatik](https://github.com/surfer1264/Zendure-Stuff/blob/main/Ladekurve%20_%20Bypass%20AUTOMATIK.JPG)
 
