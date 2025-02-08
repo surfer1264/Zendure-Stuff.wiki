@@ -1,6 +1,18 @@
 # Bypass
 
+In den Solarflows kann man festlegen, was mit Energieüberschüssen passieren soll. Dafür gibt es die _Bypass-Einstellungen_
+
+* Bypass EIN (immer)
+* Bypass AUS (immer)
+* Bypass Automatik
+
+Ich will hier nicht auf  Sinn und Zweck im Allgemeinen eingehen, sondern auf die Wirkung für den Akku.
+
+
 ## Bypass EIN
+
+Dieser Modus bedeutet, das sämtliche Energie von den Solarpanelen direkt eingespeist wird. 
+Der Akku ist im Prinzip **abgeklemmt**. Es wird **keine Energie im Akku zwischengelagert**.
 
 ## Bypass Automatik
 
