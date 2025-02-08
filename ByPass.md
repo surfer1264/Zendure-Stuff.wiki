@@ -29,3 +29,6 @@ Bis zum vollständigen Aufladen des Akkus erfolgt eine Einspeisung ins Hausnetz 
 ![Ladekurve Bypass AUS](https://github.com/surfer1264/Zendure-Stuff/blob/main/Ladekurve%20_%20Bypass%20AUS.JPG)
 
 ## Wirkung auf Lebensdauer
+LifePO4 wird durch Tiefentladen aber auch durch Überladen gestresst. Beides hat einen negativen Effekt auf die Ladezyklenanzahl und damit die Lebensdauer.
+
+Erhaltungs- oder Dauerladen an der oberen Spannungsgrenze ist weder notwendig noch der Lebensdauer zuträglich. Nach Erreichen der Vollladung wird eigentlich immer die Abschaltung des Ladestroms empfohlen. Daher ist aus einer Lebensdauerperspektive der Modus "Bypass Automatik" die bessere Wahl.
