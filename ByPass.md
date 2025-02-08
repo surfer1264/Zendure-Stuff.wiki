@@ -16,7 +16,7 @@ Der Akku ist im Prinzip **abgeklemmt**. Es wird **keine Energie im Akku zwischen
 
 ## Bypass Automatik
 
-Bis zum vollständigen Aufladen des Akkus erfolgt eine Einspeisung ins Hausnetz **gemäß Energieplan** (Termin, Grundeinspeisung, Intelligenter Abgleich, etc.). Erreicht der Akku die Ladegrenze (100%), wird sämtliche Energie von den Solarpanelen direkt ins Hausnetz eingespeist. Auch hier wird der Akku von der Ladespannung getrennt (siehe Bild). Im Bild kann man sehen, wie nach der Trennung von den Solarmodulen die Spannung der Zellen abfällt auf ca. 3,3V.  
+Bis zum vollständigen Aufladen des Akkus erfolgt eine Einspeisung ins Hausnetz **gemäß Energieplan** (Termin, Grundeinspeisung, Intelligenter Abgleich, etc.). Erreicht der Akku die Ladegrenze (100%), wird sämtliche Energie von den Solarpanelen direkt ins Hausnetz eingespeist. Auch hier wird der Akku von der Ladespannung getrennt (siehe Bild). Im Bild kann man sehen, wie nach der Trennung von den Solarmodulen die Spannung der Zellen abfällt auf ca. 3,33V.  
 
 Erst wenn die PV-Leistung unter ca. 20W fällt, wird der Bypassmodus beendet, der Akku wieder "angeklemmt" und an der Energieeinspeisung beteiligt. 
 
@@ -24,7 +24,7 @@ Erst wenn die PV-Leistung unter ca. 20W fällt, wird der Bypassmodus beendet, de
 
 ## Bypass AUS
 
-Bis zum vollständigen Aufladen des Akkus erfolgt eine Einspeisung ins Hausnetz **gemäß Energieplan** (Termin, Grundeinspeisung, Intelligenter Abgleich, etc.).  Erreicht der Akku die Ladegrenze (100%), bleibt der jeweilige Energieplan aktiv. Die Leistung der Solarpanele wird auf den Wert des Energieplans gedrosselt. Der Akku bleibt weiter aktiv und hängt an der Ladespannung (siehe Bild)
+Bis zum vollständigen Aufladen des Akkus erfolgt eine Einspeisung ins Hausnetz **gemäß Energieplan** (Termin, Grundeinspeisung, Intelligenter Abgleich, etc.).  Erreicht der Akku die Ladegrenze (100%), bleibt der jeweilige Energieplan weiter aktiv. Die Leistung der Solarpanele dabei auf den Wert des Energieplans gedrosselt. Der Akku bleibt weiter aktiv und hängt an der Ladespannung (siehe Bild). Im Bild sieht man, dass die Zellspannung weiter hoch bleibt. Man sieht auch, dass der passive Balancer, der für den Zellabgleich zuständig ist hier offensichtlich seine Arbeit einstellt. Die Differenz zwischen _minVol_ und _maxVol_ ist schon erheblich. Das ganze normalisiert sich erst wieder, wenn der Entladevorgang startet.
 
 ![Ladekurve Bypass AUS](https://github.com/surfer1264/Zendure-Stuff/blob/main/Ladekurve%20_%20Bypass%20AUS.JPG)
 
