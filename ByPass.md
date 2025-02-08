@@ -6,7 +6,7 @@ In den Solarflows kann man festlegen, was mit Energieüberschüssen passieren so
 * Bypass AUS (immer)
 * Bypass Automatik
 
-Ich will hier nicht auf  Sinn und Zweck im Allgemeinen eingehen, sondern auf die Wirkung für den Akku.
+Ich will hier nicht auf  Sinn und Zweck im Allgemeinen eingehen, sondern auf **die Wirkung für den Akku**.
 
 
 ## Bypass EIN
@@ -28,4 +28,4 @@ Bis zum vollständigen Aufladen des Akkus erfolgt eine Einspeisung ins Hausnetz 
 
 ![Ladekurve Bypass AUS](https://github.com/surfer1264/Zendure-Stuff/blob/main/Ladekurve%20_%20Bypass%20AUS.JPG)
 
-
+## Wirkung auf Lebensdauer
