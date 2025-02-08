@@ -2,9 +2,10 @@
 
 In den Solarflows kann man festlegen, was mit Energieüberschüssen passieren soll. Dafür gibt es die _Bypass-Einstellungen_
 
-* Bypass EIN (immer)
-* Bypass AUS (immer)
+* Bypass IMMER EIN 
 * Bypass Automatik
+* Bypass IMMER AUS
+
 
 Ich will hier nicht auf  Sinn und Zweck im Allgemeinen eingehen, sondern auf **die Wirkung für den Akku**.
 
