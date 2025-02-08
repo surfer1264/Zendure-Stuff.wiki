@@ -1,4 +1,4 @@
-# Bypass
+# Bypass, or not
 
 In den Solarflows kann man festlegen, was mit Energieüberschüssen passieren soll. Dafür gibt es die _Bypass-Einstellungen_
 
