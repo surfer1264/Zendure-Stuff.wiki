@@ -42,4 +42,7 @@ Alles Gute ist nie beisammen.
 
 ## Alternative: Laden mit wenig Stress
 
+Ich habe die Ladeobergrenze auf 90% gesetzt und den Bypass auf IMMER AUS gesetzt.
+Das Ergebnis sieht man am folgenden Bild
+
 ![Laden bis 90](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild_HA6.jpeg)
