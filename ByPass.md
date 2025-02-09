@@ -1,6 +1,6 @@
 # Bypass, or not
 
-In den Solarflows kann man festlegen, was mit Energieüberschüssen passieren soll. Dafür gibt es die _Bypass-Einstellungen_
+In den Solarflows kann man festlegen, was mit Energieüberschüssen passieren soll. Dafür gibt es die _Bypass-Einstellungen_. (Ich beziehe mich hier insbesondere auf SF1200 und SF2000.)
 
 * Bypass IMMER EIN 
 * Bypass Automatik
