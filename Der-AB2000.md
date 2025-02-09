@@ -1,5 +1,11 @@
 # Allgemeines zu LiFePO Akkus 
 
+## WICHTIG
+
+Das wichtige vorweg: **Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).**
+
+Warum das so ist, versuche ich in diesem Beitrag zu erläutern.
+
 ## Der Ladezustand (SoC)
 
 Üblicherweise wird der Ladezustand (SoC = State of Charge) von Akkus über die Batteriespannung ermittelt.
