@@ -45,4 +45,4 @@ Der Grund ist ganz einfach. Das schnelle Laden auf 100% kann im Winter nicht sic
 
 Im Zusammenspiel mit dem Hyper und AC Laden sieht das anders aus. Der Ladezyklus kann per AC Laden sichergestellt werden.
 
-[Laden mit wenig Stress für de Akku?](https://github.com/surfer1264/Zendure-Stuff/wiki/ByPass#alternative-laden-mit-wenig-stress)
+[Laden mit wenig Stress für den Akku?](https://github.com/surfer1264/Zendure-Stuff/wiki/ByPass#alternative-laden-mit-wenig-stress)
