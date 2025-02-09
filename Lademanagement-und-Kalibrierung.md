@@ -16,11 +16,11 @@ Ein Blick auf die letzten knapp zwei Stunden in der Grafik zeigt, dass die Zells
 ![Ladekurve](https://github.com/surfer1264/Zendure-Stuff/blob/main/Ladekurve.PNG)
 
 # Laden auf 100%
-Das Laden auf 100% kalibriert den Akku. Das BMS weiß wieder Bescheid, wieviel im Akku noch steckt. Das ist wie ein Reset. Den Weg habe ich auch lange verfolgt, spielt aber seit der Überwachung der Zellspannung für mich eine untergeordnete Rolle.
+Das Laden auf 100% kalibriert den Akku. Das ist wie ein Reset.
 
-Tatsächlich habe ich das Laden auf 100% noch nie erzwungen. 
+Tatsächlich habe ich das Laden auf 100% selbst noch nie erzwungen, da mir der Blick auf die Zellspannung viel Sicherheit bietet.
 
-Ohne Zellspannung: ist das ein wenig wie Blindflug, dann bringt das Laden auf 100% Sicherheit. Im Winter kann das lange dauern. Maßnahmen sind: 
+Ohne das Wissen um die Zellspannung ist das allerdings ein wenig wie Blindflug, dann bringt das Laden auf 100% einfach Sicherheit. Im Winter kann das lange dauern. Maßnahmen sind: 
 
 * Hauseinspeisung stoppen.
 * Jegliche Energiemodi deaktivieren. 
