@@ -59,10 +59,6 @@ Noch nie war Überwachung so einfach.
 ![Bild1](https://github.com/surfer1264/Zendure-Stuff/blob/main/BIld1_HA.jpeg)
 
 
-**Bild 4** zeigt die Temperaturkurve meines Akkus (eingepackt in einer Thermobox) im Vergleich zur Außentemperatur (ein Netatmo-Sensor)
-
-![Bild4](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild4_HA.jpeg)
-
 **Bild 5 **zeigt nochmal in Gänze die Zellspannungskurve (min und max). Die Zelldrift ist absolut minimal. Nicht der Rede wert.
 
 ![Bild5](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild5_HA.jpeg)
