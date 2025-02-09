@@ -39,3 +39,7 @@ Erhaltungs- oder Dauerladen (wie bei Bypass IMMER AUS) an der oberen Spannungsgr
 Wer Nulleinspeisung (also keine Abgabe von Überschuss ins öffentliche Netz) realisieren will oder muss, der muss den Bypass deaktivieren mit den obigen Folgen für den Akku.
 
 Alles Gute ist nie beisammen. 
+
+## Alternative: Laden mit wenig Stress
+
+![Laden bis 90](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild6_HA6.jpeg)
