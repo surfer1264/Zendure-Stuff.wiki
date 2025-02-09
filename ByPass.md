@@ -17,7 +17,7 @@ Der Akku ist im Prinzip **abgeklemmt**. Es wird **keine Energie im Akku zwischen
 
 ## Bypass Automatik
 
-Bis zum vollständigen Aufladen des Akkus erfolgt eine Einspeisung ins Hausnetz **gemäß Energieplan** (Termin, Grundeinspeisung, Intelligenter Abgleich, etc.). Erreicht der Akku die Ladegrenze (100%), wird der Bypass aktiviert und sämtliche Energie von den Solarpanelen direkt ins Hausnetz eingespeist. **Der Akku wird von der Ladespannung getrennt**. Im Bild kann man sehen, wie nach der Trennung von den Solarmodulen die Spannung der Zellen abfällt auf ca. 3,33V.  
+Bis zum vollständigen Aufladen des Akkus erfolgt eine Einspeisung ins Hausnetz **gemäß Energieplan** (Termin, Grundeinspeisung, Intelligenter Abgleich, etc.). Erreicht der Akku die Ladegrenze (100%), wird der Bypass aktiviert und sämtliche Energie von den Solarpanelen direkt ins Hausnetz eingespeist. **Der Akku wird von der Ladespannung getrennt**. Im Bild kann man sehen, wie nach der Trennung von den Solarmodulen die Spannung der Zellen abfällt auf ca. 3,33V.  (Ladegrenze übrigens eingestellt mit 100%)
 
 Erst wenn die PV-Leistung unter ca. 20W fällt, wird der Bypassmodus automatisch beendet, der Akku wieder "angeklemmt" und an der Energieeinspeisung beteiligt. 
 
@@ -30,6 +30,7 @@ Bis zum vollständigen Aufladen des Akkus erfolgt eine Einspeisung ins Hausnetz 
 Das Dauerladen der Zellen hat negativen Einfluss auf die Ladezyklenanzahl und damit die Lebensdauer der Zellen.
 
 ![Ladekurve Bypass AUS](https://github.com/surfer1264/Zendure-Stuff/blob/main/Ladekurve%20_%20Bypass%20AUS.JPG)
+(Ladegrenze übrigens eingestellt mit 100%)
 
 ## Wirkung auf Lebensdauer
 LifePO4 wird durch Tiefentladen aber auch durch Überladen gestresst. Beides hat einen negativen Effekt auf die Ladezyklenanzahl und damit die Lebensdauer.
