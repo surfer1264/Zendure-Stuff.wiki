@@ -9,7 +9,7 @@ Warum das so ist, versuche ich in diesem Beitrag zu erläutern.
 ## Der Ladezustand (SoC)
 
 Üblicherweise wird der Ladezustand (SoC = State of Charge) von Akkus über die Batteriespannung ermittelt.
-Je höher die Nennspannung der Batterie, desto vollständiger ist die Batterie geladen und umgekehrt.
+Je höher die Nennspannung der Batterie, desto vollständiger ist die Batterie geladen und umgekehrt. Das funktioniert bei LiFePO4 nicht (gut).
 
 **Fakt1:** LiFePo Akkus haben aber eine extrem flache Lade und Entladekurve. Die Kurve kann stundenlang (je nach Belastung) auf dem gleichen Spannungslevel verweilen. Das bedeutet, der Spannungslevel allein reicht nicht, um den Ladezustand zu bestimmen.
 Wenn man auf die Ladekurven einzelner Akkuzellen schaut, dann liegt bei Standard 3,2V Zellen der Unterschied zw. SoC 80% und SoC 20% vielleicht bei ca. 0,2V.
