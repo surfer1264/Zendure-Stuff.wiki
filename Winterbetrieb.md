@@ -20,7 +20,7 @@ Die Heizung wird **nicht** mit Akkuenergie betrieben, sondern nur mit Energie vo
 
 **Wiederholung**: Das BMS ermittelt nicht zuverlässig den State of Charge (SOC)! [Grundlagenwissen](https://github.com/surfer1264/Zendure-Stuff/wiki/Der-AB2000)
 
-Damit funktioniert auch die eingestellte Entladegrenze nicht immer korrekt. Ein schneller Spannungsabfall führt offensichtlich im BMS zu einer Neubewertung des SoC, der eben mal schnell von 30% auf Null fallen kann, wie oft geschrieben wird von Usern.
+**Damit funktioniert auch die eingestellte Entladegrenze nicht immer korrekt.** Ein schneller Spannungsabfall führt offensichtlich im BMS zu einer Neubewertung des SoC, der eben mal schnell von 30% auf Null fallen kann, wie oft geschrieben wird von Usern.
 
 **Was kann man tun?**
 
