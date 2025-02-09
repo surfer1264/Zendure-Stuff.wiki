@@ -10,6 +10,9 @@ Auf dieser Seite teile ich mein [Wissen](https://github.com/surfer1264/Zendure-S
 * [Wintertest AB2000 (extern)](https://www.smartzone.de/zendure-ab2000-akku-test/)
 * [Links & Datenblätter](https://github.com/surfer1264/Zendure-Stuff/wiki/Links)
 
+
+***
+
 Darüber hinaus stelle ich hier [mein Projekt](https://github.com/surfer1264/Zendure-Stuff) vor, mit dem ich eine Überwachung realisiert habe (HomeAssistent).
 
 Meine Anlage:
