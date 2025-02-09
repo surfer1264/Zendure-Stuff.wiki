@@ -66,4 +66,4 @@ Die Selbserwärmungsfunktion bringt das Innere des Akkus in den Plusbereich. Die
 Die Erwärmungsfunktion bringt das Innere auf +8 Grad. Erst danach startet die Ladefunktion. Erwärmen und Laden erfolgt nicht parallel.
 
 
-Keine PV Leistung, keine Erwärmung. Keine Plusgrade, keine Ladung.
+Keine PV Leistung => keine Erwärmung. Keine Plusgrade im Akku => keine Ladung. Ganz einfach.
