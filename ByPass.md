@@ -35,3 +35,7 @@ Das Dauerladen der Zellen hat negativen Einfluss auf die Ladezyklenanzahl und da
 LifePO4 wird durch Tiefentladen aber auch durch Überladen gestresst. Beides hat einen negativen Effekt auf die Ladezyklenanzahl und damit die Lebensdauer.
 
 Erhaltungs- oder Dauerladen (wie bei Bypass IMMER AUS) an der oberen Spannungsgrenze ist weder notwendig noch der Lebensdauer zuträglich. Nach Erreichen der Vollladung wird eigentlich immer die Abschaltung des Ladestroms empfohlen. Daher ist aus einer **Lebensdauerperspektive** der Modus "Bypass Automatik" die bessere Wahl.
+
+Wer Nulleinspeisung (also keine Abgabe von Überschuss ins öffentliche Netz) realisieren will oder muss, der muss den Bypass deaktivieren mit den obigen Folgen für den Akku.
+
+Alles Gute ist nie beisammen. 
