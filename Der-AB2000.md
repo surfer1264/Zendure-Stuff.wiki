@@ -76,15 +76,22 @@ Der SoC wird offensichtlich messtechnisch/ rechnerisch ermittelt (siehe oben Fak
 
 **Fakt:** Insbesondere nach langen Dunkelphasen und sehr unterschiedlichen Lastphasen (Laden und Entladen) **verliert der SoC extrem an Genauigkeit**. Ein Problem, das explizit im Winter zu Tage tritt.
 
-Dies wirkt sich in jede Richtung aus:
+**Auswirkung 1:**
+
 * Der SoC fällt von 30% auf 0%
 * Der SoC steigt von 80% auf 100%
 
 Diese Sprünge werden oft von Nutzern beobachtet. (siehe auch [Lademanagement und Kalibrierung](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung))
 
-Bei Nutzung des SmartCT (häufiger Wechsel von Laden und Entladen) scheint sich dieser Rechenfehler sogar schnell zu potenzieren.
+**Auswirkung 2:**
+
+Bei Nutzung des SmartCT (häufiger Wechsel von Laden und Entladen) scheint sich dieser **Rechenfehler sogar schnell zu potenzieren.**
+
+**Auswirkung 3:**
 
 Hier hilft auch die **konfigurierte Entladegrenze** wenig, die ja einen verlässlich ermittelten SoC-Wert für ein korrektes Funktionieren voraussetzt.
+
+**Auswirkung 4:**
 
 Dieses Verhalten erzeugt auch die Inkonsistenzen, die zw. Kapazität (SoC in %) und (Auf-)Ladeleistung (in kwH) führen.
 
