@@ -42,4 +42,4 @@ Alles Gute ist nie beisammen.
 
 ## Alternative: Laden mit wenig Stress
 
-![Laden bis 90](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild6_HA6.jpeg)
+![Laden bis 90](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild_HA6.jpeg)
