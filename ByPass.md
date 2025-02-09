@@ -61,4 +61,4 @@ Trotzdem wäre auch hier die Empfehlung immer mal wieder auf die 100% zu gehen.
 Leider ist dieser Weg mit einigen manuellen Aufwänden verbunden, das runter und hochsetzen der Ladegrenze. Das bewusste Ansteuern der 100%. Das ist alles kein Selbstläufer in diesem Modus.
 
 
-![Laden bis 90](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild_HA6.jpeg)
+![Laden bis 90](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild6_HA.jpeg)
