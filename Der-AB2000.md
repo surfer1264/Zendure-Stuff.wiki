@@ -99,7 +99,9 @@ User schreiben: "Mein AB2000 meldet einen SoC von 50%, müsste also ca. 1,0kwh l
 
 Ich hatte den gegenteiligen Effekt: Der Akku meldete 50% und schaltete nach 0,5kwH Ladung in den Bypass.
 
-**Wiederholung: Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).**
+**Fazit:**
+
+**Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).**
 
 
 ### Kalibrierung, laden auf 100%
