@@ -20,7 +20,7 @@ Das Laden auf 100% kalibriert den Akku. Das ist wie ein Reset.
 
 Tatsächlich habe ich das Laden auf 100% selbst noch nie erzwungen, da mir der Blick auf die Zellspannung viel Sicherheit bietet.
 
-Ohne das Wissen um die Zellspannung ist das allerdings ein wenig wie Blindflug, dann bringt das Laden auf 100% einfach Sicherheit. Im Winter kann das lange dauern. Maßnahmen sind: 
+Ohne das Wissen um die Zellspannung ist das allerdings ein wenig wie Blindflug, dann bringt das Laden auf 100% einfach Sicherheit. Im Winter kann das lange dauern. Maßnahmen zum Beschleunigen sind dann: 
 
 * Hauseinspeisung stoppen.
 * Jegliche Energiemodi deaktivieren. 
