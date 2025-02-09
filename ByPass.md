@@ -45,7 +45,7 @@ Alles Gute ist nie beisammen.
 
 Was wäre, wenn man die Ladegrenze auf 90% stellt?
 
-Die optimale Betriebsspannung liegt im Bereich 3,1V bis 3,3V. Unterhalb 3V oder an der Ladeobergrenze von 3,6V haben die Zellen *Stress*.
+Die optimale Betriebsspannung liegt im Bereich 3,1V bis 3,3V. Unterhalb 3V oder an der Ladeobergrenze von 3,6V haben die Zellen **Stress**.
 
 Ich habe die Ladeobergrenze auf 90% gesetzt und den Bypass auf IMMER AUS gesetzt.
 Das Ergebnis sieht man am folgenden Bild. Gegen 14:30 ist der SOC-Level 90% erreicht.
