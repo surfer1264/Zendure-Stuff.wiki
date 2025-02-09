@@ -128,7 +128,7 @@ Wer hierfür Zeit hat, sollte sich die Zellspannungen organisieren, die standard
 
 Mit HomeAssistent überwache ich die relevanten Parameter der Solaranlage und greife im Notfall automatisiert ein.
 
-![Bild1](https://github.com/surfer1264/Zendure-Stuff/blob/main/BIld1_HA.jpeg)
+![Bild1](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild1_HA.jpeg)
 
 
 Der Blick auf die untere Zellspannung hilft sehr zu verstehen, wie der Akku bei den eigenen Lastszenarien tickt, was geht und was nicht geht, wie er sich bei Kälte verhält, usw. 
