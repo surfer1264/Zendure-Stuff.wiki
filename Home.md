@@ -8,7 +8,7 @@ Meine Anlage:
 
 * SF1200
 * AB2000
-* AB1000S (geplant)
+* AB1000S (auf dem Weg 😄 )
 * Hoymiles HMS8002T
 * Shelly 3EM
 * zwei 370W Panels
