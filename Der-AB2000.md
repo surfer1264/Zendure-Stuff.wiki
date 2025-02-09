@@ -2,7 +2,7 @@
 
 ## WICHTIG
 
-Das wichtige vorweg: **Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).**
+Das wichtige vorweg: **Das BMS im AB1000/2000/2000S ermittelt nicht zuverlässig den State of Charge (SOC).**
 
 Warum das so ist, versuche ich in diesem Beitrag zu erläutern.
 
