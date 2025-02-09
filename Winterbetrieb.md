@@ -63,3 +63,9 @@ Aus der Kurve lässt sich ableiten:
 
 
 ![Akkustatus](https://github.com/surfer1264/Zendure-Stuff/blob/main/akkustatus.jpg)
+
+## Thermobox und Temperatur
+
+**Bild** zeigt die Temperaturkurve meines Akkus (eingepackt in einer Thermobox) im Vergleich zur Außentemperatur (ein Netatmo-Sensor)
+
+![Bild4](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild4_HA.jpeg)
