@@ -78,7 +78,7 @@ Diese Sprünge werden oft von Nutzern beobachtet. (siehe auch [Lademanagement un
 
 Bei Nutzung des SmartCT (häufiger Wechsel von Laden und Entladen) scheint sich dieser Rechenfehler sogar schnell zu potenzieren.
 
-Hier hilft auch die konfigurierte Entladegrenze wenig, die ja einen verlässlichen SoC-Wert für ein korrektes Funktionieren voraussetzt.
+Hier hilft auch die **konfigurierte Entladegrenze** wenig, die ja einen verlässlichen SoC-Wert für ein korrektes Funktionieren voraussetzt.
 
 Dieses Verhalten erzeugt auch die Inkonsistenzen, die zw. Kapazität (SoC in %) und (Auf-)Ladeleistung (in kwH) führen.
 
