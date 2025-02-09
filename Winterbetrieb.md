@@ -66,6 +66,6 @@ Aus der Kurve lässt sich ableiten:
 
 ## Thermobox und Temperatur
 
-**Bild** zeigt die Temperaturkurve meines Akkus (eingepackt in einer Thermobox) im Vergleich zur Außentemperatur (ein Netatmo-Sensor)
+**Bild** zeigt die Temperaturkurve meines Akkus (eingepackt in einer Thermobox) im Vergleich zur Außentemperatur (ein Netatmo-Sensor). Differenz fast bei  15 Grad (im Betrieb des Akkus)
 
 ![Bild4](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild4_HA.jpeg)
