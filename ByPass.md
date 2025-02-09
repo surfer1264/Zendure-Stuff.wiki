@@ -54,7 +54,8 @@ Der Akku bleibt weiter aktiv. Der Energiemodus (in meinem Fall der intelligente 
 
 * Man verzichtet auf die letzten 10% Kapazität, wenn man sich das leisten will.
 * Inwiefern die 90% tatsächlich auch 90% sind, lässt sich hier schlecht beantworten, denn der Fakt, dass das BMS den SoC nicht exakt ermitteln kann bleibt ja erhalten.
-* Auf alle Fälle **stressarm** für den Akku mit positiver Langzeitwirkung. 
+* Auf alle Fälle **stressarm** für den Akku mit positiver Langzeitwirkung. Die stressigen 3,6V werden hier nicht angesteuert.
+* Zelldrift lässt sich in dem kurzen Test (1,5h) nicht feststellen.
 
 Trotzdem wäre auch hier die Empfehlung immer mal wieder auf die 100% zu gehen. 
 
