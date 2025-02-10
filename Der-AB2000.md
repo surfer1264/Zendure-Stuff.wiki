@@ -17,7 +17,10 @@ Wenn man ein paar Dinge beachtet, dann sind die Akkus super einsetzbar.
 Üblicherweise wird der Ladezustand (SoC = State of Charge) von Akkus über die Batteriespannung ermittelt.
 Je höher die Nennspannung der Batterie, desto vollständiger ist die Batterie geladen und umgekehrt. Das funktioniert bei LiFePO4 nicht (gut).
 
-**Fakt1:** LiFePo Akkus haben aber eine extrem flache Lade und Entladekurve. Die Kurve kann stundenlang (je nach Belastung) auf dem gleichen Spannungslevel verweilen. Das bedeutet, der Spannungslevel allein reicht nicht, um den Ladezustand zu bestimmen.
+**Fakt1:** LiFePo Akkus haben aber eine extrem flache Lade und Entladekurve. Im Wiki findet man genau folgendes Bild:
+![Ladekurve](https://de.m.wikipedia.org/wiki/Datei:LIFePO4_charge_discharge_diagram.svg)
+
+Die Kurve kann stundenlang (je nach Belastung) auf dem gleichen Spannungslevel verweilen. Das bedeutet, der Spannungslevel allein reicht nicht, um den Ladezustand zu bestimmen.
 Wenn man auf die Ladekurven einzelner Akkuzellen schaut, dann liegt bei Standard 3,2V Zellen der Unterschied zw. SoC 80% und SoC 20% vielleicht bei ca. 0,2V.
 
 Das folgende Bild zeigt, dass über mehrere Stunden der SoC um ca. 10% fällt, während die Zellspannung konstant bleibt.
