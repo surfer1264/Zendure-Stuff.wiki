@@ -10,7 +10,7 @@ Warum das so ist, versuche ich in diesem Beitrag zu erläutern.
 
 Viele Hersteller setzen LiFePO4-Zellen ein. Dur Grundprobleme sind identisch (also nicht Zendure-spezifisch!!). Die Kunst der Hersteller liegt darin, diese Problematik bestmöglich hinter guter Messtechnik und einem guten BMS zu verstecken. 
 
-Wenn man ein paar Dinge beachtet, dann sind die Akkus super einsetzbar.
+Wenn man ein paar Dinge beachtet, dann sind die Zendure-Akkus super einsetzbar.
 
 ## Der Ladezustand (SoC)
 
