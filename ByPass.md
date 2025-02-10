@@ -41,3 +41,5 @@ Wer Nulleinspeisung (also keine Abgabe von Überschuss ins öffentliche Netz) re
 
 Alles Gute ist nie beisammen. 
 
+Unter [Laden nur bis 90%?](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung) habe ich noch eine Alternative beleuchtet.
+
