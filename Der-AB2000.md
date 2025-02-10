@@ -110,7 +110,7 @@ Ein inkorrekter SoC kann nicht als Referenzpunkt für derartige Berechnungen gen
 
 **Fazit: Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).** 
 
-Die konkrete Ursache ist das Geheimnis des Produktes: keine gute Messtechnik, langsame AD-Wandler, rudimentäres BMS, SW-Fehler….alles möglich.
+Die konkrete Ursache ist das Geheimnis des Produktes: (zu) günstige Messtechnik, langsame AD-Wandler, rudimentäres BMS, SW-Fehler….alles möglich.
 
 
 ### Kalibrierung, Laden auf 100%
