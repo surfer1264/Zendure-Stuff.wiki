@@ -109,7 +109,7 @@ Ein inkorrekter SoC kann nicht als Referenzpunkt für derartige Berechnungen gen
 Die konkrete Ursache ist das Geheimnis des Produktes: keine gute Messtechnik, langsame AD-Wandler, rudimentäres BMS, SW-Fehler….alles möglich.
 
 
-### Kalibrierung, laden auf 100%
+### Kalibrierung, Laden auf 100%
 Um den SoC wieder genau zu machen, braucht es den Zellausgleich und das Herstellen der maximalen Zellspannung, also Laden auf 100%. 
 
 Viele User setzen die Ladegrenze auf 90% oder 95% oder 98%. Dies erfüllt **NICHT** den Zweck des Zellabgleichs. Denn wie real sind 90% nach wenigen Tagen eines Hin und Her‘s? 
