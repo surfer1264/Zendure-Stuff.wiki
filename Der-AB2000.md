@@ -18,7 +18,7 @@ Wenn man ein paar Dinge beachtet, dann sind die Akkus super einsetzbar.
 Je höher die Nennspannung der Batterie, desto vollständiger ist die Batterie geladen und umgekehrt. Das funktioniert bei LiFePO4 nicht (gut).
 
 **Fakt1:** LiFePo Akkus haben aber eine extrem flache Lade und Entladekurve. Im Wiki findet man genau folgendes Bild:
-![Ladekurve](https://de.m.wikipedia.org/wiki/Datei:LIFePO4_charge_discharge_diagram.svg)
+![Ladekurve](https://github.com/surfer1264/Zendure-Stuff/blob/main/LIFePO4_charge_discharge_diagram.svg.png)
 
 Die Kurve kann stundenlang (je nach Belastung) auf dem gleichen Spannungslevel verweilen. Das bedeutet, der Spannungslevel allein reicht nicht, um den Ladezustand zu bestimmen.
 Wenn man auf die Ladekurven einzelner Akkuzellen schaut, dann liegt bei Standard 3,2V Zellen der Unterschied zw. SoC 80% und SoC 20% vielleicht bei ca. 0,2V.
