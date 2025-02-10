@@ -71,5 +71,3 @@ In Zusammenarbeit mit einem SF1200 oder SF2000 gibt es keine automatische Prozed
 Der Grund ist ganz einfach. Das schnelle Laden auf 100% kann im Winter nicht sichergestellt werden. In der genannten Kombi braucht es immer Sonne, also PV Leistung, die es im Winter im Zweifel über Wochen nicht gibt. 
 
 Im Zusammenspiel mit dem Hyper und AC Laden sieht das anders aus. Der Ladezyklus kann per AC Laden sichergestellt werden.
-
-[Laden mit wenig Stress für den Akku?](https://github.com/surfer1264/Zendure-Stuff/wiki/ByPass#alternative-laden-mit-wenig-stress)
