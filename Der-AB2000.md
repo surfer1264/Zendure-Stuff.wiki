@@ -1,4 +1,4 @@
-# Allgemeines zu LiFePO Akkus 
+# Allgemeines zu LiFePO4 Akkus 
 
 ## WICHTIG
 
