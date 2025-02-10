@@ -4,7 +4,7 @@
 
 Das wichtige vorweg: **Das BMS im AB1000/2000/2000S ermittelt nicht zuverlässig den State of Charge (SOC).**
 
-Das ist die [grösste Schwäche](https://github.com/surfer1264/Zendure-Stuff/wiki/Der-AB2000#gr%C3%B6%C3%9Fte-schw%C3%A4che-des-ab2000)
+Das ist die [grösste Schwäche](https://github.com/surfer1264/Zendure-Stuff/wiki/Der-AB2000#gr%C3%B6%C3%9Fte-schw%C3%A4che-des-ab2000).
 
 Warum das so ist, versuche ich in diesem Beitrag zu erläutern.
 
