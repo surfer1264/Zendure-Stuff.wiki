@@ -83,25 +83,32 @@ Der SoC wird offensichtlich messtechnisch/ rechnerisch ermittelt (siehe oben Fak
 
 Diese Sprünge werden oft von Nutzern beobachtet. (siehe auch [Lademanagement und Kalibrierung](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung))
 
+Hier wird ganz offensichtlich, dass sich das BMS beim SoC „verrechnet“.
+
 **Auswirkung 2:**
 
 Bei Nutzung des SmartCT (häufiger Wechsel von Laden und Entladen) scheint sich dieser **Rechenfehler sogar schnell zu potenzieren.**
 
+Offensichtlich werden Lade-/Entladeströme nicht genau genug erfasst.
+
+
 **Auswirkung 3:**
 
-Hier hilft auch die **konfigurierte Entladegrenze** wenig, die ja einen verlässlich ermittelten SoC-Wert für ein korrektes Funktionieren voraussetzt.
+Obwohl eine Ladegrenze eingestellt ist, wird diese plötzlich nach unten durchbrochen. Die **konfigurierte Entladegrenze** hilft wenig, wenn der Vergleichswert (SoC) nicht korrekt ermittelt werden kann.
 
 **Auswirkung 4:**
 
-Dieses Verhalten erzeugt auch die Inkonsistenzen, die zw. Kapazität (SoC in %) und (Auf-)Ladeleistung (in kwH) führen.
-
 User schreiben: "Mein AB2000 meldet einen SoC von 50%, müsste also ca. 1,0kwh laden, lädt aber schon 1,5kwH und ist immer noch nicht voll. Was soll ich tun?" Antwort: Warten!
 
-Ich hatte den gegenteiligen Effekt: Der Akku meldete 50% und schaltete nach 0,5kwH Ladung in den Bypass.
+Ich hatte den gegenteiligen Effekt: Der Akku meldete 50% und schaltete nach 0,5kwH Ladung in den Bypass. Hat der AB2000 jetzt Kapazität verloren? Antwort: Nein!
+
+Ein inkorrekter SoC kann nicht als Referenzpunkt für derartige Berechnungen genutzt werden und führt deshalb immer wieder zu Verwirrung.
 
 **Fazit:**
 
-**Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).**
+**Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).** 
+
+Die konkrete Ursache ist das Geheimnis des Produktes: keine gute Messtechnik, langsame AD-Wandler, rudimentäres BMS, SW-Fehler….alles möglich.
 
 
 ### Kalibrierung, laden auf 100%
