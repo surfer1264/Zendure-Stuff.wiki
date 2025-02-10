@@ -47,18 +47,18 @@ Die optimale Betriebsspannung liegt im Bereich 3,1V bis 3,3V. Unterhalb 3V oder 
 Ich habe die Ladeobergrenze auf 90% gesetzt und den Bypass auf IMMER AUS gesetzt.
 Das Ergebnis sieht man am folgenden Bild. Gegen 14:30 ist der SOC-Level 90% erreicht.
 Die Ladespannung steigt bis dahin kaum über die 3,4V und fällt nach Erreichen der Ladegrenze sofort auf ein normales Niveau zurück. 
-Der Akku bleibt weiter aktiv. Der Energiemodus (in meinem Fall der intelligente Abgleich) verrichtet weiter seine Arbeit. Die Leistung der Solarpanele wird ggf. gedrosselt. Der Akku wird punktuell geladen/entladen. 
+Der Akku bleibt weiter aktiv. Der Energiemodus (in meinem Fall der intelligente Abgleich) verrichtet weiter seine Arbeit. Die Leistung der Solarpanele wird ggf. gedrosselt. Der Akku wird punktuell geladen/entladen ohne das die Zellspannungen zappeln.
 
 **Wirkung:** 
 
-* Man verzichtet auf die letzten 10% Kapazität, wenn man sich das leisten will.
+* Man verzichtet auf die letzten 10% Kapazität, wenn man sich das leisten will und kann.
 * Inwiefern die 90% tatsächlich auch 90% sind, lässt sich hier schlecht beantworten, denn der Fakt, dass das BMS den SoC nicht exakt ermitteln kann bleibt ja erhalten.
-* Auf alle Fälle **stressarm** für den Akku mit positiver Langzeitwirkung. Die stressigen 3,6V werden hier nicht angesteuert.
+* Auf alle Fälle **stressarm** für den Akku mit wahrscheinlich positiver Langzeitwirkung. Die stressigen 3,6V werden hier nicht angesteuert.
 * Zelldrift lässt sich in dem kurzen Test (1,5h) nicht feststellen.
 
-Trotzdem wäre auch hier die Empfehlung immer mal wieder auf die 100% zu gehen. 
+Trotzdem wäre auch hier die Empfehlung immer mal wieder auf die 100% zu gehen.
 
-Leider ist dieser Weg mit einigen manuellen Aufwänden verbunden, das Runter- und Hochsetzen der Ladegrenze und das bewusste Ansteuern der 100% muss man eben im Blick behalten. Das ist alles kein Selbstläufer in diesem Modus.
+Leider ist dieser Weg mit einigen manuellen Aufwänden verbunden, das Runter- und Hochsetzen der Ladegrenze und das bewusste Ansteuern der 100% muss man eben im Blick behalten. Das ist alles kein Selbstläufer in diesem Modus, aber machbar.
 
 
 ![Laden bis 90](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild6_HA.jpeg)
