@@ -126,8 +126,8 @@ Aus diesem Verhalten heraus ergeben sich Empfehlungen, insbesondere für die kal
 * Entladegrenze **mind. 30% (oder höher)**, ihr vergrößert damit die Reserve nach unten. Im Sommer kann dieser Wert gerne bei 15% stehen.
 * Der Betriebsmodus spielt auch eine Rolle für die Genauigkeit des SoC. Konstantes Laden/Entladen ist besser als der Flippermodus. Ständige Micro Lade- und Entladezyklen (Smart CT forciert das) beschleunigen unausgewogene Zellspannungen und foppen das BMS schneller, als ein **kontinuierliches Laden und Entladen**,
 * **regelmäßiges Aufladen auf 100%** ermöglichen, (im Sommer kein Ding, im Winter muss man sich ggf. mal kümmern)
-* den Akku im Winter **verpacken (Thermobox)** ist hilfreich für das interne Temperaturmanagement ([Link](https://amzn.eu/d/94CFyX5) )
-* die AB1000 (im Gegensatz zu AB1000S) im Winter reinholen.
+* den Akku im Winter **verpacken (Thermobox)** ist hilfreich aber nicht notwendig für das interne Temperaturmanagement ([Link](https://amzn.eu/d/94CFyX5) )
+* die AB1000 (im Gegensatz zu AB1000S) im Winter reinholen, wenn mit viel Minusgraden zu rechnen ist.
 * Hub Abschalten nachts, statt Entladung nur beenden.
 * hier für mehr Details vorbei schauen [Winterbetrieb](https://github.com/surfer1264/Zendure-Stuff/wiki/Winterbetrieb)
 
