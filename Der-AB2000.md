@@ -18,6 +18,7 @@ Wenn man ein paar Dinge beachtet, dann sind die Zendure-Akkus super einsetzbar.
 Je höher die Nennspannung der Batterie, desto vollständiger ist die Batterie geladen und umgekehrt. Das funktioniert bei LiFePO4 nicht (gut).
 
 **Fakt1:** LiFePo Akkus haben aber eine extrem flache Lade und Entladekurve. Im Wiki findet man genau folgendes Bild:
+
 ![Ladekurve](https://github.com/surfer1264/Zendure-Stuff/blob/main/LIFePO4_charge_discharge_diagram.svg.png)
 
 Die Kurve kann stundenlang (je nach Belastung) auf dem gleichen Spannungslevel verweilen. Das bedeutet, der Spannungslevel allein reicht nicht, um den Ladezustand zu bestimmen.
