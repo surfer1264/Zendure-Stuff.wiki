@@ -91,7 +91,7 @@ Hier wird ganz offensichtlich, dass sich das BMS beim SoC „verrechnet“.
 
 **Auswirkung 2:**
 
-Bei Nutzung des SmartCT (häufiger Wechsel von Laden und Entladen) scheint sich dieser **Rechenfehler sogar schnell zu potenzieren.**
+Bei Nutzung wechselnder Lasten (häufiger Wechsel von Laden und Entladen, z.B. Smart CT) scheint sich dieser **”Rechen-/Messfehler” sogar schnell zu potenzieren.**
 
 Offensichtlich werden Lade-/Entladeströme nicht genau genug erfasst.
 
