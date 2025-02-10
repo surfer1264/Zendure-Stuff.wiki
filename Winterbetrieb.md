@@ -62,6 +62,8 @@ Aus der Kurve lässt sich ableiten:
 
 ## Thermobox und Temperatur
 
-**Bild** zeigt die Temperaturkurve meines Akkus (eingepackt in einer Thermobox) im Vergleich zur Außentemperatur (ein Netatmo-Sensor). Differenz fast bei  15 Grad (im Betrieb des Akkus)
+**Bild** zeigt die Temperaturkurve meines Akkus (eingepackt in einer Thermobox) im Vergleich zur Außentemperatur (ein Netatmo-Sensor). Differenz fast bei 15 Grad (im Betrieb des Akkus).
+
+Externe Heizmatte? Habe ich nicht vermisst, halte ich auch nicht für sinnvoll bei den AB2000/2000S/1000S. Die können das ohne fremde Hilfe.
 
 ![Bild4](https://github.com/surfer1264/Zendure-Stuff/blob/main/Bild4_HA.jpeg)
