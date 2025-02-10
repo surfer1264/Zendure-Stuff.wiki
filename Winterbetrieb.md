@@ -44,11 +44,7 @@ Auf Grund der Unzuverlässigkeit des SoC überwache ich die minimale Zellspannun
 
 Der wirkliche Mehrwert dieser Überwachung ist, dass man seinen Akku wirklich kennenlernt. Wie verhält sich der Akku in dem Umfeld bei den entsprechenden Betriebs- und Lastbedingungen. **Diese machen wirklich den Unterschied.** Das macht es kompliziert.
 
-Folgendes Bild gibt die untere Zellspannung im Dezember wieder. 25 Tage ohne Kalibrierung. Keine Probleme. Der SoC spielt überhaupt keine Rolle mehr.
-
-Frühmorgens beim Kaffee gibt es eine Mail (exakt eine Stunde nach Sonnenaufgang) mit den Schlüsselparametern des Akkus. Das war’s. Der Rest läuft ohne mein Eingreifen. Alles unter 3V wäre kritisch. Die Kurve ist davon weit weg. 
-
-![Min_Vol](https://github.com/surfer1264/Zendure-Stuff/blob/main/minVol.jpeg)
+Frühmorgens beim Kaffee gibt es eine Mail (exakt eine Stunde nach Sonnenaufgang) mit den Schlüsselparametern des Akkus. Das war’s. Der Rest läuft ohne mein Eingreifen. 
 
 
 Folgendes Bild gibt den Status des Akkus im Januar 2025 wieder. Zwei Werte werden hier angezeigt.
