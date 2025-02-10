@@ -114,9 +114,9 @@ Oder: “Der Akku meldete 50% und schaltete nach 0,5kwH Ladung in den Bypass. Ha
 
 Ein inkorrekter SoC kann nicht als Referenzpunkt für derartige Berechnungen genutzt werden und führt deshalb immer wieder zu Verwirrung.
 
-**Fazit: Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).** 
+**Wiederholung: Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).** 
 
-Die konkrete Ursache ist das Geheimnis des Produktes: (zu) günstige Messtechnik, langsame AD-Wandler, rudimentäres BMS, SW-Fehler….alles möglich.
+Die konkreten Ursachen für diese Verhalten liegen zunächst in der LieFePO4-Technologie selbst begründet. Mit präziser und guter Technik und einem guten und ausgefeilten BMS kann man dem sicher Herr werden. Vermutlich steckt in den Zendure Akkus von beidem nicht ganz so viel drin. Es ist eine Massenware. Vermutlich ist das auch ein Kostenaspekt in der Herstellung. Vermutlich...vermutlich...(zu) günstige Messtechnik, langsame AD-Wandler, rudimentäres BMS, SW-Fehler….alles möglich. Darum soll es hier auch gar nicht gehen.
 
 
 ### Kalibrierung, Laden auf 100%
