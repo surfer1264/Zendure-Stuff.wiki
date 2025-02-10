@@ -23,7 +23,7 @@ Je höher die Nennspannung der Batterie, desto vollständiger ist die Batterie g
 Die Kurve kann stundenlang (je nach Belastung) auf dem gleichen Spannungslevel verweilen. Das bedeutet, der Spannungslevel allein reicht nicht, um den Ladezustand zu bestimmen.
 Wenn man auf die Ladekurven einzelner Akkuzellen schaut, dann liegt bei Standard 3,2V Zellen der Unterschied zw. SoC 80% und SoC 20% vielleicht bei ca. 0,2V.
 
-Das folgende Bild zeigt, dass über mehrere Stunden der SoC um ca. 10% fällt, während die Zellspannung konstant bleibt.
+Das folgende Bild (mein Akku) zeigt, dass über mehrere Stunden der SoC um ca. 10% fällt, während die Zellspannung konstant bleibt.
 
 ![Delta](https://github.com/surfer1264/Zendure-Stuff/blob/main/delta_soc.jpeg)
 
