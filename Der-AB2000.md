@@ -104,9 +104,7 @@ Ich hatte den gegenteiligen Effekt: Der Akku meldete 50% und schaltete nach 0,5k
 
 Ein inkorrekter SoC kann nicht als Referenzpunkt für derartige Berechnungen genutzt werden und führt deshalb immer wieder zu Verwirrung.
 
-**Fazit:**
-
-**Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).** 
+**Fazit: Das BMS ermittelt nicht zuverlässig den State of Charge (SOC).** 
 
 Die konkrete Ursache ist das Geheimnis des Produktes: keine gute Messtechnik, langsame AD-Wandler, rudimentäres BMS, SW-Fehler….alles möglich.
 
