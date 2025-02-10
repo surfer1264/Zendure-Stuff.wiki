@@ -8,7 +8,7 @@ Das ist die [grösste Schwäche](https://github.com/surfer1264/Zendure-Stuff/wik
 
 Warum das so ist, versuche ich in diesem Beitrag zu erläutern.
 
-Viele Hersteller setzen LiFePO4-Zellen ein. Dur Grundprobleme sind identisch (also nicht Zendure-spezifisch!!). Die Kunst der Hersteller liegt darin, diese Problematik bestmöglich hinter guter Messtechnik und einem guten BMS zu verstecken. 
+Viele Hersteller setzen LiFePO4-Zellen ein. Die Grundprobleme sind identisch (also nicht Zendure-spezifisch!!). Die Kunst der Hersteller liegt darin, diese Problematik bestmöglich hinter guter Messtechnik und einem guten BMS zu verstecken. 
 
 Wenn man ein paar Dinge beachtet, dann sind die Zendure-Akkus super einsetzbar.
 
