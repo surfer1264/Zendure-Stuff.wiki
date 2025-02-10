@@ -104,7 +104,7 @@ Obwohl eine Ladegrenze eingestellt ist, wird diese plötzlich nach unten durchbr
 
 User schreiben: "Mein AB2000 meldet einen SoC von 50%, müsste also ca. 1,0kwh laden, lädt aber schon 1,5kwH und ist immer noch nicht voll. Was soll ich tun?" Antwort: Warten!
 
-Ich hatte den gegenteiligen Effekt: Der Akku meldete 50% und schaltete nach 0,5kwH Ladung in den Bypass. Hat der AB2000 jetzt Kapazität verloren? Antwort: Nein!
+Oder: “Der Akku meldete 50% und schaltete nach 0,5kwH Ladung in den Bypass. Hat der AB2000 jetzt Kapazität verloren?” Antwort: Nein!
 
 Ein inkorrekter SoC kann nicht als Referenzpunkt für derartige Berechnungen genutzt werden und führt deshalb immer wieder zu Verwirrung.
 
