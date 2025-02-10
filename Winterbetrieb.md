@@ -1,7 +1,7 @@
 
 ## Was macht der Akku bei Minusgraden?
 
-Ein Aufladen der AB2000/2000S/1000S bei negativen Temperaturen erfolgt nicht. Die Darstellung im Datenblatt des AB2000 ist nicht korrekt und wurde von Zendure für das Folgemodell AB2000S korrigiert.
+Ein Aufladen der AB2000/2000S/1000S bei negativen Temperaturen erfolgt nicht. (Da gibt es übrigens eine Fehler in der Darstellung im Datenblatt des AB2000)
 
 Die Selbserwärmungsfunktion bringt das Innere des Akkus in den Plusbereich. Dies erfolgt nur mit PV Leistung in Kombination mit SF1200 und SF2000. Der Ladevorgang startet bei beiden Akkus nur im Plusbereich. Die Erwärmungsfunktion bringt das Innere auf +8 Grad. Erst danach startet die Ladefunktion. Erwärmen und Laden erfolgt nicht parallel.
 
