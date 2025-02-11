@@ -29,7 +29,7 @@ Ohne das Wissen um die Zellspannung ist das allerdings ein wenig wie Blindflug, 
 * Hyper Nutzer können AC Laden einsetzen.
 
 **Übrigens** das Laden auf 100% kann auch mal (gefühlt) lange dauern. Da der SoC nicht korrekt berechnet wird (ich wiederhole mich hier), kann die Anzeige schon mal bei 99% stehen (obwohl sie real nicht bei 99% ist) und dann lädt der Akku und lädt und lädt. **_Akku voll_** wird durch die erreichte Ladespannung von knapp unter 3,6 V bestimmt. Der passiver Balancer orchestriert den Zellabgleich.
-Ein SoC von 99% und einer Zellspannung _volMax_ von 3,4V ist eben nicht (fast) voll. Das sieht man allerdings nur, wenn man die Zellspannung auch kennt. 
+Ein SoC von 99% und einer Zellspannung _volMax_ von 3,4V ist eben nicht (fast) voll. Das sieht man allerdings nur, wenn man die Zellspannung auch kennt. 3,4V sind vielleicht erst 90% und das begründet dann auch das lange Warten auf 100%.
 
 **Übrigens** Um so mehr Akkus, um so länger kann der Sprung von 99% auf 100% dauern, beobachten User. Auch hier: WARTEN
 
