@@ -54,7 +54,7 @@ Es hat drei Aufgaben:
 
 ![Temp](https://github.com/surfer1264/Zendure-Stuff/blob/main/temp.jpeg)
 
-**Fakt 6:** Der Spannungslevel ist Lastabhängig. Grosse Entnahmen, großer Spannungsabfall. Kleine Entnahmen, kleiner Spannungsabfall. Nutzt man den CT-Modus mit wechselnden Lasten, wird man auch ein JoJo des Spannungslevel sehen. Normales Verhalten.
+**Fakt 6:** Der Spannungslevel ist Lastabhängig. Grosse Entnahmen, großer Spannungsabfall. Kleine Entnahmen, kleiner Spannungsabfall. Beides im folgenden Bild gut ablesbar. Nutzt man den CT-Modus mit wechselnden Lasten, würde man auch dieses JoJo des Spannungslevel sehen. Normales Verhalten.
 
 ![Spannungsabfall](https://github.com/surfer1264/Zendure-Stuff/blob/main/Spannungsabfall.JPEG)
 
