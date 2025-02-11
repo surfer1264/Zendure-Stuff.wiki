@@ -22,18 +22,16 @@ Je höher die Nennspannung der Batterie, desto vollständiger ist die Batterie g
 ![Ladekurve](https://github.com/surfer1264/Zendure-Stuff/blob/main/LIFePO4_charge_discharge_diagram.svg.png)
 
 Die Kurve kann stundenlang (je nach Belastung) auf dem gleichen Spannungslevel verweilen. Das bedeutet, der Spannungslevel allein reicht nicht, um den Ladezustand zu bestimmen.
-Wenn man auf die Ladekurven einzelner Akkuzellen schaut, dann liegt bei Standard 3,2V Zellen der Unterschied zw. SoC 80% und SoC 20% vielleicht bei ca. 0,1 bis 0,2V.
 
-Das folgende Bild (mein Akku) ist ein vollständiger Ladezyklus.
+Das folgende Bild (mein Akku) ist ein vollständiger Ladezyklus und zeigt das eindrücklich. Von 100% auf 20%, da fällt die Spannung gerade um 0,1V  
 
 ![Delta](https://github.com/surfer1264/Zendure-Stuff/blob/main/delta_soc1.jpeg)
 
 
-**Fakt 2:** Alternativ kann der SoC über das Messen der Lade- und Entladeströme gemessen werden. Hierfür braucht es gute Messtechnik im Akku. Dem liegt zu Grunde:
+**Fakt 2:** Alternativ kann der SoC über das Messen der Lade- und Entladeströme ermittelt werden. Hierfür braucht es **gute (teure?) Messtechnik** im Akku. 
+Die AB2000 verfügen über eine Kapazität von 40Ah. 
 
 `Spannung (v) * Strom (A) = Leistung (W) * Zeit (h) = Arbeit gemessen in Wh`
-
-Die AB2000 verfügen über eine Kapazität von 40Ah. Lade- und Entladeströme können gemessen und zu einer Bestimmung des SoC herangezogen werden. 
 
 **Fakt 3:** Die Zellchemie
 
