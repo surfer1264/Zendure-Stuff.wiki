@@ -26,7 +26,7 @@ Wenn man auf die Ladekurven einzelner Akkuzellen schaut, dann liegt bei Standard
 
 Das folgende Bild (mein Akku) ist ein vollständiger Ladezyklus.
 
-![Delta](https://github.com/surfer1264/Zendure-Stuff/blob/main/delta_soc.jpeg)
+![Delta](https://github.com/surfer1264/Zendure-Stuff/blob/main/delta_soc1.jpeg)
 
 
 **Fakt 2:** Alternativ kann der SoC über das Messen der Lade- und Entladeströme gemessen werden. Hierfür braucht es gute Messtechnik im Akku. Dem liegt zu Grunde:
