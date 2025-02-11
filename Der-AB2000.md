@@ -41,18 +41,11 @@ Passive Balancer "verbrennen" über vorgeschaltete Widerstände an den Zellen En
 
 Aktive Balancer verteilen die Energie von gut geladenen Zellen auf die noch schwachen Zellen aktiv.
 
-**Fakt 4:** Zuständig für das Ermitteln eines zuverlässigen SoC ist das Batteriemanagementsystem (BMS). 
-
-Es hat drei Aufgaben:
-* das Überladen zu verhindern
-* das Tiefentladen zu verhindern
-* den Zellabgleich herbeizuführen (das Ausgleichen der Ladezustände der Akkuzellen eines Akkus)
-
-**Fakt 5:** LiFePO-Zellen sind temperaturfühlig. Die Zellspannungen sind bei unterschiedlichen Temperaturen und gleichem Ladezustand eben nicht gleich. Den SoC nur aus der Spannung abzuleiten, reicht also auch hier nicht. Bei tiefen Temperaturen kann es zu stärkeren Spannungsabfällen kommen. Dies wirkt sich offensichtlich auch im BMS zu einer Neubewertung des SoC aus.
+**Fakt 4:** LiFePO-Zellen sind temperaturfühlig. Die Zellspannungen sind bei unterschiedlichen Temperaturen und gleichem Ladezustand eben nicht gleich. Den SoC nur aus der Spannung abzuleiten, reicht also auch hier nicht. Bei tiefen Temperaturen kann es zu stärkeren Spannungsabfällen kommen. Dies wirkt sich offensichtlich auch im BMS zu einer Neubewertung des SoC aus.
 
 ![Temp](https://github.com/surfer1264/Zendure-Stuff/blob/main/temp.jpeg)
 
-**Fakt 6:** Der Spannungslevel ist Lastabhängig. Grosse Entnahmen, großer Spannungsabfall. Kleine Entnahmen, kleiner Spannungsabfall. Beides im folgenden Bild gut ablesbar. Nutzt man den CT-Modus mit wechselnden Lasten, würde man auch dieses JoJo des Spannungslevel sehen. Normales Verhalten.
+**Fakt 5:** Der Spannungslevel ist Lastabhängig. Grosse Entnahmen, großer Spannungsabfall. Kleine Entnahmen, kleiner Spannungsabfall. Beides im folgenden Bild gut ablesbar. Nutzt man den CT-Modus mit wechselnden Lasten, würde man auch dieses JoJo des Spannungslevel sehen. Normales Verhalten.
 
 ![Spannungsabfall](https://github.com/surfer1264/Zendure-Stuff/blob/main/Spannungsabfall.JPEG)
 
