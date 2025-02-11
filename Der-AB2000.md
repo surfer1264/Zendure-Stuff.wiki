@@ -56,6 +56,8 @@ Es hat drei Aufgaben:
 
 **Fakt 6:** Der Spannungslevel ist Lastabhängig. Grosse Entnahmen, großer Spannungsabfall. Kleine Entnahmen, kleiner Spannungsabfall. Nutzt man den CT-Modus mit wechselnden Lasten, wird man auch ein JoJo des Spannungslevel sehen. Normales Verhalten.
 
+![Spannungsabfall](https://github.com/surfer1264/Zendure-Stuff/blob/main/Spannungsabfall.JPEG)
+
 
 **Fazit:**
 Der Ladezustand einer Batterie wird beeinflusst von:
