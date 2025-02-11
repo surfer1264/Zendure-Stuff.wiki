@@ -33,7 +33,7 @@ Ein SoC von 99% und einer Zellspannung _volMax_ von 3,4V ist eben nicht (fast) v
 
 **Übrigens** Um so mehr Akkus, um so länger kann der Sprung von 99% auf 100% dauern, beobachten User. Auch hier: WARTEN
 
-Auch folgendes kann beobachtet werden:
+**Übrigens** das passiert auch:
 
 User schreiben: "Mein AB2000 meldet einen SoC von 50%, müsste also ca. 1,0kwh laden, lädt aber schon 1,5kwH und ist immer noch nicht voll. Was soll ich tun?" Meine Antwort: Warten!
 
