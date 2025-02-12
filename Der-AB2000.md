@@ -27,13 +27,7 @@ Das folgende Bild (mein Akku) ist ein vollständiger Ladezyklus und zeigt das ei
 
 ![Delta](https://github.com/surfer1264/Zendure-Stuff/blob/main/delta_soc1.jpeg)
 
-
-**Fakt 2:** Alternativ kann der SoC über das Messen der Lade- und Entladeströme ermittelt werden. Hierfür braucht es **gute (teure?) Messtechnik** im Akku. 
-Die AB2000 verfügen über eine Kapazität von 40Ah. 
-
-`Spannung (v) * Strom (A) = Leistung (W) * Zeit (h) = Arbeit gemessen in Wh`
-
-**Fakt 3:** Die Zellchemie
+**Fakt2:** Die Zellchemie
 
 In einem Akku sind viele Akkuzellen verbaut. Die Zellen in einer Batterie sind nie zu 100 % gleich. Aus diesem Grund sind einige Zellen früher voll aufgeladen bzw. entladen, als andere. Hier greift das BMS (Batteriemanagementsystem) (nur) im Ladevorgang ein und versucht einen Ausgleich herzustellen. Man unterscheidet hier passive Balancer und aktive Balancer.
 
@@ -41,11 +35,11 @@ Passive Balancer "verbrennen" über vorgeschaltete Widerstände an den Zellen En
 
 Aktive Balancer verteilen die Energie von gut geladenen Zellen auf die noch schwachen Zellen aktiv.
 
-**Fakt 4:** LiFePO-Zellen sind temperaturfühlig. Die Zellspannungen sind bei unterschiedlichen Temperaturen und gleichem Ladezustand eben nicht gleich. Den SoC nur aus der Spannung abzuleiten, reicht also auch hier nicht. Bei tiefen Temperaturen kann es zu stärkeren Spannungsabfällen kommen. Dies wirkt sich offensichtlich auch im BMS zu einer Neubewertung des SoC aus.
+**Fakt3:** LiFePO-Zellen sind temperaturfühlig. Die Zellspannungen sind bei unterschiedlichen Temperaturen und gleichem Ladezustand eben nicht gleich. Den SoC nur aus der Spannung abzuleiten, reicht also auch hier nicht. Bei tiefen Temperaturen kann es zu stärkeren Spannungsabfällen kommen. Dies wirkt sich offensichtlich auch im BMS zu einer Neubewertung des SoC aus.
 
 ![Temp](https://github.com/surfer1264/Zendure-Stuff/blob/main/temp.jpeg)
 
-**Fakt 5:** Der Spannungslevel ist Lastabhängig. Grosse Entnahmen, großer Spannungsabfall. Kleine Entnahmen, kleiner Spannungsabfall. Beides im folgenden Bild gut ablesbar. Nutzt man den CT-Modus mit wechselnden Lasten, würde man auch dieses JoJo des Spannungslevel sehen. Normales Verhalten.
+**Fakt4:** Der Spannungslevel ist Lastabhängig. Grosse Entnahmen, großer Spannungsabfall. Kleine Entnahmen, kleiner Spannungsabfall. Beides im folgenden Bild gut ablesbar. Nutzt man den CT-Modus mit wechselnden Lasten, würde man auch dieses JoJo des Spannungslevel sehen. Normales Verhalten.
 
 ![Spannungsabfall](https://github.com/surfer1264/Zendure-Stuff/blob/main/Spannungsabfall.JPEG)
 
@@ -58,6 +52,10 @@ Der Ladezustand einer Batterie wird beeinflusst von:
 * Temperatur
 
 **Dies alles hat Einfluss auf die Zellspannung und taugt deshalb nicht für die Ermittlung des SoC bei LiFePO4.**
+
+**Fakt:** Alternativ kann der SoC über das Messen der Lade- und Entladeströme ermittelt werden. Hierfür braucht es **gute (teure?) Messtechnik** im Akku. 
+
+`Spannung (v) * Strom (A) = Leistung (W) * Zeit (h) = Arbeit gemessen in Wh`
 
 
 Das Verhalten ist wirklich sehr beeinflusst von Betriebs- und Umgebungsbedingungen.
