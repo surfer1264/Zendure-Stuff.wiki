@@ -92,6 +92,8 @@ Bei Nutzung wechselnder Lasten (häufiger Wechsel von Laden und Entladen, z.B. S
 
 Offensichtlich werden Lade-/Entladeströme nicht genau genug erfasst.
 
+Ich kann öfters beobachten, dass kleine Ladeströme (vermutlich auch Entladeströme) nicht registriert werden. Der SoC fällt über Tage leicht, während die Zellspannungen steigen (leicht). Ein Widerspruch in sich. 
+
 
 **Auswirkung 3:**
 
