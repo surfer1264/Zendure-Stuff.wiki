@@ -10,7 +10,7 @@ In den Solarflows kann man festlegen, was mit Energieüberschüssen passieren so
 Ich will hier nicht auf  Sinn und Zweck im Allgemeinen eingehen, sondern auf **die Wirkung für den Akku**.
 
 
-## Bypass EIN
+## Bypass immer EIN
 
 Dieser Modus bedeutet, das sämtliche Energie von den Solarpanelen direkt eingespeist wird. 
 Der Akku ist im Prinzip **abgeklemmt**. Es wird **keine Energie im Akku zwischengelagert**.
@@ -23,7 +23,7 @@ Erst wenn die PV-Leistung unter ca. 20W fällt, wird der Bypassmodus automatisch
 
 ![Ladekurve Bypass Automatik](https://github.com/surfer1264/Zendure-Stuff/blob/main/Ladekurve%20_%20Bypass%20AUTOMATIK.JPG)
 
-## Bypass AUS
+## Bypass immer AUS
 
 Bis zum vollständigen Aufladen des Akkus erfolgt eine Einspeisung ins Hausnetz **gemäß Energieplan** (Termin, Grundeinspeisung, Intelligenter Abgleich, etc.).  Erreicht der Akku die Ladegrenze (100%), bleibt der jeweilige Energieplan weiter aktiv. Die Leistung der Solarpanele wird dabei im Zweifel auf den Wert des aktiven Energieplans gedrosselt. Der Akku bleibt weiter aktiv und hängt an der Ladespannung. Im Bild sieht man, dass die Zellspannung weiter hoch bleibt bei 3,55V. Man sieht allerdings auch, dass der passive Balancer, der für den Zellabgleich zuständig ist, hier offensichtlich seine Arbeit einstellt. Die Differenz zwischen _minVol_ und _maxVol_ ist schon erheblich. Das ganze normalisiert sich erst wieder, wenn der Entladevorgang startet.
 
