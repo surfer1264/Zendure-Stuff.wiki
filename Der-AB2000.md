@@ -73,7 +73,7 @@ Das BMS des Akkus ist durchschnittlich:
 
 ### Größte Schwäche des AB2000
 Das BMS ermittelt **nicht zuverlässig** den State of Charge (SOC).
-Der SoC wird offensichtlich messtechnisch/ rechnerisch ermittelt (siehe oben Fakt 2). Dies leider nicht sehr genau. Die Bewertung der Zellspannungen spielt scheinbar nur eine Rolle am oberen Ladepunkt und unteren Entladepunkt. 
+Der SoC wird messtechnisch/ rechnerisch ermittelt. Dies leider nicht sehr genau. Die Bewertung der Zellspannungen spielt scheinbar nur eine Rolle am oberen Ladepunkt und unteren Entladepunkt. 
 
 **Fakt:** Insbesondere nach langen Dunkelphasen und sehr unterschiedlichen Lastphasen (Laden und Entladen) **verliert der SoC extrem an Genauigkeit**. Ein Problem, das explizit im Winter zu Tage tritt.
 
