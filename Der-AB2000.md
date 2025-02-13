@@ -99,6 +99,8 @@ Ich kann öfters beobachten, dass kleine Ladeströme (vermutlich auch Entladestr
 
 Obwohl eine Ladegrenze eingestellt ist, wird diese plötzlich nach unten durchbrochen. Die **konfigurierte Entladegrenze** hilft wenig, wenn der Vergleichswert (SoC) nicht korrekt ermittelt werden kann.
 
+Offensichtlich werden bestimmte Zellspannungslevel (Überschreitung/Unterschreitung) zur Neubewertung des SoC herangezogen. Genau das sind die Sprünge.
+
 **Auswirkung 4:**
 
 User schreiben: "Mein AB2000 meldet einen SoC von 50%, müsste also ca. 1,0kwh laden, lädt aber schon 1,5kwH und ist immer noch nicht voll. Was soll ich tun?" Antwort: Warten!
