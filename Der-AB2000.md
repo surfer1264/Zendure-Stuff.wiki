@@ -113,7 +113,7 @@ Die konkreten Ursachen für diese Verhalten liegen zunächst in der LieFePO4-Tec
 ### Kalibrierung, Laden auf 100%
 Um den SoC wieder genau zu machen, braucht es den Zellausgleich und das Herstellen der maximalen Zellspannung, also Laden auf 100%. 
 
-Viele User setzen die Ladegrenze auf 90% oder 95% oder 98%. Dies erfüllt **NICHT** den Zweck des Zellabgleichs. Denn wie real sind 90% nach wenigen Tagen eines Hin und Her‘s? 
+Viele User setzen die Ladegrenze auf 90% oder 95% oder 98%. Dies ist zwar positiv für die Lebensdauer, aber erfüllt **NICHT** den Zweck des Zellabgleichs. Denn wie real sind 90% nach wenigen Tagen eines Hin und Her‘s? 
 
 Einen Blick in die Kalibrierung und Ladekurve findet Ihr unter folgendem Link: [Lademanagement und Kalibrierung](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung)
 
