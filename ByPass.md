@@ -25,7 +25,7 @@ Erst wenn die PV-Leistung unter ca. 20W fällt, wird der Bypassmodus automatisch
 
 ## Bypass immer AUS
 
-Bis zum vollständigen Aufladen des Akkus erfolgt eine Einspeisung ins Hausnetz **gemäß Energieplan** (Termin, Grundeinspeisung, Intelligenter Abgleich, etc.).  Erreicht der Akku die Ladegrenze (100%), bleibt der jeweilige Energieplan weiter aktiv. Die Leistung der Solarpanele wird dabei im Zweifel auf den Wert des aktiven Energieplans gedrosselt. Der Akku bleibt weiter aktiv und hängt an der Ladespannung. Im Bild sieht man, dass die Zellspannung weiter hoch bleibt bei 3,55V. Man sieht allerdings auch, dass der passive Balancer, der für den Zellabgleich zuständig ist, hier offensichtlich seine Arbeit einstellt. Die Differenz zwischen _minVol_ und _maxVol_ ist schon erheblich. Das ganze normalisiert sich erst wieder, wenn der Entladevorgang startet.
+Bis zum vollständigen Aufladen des Akkus erfolgt eine Einspeisung ins Hausnetz **gemäß Energieplan** (Termin, Grundeinspeisung, Intelligenter Abgleich, etc.).  Erreicht der Akku die Ladegrenze (100%), bleibt der jeweilige Energieplan weiter aktiv. Die Leistung der Solarpanele wird dabei im Zweifel auf den Wert des aktiven Energieplans gedrosselt. Der Akku bleibt weiter aktiv und **hängt an der Ladespannung**. Im Bild sieht man, dass die Zellspannung weiter hoch bleibt bei 3,55V. Man sieht allerdings auch, dass der passive Balancer, der für den Zellabgleich zuständig ist, hier offensichtlich seine Arbeit einstellt. Die Differenz zwischen _minVol_ und _maxVol_ ist schon erheblich. Das ganze normalisiert sich erst wieder, wenn der Entladevorgang startet.
 
 Das Dauerladen der Zellen hat negativen Einfluss auf die Ladezyklenanzahl und damit die Lebensdauer der Zellen.
 
