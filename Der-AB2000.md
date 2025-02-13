@@ -86,6 +86,8 @@ Diese Sprünge werden oft von Nutzern beobachtet. (siehe auch [Lademanagement un
 
 Hier wird ganz offensichtlich, dass sich das BMS beim SoC „verrechnet“.
 
+Offensichtlich werden bestimmte Zellspannungslevel (Überschreitung/Unterschreitung) zur Neubewertung des SoC herangezogen. Genau das sind die Sprünge.
+
 **Auswirkung 2:**
 
 Bei Nutzung wechselnder Lasten (häufiger Wechsel von Laden und Entladen, z.B. Smart CT) scheint sich dieser **”Rechen-/Messfehler” sogar schnell zu potenzieren.**
@@ -98,8 +100,6 @@ Ich kann öfters beobachten, dass kleine Ladeströme (vermutlich auch Entladestr
 **Auswirkung 3:**
 
 Obwohl eine Ladegrenze eingestellt ist, wird diese plötzlich nach unten durchbrochen. Die **konfigurierte Entladegrenze** hilft wenig, wenn der Vergleichswert (SoC) nicht korrekt ermittelt werden kann.
-
-Offensichtlich werden bestimmte Zellspannungslevel (Überschreitung/Unterschreitung) zur Neubewertung des SoC herangezogen. Genau das sind die Sprünge.
 
 **Auswirkung 4:**
 
