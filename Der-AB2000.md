@@ -73,7 +73,7 @@ Das BMS des Akkus ist durchschnittlich:
 
 ### Größte Schwäche des AB2000
 Das BMS ermittelt **nicht zuverlässig** den State of Charge (SOC).
-Der SoC wird messtechnisch/ rechnerisch ermittelt. Dies leider nicht sehr genau. Die Bewertung der Zellspannungen spielt scheinbar nur eine Rolle am oberen Ladepunkt und unteren Entladepunkt. 
+Der SoC wird messtechnisch/ rechnerisch ermittelt. **Dies leider nicht sehr genau**. Die Bewertung der Zellspannungen spielt scheinbar nur eine Rolle am oberen Ladepunkt und unteren Entladepunkt. 
 
 **Fakt:** Insbesondere nach langen Dunkelphasen und sehr unterschiedlichen Lastphasen (Laden und Entladen) **verliert der SoC extrem an Genauigkeit**. Ein Problem, das explizit im Winter zu Tage tritt.
 
@@ -84,9 +84,9 @@ Der SoC wird messtechnisch/ rechnerisch ermittelt. Dies leider nicht sehr genau.
 
 Diese Sprünge werden oft von Nutzern beobachtet. (siehe auch [Lademanagement und Kalibrierung](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-und-Kalibrierung))
 
-Hier wird ganz offensichtlich, dass sich das BMS beim SoC „verrechnet“.
+Hier wird ganz offensichtlich, dass sich das BMS beim SoC „verrechnet“ oder keine gute Messtechnik implementiert hat.
 
-Offensichtlich werden bestimmte Zellspannungslevel (Überschreitung/Unterschreitung) zur Neubewertung des SoC herangezogen. Genau das sind die Sprünge.
+Bestimmte Zellspannungslevel (Überschreitung/Unterschreitung) werden zur Neubewertung des SoC herangezogen. Genau hier kann man dann die Sprünge beobachten.
 
 **Auswirkung 2:**
 
