@@ -1,10 +1,3 @@
 # [Mein Projekt mit HA](https://github.com/surfer1264/Zendure-Stuff)
-# [zum Wiki](https://github.com/surfer1264/ZendureWiki/wiki)
+# [zum Wiki AB2000](https://github.com/surfer1264/ZendureWiki/wiki)
 
-* [Grundlagenwissen](https://github.com/surfer1264/ZendureWiki/wiki/Der-AB2000)
-* [Lademenagement und Kalibrierung](https://github.com/surfer1264/ZendureWiki/wiki/Lademanagement-und-Kalibrierung)
-* [Bypass](https://github.com/surfer1264/ZendureWiki/wiki/ByPass)
-* [Erfahrungsbericht 30.11.2024](https://github.com/surfer1264/ZendureWiki/wiki/Erfahrungsbericht-30.11.2024)
-* [Winterbetrieb](https://github.com/surfer1264/ZendureWiki/wiki/Winterbetrieb)
-* [Wintertest AB2000 (extern)](https://www.smartzone.de/zendure-ab2000-akku-test/)
-* [Links & Datenblätter](https://github.com/surfer1264/ZendureWiki/wiki/Links)
