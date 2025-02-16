@@ -48,7 +48,7 @@ Um meine Flows verwenden zu können sind im HomeAssistent folgende Helfervariabl
  - Anlegen einer Helfer-Boolean-Variable (Button) _batterie_kritisch_. Die Variable wird auf _True_ gesetzt, wenn minVol unter einen Schwellwert fällt.
 
 Folgende Entities werden verwendet:
- - sensor.electriclevel (Akku-Ladezustand, AB2000 SoC)
+ - electriclevel (Akku-Ladezustand, AB2000 SoC)
  - button.wechselrichter_ausschalten (Hoymiles WR)
  - button.wechselrichter_ansschalten (Hoymiles WR)
  - minVol (AB2000, MQTT)
