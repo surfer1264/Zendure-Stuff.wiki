@@ -1,6 +1,10 @@
 Welcome to the Zendure-Stuff
 
-Ich stelle hier [mein Projekt](https://github.com/surfer1264/Zendure-Stuff) vor, mit dem ich eine Überwachung realisiert habe (HomeAssistent).
+Ich stelle hier mein Projekt vor, mit dem ich eine Überwachung realisiert habe (HomeAssistent).
+
+* [Zum Projekt mit HA](https://github.com/surfer1264/Zendure-Stuff)
+* [Überwachung mit HA](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
+
 
 Meine Anlage:
 
