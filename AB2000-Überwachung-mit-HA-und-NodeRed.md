@@ -4,17 +4,14 @@ LiFePO-Akkus müssen regelmäßig kalibriert werden. Dies bedeutet ein Zellabgle
 Es gibt in den Zendure Systemen (SF1200/SF2000) aber keinen Mechanismus, der dies automatisch organisiert. 
 Erzwungen kann das Laden auf 100% nur (insbesondere im Winter) durch Deaktivieren aller Einspeisemodis.
 
-Mein Ziel war es über eine externe Automatisierung die Ladung auf 100% zu erzwingen, wenn x Tage (x = konfigurierbar) kein Zellableich stattgefunden hat.
-Wenn x Tage keine Kalibierung stattfand, wird die Einspeisung über den Wechselrichter unterbunden. Damit findet keine Entladung statt. Jegliche Energie der Panels wird in die Akkus eingespeist. 
-Nach Erreichen der 100% Grenze wird die Einspeisung wieder freigegeben.
+Mein Ziel war es zunächst über eine externe Automatisierung die Ladung auf 100% zu erzwingen, wenn x Tage (x = konfigurierbar) kein Zellableich stattgefunden hat. Die Einspeisung über den Wechselrichter sollte unterbunden werden, damit keine weitere Entladung stattfindet. Nach Erreichen der 100% Grenze sollte die Einspeisung wieder freigegeben werden.
 
-Mittlerweile hat sich mein Ansatz leicht gewandelt. **Die Zellspannung ist der entscheidende Faktor.** Mein Akku konnte im Dezember 2024 26 Tage ohne das Aufladen auf 100% überleben.
-Die untere Zellspannung über 3V zu halten ist zielführender.
+Mittlerweile hat sich mein Ansatz leicht gewandelt. **Die Zellspannung ist der entscheidende Faktor.** Mein Akku konnte im Dezember 2024 26 Tage ohne das Aufladen auf 100% überleben. Die Überwachung der Zellspannung ist daher zielführender.
 
-Die folgende Überwachung und Steuerung orintiert sich daher eher an der unteren Zellspannung, als der zurückliegenden Dauer der letzten Kalibrierung auf 100%.
+Die folgende Überwachung und Steuerung orientiert sich daher auch mehr an der unteren Zellspannung, als an der zurückliegenden Dauer der letzten Kalibrierung auf 100%.
 
 ## Disclaimer
-Dies ist ein experimentelles Projekt. Anwendung auf eigene Gefahr.
+Dies ist ein experimentelles Projekt. Anwendung auf eigene Gefahr und Verantwortung.
 Anpassungen werden ggf erforderlich sein bezugnehmend auf Eure Gesamtkonfiguration.
 
 ## Meine Konfiguration
