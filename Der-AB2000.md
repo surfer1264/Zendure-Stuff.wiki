@@ -1,4 +1,4 @@
-Die Seite ist umgezogen
+**Die Seite ist umgezogen**
 
 Welcome to the Zendure-wiki!
 
