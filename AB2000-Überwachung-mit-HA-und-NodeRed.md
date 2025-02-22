@@ -132,7 +132,7 @@ Die Überprüfung ist ODER verknüpft. Trifft einer der Bedingungen zu, wird
     
 Alle Vergleichswerte für _minVol_ und _letzte_Kalibierung_ _electric_Level_ können natürlich in der entsprechenden function-Node geändert werden.
 
-Aktuell nutze ich nur _batterie_kritisch_== _true_ ODER _letzte_kalibrierung_ > 30 Tage zur Überwachung.
+**Aktuell nutze ich nur _batterie_kritisch_== _true_ ODER _letzte_kalibrierung_ > 30 Tage zur Überwachung.**
 
 Dieser Flow wurde bei mir noch nie ausgelöst!
 
