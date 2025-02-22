@@ -142,6 +142,7 @@ Importiere den Quellcode (  [Node-red_flow](https://github.com/surfer1264/Zendur
 Passe die Parameter nach Deinen Wünschen an.
 
 [mqtt.yaml (für einen Akku)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml.txt)
+
 [mqtt.yaml (für 2 Akkus)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus)
 
 
