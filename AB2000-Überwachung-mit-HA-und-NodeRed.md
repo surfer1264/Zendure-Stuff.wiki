@@ -145,4 +145,4 @@ Passe die Parameter nach Deinen Wünschen an.
 
 [mqtt.yaml (für 2 Akkus)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus)
 
-
+Download der Files, dann Anlegen einer mqtt.yaml im Configverzeichnis von HA mit dem heruntergeladenen Inhalt.
