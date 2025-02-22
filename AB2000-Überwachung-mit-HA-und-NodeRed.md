@@ -16,7 +16,7 @@ Anpassungen werden ggf erforderlich sein bezugnehmend auf Eure Gesamtkonfigurati
 
 ## Meine Konfiguration
  - SF1200
- - AB2000
+ - AB2000/AB1000S
  - Hoymiles HMS8002T
  - Shelly 3EM
  - HomeAssistent-HW: [Home Assistent Green](https://www.home-assistant.io/green/)
