@@ -191,10 +191,14 @@ allerdings werden die Werte in Abhängigkeit von _Pack State_ erfolgreich genull
 
 `state: >-
       {% set pack_state = states('sensor.solarflow_pack_state') %}
+
         {% if pack_state in ['2', '0'] %}
+
           0
       {% else %}
+
         {{ states('sensor.solarflow_sf_output_pack_power') }}
+
       {% endif %}`
 
 
