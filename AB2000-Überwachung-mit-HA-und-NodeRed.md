@@ -145,9 +145,9 @@ Passe die Parameter nach Deinen Wünschen an.
 
 ## yaml und Co
 
-[mqtt.yaml (für einen Akku)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml.txt), 
+[mqtt.yaml (für einen Akku)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml.txt), die Einfache
 
-[mqtt.yaml (für 2 Akkus)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus), stark verbessert und robust gemacht
+[mqtt.yaml (für 2 Akkus)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus), stark verbessert und robust gemacht, weniger Warnungen und Fehler in der Protokolldatei des HA
 
 Download der Files, dann Anlegen einer mqtt.yaml im Configverzeichnis von HA mit dem heruntergeladenen Inhalt.
 
