@@ -170,14 +170,14 @@ sensor:
 - name: "Batterie 2 minVol" (Zellspannung)
 
 
-Denkt dran in den yamls zu ersetzen
+Denkt dran in den yamls zu ersetzen.
 
 `<deviceID> `
 `<appKey/deviceID>`
 `<EurePVHubSeriennummer>`
 `<Seriennummer des Akkus>`
 
-die eckigen Klammern müssen alle verschwunden sein
+Die eckigen Klammern müssen alle verschwunden sein.
 
 ## Optionale Profi Tricks
 
