@@ -172,10 +172,10 @@ sensor:
 
 Denk dran in den yamls zu ersetzen
 
-* <deviceID> 
-* <appKey/deviceID>
-* <EurePVHubSeriennummer>
-* <Seriennummer des Akkus>
+`<deviceID> `
+`<appKey/deviceID>`
+`<EurePVHubSeriennummer>`
+`<Seriennummer des Akkus>`
 
 die eckigen Klammern müssen alle verschwunden sein
 
