@@ -146,3 +146,24 @@ Passe die Parameter nach Deinen Wünschen an.
 [mqtt.yaml (für 2 Akkus)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus)
 
 Download der Files, dann Anlegen einer mqtt.yaml im Configverzeichnis von HA mit dem heruntergeladenen Inhalt.
+
+Folgende Sensoren sind in der yaml (für 2 Akkus) angelegt; hier ein Auszug
+sensor:
+- name: "Batterie 1 maxTemp" (Akkutemperatur)
+- name: "Batterie 2 maxTemp" (Akkutemperatur)
+- name: "Batterie 1 socLevel" (Ladezustand Akku)
+- name: "Batterie 2 socLevel" (Ladezustand Akku)
+- name: SF Solar Input Power (gesamter Eingang DC)
+- name: Output Home Power (Ausgang zum Wechselrichter)
+- name: Solar Power 1 (Solareingang 1)
+- name: Solar Power 2 (Solareingang 2)
+- name: SF Pack Input Power (Energieabgabe Akku ans Hausnetz)
+- name: SF Output Pack Power (Energiebezug Akku von Solar)
+- name: Electric Level (gesamter Ladezustand aller Akkupacks)
+- name: Pack Data (JSON mit den Daten minVol, maxVol, maxTemp, socLevel)
+- name: "Heat State" (0 Heizung läuft nicht; 1 Heizung läuft)
+- name: Pack State (1 Akkus werden geladen, 0 System im Standby (z.B. im Bypass), 2 Akkus werden entladen
+- name: "Batterie 1 maxVol" (Zellspannung)
+- name: "Batterie 1 minVol" (Zellspannung)
+- name: "Batterie 2 maxVol" (Zellspannung)
+- name: "Batterie 2 minVol" (Zellspannung)
