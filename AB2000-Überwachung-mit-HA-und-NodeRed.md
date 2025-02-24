@@ -176,12 +176,32 @@ sensor:
 Ich habe für mich daher folgenden Trick gefunden. 
 Es gibt das Konzept der Tenplate Sensoren
 
-Erzeuge eine template.yaml.
+Erzeuge eine [template.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/template.yaml).
 Lege sie am gleichen Ort ab, wie die mqtt.yaml
 Binde die template.yaml in die configuration.yaml ein mit 
 
 `template: !include template.yaml`
 
+Hiermit werden folgende zwei Sensoren angelegt und von Ihren Ursprungssensoren abgeleitet:
+
+- name: "SF Output Pack Power Filtered" => abgeleitet von "SF Output Pack Power"
+- name: "SF Pack Input Power Filtered" => abgeleitet von ""SF Pack Input Power"
+
+allerdings werden die Werte in Abhängigkeit von _Pack State_ erfolgreich genullt durch folgende Defintion
+
+` state: >-`
+
+      `{% set pack_state = states('sensor.solarflow_pack_state') %}`
+
+        `{% if pack_state in ['2', '0'] %}`
+
+          `0`
+
+      `{% else %}`
+
+        `{{ states('sensor.solarflow_sf_output_pack_power') }}`
+
+      `{% endif %}`
 
 
 
