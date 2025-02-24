@@ -155,7 +155,7 @@ sensor:
 - name: "Batterie 1 socLevel" (Ladezustand Akku)
 - name: "Batterie 2 socLevel" (Ladezustand Akku)
 - name: SF Solar Input Power (gesamter Eingang DC)
-- name: Output Home Power (Ausgang zum Wechselrichter)
+- name: Output Home Power (DC Ausgang zum Wechselrichter)
 - name: Solar Power 1 (Solareingang 1)
 - name: Solar Power 2 (Solareingang 2)
 - name: SF Pack Input Power (Energieabgabe Akku ans Hausnetz)
