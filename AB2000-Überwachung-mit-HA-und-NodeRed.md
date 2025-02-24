@@ -168,3 +168,38 @@ sensor:
 - name: "Batterie 1 minVol" (Zellspannung)
 - name: "Batterie 2 maxVol" (Zellspannung)
 - name: "Batterie 2 minVol" (Zellspannung)
+
+## Optionale Tricks
+
+**SF Pack Input Power** (Energieabgabe Akku ans Hausnetz) und **SF Output Pack Power** (Energiebezug Akku von Solar) werden nicht kontinuierlich geliefert, das Ausbleiben der Daten auch führt dazu, dass die letzten Werte stehen bleiben. Die Daten können daher auch nicht aufbereitet und gut verwendet werden in Energie-Dashboards des HA.
+
+Ich habe für mich daher folgenden Trick gefunden. 
+Es gibt das Konzept der Tenplate Sensoren
+
+`- sensor:`
+  `- name: "SF Output Pack Power Filtered"`
+    `unique_id: sf_output_pack_power_filtered`
+    `unit_of_measurement: "W"`
+    `device_class: power`
+    `state_class: measurement`
+    `state: >-`
+      `{% set pack_state = states('sensor.solarflow_pack_state') %}`
+        `{% if pack_state in ['2', '0'] %}`
+          `0`
+      `{% else %}`
+        `{{ states('sensor.solarflow_sf_output_pack_power') }}`
+      `{% endif %}`
+  `- name: "SF Pack Input Power Filtered"`
+    `unique_id: sf_pack_input_power_filtered`
+    `unit_of_measurement: "W"`
+    `device_class: power`
+    `state_class: measurement`
+    `state: >-`
+      `{% set pack_state = states('sensor.solarflow_pack_state') %}`
+        `{% if pack_state in ['1', '0'] %}`
+          `0`
+      `{% else %}`
+          `{{ states('sensor.solarflow_sf_pack_input_power') }}`
+      `{% endif %}`
+
+
