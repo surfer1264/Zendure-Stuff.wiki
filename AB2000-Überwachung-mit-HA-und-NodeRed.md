@@ -169,7 +169,7 @@ sensor:
 - name: "Batterie 2 maxVol" (Zellspannung)
 - name: "Batterie 2 minVol" (Zellspannung)
 
-## Optionale Tricks
+## Optionale Profi Tricks
 
 **SF Pack Input Power** (Energieabgabe Akku ans Hausnetz) und **SF Output Pack Power** (Energiebezug Akku von Solar) werden nicht kontinuierlich geliefert, das Ausbleiben der Daten führt z.B.: dazu, dass die letzten Werte stehen bleiben (beim Wechsel vom Laden des Akkus in den Standby oder beim Wechsel vom Entladen in den AUS-Modus in der Nacht. Die Daten können daher auch nicht aufbereitet und gut verwendet werden in Energie-Dashboards des HA.
 
