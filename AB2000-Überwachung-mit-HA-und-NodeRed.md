@@ -148,6 +148,7 @@ Passe die Parameter nach Deinen Wünschen an.
 Download der Files, dann Anlegen einer mqtt.yaml im Configverzeichnis von HA mit dem heruntergeladenen Inhalt.
 
 Folgende Sensoren sind in der yaml (für 2 Akkus) angelegt; hier ein Auszug
+
 sensor:
 - name: "Batterie 1 maxTemp" (Akkutemperatur)
 - name: "Batterie 2 maxTemp" (Akkutemperatur)
