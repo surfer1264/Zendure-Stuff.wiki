@@ -170,7 +170,7 @@ sensor:
 - name: "Batterie 2 minVol" (Zellspannung)
 
 
-Denk dran in den yamls zu ersetzen
+Denkt dran in den yamls zu ersetzen
 
 `<deviceID> `
 `<appKey/deviceID>`
