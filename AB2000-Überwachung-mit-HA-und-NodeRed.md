@@ -37,6 +37,7 @@ Eine [MQTT.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml
 Eine zweite [Mqtt.yaml für zwei Akkus](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus) gibt es auch und ist deutlich fehlertoleranter für den HA aufbereitet.
 Ersetzt werden müssen in der MQTT.yaml folgende Strings mit Euren Daten !!! (deviceID, appKey/deviceID, EurePVHubSeriennummer)
 - Überprüft Eure yaml-Datei mit einem [yaml-Validator](https://jsonformatter.org/yaml-validator), Falsche Einrückungen, falsche Leerzeichen nach Copy/Paste sind häufig ein Problem.  
+- Ganz unten gibt es noch ein paar Profitips rund um das Nullen einiger Spezialwerte.
 
 Nicht vergessen!! eine Zeile in die configuration.yaml im Home Assistent zu setzen:
 
