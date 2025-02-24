@@ -173,8 +173,9 @@ sensor:
 
 **SF Pack Input Power** (Energieabgabe Akku ans Hausnetz) und **SF Output Pack Power** (Energiebezug Akku von Solar) werden nicht kontinuierlich geliefert, das Ausbleiben der Daten auch führt dazu, dass die letzten Werte stehen bleiben. Die Daten können daher auch nicht aufbereitet und gut verwendet werden in Energie-Dashboards des HA.
 
-Ich habe für mich daher folgenden Trick gefunden. 
-Es gibt das Konzept der Tenplate Sensoren
+Ich habe für mich daher folgenden Trick gefunden:
+ 
+Es gibt das Konzept der _Tenplate Sensoren_ im HA (aus einzelnen Werten anderer Sensoren, können eigenständige Sensoren abgeleitet werden). Der Vorteil ist, nach einer geeigneten Definition werden diese automatisch verwaltet und erstellt und sind auch in der Helfer-Ansicht vom HA sichtbar. Der Definition kann man eine Reihe von Verarbeitungsregeln mitgeben, z.B: auf Null setzen wenn eine Bedingung erfüllt ist usw. usf.
 
 Erzeuge eine [template.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/template.yaml).
 Lege sie am gleichen Ort ab, wie die mqtt.yaml
@@ -187,19 +188,11 @@ Hiermit werden folgende zwei Sensoren angelegt und von Ihren Ursprungssensoren a
 - name: "SF Output Pack Power Filtered" => abgeleitet von "SF Output Pack Power"
 - name: "SF Pack Input Power Filtered" => abgeleitet von ""SF Pack Input Power"
 
-allerdings werden die Werte in Abhängigkeit von _Pack State_ erfolgreich genullt durch folgende Defintion
+allerdings werden die Werte in Abhängigkeit von _Pack State_ erfolgreich genullt.
+Es entstehen damit reale Wertekurven.
 
-`state: >-
-      {% set pack_state = states('sensor.solarflow_pack_state') %}
-
-        {% if pack_state in ['2', '0'] %}
-
-          0
-      {% else %}
-
-        {{ states('sensor.solarflow_sf_output_pack_power') }}
-
-      {% endif %}`
+Hiermit lassen sich dann auch **Energiewerte** ableiten. Dafür muss man jeweils einen weiteren Sensor erzeugen (Stichwort Helfer => Integralsensor)
+Die Integralsensoren sind dann einbindbar in das Energie-Dashboard vom HA.
 
 
 
