@@ -7,6 +7,8 @@
 
 * [Das Node Red Projekt](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
 
+* [Umgang mit diversen yaml-Dateien im HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)
+
 
 
 [zum Wiki AB2000](https://github.com/surfer1264/ZendureWiki/wiki)
