@@ -38,7 +38,7 @@ Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklic
 - Eine zweite von mir **erweiterte und sehr fehlertolerante** [Mqtt.yaml für zwei Akkus](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus) **für eine Konfiguration mit 2 Akkus **ist ebenfalls im Codebereich verfügbar.
 - Ersetzt werden müssen in der MQTT.yaml folgende Strings mit Euren Daten !!! (`<deviceID>`, `<appKey/deviceID>`, `<EurePVHubSeriennummer>`, `<Eure Akkuseriennummer>`
 - Überprüft Eure yaml-Datei mit einem [yaml-Validator](https://jsonformatter.org/yaml-validator), Falsche Einrückungen, falsche Leerzeichen nach Copy/Paste sind häufig ein Problem.  
-- Ganz unten gibt es noch ein paar Profitips rund um das Nullen einiger Spezialwerte.
+- Nebenan gibt es noch ein paar [Profitips](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co) rund um das Nullen einiger Spezialwerte.
 
 Nicht vergessen!! eine Zeile in die configuration.yaml im Home Assistent zu setzen:
 
