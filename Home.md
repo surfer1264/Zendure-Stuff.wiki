@@ -2,8 +2,13 @@ Welcome to the Zendure-Stuff
 
 Ich stelle hier mein Projekt vor, mit dem ich eine Überwachung realisiert habe (HomeAssistent).
 
-* [Zum Projekt mit HA (Code)](https://github.com/surfer1264/Zendure-Stuff)
-* [Überwachung mit HA, (Beschreibung)](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
+[Zum Projekt mit HA](https://github.com/surfer1264/Zendure-Stuff)
+
+* [Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
+
+* [Das Node Red Projekt](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
+
+* [Umgang mit diversen yaml-Dateien im HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)
 
 
 Meine Anlage:
