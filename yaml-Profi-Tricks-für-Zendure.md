@@ -77,5 +77,5 @@ Meine _Pack State_ Definition in der _mqtt.yaml_sieht deshalb wie folgt aus (**W
 
 Somit entstehen reale Wertekurven. Diese (neuen) Sensoren lassen sich normal weiterverwenden. zum Beispiel: 
 
-Hiermit lassen sich dann auch **Energiewerte** ableiten. Dafür muss man jeweils einen weiteren Sensor erzeugen (Stichwort Helfer => Integralsensor)
-Die Integralsensoren sind dann einbindbar in das Energie-Dashboard vom HA.
+- **Energiewerte** ableiten. Dafür muss man jeweils einen weiteren Sensor erzeugen (Stichwort Helfer => Integralsensor)
+- Die Integralsensoren sind dann einbindbar in das Energie-Dashboard vom HA.
