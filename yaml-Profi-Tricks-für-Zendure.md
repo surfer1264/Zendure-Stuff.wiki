@@ -55,7 +55,7 @@ Die _template.yaml_ enthält:
 
 
 Die Werte werden in Abhängigkeit von _Pack State_ zum richtigen Zeitpunkt bei Statusübergängen erfolgreich genullt. 
-Der Wert "1" steht für Laden des Akkus, der Wert "0" steht für Standby, der Wert "2" steht für Entladen der Akkus.
+Der Wert "1" von _Pach State_ steht für Laden des Akkus, der Wert "0" steht für Standby, der Wert "2" steht für Entladen der Akkus.
 Meine _Pack State_ Definition in der _mqtt.yaml_sieht deshalb wie folgt aus. 
 
 ```
@@ -75,7 +75,7 @@ Meine _Pack State_ Definition in der _mqtt.yaml_sieht deshalb wie folgt aus.
     model: SmartPV Hub 1200 Controller
 ```
 
-Es entstehen damit reale Wertekurven.
+Somit entstehen reale Wertekurven. Diese (neuen) Sensoren lassen sich normal weiterverwenden. zum Beispiel: 
 
 Hiermit lassen sich dann auch **Energiewerte** ableiten. Dafür muss man jeweils einen weiteren Sensor erzeugen (Stichwort Helfer => Integralsensor)
 Die Integralsensoren sind dann einbindbar in das Energie-Dashboard vom HA.
