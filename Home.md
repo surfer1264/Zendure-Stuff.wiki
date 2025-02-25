@@ -11,6 +11,8 @@ Ich stelle hier mein Projekt vor, mit dem ich eine Überwachung realisiert habe 
 
 * [Umgang mit diversen yaml-Dateien im HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)
 
+* [Das Daten Nullen-Problem](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-für-Zendure)
+
 
 Meine Anlage:
 
