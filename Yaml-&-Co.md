@@ -9,7 +9,12 @@ Die folgende yaml ist sehr optimiert. Ich stellte fest, dass im System-Protokoll
 
 [mqtt.yaml (für 2 Akkus)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus), stark verbessert und robust gemacht, weniger Warnungen und Fehler in der Protokolldatei des HA
 
-Download der Files, dann Anlegen einer mqtt.yaml im Configverzeichnis von HA mit dem heruntergeladenen Inhalt.
+
+Wenn Ihr die Files nutzt:
+* Erstellt eine Kopie
+* nennt die Datei mqtt.yaml
+* kopiert sie in das Konfigurationsverzeichnis vom HA
+
 
 Folgende Sensoren sind in der yaml (für 2 Akkus) angelegt; hier ein Auszug
 
