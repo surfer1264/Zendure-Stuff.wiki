@@ -20,7 +20,7 @@ Mit meiner im Code erreich abgelegten _template.yaml_ werden folgende zwei Senso
 allerdings werden die Werte in Abhängigkeit von _Pack State_ zum richtigen Zeitpunkt bei Statusübergängen erfolgreich genullt.
 Es entstehen damit reale Wertekurven.
 
-- name: Pack State
+`- name: Pack State
   unique_id: <deviceID>SFpackState
   state_topic: <appKey>/<deviceID>/state
   ## value_template: '{{ value_json.packState | 'N/A' }}'
@@ -36,7 +36,7 @@ Es entstehen damit reale Wertekurven.
     identifiers: <EurePVHubSeriennummer>
     manufacturer: Zendure
     model: SmartPV Hub 1200 Controller
-
+`
 
 Hiermit lassen sich dann auch **Energiewerte** ableiten. Dafür muss man jeweils einen weiteren Sensor erzeugen (Stichwort Helfer => Integralsensor)
 Die Integralsensoren sind dann einbindbar in das Energie-Dashboard vom HA.
