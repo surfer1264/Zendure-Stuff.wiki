@@ -1,6 +1,7 @@
 ## yaml und Co
 
-Ich experimentiere ständig mit den _yamls_.
+Ich experimentiere ständig mit den _yamls_. Diese braucht man, um sich von der generischen Konfiguration zu lösen und auch um ein paar spezifische Daten zu erhalten (z.B. die wichtigen Zellspannungen).
+
 Diese _yaml_ war gedacht für die Arbeit **mit einem Akku** und unterstützte meine ersten Schritte mit dem HA.
 
 [mqtt.yaml (für einen Akku)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml.txt), die Einfache
