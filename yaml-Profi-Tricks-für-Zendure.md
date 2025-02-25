@@ -7,7 +7,7 @@ Ich habe für mich daher folgenden Trick gefunden:
 Es gibt das Konzept der _Tenplate Sensoren_ im HA (aus einzelnen Werten anderer Sensoren, können eigenständige Sensoren abgeleitet werden). Der Vorteil ist, nach einer geeigneten Definition werden diese automatisch verwaltet und erstellt und sind auch in der Helfer-Ansicht vom HA sichtbar. Der Definition kann man eine Reihe von Verarbeitungsregeln mitgeben, z.B.: auf Null setzen, wenn eine Bedingung erfüllt ist usw. usf.
 
 * Erzeuge eine [template.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/template.yaml).
-* Lege sie am gleichen Ort ab, wie die mqtt.yaml
+* Lege sie am gleichen Ort ab, wie die _mqtt.yaml_
 * Binde die template.yaml in die configuration.yaml ein mit:
 
 `template: !include template.yaml`
