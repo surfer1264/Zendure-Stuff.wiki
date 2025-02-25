@@ -9,6 +9,8 @@
 
 * [Umgang mit diversen yaml-Dateien im HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)
 
+* [Das Daten Nullen-Problem](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-für-Zendure)
+
 
 
 [zum Wiki AB2000](https://github.com/surfer1264/ZendureWiki/wiki)
