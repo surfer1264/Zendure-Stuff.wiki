@@ -20,7 +20,23 @@ Mit meiner im Code erreich abgelegten _template.yaml_ werden folgende zwei Senso
 allerdings werden die Werte in Abhängigkeit von _Pack State_ zum richtigen Zeitpunkt bei Statusübergängen erfolgreich genullt.
 Es entstehen damit reale Wertekurven.
 
-https://github.com/surfer1264/Zendure-Stuff/blob/751ec69480b6e37487075454f5c0a100acf81058/mqtt.yaml_2_Akkus#L197C1-L212C39
+- name: Pack State
+  unique_id: <deviceID>SFpackState
+  state_topic: <appKey>/<deviceID>/state
+  ## value_template: '{{ value_json.packState | 'N/A' }}'
+  ## value_template: "{{ value_json.packState if 'packState' in value_json else 'N/A' }}"
+  value_template: >-
+    {% if value_json.packState is defined and value_json.packState | string != "" %}
+      {{ value_json.packState }}
+    {% else %}
+      {{ states('sensor.solarflow_pack_state') | default('N/A') }}
+    {% endif %} 
+  device:
+    name: SolarFlow
+    identifiers: <EurePVHubSeriennummer>
+    manufacturer: Zendure
+    model: SmartPV Hub 1200 Controller
+
 
 Hiermit lassen sich dann auch **Energiewerte** ableiten. Dafür muss man jeweils einen weiteren Sensor erzeugen (Stichwort Helfer => Integralsensor)
 Die Integralsensoren sind dann einbindbar in das Energie-Dashboard vom HA.
