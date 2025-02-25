@@ -32,11 +32,10 @@ Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklic
       - Hier ist beschrieben wie man sich den Zugang zu den MQTT-Daten organisiert (appKey/deviceID). **Wichtig**
       - Der Mosquitto-Broker ist damit richtig konfiguriert!
       - und die Topics Deines Zendure-Systems sind im HA sichtbar und verwendbar. Ab hier kann es im HA schon losgehen !!
- - Wenn man jetzt noch seine eigene Konfiguration bauen will ([Stichwort yaml](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)) findet man eine vertiefende/ weitergehende Beschreibung auch hier von [z-master42](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant)
- - Für das Benutzen der Zellspannungen _minVol_ sind nämlich Anpassungen an der mqtt.yaml im HA vorzunehmen. Die MQTT_Daten liefern die _min_vol_ nicht als Einzelwert sondern in der _packdata_-Entität zusammen mit weiteren Werten. 
-Für _min_vol_ müssen Anpassungen also an der MQTT.yaml vorgenommen werden, um die Daten aus dem MQTT-packdata-String herauszulösen.
-Eine [MQTT.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml.txt) ist im Codebereich angefügt und enthält die Werte minVol, maxVol, SOC Level, Akkutemperatur und weitere (Danke für [bzachs Quelle](https://pastebin.com/4Qf6VbrU) ).
-Eine zweite von mir **erweiterte und sehr fehlertolerante** [Mqtt.yaml für zwei Akkus](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus) **für eine Konfiguration mit 2 Akkus **ist ebenfalls im Codebereich verfügbar.
+- Wenn man jetzt noch seine eigene Konfiguration bauen will ([Stichwort yaml](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)) findet man eine vertiefende/ weitergehende Beschreibung auch hier von [z-master42](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant)
+- Für das Benutzen der Zellspannungen _minVol_ sind nämlich Anpassungen an der mqtt.yaml im HA vorzunehmen. Die MQTT_Daten liefern die _min_vol_ nicht als Einzelwert sondern in der _packdata_-Entität zusammen mit weiteren Werten. Für _min_vol_ müssen Anpassungen also an der MQTT.yaml vorgenommen werden, um die Daten aus dem MQTT-packdata-String herauszulösen.
+- Eine [MQTT.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml.txt) ist im Codebereich angefügt und enthält die Werte minVol, maxVol, SOC Level, Akkutemperatur und weitere (Danke für [bzachs Quelle](https://pastebin.com/4Qf6VbrU) ).
+- Eine zweite von mir **erweiterte und sehr fehlertolerante** [Mqtt.yaml für zwei Akkus](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus) **für eine Konfiguration mit 2 Akkus **ist ebenfalls im Codebereich verfügbar.
 Ersetzt werden müssen in der MQTT.yaml folgende Strings mit Euren Daten !!! (deviceID, appKey/deviceID, EurePVHubSeriennummer)
 - Überprüft Eure yaml-Datei mit einem [yaml-Validator](https://jsonformatter.org/yaml-validator), Falsche Einrückungen, falsche Leerzeichen nach Copy/Paste sind häufig ein Problem.  
 - Ganz unten gibt es noch ein paar Profitips rund um das Nullen einiger Spezialwerte.
