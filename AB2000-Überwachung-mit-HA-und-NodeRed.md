@@ -35,7 +35,7 @@ Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklic
 - Wenn man jetzt noch seine eigene Konfiguration bauen will, muss man etwas tiefer in die Konfiguration einsteigen. Die Basis für alles findet Ihr hier bei [z-master42](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant). Dort geht es um das Bauen einer passenden mqtt.yaml
 - Für das Benutzen der Zellspannungen _minVol_ sind nämlich Anpassungen an der mqtt.yaml im HA vorzunehmen. Die MQTT_Daten liefern die _min_vol_ nicht als Einzelwert sondern in der _packdata_-Entität zusammen mit weiteren Werten. Für _min_vol_ müssen Anpassungen also an der MQTT.yaml vorgenommen werden, um die Daten aus dem MQTT-packdata-String herauszulösen.
 - Mehr zu den [yamls](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co) und *meinen Erweiterungen* findet Ihr hier.
-- Ersetzt werden müssen in der MQTT.yaml folgende Strings mit Euren Daten !!! (`<deviceID>`, `<appKey/deviceID>`, `<EurePVHubSeriennummer>`, `<Eure Akkuseriennummer>`
+- Nicht vergessen: Ersetzt werden müssen in der _MQTT.yaml_-Vorlagen immer die folgenden Strings mit Euren Daten !!! (`<deviceID>`, `<appKey/deviceID>`, `<EurePVHubSeriennummer>`, `<Eure Akkuseriennummer>`
 - Überprüft Eure yaml-Datei mit einem [yaml-Validator](https://jsonformatter.org/yaml-validator), Falsche Einrückungen, falsche Leerzeichen nach Copy/Paste sind häufig ein Problem.  
 - Nebenan gibt es noch ein paar [Profitips](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co) rund um das Nullen einiger Spezialwerte.
 
