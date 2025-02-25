@@ -55,8 +55,8 @@ Die _template.yaml_ enthält:
 
 
 Die Werte werden in Abhängigkeit von _Pack State_ zum richtigen Zeitpunkt bei Statusübergängen erfolgreich genullt. 
-Der Wert "1" von _Pach State_ steht für Laden des Akkus, der Wert "0" steht für Standby, der Wert "2" steht für Entladen der Akkus.
-Meine _Pack State_ Definition in der _mqtt.yaml_sieht deshalb wie folgt aus. 
+Der Wert "1" von _Pack State_ steht für Laden des Akkus, der Wert "0" steht für Standby, der Wert "2" steht für Entladen der Akkus.
+Meine _Pack State_ Definition in der _mqtt.yaml_sieht deshalb wie folgt aus (**Wichtig**):
 
 ```
 - name: Pack State
