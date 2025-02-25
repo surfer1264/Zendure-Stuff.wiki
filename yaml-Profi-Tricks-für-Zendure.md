@@ -17,14 +17,51 @@ Mit meiner im Code erreich abgelegten _template.yaml_ werden folgende zwei Senso
 - name: "SF Output Pack Power Filtered" => abgeleitet von "SF Output Pack Power"
 - name: "SF Pack Input Power Filtered" => abgeleitet von ""SF Pack Input Power"
 
-allerdings werden die Werte in Abhängigkeit von _Pack State_ zum richtigen Zeitpunkt bei Statusübergängen erfolgreich genullt.
-Es entstehen damit reale Wertekurven.
+Die _template.yaml_ enthält:
 
-`- name: Pack State
+```
+- sensor:
+  - name: "SF Output Pack Power Filtered"
+    unique_id: sf_output_pack_power_filtered
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    state: >-
+      {% set pack_state = states('sensor.solarflow_pack_state') %}
+      {% set output_power = states('sensor.solarflow_sf_output_pack_power') %}
+      {% if pack_state in ['2', '0'] %}
+        0
+      {% elif output_power is not none and output_power | float(default=0) >= 0 %}
+        {{ output_power | float }}
+      {% else %}
+        0
+      {% endif %}
+  - name: "SF Pack Input Power Filtered"
+    unique_id: sf_pack_input_power_filtered
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    state: >-
+      {% set pack_state = states('sensor.solarflow_pack_state') %}
+      {% set input_power = states('sensor.solarflow_sf_pack_input_power') %}
+      {% if pack_state in ['1', '0'] %}
+        0
+      {% elif input_power is not none and input_power | float(default=0) >= 0 %}
+        {{ input_power | float }}
+      {% else %}
+        0
+      {% endif %}
+```
+
+
+Die Werte werden in Abhängigkeit von _Pack State_ zum richtigen Zeitpunkt bei Statusübergängen erfolgreich genullt. 
+Der Wert "1" steht für Laden des Akkus, der Wert "0" steht für Standby, der Wert "2" steht für Entladen der Akkus.
+Meine _Pack State_ Definition in der _mqtt.yaml_sieht deshalb wie folgt aus. 
+
+```
+- name: Pack State
   unique_id: <deviceID>SFpackState
   state_topic: <appKey>/<deviceID>/state
-  ## value_template: '{{ value_json.packState | 'N/A' }}'
-  ## value_template: "{{ value_json.packState if 'packState' in value_json else 'N/A' }}"
   value_template: >-
     {% if value_json.packState is defined and value_json.packState | string != "" %}
       {{ value_json.packState }}
@@ -36,7 +73,9 @@ Es entstehen damit reale Wertekurven.
     identifiers: <EurePVHubSeriennummer>
     manufacturer: Zendure
     model: SmartPV Hub 1200 Controller
-`
+```
+
+Es entstehen damit reale Wertekurven.
 
 Hiermit lassen sich dann auch **Energiewerte** ableiten. Dafür muss man jeweils einen weiteren Sensor erzeugen (Stichwort Helfer => Integralsensor)
 Die Integralsensoren sind dann einbindbar in das Energie-Dashboard vom HA.
