@@ -12,8 +12,8 @@ Die folgende yaml ist sehr optimiert. Ich stellte fest, dass im System-Protokoll
 
 Wenn Ihr die Files nutzt:
 * Erstellt eine Kopie
-* nennt die Datei mqtt.yaml
-* kopiert sie in das Konfigurationsverzeichnis vom HA
+* Nennt die Datei _mqtt.yaml_
+* Kopiert sie in das Konfigurationsverzeichnis vom HA
 
 
 Folgende Sensoren sind in der yaml (für 2 Akkus) angelegt; hier ein Auszug
