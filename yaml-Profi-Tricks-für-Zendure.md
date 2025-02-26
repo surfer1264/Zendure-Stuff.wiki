@@ -1,8 +1,8 @@
 ## Optionale Profi Tricks
 
-**SF Pack Input Power** (Energieabgabe Akku ans Hausnetz) und **SF Output Pack Power** (Energiebezug Akku von Solar) werden nicht kontinuierlich geliefert, das Ausbleiben der Daten führt z.B.: dazu, dass die letzten Werte stehen bleiben (beim Wechsel vom Laden des Akkus in den Standby oder beim Wechsel vom Entladen in den AUS-Modus in der Nacht). Die Daten können daher auch nicht fehlerfrei aufbereitet und gut verwendet werden in Energie-Dashboards des HA.
+**SF Pack Input Power** (Energieabgabe Akku ans Hausnetz) und **SF Output Pack Power** (Energiebezug Akku von Solar) werden weniger kontinuierlich geliefert. Besonders ärgerlich ist, dass bei Wegfall der Daten die letzten Werte einfach stehen bleiben (beim Wechsel vom Laden des Akkus in den Standby oder beim Wechsel vom Entladen in den AUS-Modus in der Nacht). Die Werte sind dann einfach undefiniert oder falsch. Damit sind die Daten nicht gut weiter verwendbar.
 
-Ich habe für mich daher folgenden Trick gefunden:
+Ich habe für mich daher folgende Lösung gefunden (gibt bestimmt auch andere).
  
 Es gibt das Konzept der _Tenplate Sensoren_ im HA (aus einzelnen Werten anderer Sensoren, können eigenständige Sensoren abgeleitet werden). Der Vorteil ist, nach einer geeigneten Definition werden diese automatisch verwaltet und erstellt und sind auch in der Helfer-Ansicht vom HA sichtbar. Der Definition kann man eine Reihe von Verarbeitungsregeln mitgeben, z.B.: auf Null setzen, wenn eine Bedingung erfüllt ist usw. usf.
 
