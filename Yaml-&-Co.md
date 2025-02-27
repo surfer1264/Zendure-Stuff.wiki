@@ -52,4 +52,10 @@ Die eckigen Klammern müssen alle verschwunden sein.
 
 Nicht vergessen!! eine Zeile in die `configuration.yaml` im `config` Verzeichnis im Home Assistent zu setzen:
 
-`mqtt: !include mqtt.yaml`
+```automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+group: !include groups.yaml
+mqtt: !include mqtt.yaml
+template: !include template.yaml
+```
