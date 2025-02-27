@@ -57,5 +57,4 @@ script: !include scripts.yaml
 scene: !include scenes.yaml
 group: !include groups.yaml
 mqtt: !include mqtt.yaml
-template: !include template.yaml
 ```
