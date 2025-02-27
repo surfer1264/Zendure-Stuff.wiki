@@ -30,12 +30,12 @@ Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklic
  - Studio Code Server (ein HA Addin) ist eine gute Empfehlung zum Editieren von Konfigurationsdateien
  - eine [Hoymiles Integration](https://github.com/suaveolent/ha-hoymiles-wifi)
  - eine [Zendure Integration](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/)
-      - Hier ist beschrieben wie man sich den Zugang zu den MQTT-Daten organisiert (appKey/deviceID). **Wichtig**
-      - API-Call für Regionseinstellung in der Zendure-App auf "Global"
+      - Hier ist beschrieben wie man sich den Zugang zu den MQTT-Daten organisiert (appKey/deviceID). Hier nur die wesentlichen Schritte:
+      - API-Call (Windows) für Regionseinstellung in der Zendure-App auf "Global"
         - ```curl -i -v --json "{'snNumber': 'EureHubSeriennummer', 'account': 'EureEmailadresse'}" https://app.zendure.tech/v2/developer/api/apply```
-      - API Call Regionseinstellung in der Zendure-App auf einem "Europäischen Land"
+      - API Call (Windows) Regionseinstellung in der Zendure-App auf einem "Europäischen Land"
         - ```curl -i -v --json "{'snNumber': 'EureHubSeriennummer', 'account': 'EureEmailadresse'}" https://app.zendure.tech/eu/developer/api/apply```
-      - Als Antwort erhält man
+      - Als Antwort erhält man `appkey `und `secret` und die `mqtturl`
         - ```{"code":200,"success":true,"data":{"appKey":"EuerAppKey","secret":"EuerAppSecret","mqttUrl":"mqtt.zen-iot.com","port":1883},"msg":"Successful operation"}```
       - unbedingt dieser Anleitung folgen [Zendure Integration](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/)
       - Der Mosquitto-Broker ist damit dann richtig konfiguriert!
