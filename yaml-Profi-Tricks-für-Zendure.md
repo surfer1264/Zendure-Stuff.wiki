@@ -77,7 +77,7 @@ Meine _Pack State_ Definition in der _mqtt.yaml_sieht deshalb wie folgt aus (**W
     model: SmartPV Hub 1200 Controller
 ```
 
-Somit entstehen reale Wertekurven. Diese (neuen) Sensoren lassen sich normal weiterverwenden. zum Beispiel: 
+Somit entstehen reale Wertekurven. Diese obigen (neuen _filtered_) Sensoren lassen sich normal weiterverwenden. zum Beispiel: 
 
 - **Energiewerte** ableiten. Dafür muss man jeweils einen weiteren Sensor erzeugen (Stichwort Helfer => Integralsensor)
 - Die Integralsensoren sind dann einbindbar in das Energie-Dashboard vom HA.
