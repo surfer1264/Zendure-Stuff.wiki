@@ -9,12 +9,12 @@ Diese (erste) _yaml_ war gedacht für die Arbeit **mit einem Akku** und unterst�
 
 Die **folgende _yaml_ ist sehr optimiert**. Ich stellte fest, dass im System-Protokoll des HA Warnings und Errors auftauchten, die viel mit den yaml-Definitionen zu tun haben, am Ende (vielleicht) nicht schlimm, vielleicht aber doch.
 
-Folgende [mqtt.yaml (für 2 Akkus)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus), daher stark verbessert und robust gemacht, weniger (keine) Warnungen und Fehler in der Protokolldatei des HA
+Folgende [mqtt.yaml (für 2 Akkus)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus) ist daher stark verbessert und robust gemacht  (weniger (keine) Warnungen und Fehler in der Protokolldatei des HA).
 
 
 Wenn Ihr die Files nutzt:
-* Erstellt eine Kopie
-* Nennt die Datei _mqtt.yaml_
+* Erstellt eine Kopie.
+* Nennt die Datei `mqtt.yaml`
 * Kopiert sie in das Konfigurationsverzeichnis vom HA `config`
 
 
