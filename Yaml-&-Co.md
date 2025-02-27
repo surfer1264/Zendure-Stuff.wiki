@@ -39,7 +39,7 @@ sensor:
 - name: "Batterie 2 minVol" (Zellspannung)
 
 
-Denkt dran in den yamls zu ersetzen.
+Denkt dran in der `mqtt.yaml` zu ersetzen.
 
 `<deviceID> `
 `<appKey/deviceID>`
@@ -47,3 +47,7 @@ Denkt dran in den yamls zu ersetzen.
 `<Seriennummer des Akkus>`
 
 Die eckigen Klammern müssen alle verschwunden sein.
+
+Nicht vergessen!! eine Zeile in die `configuration.yaml` im `config` Verzeichnis im Home Assistent zu setzen:
+
+`mqtt: !include mqtt.yaml`
