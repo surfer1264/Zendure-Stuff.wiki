@@ -31,6 +31,7 @@ Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklic
  - eine [Hoymiles Integration](https://github.com/suaveolent/ha-hoymiles-wifi)
  - eine [Zendure Integration](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/)
       - Hier ist beschrieben wie man sich den Zugang zu den MQTT-Daten organisiert (appKey/deviceID). **Wichtig**
+`curl -i -v --json "{'snNumber': 'EureHubSeriennummer', 'account': 'EureEmailadresse'}" https://app.zendure.tech/v2/developer/api/apply`
       - Der Mosquitto-Broker ist damit richtig konfiguriert!
       - und die Topics Deines Zendure-Systems sind im HA sichtbar und verwendbar. Ab hier kann es im HA schon losgehen!!
 - Wenn man jetzt noch seine eigene Konfiguration bauen will, muss man etwas tiefer in die Konfiguration einsteigen. 
