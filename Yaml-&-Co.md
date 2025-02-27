@@ -1,11 +1,13 @@
 ## yaml und Co
 
-Ich experimentiere ständig mit den _yamls_. Diese braucht man, um sich von der generischen Konfiguration zu lösen und auch um ein paar spezifische Daten zu erhalten (z.B. die wichtigen Zellspannungen).
+Mit einer mqtt.yaml erstellt man seine eigene Konfiguration. Man definiert selbst die Sensoren und vergibt Namen und Regeln. 
 
-Diese _yaml_ war gedacht für die Arbeit **mit einem Akku** und unterstützte meine ersten Schritte mit dem HA. (Nutze ich nicht mehr, funktioierte aber) [mqtt.yaml (für einen Akku)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml.txt)
+Ich experimentiere ständig mit den _yamls_. Diese braucht man, um sich von der generischen Konfiguration zu lösen und auch um ein paar spezifische Daten zu erhalten (z.B. die wichtigen Zellspannungen). Man kann damit auf das automatische Erstellen und Anlegen der Sensoren verzichten. 
+
+Diese (erste) _yaml_ war gedacht für die Arbeit **mit einem Akku** und unterstützte meine ersten Schritte mit dem HA. (Nutze ich nicht mehr, funktioierte aber) [mqtt.yaml (für einen Akku)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml.txt)
 
 
-Die folgende _yaml_ ist sehr optimiert. Ich stellte fest, dass im System-Protokoll des HA Warnings und Errors auftauchten, die viel mit den yaml-Definitionen zu tun haben, am Ende (vielleicht) nicht schlimm, vielleicht aber doch.
+Die **folgende _yaml_ ist sehr optimiert**. Ich stellte fest, dass im System-Protokoll des HA Warnings und Errors auftauchten, die viel mit den yaml-Definitionen zu tun haben, am Ende (vielleicht) nicht schlimm, vielleicht aber doch.
 
 [mqtt.yaml (für 2 Akkus)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus), daher stark verbessert und robust gemacht, weniger (keine) Warnungen und Fehler in der Protokolldatei des HA
 
