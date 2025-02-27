@@ -35,6 +35,8 @@ Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklic
         - ```curl -i -v --json "{'snNumber': 'EureHubSeriennummer', 'account': 'EureEmailadresse'}" https://app.zendure.tech/v2/developer/api/apply```
       - API Call Regionseinstellung in der Zendure-App auf einem "Europäischen Land"
         - ```curl -i -v --json "{'snNumber': 'EureHubSeriennummer', 'account': 'EureEmailadresse'}" https://app.zendure.tech/eu/developer/api/apply```
+      - Als Antwort erhält man
+        - ```{"code":200,"success":true,"data":{"appKey":"EuerAppKey","secret":"EuerAppSecret","mqttUrl":"mqtt.zen-iot.com","port":1883},"msg":"Successful operation"}```
       - Der Mosquitto-Broker ist damit richtig konfiguriert!
       - und die Topics Deines Zendure-Systems sind im HA sichtbar und verwendbar. Ab hier kann es im HA schon losgehen!!
 - Wenn man jetzt noch seine eigene Konfiguration bauen will, muss man etwas tiefer in die Konfiguration einsteigen. 
