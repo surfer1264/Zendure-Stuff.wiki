@@ -37,7 +37,8 @@ Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklic
         - ```curl -i -v --json "{'snNumber': 'EureHubSeriennummer', 'account': 'EureEmailadresse'}" https://app.zendure.tech/eu/developer/api/apply```
       - Als Antwort erhält man
         - ```{"code":200,"success":true,"data":{"appKey":"EuerAppKey","secret":"EuerAppSecret","mqttUrl":"mqtt.zen-iot.com","port":1883},"msg":"Successful operation"}```
-      - Der Mosquitto-Broker ist damit richtig konfiguriert!
+      - unbedingt dieser Anleitung folgen [Zendure Integration](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/)
+      - Der Mosquitto-Broker ist damit dann richtig konfiguriert!
       - und die Topics Deines Zendure-Systems sind im HA sichtbar und verwendbar. Ab hier kann es im HA schon losgehen!!
 - Wenn man jetzt noch seine eigene Konfiguration bauen will, muss man etwas tiefer in die Konfiguration einsteigen. 
   - Für das Benutzen der Zellspannungen _minVol_ sind nämlich Anpassungen an einer ggf. zu erstellenden `mqtt.yaml` im HA vorzunehmen. Die MQTT_Daten liefern die _min_vol_ nicht als Einzelwert sondern in der _packdata_-Entität zusammen mit weiteren Werten. Für _min_vol_ müssen Anpassungen also an der `mqtt.yaml` vorgenommen werden, um die Daten aus dem MQTT-packdata-String herauszulösen.
