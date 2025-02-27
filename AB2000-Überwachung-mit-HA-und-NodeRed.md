@@ -27,6 +27,7 @@ Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklic
  - eine Home Assistent Installation (Ich nutze den HA Green)
  - Mosqitto-Broker über Add-on Store installieren 
  - eine Node-Red HA-Installation (über Add-on)
+ - Studio Code Server (ein HA Addin) ist eine gute Empfehlung zum Editieren von Konfigurationsdateien
  - eine [Hoymiles Integration](https://github.com/suaveolent/ha-hoymiles-wifi)
  - eine [Zendure Integration](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/)
       - Hier ist beschrieben wie man sich den Zugang zu den MQTT-Daten organisiert (appKey/deviceID). **Wichtig**
