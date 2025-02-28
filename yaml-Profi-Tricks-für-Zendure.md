@@ -16,8 +16,8 @@ Was muss man tun?
 
 Mit meiner im Code Berreich abgelegten _template.yaml_ werden folgende zwei Sensoren angelegt und von Ihren Ursprungssensoren abgeleitet:
 
-- name: "SF Output Pack Power Filtered" => abgeleitet von "SF Output Pack Power"
-- name: "SF Pack Input Power Filtered" => abgeleitet von ""SF Pack Input Power"
+- name: "SF Output Pack Power Filtered" => abgeleitet von "SF Output Pack Power" (Laden Akku)
+- name: "SF Pack Input Power Filtered" => abgeleitet von ""SF Pack Input Power" (Entladen Akku)
 
 Die _template.yaml_ enthält:
 
