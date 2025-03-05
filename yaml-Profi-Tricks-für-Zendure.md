@@ -85,7 +85,7 @@ Somit entstehen reale Wertekurven. Diese obigen (neuen _filtered_) Sensoren lass
 ![Laden Entladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/laden_entladen.jpg)
 
 
-Anlegen der Integralsensoren:
+**Anlegen der Integralsensoren:**
 
 Es wrden wieder zwei neue Sensoren angelegt, z.B:` PackInputPowerIntegral`
 und nutze `SF Pack Input Power Filtered` als Input für die Bildung des Energiewertes. Folgende Bilder zeigen das.
