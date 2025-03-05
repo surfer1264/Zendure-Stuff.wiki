@@ -1,10 +1,10 @@
 ## yaml und Co
 
-Mit einer mqtt.yaml erstellt man seine eigene Konfiguration. Man definiert selbst die Sensoren und vergibt Namen und Regeln. 
+Mit einer `mqtt.yaml` erstellt man seine eigene Konfiguration. Man definiert selbst die Sensoren und vergibt Namen und Regeln. 
 
-Ich experimentiere ständig mit den _yamls_. Diese braucht man, um sich von der generischen Konfiguration zu lösen und auch um ein paar spezifische Daten zu erhalten (z.B. die wichtigen Zellspannungen). Man kann damit auf das automatische Erstellen und Anlegen der Sensoren verzichten. 
+Ich experimentiere ständig mit den _`yamls`_. Diese benötigt man, um sich von der generischen Konfiguration zu lösen und auch um ein paar spezifische Daten zu erhalten (z.B. die wichtigen Zellspannungen). Man kann damit auf das automatische Erstellen und Anlegen der Sensoren verzichten. 
 
-Diese (erste) _yaml_ war gedacht für die Arbeit **mit einem Akku** und unterstützte meine ersten Schritte mit dem HA. (Nutze ich nicht mehr, funktioierte aber) [mqtt.yaml (für einen Akku)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml.txt)
+Diese (erste) _yaml_ war gedacht für die Arbeit **mit einem Akku** und unterstützte meine ersten Schritte mit dem HA. (Nutze ich nicht mehr, funktionierte aber) [mqtt.yaml (für einen Akku)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml.txt)
 
 
 Die **folgende _yaml_ ist sehr optimiert**. Ich stellte fest, dass im System-Protokoll des HA Warnings und Errors auftauchten, die viel mit den yaml-Definitionen zu tun haben, am Ende (vielleicht) nicht schlimm, vielleicht aber doch.
@@ -16,6 +16,7 @@ Wenn Ihr die Files nutzt:
 * Erstellt eine Kopie.
 * Nennt die Datei `mqtt.yaml`
 * Kopiert sie in das Konfigurationsverzeichnis vom HA `config`
+* **Deaktivert in der Mosquitto-Konfiguration unbedingt in "MQTT Optionen konfigurieren" die "automatische MQTT-Erkennung"** (die legt nämlich ständig irgendwelche Sensoren an, die dann ungültig sind, großes Fehlerpotential am Anfang!!)
 
 
 Folgende Sensoren sind in der yaml (für 2 Akkus) angelegt; hier ein Auszug
