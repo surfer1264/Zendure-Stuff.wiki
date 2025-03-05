@@ -87,6 +87,9 @@ Somit entstehen reale Wertekurven. Diese obigen (neuen _filtered_) Sensoren lass
 
 Anlegen der Integralsensoren:
 
+Es wrden wieder zwei neue Sensoren angelegt, z.B:` PackInputPowerIntegral`
+und nutze `SF Pack Input Power Filtered` als Input für die Bildung des Energiewertes. Folgende Bilder zeigen das.
+
 ![image](https://github.com/user-attachments/assets/043b76bc-ea97-4300-a08e-703c26251c98)
 ![image](https://github.com/user-attachments/assets/84344f73-4357-41ce-8f28-3a3fd4d5c08b)
 
