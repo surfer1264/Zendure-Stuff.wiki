@@ -56,7 +56,7 @@ Die _template.yaml_ enthält:
 ```
 
 
-Die Werte werden in Abhängigkeit von _Pack State_ zum richtigen Zeitpunkt bei Statusübergängen erfolgreich genullt. 
+Die Werte werden in Abhängigkeit von `_Pack State_` zum richtigen Zeitpunkt bei Statusübergängen erfolgreich genullt. 
 Der Wert "1" von _Pack State_ steht für Laden des Akkus, der Wert "0" steht für Standby, der Wert "2" steht für Entladen der Akkus. Wenn also der Hub in den Status „1“ Laden wechselt, dann wird mein neuer Sensor „SF Pack Input Power Filtered“ auf den Wert 0 gesetzt, ansonsten übernimmt er natürlich den aktuellen oder auch zuletzt gelieferten Wert der mqtt Nachricht. Dafür muss man die _Pack State_ Definition etwas robuster machen. Der Wert wird oft nicht geliefert und ist häufig „unbekannt“ oder „N/A“. Ursache sind zu einfachen yaml-Definitionen.
 Meine _Pack State_ Definition in der _mqtt.yaml_sieht deshalb wie folgt aus (**Wichtig**):
 
@@ -83,3 +83,11 @@ Somit entstehen reale Wertekurven. Diese obigen (neuen _filtered_) Sensoren lass
 - Die Integralsensoren sind dann einbindbar in das Energie-Dashboard vom HA.
 
 ![Laden Entladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/laden_entladen.jpg)
+
+
+Anlegen der Integralsensoren:
+
+![image](https://github.com/user-attachments/assets/043b76bc-ea97-4300-a08e-703c26251c98)
+![image](https://github.com/user-attachments/assets/84344f73-4357-41ce-8f28-3a3fd4d5c08b)
+
+
