@@ -89,6 +89,8 @@ Somit entstehen reale Wertekurven. Diese obigen (neuen _filtered_) Sensoren lass
 
 **Anlegen der Integralsensoren:**
 
+(Pure Mathematik: die Fläche unter der (Power)Kurve ist das Integral, und in diesem Fall dann genau der Energiewert, des jeweiligen Sensors, logisch oder? 😀)
+
 Es wrden wieder zwei neue Sensoren angelegt, z.B:` PackInputPowerIntegral`
 und nutze `SF Pack Input Power Filtered` als Input für die Bildung des Energiewertes. Folgende Bilder zeigen das.
 
