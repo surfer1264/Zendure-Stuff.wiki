@@ -84,6 +84,8 @@ Somit entstehen reale Wertekurven. Diese obigen (neuen _filtered_) Sensoren lass
 - **Energiewerte** ableiten. Dafür muss man jeweils einen weiteren Sensor erzeugen (Stichwort Helfer => Integralsensor)
 - Die Integralsensoren sind dann einbindbar in das Energie-Dashboard vom HA.
 
+Im Bild seht ihr den ständig wechselnden _pack State_ und die dazugehörigen Lade-/Entladekurven (Power)
+
 ![Laden Entladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/laden_entladen.jpg)
 
 
