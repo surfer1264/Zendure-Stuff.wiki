@@ -56,7 +56,7 @@ Nicht vergessen!! eine Zeile in die configuration.yaml im Home Assistent zu setz
 Importiere den Quellcode (  [Node-red_flow](https://github.com/surfer1264/Zendure-Stuff/blob/main/Node-red_flow)) des Flows in Deine Node-Red-Instanz und passe die Namen der Entitäten an die Namensgebung in Deiner HA-Instanz an.
 Passe die Parameter nach Deinen Wünschen an.
 
-Hier gibt es eine kleine [Beschreibung](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt).
+Hier gibt es eine kleine [Beschreibung](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt) des Projektes.
 
 
 
