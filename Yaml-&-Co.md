@@ -7,7 +7,7 @@ Ich experimentiere ständig mit den _`yamls`_. Diese benötigt man, um sich von 
 Diese (erste) _yaml_ war gedacht für die Arbeit **mit einem Akku** und unterstützte meine ersten Schritte mit dem HA. (Nutze ich nicht mehr, funktionierte aber) [mqtt.yaml (für einen Akku)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml.txt)
 
 
-Die **folgende _yaml_ ist sehr optimiert**. Ich stellte fest, dass im System-Protokoll des HA Warnings und Errors auftauchten, die viel mit den yaml-Definitionen zu tun haben, am Ende (vielleicht) nicht schlimm, vielleicht aber doch.
+Die **folgende _yaml_ ist sehr optimiert**. Ich stellte fest, dass im System-Protokoll des HA Warnings und Errors auftauchten, die viel mit den yaml-Definitionen zu tun haben, am Ende (vielleicht) nicht schlimm, vielleicht aber doch. Ursprung ist zMaster42, aber eben auch hier mit Anpassungen.
 
 Folgende [mqtt.yaml (für 2 Akkus)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus) ist daher stark verbessert und robust gemacht  (weniger (keine) Warnungen und Fehler in der Protokolldatei des HA).
 
