@@ -58,24 +58,25 @@ In diesem FLow werden folgende Daten zu einer Nachricht zusammengefasst:
 
 ### 5. Alarm, wenn Zellspannung kritisch (unter 3,1V)
 
-Dieser Flow überprüft die Zellspannung minVol.
+Dieser Flow überprüft die Zellspannung(en) _minVol_ und die _letzte Kalibrierung_.
 Liegt die Zellspannung unterhalb 3,1V
  -  wird der Wechselrichter auf AUS gesetzt
  -  wird _batterie_kritisch_ auf TRUE gesetzt
  -  wird eine Nachricht in die Konsole geschrieben
  -  der Kommunikationsflow aufgerufen
 
-Dieser Flow setzt voraus, dass die Zellspannungsdaten des AB2000 im HA verfügbar gemacht wurden !! (siehe Vorbereitungen)
+Dieser Flow setzt voraus, dass die Zellspannungsdaten der Akkus im HA verfügbar gemacht wurden !! (siehe Vorbereitungen)
 
-Dieser Flow wurde bei mir noch nie ausgelöst!
+(Bemerkung: Dieser Flow wurde bei mir noch nie ausgelöst!)
 
 ### 6. Überprüfung kritischer Werte
 
-Der Wert Wechselrichter AN/AUS scheint flüchtig zu sein.
+Ob dieser Flow (noch) sinnvoll ist, ist fraglich.
+Der Wert Wechselrichter AN/AUS scheint flüchtig zu sein (zumindest war er es mal).
 Der WR  geht z.B. in den Standby wenn keine Eingangsspannung anliegt. Die Einstellungen sind daher flüchtig. 
+Wenn das so wäre, würde der WR aufwachen und wieder Energie einspeisen, 
 
-Um die Funktion sicherzustellen, wird dieser Flow daher alle 60 Minuten aufgerufen und überprüft die Einstellungen. Sind die Eingangsvoraussetzungen unverändert, 
-werden die Einstellungen daher aufgefrischt.
+Um die Funktion sicherzustellen, wird dieser Flow daher alle 120 Minuten aufgerufen und überprüft die Einstellungen. Sind die Eingangsvoraussetzungen unverändert, werden die Einstellungen daher aufgefrischt.
 
 Überprüft werden:
 
