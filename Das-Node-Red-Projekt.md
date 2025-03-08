@@ -56,10 +56,10 @@ In diesem FLow werden folgende Daten zu einer Nachricht zusammengefasst:
 
  Es wird ein Datensatz (CSV-Datei) erzeugt im Verzeichnis: /addon_configs/a0d7b954_nodered zur externen Weiterverarbeitung.
 
-### 5. Alarm, wenn Zellspannung kritisch (unter 3,1V)
+### 5. Alarm, wenn Zellspannung kritisch (unter 3,05V) und letzte Kalibrierung zu lange her (>21 Tage)
 
-Dieser Flow überprüft die Zellspannung(en) _minVol_ und die _letzte Kalibrierung_.
-Liegt die Zellspannung unterhalb 3,1V
+Dieser Flow überprüft die Zellspannung(en) _minVol_ (<3,05V) und die _letzte Kalibrierung_ >21 Tage).
+Liegt die Zellspannung unterhalb 3,05V und _letzte Kalibrierung_ >21 Tage
  -  wird der Wechselrichter auf AUS gesetzt
  -  wird _batterie_kritisch_ auf TRUE gesetzt
  -  wird eine Nachricht in die Konsole geschrieben
