@@ -5,7 +5,7 @@ Um meine Flows verwenden zu können sind im HomeAssistent folgende Helfervariabl
  - Anlegen einer Helfer-Boolean-Variable (Button) _ladung_erreicht_ . Am Tag der 100% Ladung wird die Variable auf TRUE gesetzt ansonsten FALSE.
  - Anlegen einer Helfer-Boolean-Variable (Button) _batterie_kritisch_. Die Variable wird auf _True_ gesetzt, wenn minVol unter einen Schwellwert fällt und die letzte Kalibrierung einen Wert überschreitet.
 
-Folgende Entities werden verwendet:
+Folgende Entities der HA-Integrationen werden verwendet:
  - electriclevel (Akku-Ladezustand, AB2000 SoC)
  - button.wechselrichter_ausschalten (Hoymiles WR)
  - button.wechselrichter_ansschalten (Hoymiles WR)
