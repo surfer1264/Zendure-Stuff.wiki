@@ -77,19 +77,7 @@ Der WR  geht z.B. in den Standby wenn keine Eingangsspannung anliegt. Die Einste
 Wenn das so wäre, würde der WR aufwachen und wieder Energie einspeisen, 
 
 Um die Funktion sicherzustellen, wird dieser Flow daher alle 120 Minuten aufgerufen und überprüft die Einstellungen. Sind die Eingangsvoraussetzungen unverändert, werden die Einstellungen daher aufgefrischt.
-
-Überprüft werden:
-
- -  die minimale Zellspannung _minVol_ (Unterschreitung z.B: 3,1V)
- -  der _electriclevel_ (SOC Unterschreitet z.B. 21%),
- -  _letzte_kalibrierung_ (z.B. länger her, als 30 Tage)
- -  _batterie_kritisch_ (Wert True)
-
-Die Überprüfung ist ODER verknüpft. Trifft einer der Bedingungen zu, wird
- -   der Wechselrichter auf AUS gesetzt
-    
-Alle Vergleichswerte für _minVol_ und _letzte_Kalibierung_ _electric_Level_ können natürlich in der entsprechenden function-Node geändert werden.
-
-**Aktuell nutze ich nur _batterie_kritisch_== _true_ ODER _letzte_kalibrierung_ > 30 Tage zur Überwachung.**
+   
+**Aktuell nutze ich nur _batterie_kritisch_== _true_ ODER _letzte_kalibrierung_ > 21 Tage zur Überwachung.**
 
 Dieser Flow wurde bei mir noch nie ausgelöst!
