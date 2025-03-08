@@ -76,8 +76,7 @@ Der Wert Wechselrichter AN/AUS scheint flüchtig zu sein (zumindest war er es ma
 Der WR  geht z.B. in den Standby wenn keine Eingangsspannung anliegt. Die Einstellungen sind daher flüchtig. 
 Wenn das so wäre, würde der WR aufwachen und wieder Energie einspeisen, 
 
-Um die Funktion sicherzustellen, wird dieser Flow daher alle 120 Minuten aufgerufen und überprüft die Einstellungen. Sind die Eingangsvoraussetzungen unverändert, werden die Einstellungen daher aufgefrischt.
+Um die Funktion sicherzustellen, wird dieser Flow daher alle 120 Minuten aufgerufen und überprüft _batterie_kritisch_== _true_. Sind die Eingangsvoraussetzungen unverändert, werden die Einstellungen (WR AUS) daher aufgefrischt.
    
-**Aktuell nutze ich nur _batterie_kritisch_== _true_ ODER _letzte_kalibrierung_ > 21 Tage zur Überwachung.**
 
-Dieser Flow wurde bei mir noch nie ausgelöst!
+(Bemerkung: Dieser Flow wurde bei mir noch nie ausgelöst!)
