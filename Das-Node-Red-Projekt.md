@@ -67,6 +67,7 @@ Liegt die Zellspannung unterhalb 3,05V und _letzte Kalibrierung_ >21 Tage
  -  wird eine Nachricht in die Konsole geschrieben
  -  der Kommunikationsflow aufgerufen
 
+In diesem Flow müsst Ihr ggf. Eure Anpassungen machen zur Überwachung der _min Vol_ oder _letzten Kalibrierung_.
 Dieser Flow setzt voraus, dass die Zellspannungsdaten der Akkus im HA verfügbar gemacht wurden !! (siehe Vorbereitungen)
 
 (Bemerkung: Dieser Flow wurde bei mir noch nie ausgelöst!)
