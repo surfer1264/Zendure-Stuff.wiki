@@ -63,7 +63,7 @@ In diesem FLow werden folgende Daten zu einer Nachricht zusammengefasst:
 Dieser Flow überprüft die Zellspannung(en) _minVol_ (<3,05V) und die _letzte Kalibrierung_ >21 Tage).
 Liegt die Zellspannung unterhalb 3,05V und _letzte Kalibrierung_ >21 Tage
  -  wird der Wechselrichter auf AUS gesetzt
- -  wird _batterie_kritisch_ auf TRUE gesetzt
+ -  wird _batterie_kritisch_ auf TRUE / ON gesetzt
  -  wird eine Nachricht in die Konsole geschrieben
  -  der Kommunikationsflow aufgerufen
 
