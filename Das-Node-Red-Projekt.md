@@ -26,12 +26,14 @@ Die Umsetzung erfolgt mit Node-Red. Mein Ziel mit dem Project war auch ein paar 
 Der Flow wird mit Statuswechsel des Akkus auf 100% automatisch angestoßen.
 
 Ist er = 100% 
- - wird der Helfer _Letzte Kalibierung_ auf "0" (heute) gesetzt.
- - wird der Helfer _ladung_erreicht_ auf TRUE gesetzt.
- - wird der Wechselrichter auf AN gesetzt.
+ - wird der Helfer _Letzte Kalibierung_ auf "0" (heute) gesetzt. (Wird in diversen Flows abgefragt)
+ - wird der Helfer _ladung_erreicht_ auf TRUE gesetzt. (Nutze ich zum Rausschreiben in eine Datei)
+ - wird der Counter-Helfer _counter.akku_voll_ inkementiert. Ich will damit zählen wie oft der Akku auf 100% geht.
+ - wird _batterie_kritisch_ auf _False_ / _Off_ gesetzt.
+ - wird der Wechselrichter auf AN gesetzt. 
  - wird eine Nachricht in die Konsole geschrieben zum Akkustand 100%
  - wird der Kommunikationsflow aufgerufen
- - wird der Counter-Helfer _counter.akku_voll_ inkementiert. Ich will damit zählen wie oft der Akku auf 100% geht.
+
 
 Dieser Flow hebt damit eine (mögliche) Einspeisesperre auf, die im FLow 5 "Überprüfung kritischer Werte" und FLow 6 "kritische Zellspannung" gesetzt wird.
 
