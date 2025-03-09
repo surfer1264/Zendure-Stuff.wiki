@@ -24,6 +24,9 @@ Anpassungen werden ggf erforderlich sein bezugnehmend auf Eure Gesamtkonfigurati
 ## Voraussetzungen
 Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklich gut beschrieben sind:
 
+- Die Basis und tiefe Details für alles findet Ihr hier bei [z-master42](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant).
+
+
  - eine Home Assistent Installation (Ich nutze den HA Green)
  - Mosqitto-Broker über Add-on Store installieren 
  - eine Node-Red HA-Installation (über Add-on)
