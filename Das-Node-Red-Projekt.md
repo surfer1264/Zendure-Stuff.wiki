@@ -12,7 +12,7 @@ Folgende Entities der HA-Integrationen werden verwendet:
  - minVol (AB2000, AB1000S, MQTT)
 
 ## Dokumentation
-Die Umsetzung erfolgte in Node-Red.
+Die Umsetzung erfolgt mit Node-Red. Mein Ziel mit dem Project war auch ein paar Konzepte mit Node-Red auszuprobieren (E-Mail versenden, Dateien schreiben, join-Node, function-Node, etc.). Ein paar Dinge sind ggf. überflüssig geworden. Bedient Euch und passt an.
 
 
 ### 1. Hilfsflows
