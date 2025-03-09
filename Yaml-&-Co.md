@@ -4,7 +4,7 @@ Mit einer `mqtt.yaml` erstellt man seine eigene Konfiguration. Man definiert sel
 
 Ich experimentiere ständig mit den _`yamls`_. Diese benötigt man, um sich von der generischen Konfiguration zu lösen und auch um ein paar spezifische Daten zu erhalten (z.B. die wichtigen Zellspannungen). Man kann damit auf das automatische Erstellen und Anlegen der Sensoren verzichten. 
 
-Die **folgende _yaml_ ist etwas optimiert**. Ich stellte fest, dass im System-Protokoll des HA Warnings und Errors auftauchten, die viel mit den yaml-Definitionen zu tun haben, am Ende (vielleicht) nicht schlimm, vielleicht aber doch. Ursprung sind zMaster42 Vorarbeiten, aber eben auch hier mit Anpassungen.
+Die **folgende _yaml_ ist etwas optimiert**. Ich stellte fest, dass im System-Protokoll des HA Warnings und Errors auftauchten, die viel mit den yaml-Definitionen zu tun haben, am Ende (vielleicht) nicht schlimm, vielleicht aber doch. Ursprung sind [z-master42s](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant) wertvolle Vorarbeiten, mit ein paar, wie ich fand, sinnvollen Anpassungen.
 
 Folgende [mqtt.yaml (für 2 Akkus)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus) ist daher verbessert und robust gemacht  (weniger (keine) Warnungen und Fehler in der Protokolldatei des HA).
 
