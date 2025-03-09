@@ -9,7 +9,7 @@ Folgende Entities der HA-Integrationen werden verwendet:
  - electriclevel (Akku-Ladezustand (alle relevanten Akkus)
  - button.wechselrichter_ausschalten (Hoymiles WR)
  - button.wechselrichter_ansschalten (Hoymiles WR)
- - minVol (AB2000, MQTT)
+ - minVol (AB2000, AB1000S, MQTT)
 
 ## Dokumentation
 Die Umsetzung erfolgte in Node-Red.
