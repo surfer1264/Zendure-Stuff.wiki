@@ -32,7 +32,7 @@ Also man braucht:
  - Mosqitto-Broker über Add-on Store installieren 
  - eine Node-Red HA-Installation (über Add-on)
  - Studio Code Server (ein HA Add-on) ist eine gute Empfehlung zum Editieren von Konfigurationsdateien
- - eine [Hoymiles Integration](https://github.com/suaveolent/ha-hoymiles-wifi)
+ - eine [Hoymiles Integration](https://github.com/suaveolent/ha-hoymiles-wifi), wenn man einen Hoymiles Wechselrichter hat, ansonsten müsst ihr schauen, was für Euren WR so an Paketen existiert.
  - eine [Zendure Integration](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/)
       - Hier ist beschrieben wie man sich den Zugang zu den MQTT-Daten organisiert (appKey/deviceID). Hier nur die wesentlichen Schritte:
       - API-Call (Windows) für Regionseinstellung in der Zendure-App auf "Global"
