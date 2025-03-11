@@ -29,6 +29,7 @@ Die Basis und tiefe Details für alles findet Ihr hier bei [z-master42](https://
 Also man braucht (für meine Konfiguration)
 
  - eine Home Assistent Installation (Ich nutze den HA Green)
+ - den HACS Community Store [HACS](https://www.simon42.com/hacs-installieren-home-assistant/#was-ist-mit-dem-update-auf-hacs-20)
  - Mosqitto-Broker über Add-on Store installieren 
  - eine Node-Red HA-Installation (über Add-on)
  - Studio Code Server (ein HA Add-on) ist eine gute Empfehlung zum Editieren von Konfigurationsdateien
