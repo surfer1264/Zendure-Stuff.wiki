@@ -14,7 +14,7 @@ Was muss man tun?
 
 `template: !include template.yaml`
 
-Mit meiner im Code Berreich abgelegten `_template.yaml_` werden folgende zwei Sensoren angelegt und von Ihren Ursprungssensoren abgeleitet:
+Mit meiner im Code Bereich abgelegten `_template.yaml_` werden folgende zwei Sensoren angelegt und von Ihren Ursprungssensoren abgeleitet:
 
 - name: "SF Output Pack Power Filtered" => abgeleitet von "SF Output Pack Power" (Laden Akku)
 - name: "SF Pack Input Power Filtered" => abgeleitet von ""SF Pack Input Power" (Entladen Akku)
