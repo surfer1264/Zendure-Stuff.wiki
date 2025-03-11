@@ -21,6 +21,8 @@ Mit meiner im Code Bereich abgelegten `_template.yaml_` werden folgende zwei Sen
 
 **Achtung: achtet auf Eure Namensgebung!! Entitäten heißen bei Euch ggf. anders!!!**
 
+Vorab: Die neuen Sensoren werden in Abhängigkeit von `_Pack State_` zum richtigen Zeitpunkt bei Statusübergängen erfolgreich genullt (siehe weiter unten).
+
 die _template.yaml_ enthält:
 
 ```
