@@ -19,9 +19,9 @@ Mit meiner im Code Bereich abgelegten `_template.yaml_` werden folgende zwei Sen
 - name: "SF Output Pack Power Filtered" => abgeleitet von "SF Output Pack Power" (Laden Akku)
 - name: "SF Pack Input Power Filtered" => abgeleitet von ""SF Pack Input Power" (Entladen Akku)
 
-Achtung: achtet auf Eure Namensgebung!!
+**Achtung: achtet auf Eure Namensgebung!! Entitäten heißen bei Euch ggf. anders!!!**
 
-Die _template.yaml_ enthält:
+die _template.yaml_ enthält:
 
 ```
 - sensor:
