@@ -28,7 +28,7 @@ Der Flow wird mit Statuswechsel des Akkus auf 100% automatisch angestoßen.
 Ist _electriclevel_ = 100% 
  - wird der Helfer _Letzte Kalibierung_ auf "0" (heute) gesetzt. (Wird in diversen Flows abgefragt)
  - wird der Helfer _ladung_erreicht_ auf TRUE gesetzt. (Nutze ich zum Rausschreiben in eine Datei)
- - wird der Counter-Helfer _counter.akku_voll_ inkementiert. Ich will damit zählen wie oft der Akku auf 100% geht.
+ - wird der Counter-Helfer _akku_voll_ inkementiert. (Ich will damit zählen wie oft der Akku auf 100% geht.)
  - wird _batterie_kritisch_ auf _False_ / _Off_ gesetzt.
  - wird der Wechselrichter auf AN gesetzt. 
  - wird eine Nachricht in die Konsole geschrieben zum Akkustand 100%
