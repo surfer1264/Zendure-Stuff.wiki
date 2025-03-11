@@ -14,7 +14,7 @@ Wenn Ihr die Files nutzt:
 * **Deaktivert in der Mosquitto-Konfiguration unbedingt in "MQTT Optionen konfigurieren" die "automatische MQTT-Erkennung"** (die legt nämlich ständig irgendwelche Sensoren an, die dann ungültig sind, großes Fehlerpotential am Anfang!!)
 
 
-Folgende Sensoren sind in der yaml (für 2 Akkus) angelegt; hier ein Auszug
+Folgende Sensoren sind in der yaml (für 2 Akkus) angelegt; hier nur der Name-Auszug:
 
 sensor:
 - name: "Batterie 1 maxTemp" (Akkutemperatur)
@@ -42,7 +42,7 @@ Denkt dran in der `mqtt.yaml` zu ersetzen.
 `<deviceID> `
 `<appKey/deviceID>`
 `<EurePVHubSeriennummer>`
-`<Seriennummer des Akkus>`
+`<Seriennummer der Akkus>`
 
 Die eckigen Klammern müssen alle verschwunden sein.
 
