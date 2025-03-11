@@ -52,7 +52,7 @@ In diesem FLow werden folgende Daten zu einer Nachricht zusammengefasst:
  -  _letzte_Kalibierung_
  -  _ladung_erreicht_
 
- Es wird eine Mail aufbereitet und versendet.
+ Es wird eine Mail aufbereitet und versendet. Die Node müsst ihr mit Euren Zugangsdaten konfigurieren. Fragt mal ChatGPT.
  
  Es wird eine Nachricht in die Konsole geschrieben.
 
