@@ -4,7 +4,7 @@ LiFePO-Akkus müssen regelmäßig kalibriert werden. Dies bedeutet ein Zellabgle
 Es gibt in den Zendure Systemen (SF1200/SF2000) aber keinen Mechanismus, der dies automatisch organisiert. 
 Erzwungen kann das Laden auf 100% nur (insbesondere im Winter) durch Deaktivieren aller Einspeisemodis.
 
-Mein Ziel war es zunächst über eine externe Automatisierung die Ladung auf 100% zu erzwingen, wenn x Tage (x = konfigurierbar) kein Zellableich stattgefunden hat. Die Einspeisung über den Wechselrichter sollte unterbunden werden, damit keine weitere Entladung stattfindet. Nach Erreichen der 100% Grenze sollte die Einspeisung wieder freigegeben werden.
+Mein Ziel war es zunächst über eine externe Automatisierung die Ladung auf 100% zu erzwingen, wenn x Tage (x = konfigurierbar) kein Zellableich stattgefunden hat. Die Einspeisung über den Wechselrichter sollte unterbunden werden, damit keine weitere Entladung stattfindet. Nach Erreichen der 100% Grenze sollte die Einspeisung mwieder freigegeben werden.
 
 Mittlerweile hat sich mein Ansatz leicht gewandelt. **Die Zellspannung ist der entscheidende Faktor.** Mein Akku konnte im Dezember 2024 26 Tage ohne das Aufladen auf 100% überleben. Die Überwachung der Zellspannung ist daher zielführender.
 
@@ -24,7 +24,7 @@ Anpassungen werden ggf erforderlich sein bezugnehmend auf Eure Gesamtkonfigurati
 ## Voraussetzungen
 Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklich gut beschrieben sind:
 
-Die Basis und tiefe Details für alles findet Ihr hier bei [z-master42](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant).
+Die Basis und tiefe Details für die Zendure Anbindung findet Ihr hier bei [z-master42](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant).
 
 Also man braucht (für meine Konfiguration)
 
@@ -49,7 +49,6 @@ Also man braucht (für meine Konfiguration)
   - Mehr zu den [yamls](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co) und *meinen Erweiterungen* findet Ihr hier.
   - Überprüft Eure yaml-Datei mit einem [yaml-Validator](https://jsonformatter.org/yaml-validator), Falsche Einrückungen, falsche Leerzeichen nach Copy/Paste sind häufig ein Problem.  
 - Nebenan gibt es noch ein paar [Profitips](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure) rund um das Nullen einiger Spezialwerte.
-- Die Basis und tiefe Details für alles findet Ihr hier bei [z-master42](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant).
 
 Nicht vergessen!! eine Zeile in die configuration.yaml im Home Assistent zu setzen:
 
