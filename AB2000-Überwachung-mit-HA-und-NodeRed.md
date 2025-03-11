@@ -25,7 +25,7 @@ Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklic
 
 Die Basis und tiefe Details für die Zendure Anbindung findet Ihr hier bei [z-master42](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant).
 
-Also man braucht (für meine Konfiguration)
+Also man braucht (**für meine Konfiguration**)
 
  - eine Home Assistent Installation (Ich nutze den HA Green)
  - den HACS Community Store [HACS](https://www.simon42.com/hacs-installieren-home-assistant/#was-ist-mit-dem-update-auf-hacs-20)
