@@ -15,7 +15,7 @@ Dies ist ein experimentelles Projekt. Anwendung auf eigene Gefahr und Verantwort
 Anpassungen werden ggf erforderlich sein bezugnehmend auf Eure Gesamtkonfiguration.
 
 ## Meine Konfiguration
- - SF1200
+ - SF1200 (konfiguriert auf Region Global)
  - AB2000/AB1000S
  - Hoymiles HMS8002T
  - Shelly 3EM
