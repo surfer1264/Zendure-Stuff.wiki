@@ -25,7 +25,7 @@ Die Umsetzung erfolgt mit Node-Red. Mein Ziel mit dem Project war auch ein paar 
 ### 2. Überwachungsflow Akku 100%
 Der Flow wird mit Statuswechsel des Akkus auf 100% automatisch angestoßen.
 
-Ist er = 100% 
+Ist _electriclevel_ = 100% 
  - wird der Helfer _Letzte Kalibierung_ auf "0" (heute) gesetzt. (Wird in diversen Flows abgefragt)
  - wird der Helfer _ladung_erreicht_ auf TRUE gesetzt. (Nutze ich zum Rausschreiben in eine Datei)
  - wird der Counter-Helfer _counter.akku_voll_ inkementiert. Ich will damit zählen wie oft der Akku auf 100% geht.
