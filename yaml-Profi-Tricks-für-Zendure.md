@@ -105,7 +105,7 @@ und nutzt `SF Pack Input Power Filtered` als Input für die Bildung des Energiew
 
 ## weitere Sensoren
 
-In der obigen Template.yaml sidn noch zwei weitere Sensoren enthalten 
+In der obigen `template.yaml` sind noch zwei weitere Sensoren enthalten:
 
 - name: "Batterie OUT/IN"
 - name: "SF Output Home Power Filtered"
