@@ -1,5 +1,5 @@
 ## Vorbereitungen im HA
-Um meine Flows verwenden zu können sind im HomeAssistent folgende Helfervariablen anzulegen (Bereich Geräte und Dienste):
+Um meine Flows verwenden zu können, sind im HomeAssistent folgende Helfervariablen anzulegen (Bereich Geräte und Dienste):
 
 |Name|Helfer-Typ|Bemerkung|
 |---|---|---|
