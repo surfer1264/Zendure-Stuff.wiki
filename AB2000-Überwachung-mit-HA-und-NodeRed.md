@@ -42,11 +42,12 @@ Also man braucht (**für meine Konfiguration**)
       - Als Antwort erhält man `appkey `und `secret` und die `mqtturl`
         - ```{"code":200,"success":true,"data":{"appKey":"EuerAppKey","secret":"EuerAppSecret","mqttUrl":"mqtt.zen-iot.com","port":1883},"msg":"Successful operation"}```
       - Ergebnis: Der Mosquitto-Broker ist damit dann richtig konfiguriert! und die Topics Deines Zendure-Systems sind im HA sichtbar und verwendbar. Ab hier kann es im HA schon losgehen!!
+
 - Wenn man jetzt noch seine eigene Konfiguration bauen will, muss man etwas tiefer in die Konfiguration einsteigen. 
   - Für das Benutzen der Zellspannungen _minVol_ sind nämlich Anpassungen an einer zu erstellenden `mqtt.yaml` im HA vorzunehmen. Die MQTT_Daten liefern die _min_vol_ nicht als Einzelwert sondern in der _packdata_-Entität zusammen mit weiteren Werten. Für _min_vol_ müssen Anpassungen also an der `mqtt.yaml` vorgenommen werden, um die Daten aus dem MQTT-packdata-String herauszulösen.
   - Mehr zu den [yamls](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co) und *meinen Erweiterungen* findet Ihr hier.
   - Überprüft Eure yaml-Datei mit einem [yaml-Validator](https://jsonformatter.org/yaml-validator), Falsche Einrückungen, falsche Leerzeichen nach Copy/Paste sind häufig ein Problem.  
-- Nebenan gibt es noch ein paar [Profitips](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure) rund um das Nullen einiger Spezialwerte.
+  - Nebenan gibt es noch ein paar [Profitips](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure) rund um das Nullen einiger Spezialwerte.
 
 Nicht vergessen!! eine Zeile in die configuration.yaml im Home Assistent zu setzen:
 
