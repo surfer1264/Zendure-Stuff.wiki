@@ -21,9 +21,9 @@ Anpassungen werden ggf erforderlich sein bezugnehmend auf Eure Gesamtkonfigurati
  - HomeAssistent-HW: [Home Assistent Green](https://www.home-assistant.io/green/)
 
 ## Voraussetzungen
-Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklich gut beschrieben sind:
+Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklich verständlich beschrieben sind:
 
-Die Basis und tiefe Details für die Zendure Anbindung findet Ihr hier bei [z-master42](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant).
+Die Basis und tiefe Details für die Zendure Anbindung findet Ihr hier bei [z-master42](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant). Das war u.a. mein Startpunkt.
 
 Also man braucht (**für meine Konfiguration**)
 
