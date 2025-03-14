@@ -1,7 +1,7 @@
 ## Vorbereitungen im HA
 Um meine Flows verwenden zu können sind im HomeAssistent folgende Helfervariablen anzulegen (Bereich Geräte und Dienste):
 
-|Name|Typ|Bemerkung|
+|Name|Helfer-Typ|Bemerkung|
 |---|---|---|
 |Letzte Kalibrierung|Zahlenwerteingabe|Diese Variable gibt die Anzahl der Tage wieder, die vergangen sind, seit der letzten Kalibierung. Diese Variable wird in den Flows überprüft (Zeitüberschreitung)|
 |Akku voll|Zählvariable|Wenn Akku voll, dann +1.  Ich will damit zählen, wie oft der Akku auf 100% geht (nur Information)|
