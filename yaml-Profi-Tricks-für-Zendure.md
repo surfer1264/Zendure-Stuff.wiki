@@ -91,14 +91,30 @@ Im Bild seht ihr den ständig wechselnden _pack State_ und die dazugehörigen La
 ![Laden Entladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/laden_entladen.jpg)
 
 
-**Anlegen der Integralsensoren:**
+## Anlegen der Integralsensoren
 
-(Pure Mathematik: die Fläche unter der (Power)Kurve ist das Integral, und in diesem Fall dann genau der Energiewert, des jeweiligen Sensors, logisch oder? 😀)
+Wofür braucht man die? Um Werte im Energiedashboard des HA anzuzeigen. Das Energiedasboard braucht Energiewerte (keine Powerwerte). Home Assistent kann die Energiewerte berechnen. Das ist pure Mathematik: die Fläche unter der (Power)Kurve ist das Integral, und in diesem Fall dann genau der Energiewert, des jeweiligen Sensors.😀
 
-Es wrden wieder zwei neue Sensoren angelegt, z.B:` PackInputPowerIntegral`
+Wie das geht, wird hier kurz gezeigt:
+
+Es werden wieder zwei neue Sensoren angelegt, z.B:` PackInputPowerIntegral`
 und nutzt `SF Pack Input Power Filtered` als Input für die Bildung des Energiewertes. Folgende Bilder zeigen das.
 
 ![image](https://github.com/user-attachments/assets/043b76bc-ea97-4300-a08e-703c26251c98)
 ![image](https://github.com/user-attachments/assets/84344f73-4357-41ce-8f28-3a3fd4d5c08b)
+
+## weitere Sensoren
+
+In der obigen Template.yaml sidn noch zwei weitere Sensoren enthalten 
+
+- name: "Batterie OUT/IN"
+- name: "SF Output Home Power Filtered"
+
+der erstere liefert die Differenz zw. den oben neu angelegten Sensoren `output_pack_power_filtered` und `pack_input_power_filtered`
+Damit lässt sich solch eine Analoganzeige erstellen (Rot: Negativ/Entladen; Grün: Positiv/Laden:
+
+![image](https://github.com/user-attachments/assets/1f94c765-38df-4f7f-b4ae-719369e34f54)
+
+Der zweite Sensor ist eine Ableitung des Sensors, der den Powerwert für den Ausgang des Hubs liefert. Auch dieser Wert wird standardmäßig nicht zuverlässig genullt. Hier kann man leider nicht so einfach mit _pack_state_ agieren, wie oben. Scahut Euch die Details im Template an, vielleicht passt e s für Euch (ein Impuls)
 
 
