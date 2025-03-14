@@ -4,9 +4,9 @@ Um meine Flows verwenden zu können sind im HomeAssistent folgende Helfervariabl
 |Name|Typ|Bemerkung|
 |---|---|---|
 |Letzte Kalibrierung|Zahlenwerteingabe|Diese Variable gibt die Anzahl der Tage wieder, die vergangen sind, seit der letzten Kalibierung. Diese Variable wird in den Flows überprüft (Zeitüberschreitung)|
-|Akku voll|Zählvariable|Wenn Akku voll, dann +1.  Ich will damit zählen wie oft der Akku auf 100% geht (nur Information)|
-|Ladung erreicht|Schalter|Am Tag der 100% Ladung wird die Variable auf TRUE gesetzt ansonsten FALSE. Die Variable wird nur für den Export benutzte für eine externe Statistik.|
-|Batterie kritisch|Schalter|Die Variable wird auf _True_ gesetzt, wenn minVol unter einen Schwellwert fällt und die letzte Kalibrierung einen Wert überschreitet. Diese Variable steuert den Wechselrichter (An oder Aus)|
+|akku voll|Zählvariable|Wenn Akku voll, dann +1.  Ich will damit zählen, wie oft der Akku auf 100% geht (nur Information)|
+|ladung_erreicht|Schalter|Am Tag der 100% Ladung wird die Variable auf TRUE gesetzt ansonsten FALSE. Die Variable wird nur für den Export benutzte für eine externe Statistik.|
+|batterie_kritisch|Schalter|Die Variable wird auf _True_ gesetzt, wenn minVol unter einen Schwellwert fällt und die letzte Kalibrierung einen Wert überschreitet. Diese Variable steuert den Wechselrichter (An oder Aus)|
 
 
 Folgende Entities der HA-Integrationen werden verwendet:
