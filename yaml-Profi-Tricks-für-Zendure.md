@@ -14,14 +14,14 @@ Was muss man tun?
 
 `template: !include template.yaml`
 
-Mit meiner im Code Bereich abgelegten `_template.yaml_` werden folgende zwei Sensoren angelegt und von Ihren Ursprungssensoren (MQTT) abgeleitet:
+In der im Code Bereich abgelegten `_template.yaml_` werden zwei neue Sensoren angelegt und von Ihren Ursprungssensoren (MQTT) abgeleitet:
 
 - name: "SF Output Pack Power Filtered" => abgeleitet von "SF Output Pack Power" (Laden Akku)
 - name: "SF Pack Input Power Filtered" => abgeleitet von ""SF Pack Input Power" (Entladen Akku)
 
 **Achtung: achtet auf Eure Namensgebung!! Entitäten heißen bei Euch ggf. anders!!!**
 
-Vorab: Die neuen Sensoren werden in Abhängigkeit von `_Pack State_` zum richtigen Zeitpunkt bei Statusübergängen erfolgreich genullt (siehe weiter unten).
+Vorab: Die neuen Sensoren werden in Abhängigkeit von `_pack state_` zum richtigen Zeitpunkt bei Statusübergängen erfolgreich genullt (siehe weiter unten).
 
 die _template.yaml_ enthält:
 
@@ -60,9 +60,8 @@ die _template.yaml_ enthält:
 ```
 
 
-Die Werte werden in Abhängigkeit von `_Pack State_` zum richtigen Zeitpunkt bei Statusübergängen erfolgreich genullt. 
-Der Wert "1" von _Pack State_ steht für Laden des Akkus, der Wert "0" steht für Standby, der Wert "2" steht für Entladen der Akkus. Wenn also der Hub in den Status „1“ Laden wechselt, dann wird mein neuer Sensor „SF Pack Input Power Filtered“ auf den Wert 0 gesetzt, ansonsten übernimmt er natürlich den aktuellen oder auch zuletzt gelieferten Wert der mqtt Nachricht. Dafür muss man die _Pack State_ Definition etwas robuster machen. Der Wert wird oft nicht geliefert und ist häufig „unbekannt“ oder „N/A“. Ursache sind zu einfachen yaml-Definitionen.
-Meine _Pack State_ Definition in der _mqtt.yaml_ sieht deshalb wie folgt aus (**Wichtig**):
+Die Werte werden in Abhängigkeit von `_pack state_` zum richtigen Zeitpunkt bei Statusübergängen erfolgreich genullt. 
+Der Wert "1" von _Pack State_ steht für Laden des Akkus, der Wert "0" steht für Standby, der Wert "2" steht für Entladen der Akkus. Wenn also der Hub in den Status „1“ Laden wechselt, dann wird mein neuer Sensor „SF Pack Input Power Filtered“ auf den Wert 0 gesetzt, ansonsten übernimmt er natürlich den aktuellen oder auch zuletzt gelieferten Wert der mqtt Nachricht. Dafür muss man die _Pack State_ Definition etwas robuster machen. Die _pack state_ Definition in der _mqtt.yaml_ sieht wie folgt aus (**Wichtig**):
 
 ```
 - name: Pack State
