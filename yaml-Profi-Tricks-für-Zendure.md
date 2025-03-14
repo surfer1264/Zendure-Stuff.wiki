@@ -115,7 +115,7 @@ Damit lässt sich folgende Analoganzeige bedienen (Rot: Negativ/Entladen; Grün:
 
 ![image](https://github.com/user-attachments/assets/1f94c765-38df-4f7f-b4ae-719369e34f54)
 
-Der zweite Sensor ist eine Ableitung des Sensors, der den Powerwert für den Ausgang des Hubs liefert. Auch dieser Wert wird standardmäßig nicht zuverlässig genullt. Hier kann man leider nicht so einfach mit _pack_state_ agieren, wie oben. Schaut Euch die Details im Template an, vielleicht passt es für Euch (nur ein Impuls).
+Der zweite Sensor ist eine Ableitung des Sensors, der den **Powerwert für den Ausgang des Hubs** liefert. Auch dieser Wert wird standardmäßig nicht zuverlässig genullt. Hier kann man leider nicht so einfach mit _pack_state_ agieren, wie oben. Schaut Euch die Details im Template an, vielleicht passt es für Euch (nur ein Impuls).
 
 **Achtung: achtet auf Eure Namensgebung!! Entitäten/Sensoren heißen bei Euch ggf. anders!!!**
 
