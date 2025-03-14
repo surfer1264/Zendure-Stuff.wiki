@@ -110,11 +110,13 @@ In der obigen `template.yaml` sind noch zwei weitere Sensoren enthalten:
 - name: "Batterie OUT/IN"
 - name: "SF Output Home Power Filtered"
 
-der erstere liefert die Differenz zw. den oben neu angelegten Sensoren `output_pack_power_filtered` und `pack_input_power_filtered`
-Damit lässt sich solch eine Analoganzeige erstellen (Rot: Negativ/Entladen; Grün: Positiv/Laden:
+Der erstere Sensor liefert die Differenz zw. den oben neu angelegten Sensoren `output_pack_power_filtered` und `pack_input_power_filtered`
+Damit lässt sich solch eine Analoganzeige erstellen (Rot: Negativ/Entladen; Grün: Positiv/Laden)
 
 ![image](https://github.com/user-attachments/assets/1f94c765-38df-4f7f-b4ae-719369e34f54)
 
-Der zweite Sensor ist eine Ableitung des Sensors, der den Powerwert für den Ausgang des Hubs liefert. Auch dieser Wert wird standardmäßig nicht zuverlässig genullt. Hier kann man leider nicht so einfach mit _pack_state_ agieren, wie oben. Scahut Euch die Details im Template an, vielleicht passt e s für Euch (ein Impuls)
+Der zweite Sensor ist eine Ableitung des Sensors, der den Powerwert für den Ausgang des Hubs liefert. Auch dieser Wert wird standardmäßig nicht zuverlässig genullt. Hier kann man leider nicht so einfach mit _pack_state_ agieren, wie oben. Schaut Euch die Details im Template an, vielleicht passt es für Euch (nur ein Impuls).
+
+**Achtung: achtet auf Eure Namensgebung!! Entitäten/Sensoren heißen bei Euch ggf. anders!!!**
 
 
