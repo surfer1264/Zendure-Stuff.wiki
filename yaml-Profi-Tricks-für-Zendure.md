@@ -93,12 +93,12 @@ Im Bild seht ihr den ständig wechselnden _pack State_ und die dazugehörigen La
 
 ## Anlegen der Integralsensoren
 
-Wofür braucht man die? Um Werte im Energiedashboard des HA anzuzeigen. Das Energiedasboard braucht Energiewerte (keine Powerwerte). Home Assistent kann die Energiewerte berechnen. Das ist pure Mathematik: die Fläche unter der (Power)Kurve ist das Integral, und in diesem Fall dann genau der Energiewert, des jeweiligen Sensors.😀
+Wofür braucht man die? Um Werte im Energie-Dashboard des HA anzuzeigen. Das Energie-Dashboard benötigt Energiewerte (keine Powerwerte). Home Assistent kann die Energiewerte berechnen. Das ist pure Mathematik: die Fläche unter der (Power)Kurve ist das Integral, und in diesem Fall dann genau der Energiewert des jeweiligen Sensors.😀
 
 Wie das geht, wird hier kurz gezeigt:
 
-Es werden wieder zwei neue Sensoren angelegt, z.B:` PackInputPowerIntegral`
-und nutzt `SF Pack Input Power Filtered` als Input für die Bildung des Energiewertes. Folgende Bilder zeigen das.
+Es werden wieder zwei neue (Helfer-)Sensoren angelegt, z.B.:` PackInputPowerIntegral`.
+Dieser nutzt `SF Pack Input Power Filtered` als Input für die Bildung des Energiewertes. Folgende Bilder zeigen das an der Oberfläche.
 
 ![image](https://github.com/user-attachments/assets/043b76bc-ea97-4300-a08e-703c26251c98)
 ![image](https://github.com/user-attachments/assets/84344f73-4357-41ce-8f28-3a3fd4d5c08b)
