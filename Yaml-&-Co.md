@@ -2,9 +2,9 @@
 
 Mit einer `mqtt.yaml` erstellt man seine eigene Konfiguration. Man definiert selbst die Sensoren und vergibt Namen und Regeln. 
 
-Ich experimentiere ständig mit den _`yamls`_. Diese benötigt man, um sich von der generischen Konfiguration zu lösen und auch um ein paar spezifische Daten zu erhalten (z.B. die wichtigen Zellspannungen). Man kann damit auf das automatische Erstellen und Anlegen der Sensoren verzichten. 
+Ich experimentiere ständig mit den _`yamls`_. Diese benötigt man, um sich von der generischen Konfiguration zu lösen und auch um ein paar spezifische Daten zu erhalten (z.B. die wichtigen Zellspannungen). Man kann damit auf das automatische Erstellen und Anlegen der Sensoren verzichten. Ich nutzte die Vorlage von zmaster42.
 
-Die **folgende _yaml_ ist etwas optimiert**. Ich stellte fest, dass im System-Protokoll des HA Warnings und Errors auftauchten, die viel mit den yaml-Definitionen zu tun haben, am Ende (vielleicht) nicht schlimm, vielleicht aber doch. Ursprung sind [z-master42s](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant) wertvolle Vorarbeiten. Meine [mqtt.yaml (für 2 Akkus)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus) ist an einigen Stellen etwas robuster gemacht (weniger (keine) Warnungen und Fehler in der Protokolldatei des HA).
+Die **folgende _yaml_ ist etwas angepasst**. Ich stellte fest, dass im System-Protokoll des HA Warnings und Errors auftauchten, die viel mit den yaml-Definitionen zu tun haben, am Ende (vielleicht) nicht schlimm, vielleicht aber doch. Ursprung sind [z-master42s](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant) wertvolle Vorarbeiten. Meine [mqtt.yaml (für 2 Akkus)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus) ist an einigen Stellen etwas robuster gemacht (weniger (keine) Warnungen und Fehler in der Protokolldatei des HA).
 
 
 Wenn Ihr die Files nutzt:
