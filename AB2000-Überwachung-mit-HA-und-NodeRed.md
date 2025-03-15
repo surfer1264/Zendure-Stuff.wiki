@@ -16,7 +16,7 @@ Anpassungen werden ggf erforderlich sein bezugnehmend auf Eure Gesamtkonfigurati
 ## Meine Konfiguration
  - SF1200 (konfiguriert auf Region Global)
  - AB2000/AB1000S
- - Hoymiles HMS8002T
+ - Hoymiles HMS8002T mit [DTU Wlite S](https://www.amazon.de/Hoymiles-DTU-Wlite-S-Datenübertragungseinheit-Mikrowechselrichter-Steuersatz/dp/B0CNJ1D9ZT?th=1)
  - Shelly 3EM
  - HomeAssistent-HW: [Home Assistent Green](https://www.home-assistant.io/green/)
 
