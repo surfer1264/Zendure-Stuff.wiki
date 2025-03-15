@@ -94,7 +94,7 @@ Im Bild seht ihr den ständig wechselnden _pack State_ und die dazugehörigen La
 
 Wofür braucht man die? Um Werte im **Energie-Dashboard** des HA anzuzeigen. Das Energie-Dashboard benötigt Energiewerte (keine Powerwerte). Home Assistent kann die Energiewerte berechnen. Das ist pure Mathematik: die Fläche unter der (Power)Kurve ist das Integral, und in diesem Fall dann genau der Energiewert des jeweiligen Sensors.😀 Wenn man also die Energiewerte (Laden-/Entladen der Akkus) im Energie-Dashboard des HA sichtbar machen möchte, muss man weitere Sensoren bauen mit dem Helfer _Integralsensor_.
 
-Wie das geht, wird hier kurz gezeigt:
+Wie das geht, wird hier kurz gezeigt: (Menü: Geräte/Dienste => Helfer)
 
 Es werden wieder zwei neue (Helfer-)Sensoren angelegt, z.B.:` PackInputPowerIntegral`.
 Dieser nutzt `SF Pack Input Power Filtered` als Input für die Bildung des Energiewertes. Folgende Bilder zeigen das an der Oberfläche.
