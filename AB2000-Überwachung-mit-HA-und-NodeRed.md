@@ -6,7 +6,7 @@ Erzwungen werden kann das Laden auf 100% nur (insbesondere im Winter) durch Deak
 
 Mein Ziel war es zunächst über eine externe Automatisierung die Ladung auf 100% zu erzwingen, wenn x Tage (x = konfigurierbar) kein Zellableich stattgefunden hat. Die Einspeisung über den Wechselrichter sollte unterbunden werden, damit keine weitere Entladung stattfindet. Nach Erreichen der 100% Grenze sollte die Einspeisung wieder freigegeben werden.
 
-Mittlerweile hat sich mein Ansatz leicht gewandelt. **Die Zellspannung ist der entscheidende Faktor.** Mein Akku konnte im Dezember 2024 26 Tage ohne das Aufladen auf 100% überleben. Die Überwachung der Zellspannung ist daher zielführender und wird kombiniert mit der Überwachung der letzten Kalibrierung.
+Mittlerweile hat sich mein Ansatz leicht gewandelt. **Die Zellspannung ist der entscheidende Faktor.** Mein Akku konnte im Dezember 2024 26 Tage ohne das Aufladen auf 100% überleben. Die **Überwachung der Zellspannung** ist zielführender und wird kombiniert mit der **Überwachung der letzten Kalibrierung**.
 
 
 ## Disclaimer
