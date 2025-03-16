@@ -31,6 +31,5 @@ der template Sensor sieht dann so aus:
       {% endif %}
 ```
 
+Einfach der `template.yaml` hinzufügen, wie bereits hier beschrieben
 
-
-- name: "SF Output Home Power Filtered" => abgeleitet von "SF Output Home Power"
