@@ -110,6 +110,9 @@ Dieser nutzt `SF Pack Input Power Filtered` als Input für die Bildung des Energ
 ![image](https://github.com/user-attachments/assets/043b76bc-ea97-4300-a08e-703c26251c98)
 ![image](https://github.com/user-attachments/assets/84344f73-4357-41ce-8f28-3a3fd4d5c08b)
 
+Und mit diesen beiden neuen Sensoren könnt Ihr im HA-Energie-Dashboard Euren Akku konfigurieren.
+
+
 ## weitere Sensoren
 
 ```
