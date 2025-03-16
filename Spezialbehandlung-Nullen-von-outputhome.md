@@ -6,7 +6,7 @@ Wann kann OutputHomePower NULL werden?
 * wenn der Hub im Standby ist oder nur den Akku lädt (also pack_state in [0,1]) 
 
 und
-* wenn die Differenz aus solar_input_power und output_pack_power kleiner ist als der geringste Einspeisewert des Hubs. Beim SF1200 sind das 30W
+* wenn die `Differenz` aus solar_input_power und output_pack_power kleiner ist als der geringste Einspeisewert des Hubs. Beim SF1200 sind das 30W
 
 dann
 * kann es keine **Output Home Power** geben.
@@ -31,5 +31,84 @@ der template Sensor sieht dann so aus:
       {% endif %}
 ```
 
-Einfach der `template.yaml` hinzufügen, wie bereits hier beschrieben
+Einfach der `template.yaml` hinzufügen, wie bereits [hier](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-für-Zendure) beschrieben.
+
+Das ist schon sehr zuverlässig, aber
+`solar_input power` wird viel öfters aktualisiert, als `output pack power`, so dass **Output Home Power** etwas zu oft (und auch nur kurz) versehentlich genullt wird. Das ist eher ein Zeitproblem. 
+
+Ich musste also sicherstellen, dass die Differenz tatsächlich für einen Zeitraum x besteht (z.B. 10 Sekunden)
+
+Das lässt sich nur bedingt einfach im Template Sensor abbilden. Aber es gibt eine Lösung
+
+**Erstens:**
+
+einen Template Sensor `Solarflow Surplus Power` bauen, der nur die Differenz abbildet, diesen in der `template.yaml` anlegen
+
+```
+  - name: "Solarflow Surplus Power"
+    unique_id: solarflow_surplus_power
+    unit_of_measurement: "W"
+    state: >-
+      {% set solar_input = states('sensor.solarflow_sf_solar_input_power') | float(default=0) %}
+      {% set output_pack = states('sensor.sf_output_pack_power_filtered_2') | float(default=0) %}
+      {{ solar_input - output_pack }}
+```
+
+**Zweitens: **
+
+einen Schalter(Boolean) anlegen: `sf surplus low`
+
+**Drittens:**
+
+eine Automatisierung anlegen, den Code in die `automatisierungs.yaml` kopieren.
+
+```
+- alias: "Setze sf_surplus_low, **wenn 10s unter 15W**"
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.solarflow_surplus_power
+    below: 15
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 10
+  actions:
+    - action: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.sf_surplus_low
+  mode: single
+- alias: "Setze sf_surplus_low zurück, wenn über 15W"
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.solarflow_surplus_power
+    above: 15
+  actions:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.sf_surplus_low
+  mode: single
+```
+
+Viertens:
+
+den neuen abgeleiteten Senso für `Output Home Power` bauen, in der `template.yaml`
+
+```
+  - name: "SF Output Home Power Filtered"
+    unique_id: sf_output_home_power_filtered
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    state: >-
+      {% set pack_state = states('sensor.solarflow_pack_state') | string %}
+      {% set output_home = states('sensor.solarflow_output_home_power') | float(default=0)  %}
+      {% set surplus_low = states('input_boolean.sf_surplus_low') == 'on' | float(default=0) %}
+      {% if surplus_low and pack_state in ['0', '1'] %}
+        0
+      {% else %}
+        {{ output_home  }}
+      {% endif %}
+```
+
+
 
