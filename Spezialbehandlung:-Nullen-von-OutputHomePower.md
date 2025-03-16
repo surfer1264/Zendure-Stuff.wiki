@@ -9,7 +9,7 @@ und
 * wenn die `Differenz` aus `solar_input_power` und `output_pack_power` kleiner ist als der geringste Einspeisewert des Hubs. Beim SF1200 sind das 30W
 
 dann
-* kann es keine **Output Home Power** geben.
+* kann es keine **Output Home Power** geben, also NULL.
 
 ## Lösungsvariante 1
 
