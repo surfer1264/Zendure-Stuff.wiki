@@ -1,5 +1,10 @@
 ## Daten Nullen
 
+Zwei Kernfragen werden hier gelöst:
+* Wie bekommt man die Powersensoren der Akkus sauber genullt?
+* Wie bekomme ich die Energiewerte des Akkus in das Energiedashboard vom HomeAssistent?
+
+
 **SF Pack Input Power** (Energieabgabe Akku ans Hausnetz) und **SF Output Pack Power** (Energiebezug Akku von Solar) werden weniger kontinuierlich geliefert. Gleiches gilt für [SF Output Home Power](https://github.com/surfer1264/Zendure-Stuff/wiki/Spezialbehandlung:-Nullen-von-OutputHomePower). Besonders ärgerlich ist, dass **bei Wegfall der Daten die letzten Werte einfach stehen bleiben** (beim Wechsel vom Laden des Akkus in den Standby oder beim Wechsel vom Entladen in den AUS-Modus in der Nacht). Die Werte sind dann einfach undefiniert oder falsch. Damit sind die Daten nicht gut weiter verwendbar.
 
 Ich habe für mich daher folgende Lösung gefunden (gibt bestimmt auch andere).
