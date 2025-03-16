@@ -11,6 +11,8 @@ und
 dann
 * kann es keine **Output Home Power** geben.
 
+## Lösungsvariante 1
+
 der template Sensor sieht dann so aus:
 ```
   - name: "SF Output Home Power Filtered"
@@ -40,9 +42,11 @@ Ich musste also sicherstellen, dass die Differenz tatsächlich für einen Zeitra
 
 Das lässt sich nur bedingt einfach im Template Sensor abbilden. Aber es gibt eine Lösung
 
+## Lösungsvariante 2
+
 **Erstens:**
 
-einen Template Sensor `Solarflow Surplus Power` bauen, der nur die Differenz abbildet, diesen in der `template.yaml` anlegen
+einen Template Sensor `Solarflow Surplus Power` bauen, der nur die Differenz abbildet, diesen in der `template.yaml` anlegen.
 
 ```
   - name: "Solarflow Surplus Power"
