@@ -20,7 +20,7 @@ Was muss man tun?
 
 `template: !include template.yaml`
 
-In der im Code Bereich abgelegten `_template.yaml_` werden zwei neue Sensoren angelegt und von Ihren Ursprungssensoren (MQTT) abgeleitet:
+In der im Code Bereich abgelegten `_template.yaml_` werden **zwei neue Sensoren** angelegt und von Ihren Ursprungssensoren (MQTT) abgeleitet:
 
 - name: "SF Output Pack Power Filtered" => abgeleitet von "SF Output Pack Power" (Laden Akku)
 - name: "SF Pack Input Power Filtered" => abgeleitet von ""SF Pack Input Power" (Entladen Akku)
