@@ -33,10 +33,15 @@ der Template-Sensor sieht so aus:
       {% endif %}
 ```
 
-Einfach der `template.yaml` hinzufügen, wie bereits [hier](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-für-Zendure) beschrieben.
+**Achtung:** Der Sensor nutzt den bereits abgeleiteten Template-Sensor für output_pack_power (heißt bei mir sensor.sf_output_pack_power_filtered_2, heißt bei Euch bestimmt anders!!)
 
-Das ist schon sehr zuverlässig, aber
-`solar_input power` wird viel öfters aktualisiert, als `output pack power`, so dass **Output Home Power** etwas zu oft (und auch nur kurz) versehentlich genullt wird. Das ist eher ein Zeitproblem. 
+**Achtung:** Achtet auf die Namensgebung Eurer Sensoren (nicht einfach nur kopieren hier!!!)
+ 
+
+Die Sensordefinition einfach der `template.yaml` hinzufügen, wie bereits [hier](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-für-Zendure) beschrieben.
+
+Das funktioniert schon sehr zuverlässig, aber
+`solar_input power` wird viel öfters aktualisiert, als `output pack power`, so dass der Rechenwert der Differenz schneller kleiner 15W ist als der reale Wert und somit **Output Home Power** etwas zu oft (und auch nur kurz) versehentlich genullt wird. Das ist eher ein Zeitproblem.
 
 Ich musste also sicherstellen, dass die Differenz tatsächlich für einen Zeitraum x besteht (z.B. 10 Sekunden)
 
