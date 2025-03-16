@@ -63,9 +63,15 @@ einen Template Sensor `Solarflow Surplus Power` bauen, der nur die Differenz abb
       {{ solar_input - output_pack }}
 ```
 
-**Zweitens: **
+Hier wird also nur die Differenz zwischen Solar_Input und output_pack gebildet
+
+
+**Zweitens:**
 
 einen Schalter(Boolean) anlegen: `sf surplus low`
+
+Den Boolean brauchen wir gleich in folgender Automatisierung.
+
 
 **Drittens:**
 
@@ -98,9 +104,13 @@ eine Automatisierung anlegen, den Code in die `automatisierungs.yaml` kopieren.
   mode: single
 ```
 
+Wenn die Differenz über 10 Sekunden unter (hier 15W) liegt, dann wir der Boolean aus Schritt2 ON (wahr). Wenn die Differenz wieder größer ist als 15, dann wird der Boolean wieder auf OFF (falsch) gesetzt.
+
+Und diesen Zustand nutzen wir nun in unserem Template für unseren neuen **Output Home Power Filtered** - Sensor im Schritt 4
+
 Viertens:
 
-den neuen abgeleiteten Senso für `Output Home Power` bauen, in der `template.yaml`
+den neuen abgeleiteten Sensor für `Output Home Power` bauen, in der `template.yaml`
 
 ```
   - name: "SF Output Home Power Filtered"
@@ -118,6 +128,12 @@ den neuen abgeleiteten Senso für `Output Home Power` bauen, in der `template.ya
         {{ output_home  }}
       {% endif %}
 ```
+
+Fazit: Wenn der Hub im Modus Standby (0) oder Akku_Laden (1) ist und sich die Differenz zwischen Solar_Input und Output_pack für mindesetsn 10 Sekunden und 15W bewegt, DANN kann output home Power auf NULL gesetzt werden. 
+
+Mit zwei Parametern kann man jetzt etwas spielen:
+* der Differemzgrenze (hier 15 W) 
+* der Zeitgrenze (hier 10 Sekunden)
 
 
 
