@@ -45,7 +45,7 @@ Das funktioniert schon sehr zuverlässig, aber
 
 Ich musste also sicherstellen, dass die Differenz tatsächlich für einen Zeitraum x besteht (z.B. 10 Sekunden)
 
-Das lässt sich nur bedingt einfach im Template Sensor abbilden. Aber es gibt eine Lösung
+Das lässt sich nur bedingt einfach im Template Sensor abbilden. Aber es gibt eine Lösung.
 
 ## Lösungsvariante 2
 
