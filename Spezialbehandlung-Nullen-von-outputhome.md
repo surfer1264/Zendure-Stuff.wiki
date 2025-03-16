@@ -4,8 +4,10 @@ Im Vergleich zu den beiden Akkusensoren lässt sich hier nicht ganz easy anhand 
 
 Wann kann OutputHomePower NULL werden?
 * wenn der Hub im Standby ist oder nur den Akku lädt (also pack_state in [0,1]) 
+
 und
 * wenn die Differenz aus solar_input_power und output_pack_power kleiner ist als der geringste Einspeisewert des Hubs. Beim SF1200 sind das 30W
+
 dann
 * kann es keine **Output Home Power** geben.
 
