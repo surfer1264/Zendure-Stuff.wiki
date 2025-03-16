@@ -12,7 +12,8 @@ dann
 * kann es keine **Output Home Power** geben.
 
 der template Sensor sieht dann so aus:
-´´´  - name: "SF Output Home Power Filtered"
+```
+  - name: "SF Output Home Power Filtered"
     unique_id: sf_output_home_power_filtered
     unit_of_measurement: "W"
     device_class: power
@@ -28,7 +29,7 @@ der template Sensor sieht dann so aus:
       {% else %}
         {{ output_home  }}
       {% endif %}
-´´´
+```
 
 
 
