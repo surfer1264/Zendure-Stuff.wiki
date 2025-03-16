@@ -108,7 +108,7 @@ Wenn die Differenz über 10 Sekunden unter (hier 15W) liegt, dann wir der Boolea
 
 Und diesen Zustand nutzen wir nun in unserem Template für unseren neuen **Output Home Power Filtered** - Sensor im Schritt 4
 
-Viertens:
+**Viertens:**
 
 den neuen abgeleiteten Sensor für `Output Home Power` bauen, in der `template.yaml`
 
@@ -129,7 +129,7 @@ den neuen abgeleiteten Sensor für `Output Home Power` bauen, in der `template.y
       {% endif %}
 ```
 
-Fazit## 
+##Fazit
 
 Wenn der Hub im Modus Standby (0) oder Akku_Laden (1) ist und sich die Differenz zwischen Solar_Input und Output_pack für mindesetsn 10 Sekunden und 15W bewegt, DANN kann output home Power auf NULL gesetzt werden. 
 
