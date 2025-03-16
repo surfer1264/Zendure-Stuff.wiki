@@ -134,7 +134,7 @@ den neuen abgeleiteten Sensor für `Output Home Power` bauen, in der `template.y
 Wenn der Hub im Modus Standby (0) oder Akku_Laden (1) ist und sich die Differenz zwischen Solar_Input und Output_pack für mindesetsn 10 Sekunden und 15W bewegt, DANN kann output home Power auf NULL gesetzt werden. 
 
 Mit zwei Parametern kann man jetzt etwas spielen:
-* der Differemzgrenze (hier 15 W) 
+* der Differenzgrenze (hier 15 W) 
 * der Zeitgrenze (hier 10 Sekunden)
 
 Muss man das alles machen?
