@@ -110,11 +110,17 @@ Dieser nutzt `SF Pack Input Power Filtered` als Input für die Bildung des Energ
 
 ## weitere Sensoren
 
-In der obigen `template.yaml` sind noch zwei weitere Sensoren enthalten:
+```
+  - name: "Batterie OUT/IN"
+    unique_id: "batterie out in"
+    unit_of_measurement: 'W'
+    device_class: "power"
+    state_class: "measurement"
+    state: >
+      {{ (states('sensor.sf_output_pack_power_filtered_2') | float(default=0)) - (states('sensor.sf_pack_input_power_filtered') | float(default=0)) }}
+```
 
-- name: "Batterie OUT/IN" => Differenz von "SF Output Pack Power Filtered" und ""SF Pack Input Power Filtered"
-
-Der **Sensor** liefert die Differenz zw. den **oben neu angelegten Sensoren** `output_pack_power_filtered` und `pack_input_power_filtered`
+Der **Sensor** liefert die Differenz zw. den **oben neu angelegten Sensoren** `output_pack_power_filtered_2` und `pack_input_power_filtered`
 Damit lässt sich folgende Analoganzeige bedienen (Rot: Negativ/Entladen; Grün: Positiv/Laden)
 
 ![image](https://github.com/user-attachments/assets/1f94c765-38df-4f7f-b4ae-719369e34f54)
