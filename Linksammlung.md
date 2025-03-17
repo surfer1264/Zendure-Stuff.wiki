@@ -1,5 +1,7 @@
 https://github.com/nograx/zendure-cloud-disconnector
 
+https://github.com/nograx/ioBroker.zendure-solarflow/wiki/ioBroker-Adapter-zum-Steuern-und-Auslesen-des-Solarflow-Ger%C3%A4tes-in-Home-Assistant-nutzen
+
 https://github.com/reinhard-brandstaedter/solarflow
 
 https://github.com/Schwippser/Solarflow-mqtt-HA
