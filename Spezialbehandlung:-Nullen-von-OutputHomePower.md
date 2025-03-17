@@ -43,8 +43,6 @@ Die Sensordefinition einfach der `template.yaml` hinzufügen, wie bereits [hier]
 Das funktioniert schon sehr zuverlässig, aber
 `solar_input power` wird viel öfters aktualisiert, als `output pack power`, sodass der Rechenwert der Differenz schneller kleiner 15W ist als der reale Wert und somit **Output Home Power** etwas zu oft (und auch nur kurz) versehentlich genullt wird. On top gibt es immer wieder diese Spikes nach unten (Datenlücken?), die den SolarInput kleiner machen als er ist. Auch das wird ggf. fehlinterpretiert. Am Ende sind das Timingprobleme.
 
-Ich wollte also sicherstellen, dass die Differenz tatsächlich für einen Zeitraum x besteht (z.B. 10 Sekunden)
-
 Das lässt sich nur bedingt einfach in einem Template-Sensor abbilden. Aber es gibt eine Lösung.
 
 ## Lösungsvariante 2
