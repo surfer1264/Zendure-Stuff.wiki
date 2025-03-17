@@ -128,6 +128,8 @@ Wir bauen den neuen abgeleiteten Sensor für `Output Home Power`. Folgender Code
       {% endif %}
 ```
 
+Diesen neuen Sensor nutzt Ihr nun im HA-Dashboard, und er wird zuverlässig NULL anzeigen, wenn er NULL ist.
+
 ## Fazit
 
 WENN Hub im Modus Stand-by (0) oder Akku_Laden (1) ist UND sich die Differenz zwischen **Solar_Input** und **Output_Pack** für mindestens 10 Sekunden unter 15W bewegt, DANN kann `Output Home Power` auf NULL gesetzt werden. 
