@@ -49,7 +49,7 @@ Das lässt sich nur bedingt einfach in einem Template-Sensor abbilden. Aber es g
 
 **Erstens:**
 
-einen Template-Sensor `Solarflow Surplus Power` bauen, der nur die Differenz abbildet, diesen in der `template.yaml` anlegen.
+einen Template-Sensor `Solarflow Surplus Power` bauen, der nur die `Differenz` aus `solar_input_power` und `output_pack_power` abbildet, diesen in der `template.yaml` anlegen.
 
 ```
   - name: "Solarflow Surplus Power"
