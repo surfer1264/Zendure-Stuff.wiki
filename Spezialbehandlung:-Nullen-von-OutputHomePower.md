@@ -41,17 +41,17 @@ der Template-Sensor sieht so aus:
 Die Sensordefinition einfach der `template.yaml` hinzufügen, wie bereits [hier](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-für-Zendure) beschrieben.
 
 Das funktioniert schon sehr zuverlässig, aber
-`solar_input power` wird viel öfters aktualisiert, als `output pack power`, so dass der Rechenwert der Differenz schneller kleiner 15W ist als der reale Wert und somit **Output Home Power** etwas zu oft (und auch nur kurz) versehentlich genullt wird. Das ist eher ein Zeitproblem.
+`solar_input power` wird viel öfters aktualisiert, als `output pack power`, sodass der Rechenwert der Differenz schneller kleiner 15W ist als der reale Wert und somit **Output Home Power** etwas zu oft (und auch nur kurz) versehentlich genullt wird. On top gibt es immer wieder diese Spikes nach unten (Datenlücken?), die den SolarInput kleiner machen als er ist. Auch das wird ggf. fehlinterpretiert. Am Ende sind das Timingprobleme.
 
-Ich musste also sicherstellen, dass die Differenz tatsächlich für einen Zeitraum x besteht (z.B. 10 Sekunden)
+Ich wollte also sicherstellen, dass die Differenz tatsächlich für einen Zeitraum x besteht (z.B. 10 Sekunden)
 
-Das lässt sich nur bedingt einfach im Template Sensor abbilden. Aber es gibt eine Lösung.
+Das lässt sich nur bedingt einfach in einem Template-Sensor abbilden. Aber es gibt eine Lösung.
 
 ## Lösungsvariante 2
 
 **Erstens:**
 
-einen Template Sensor `Solarflow Surplus Power` bauen, der nur die Differenz abbildet, diesen in der `template.yaml` anlegen.
+einen Template-Sensor `Solarflow Surplus Power` bauen, der nur die Differenz abbildet, diesen in der `template.yaml` anlegen.
 
 ```
   - name: "Solarflow Surplus Power"
@@ -63,19 +63,19 @@ einen Template Sensor `Solarflow Surplus Power` bauen, der nur die Differenz abb
       {{ solar_input - output_pack }}
 ```
 
-Hier wird also nur die Differenz zwischen Solar_Input und output_pack gebildet
+Hier wird nur die Differenz zwischen Solar_Input und output_pack gebildet.
 
 
 **Zweitens:**
 
-einen Schalter(Boolean) anlegen: `sf surplus low`
+einen Schalter(Boolean) anlegen: `sf surplus low`.
 
-Den Boolean brauchen wir gleich in folgender Automatisierung.
+Den Boolean benötigen wir gleich in folgender Automatisierung.
 
 
 **Drittens:**
 
-eine Automatisierung anlegen, den Code in die `automatisierungs.yaml` kopieren.
+Eine Automatisierung anlegen. Den folgenden Code in die `automatisierungs.yaml` kopieren.
 
 ```
 - alias: "Setze sf_surplus_low, **wenn 10s unter 15W**"
@@ -104,13 +104,14 @@ eine Automatisierung anlegen, den Code in die `automatisierungs.yaml` kopieren.
   mode: single
 ```
 
-Wenn die Differenz über 10 Sekunden unter (hier 15W) liegt, dann wir der Boolean aus Schritt2 ON (wahr). Wenn die Differenz wieder größer ist als 15, dann wird der Boolean wieder auf OFF (falsch) gesetzt.
+Wenn die Differenz über 10 Sekunden unter (hier 15W) liegt, dann wird der Boolean aus Schritt2 ON (wahr). Wenn die Differenz wieder größer ist als 15, dann wird der Boolean auf OFF (falsch) gesetzt.
 
-Und diesen Zustand nutzen wir nun in unserem Template für unseren neuen **Output Home Power Filtered** - Sensor im Schritt 4
+Mit dem Boolean wird also die Wahrscheinlichkeit abgebildet, dass `Output Home Power` tatsächlich NULL ist.
+Und diesen Zustand nutzen wir nun in unserem Template für unseren neuen **Output Home Power Filtered** - Sensor im Schritt4.
 
 **Viertens:**
 
-den neuen abgeleiteten Sensor für `Output Home Power` bauen, in der `template.yaml`
+Wir bauen den neuen abgeleiteten Sensor für `Output Home Power`. Folgender Code ist in der `template.yaml` abzulegen. (Achtet auf EURE Sensornamen!!)
 
 ```
   - name: "SF Output Home Power Filtered"
@@ -131,9 +132,9 @@ den neuen abgeleiteten Sensor für `Output Home Power` bauen, in der `template.y
 
 ## Fazit
 
-Wenn der Hub im Modus Standby (0) oder Akku_Laden (1) ist und sich die Differenz zwischen Solar_Input und Output_pack für mindesetsn 10 Sekunden unter 15W bewegt, DANN kann `Output Home Power` auf NULL gesetzt werden. 
+WENN Hub im Modus Stand-by (0) oder Akku_Laden (1) ist UND sich die Differenz zwischen **Solar_Input** und **Output_Pack** für mindestens 10 Sekunden unter 15W bewegt, DANN kann `Output Home Power` auf NULL gesetzt werden. 
 
-Mit zwei Parametern kann man jetzt etwas spielen:
+Mit den zwei Parametern kann man jetzt etwas spielen:
 * der Differenzgrenze (hier 15 W) 
 * der Zeitgrenze (hier 10 Sekunden)
 
