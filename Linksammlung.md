@@ -1,2 +1,14 @@
 https://github.com/nograx/zendure-cloud-disconnector
 
+https://github.com/reinhard-brandstaedter/solarflow
+
+https://github.com/Schwippser/Solarflow-mqtt-HA
+
+https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant
+
+https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/
+
+
+
+
+
