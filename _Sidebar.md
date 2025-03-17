@@ -14,6 +14,8 @@
 
 * [Das Node Red Projekt](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
 
+* [Quelle rund um Zendure und HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
+
 
 
 [zum Wiki AB2000](https://github.com/surfer1264/ZendureWiki/wiki)
