@@ -83,7 +83,7 @@ Eine Automatisierung anlegen. Den folgenden Code in die `automatisierungs.yaml` 
     below: 15
     for:
       hours: 0
-      minutes: 0
+      minutes: 1
       seconds: 10
   actions:
     - action: input_boolean.turn_on
