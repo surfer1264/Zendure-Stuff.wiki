@@ -23,7 +23,7 @@ der Template-Sensor sieht so aus:
     state: >-
       {% set pack_state = states('sensor.solarflow_pack_state') | string %}
       {% set output_home = states('sensor.solarflow_output_home_power') | float(default=0)  %}
-      {% set output_pack = states('sensor.sf_output_pack_power_filtered_2') | float(default=0) %}
+      {% set output_pack = states('sensor.sf_output_pack_power_filtered') | float(default=0) %}
       {% set solar_input = states('sensor.solarflow_sf_solar_input_power') | float(default=0) %}
       {% set surplus = solar_input - output_pack %}
       {% if pack_state in ['0', '1'] and surplus < 15 %}
@@ -33,7 +33,7 @@ der Template-Sensor sieht so aus:
       {% endif %}
 ```
 
-**Achtung:** Der Sensor nutzt den bereits abgeleiteten Template-Sensor für output_pack_power (heißt bei mir sensor.sf_output_pack_power_filtered_2, heißt bei Euch bestimmt anders!!)
+**Achtung:** Der Sensor nutzt den bereits abgeleiteten Template-Sensor für output_pack_power (heißt bei mir sensor.sf_output_pack_power_filtered)
 
 **Achtung:** Achtet auf die Namensgebung Eurer Sensoren (nicht einfach nur kopieren hier!!!)
  
@@ -57,7 +57,7 @@ einen Template-Sensor `Solarflow Surplus Power` bauen, der nur die `Differenz` a
     unit_of_measurement: "W"
     state: >-
       {% set solar_input = states('sensor.solarflow_sf_solar_input_power') | float(default=0) %}
-      {% set output_pack = states('sensor.sf_output_pack_power_filtered_2') | float(default=0) %}
+      {% set output_pack = states('sensor.sf_output_pack_power_filtered') | float(default=0) %}
       {{ solar_input - output_pack }}
 ```
 
