@@ -6,7 +6,6 @@
 |Batterie 1 socLevel|||| Ladezustand Akku|
 |Batterie 2 socLevel ||||Ladezustand Akku|
 |SF Solar Input Power||solarinputpowerintegral||gesamter Eingang DC Solar|
-|Output Home Power|SF Output Home Power Filtered|||DC Ausgang zum Wechselrichter [Nullen?](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure)|
 |Output Home Power|||sf surplus low; Solarflow Surplus Power|DC Ausgang zum Wechselrichter [Nullen?](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure)|
 |Solar Power 1||||Solareingang 1|
 |Solar Power 2||||Solareingang 2|
