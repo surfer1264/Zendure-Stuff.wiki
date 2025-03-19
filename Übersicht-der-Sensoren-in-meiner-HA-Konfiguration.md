@@ -20,5 +20,4 @@
 |Batterie 1 minVol||||Zellspannung|
 |Batterie 2 maxVol||||Zellspannung|
 |Batterie 2 minVol||||<Zellspannung|
-
-SF Output Home Power Filtered
+||Batterie OUT/IN|||Wert des Ladens oder Entladens in einem Sensor (Plus/Minus)|
