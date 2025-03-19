@@ -1,6 +1,6 @@
 
 |Original-Sensor|abgeleiteteter Sensor zum NULLEN|Energiesensor|Hilfssensor|Bemerkung|
-|---|---|---|---|
+|---|---|---|---|---|
 |Batterie 1 Temp|||| Akkutemperatur|
 |Batterie 2 Temp|||| Akkutemperatur|
 |Batterie 1 socLevel|||| Ladezustand Akku|
