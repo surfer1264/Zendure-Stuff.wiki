@@ -5,13 +5,13 @@
 |Batterie 2 Temp|||| Akkutemperatur|
 |Batterie 1 socLevel|||| Ladezustand Akku|
 |Batterie 2 socLevel ||||Ladezustand Akku|
-|SF Solar Input Power||||gesamter Eingang DC Solar|
+|SF Solar Input Power||solarinputpowerintegral||gesamter Eingang DC Solar|
 |Output Home Power|SF Output Home Power Filtered|||DC Ausgang zum Wechselrichter [Nullen?](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure)|
 |Output Home Power||||DC Ausgang zum Wechselrichter [Nullen?](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure)|
 |Solar Power 1||||Solareingang 1|
 |Solar Power 2||||Solareingang 2|
-|SF Pack Input Power|SF Pack Input Power Filtered|||Energieabgabe Akku ans Hausnetz [Nullen?](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure)|
-|SF Output Pack Power|SF Output Pack Power Filtered|||Energiebezug Akku von Solar) [Nullen?](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure)|
+|SF Pack Input Power|SF Pack Input Power Filtered|packinputpowerintegral||Energieabgabe Akku ans Hausnetz [Nullen?](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure)|
+|SF Output Pack Power|SF Output Pack Power Filtered|outputpackpowerintegral||Energiebezug Akku von Solar) [Nullen?](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure)|
 |Electric Level||||gesamter Ladezustand aller Akkupacks|
 |Pack Data||||JSON mit den Daten minVol, maxVol, maxTemp, socLevel|
 |Heat State||||0: Heizung läuft nicht; 1: Heizung läuft|
