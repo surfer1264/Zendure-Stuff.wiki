@@ -66,7 +66,7 @@ Hier wird nur die Differenz zwischen Solar_Input und output_pack gebildet.
 
 **Zweitens:**
 
-einen Schalter(Boolean) anlegen: `sf surplus low`.
+einen Schalter(Boolean) als Helfer-Sensor anlegen: `sf surplus low`.
 
 Den Boolean benötigen wir gleich in folgender Automatisierung.
 
