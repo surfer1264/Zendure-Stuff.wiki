@@ -30,8 +30,8 @@ sensor:
 - name: SF Output Pack Power (Energiebezug Akku von Solar) [Nullen?](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure)
 - name: Electric Level (gesamter Ladezustand aller Akkupacks)
 - name: Pack Data (JSON mit den Daten minVol, maxVol, maxTemp, socLevel)
-- name: "Heat State" (0 Heizung läuft nicht; 1 Heizung läuft)
-- name: Pack State (1 Akkus werden geladen, 0 System im Standby (z.B. im Bypass), 2 Akkus werden entladen
+- name: "Heat State" (0: Heizung läuft nicht; 1: Heizung läuft)
+- name: Pack State (1: Akkus werden geladen, 0: System im Standby z.B. wegen Bypass, 2: Akkus werden entladen)
 - name: "Batterie 1 maxVol" (Zellspannung)
 - name: "Batterie 1 minVol" (Zellspannung)
 - name: "Batterie 2 maxVol" (Zellspannung)
