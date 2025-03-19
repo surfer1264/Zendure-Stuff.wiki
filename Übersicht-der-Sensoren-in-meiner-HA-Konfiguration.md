@@ -1,5 +1,5 @@
 
-|Original-Sensor|abgeleiteteter Sensor|Hilfssensor|Bemerkung|
+|Original-Sensor|abgeleiteteter Sensor zum NULLEN|Hilfssensor|Bemerkung|
 |---|---|---|---|
 |Batterie 1 Temp||| Akkutemperatur|
 |Batterie 2 Temp||| Akkutemperatur|
