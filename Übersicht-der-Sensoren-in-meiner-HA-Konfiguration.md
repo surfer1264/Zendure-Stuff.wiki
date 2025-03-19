@@ -7,7 +7,7 @@ Das ist die Übersicht der (meiner) verwendeten Sensoren.
 
 |Original-Sensor|abgeleiteteter Sensor zum NULLEN oder Hilfssensor|Energiesensor für Energie-Dashboard (Helfer Integralsensor)|Hilfssensor|Bemerkung|
 |---|---|---|---|---|
-|`mqtt.yaml`|`template.yaml`|Geräte/Dienste => Helfer|||
+|`mqtt.yaml`|`template.yaml`|Geräte/Dienste => Helfer|Geräte/Dienste => Helfer||
 |Batterie 1 Temp|||| Akkutemperatur|
 |Batterie 2 Temp|||| Akkutemperatur|
 |Batterie 1 socLevel|||| Ladezustand Akku|
