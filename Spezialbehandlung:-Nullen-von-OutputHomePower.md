@@ -102,7 +102,7 @@ Eine Automatisierung anlegen. Den folgenden Code in die `automatisierungs.yaml` 
   mode: single
 ```
 
-Wenn die Differenz über 10 Sekunden unter (hier 15W) liegt, dann wird der Boolean aus Schritt2 ON (wahr). Wenn die Differenz wieder größer ist als 15, dann wird der Boolean auf OFF (falsch) gesetzt.
+Wenn die Differenz über 10 Sekunden unter (hier) 15W liegt, dann wird der Boolean aus Schritt2 ON (wahr). Wenn die Differenz wieder größer ist als 15, dann wird der Boolean auf OFF (falsch) gesetzt.
 
 Mit dem Boolean wird also die Wahrscheinlichkeit abgebildet, dass `Output Home Power` tatsächlich NULL ist.
 Und diesen Zustand nutzen wir nun in unserem Template für unseren neuen **Output Home Power Filtered** - Sensor im Schritt4.
