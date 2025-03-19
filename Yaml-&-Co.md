@@ -18,8 +18,8 @@ Folgende Sensoren sind in der yaml (für 2 Akkus) angelegt; hier nur der Name-Au
 Passt ggf. die Namensgebung nach Euren Bedürfnissen an.
 
 sensor:
-- name: "Batterie 1 maxTemp" (Akkutemperatur)
-- name: "Batterie 2 maxTemp" (Akkutemperatur)
+- name: "Batterie 1 Temp" (Akkutemperatur)
+- name: "Batterie 2 Temp" (Akkutemperatur)
 - name: "Batterie 1 socLevel" (Ladezustand Akku)
 - name: "Batterie 2 socLevel" (Ladezustand Akku)
 - name: SF Solar Input Power (gesamter Eingang DC Solar)
