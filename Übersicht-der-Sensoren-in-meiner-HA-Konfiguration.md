@@ -8,10 +8,10 @@ Das ist die Übersicht der (meiner) verwendeten Sensoren und insbesondere ihrer 
 |Original-Sensor|abgeleiteteter Sensor zum NULLEN oder Hilfssensor|Energiesensor für Energie-Dashboard (Helfer Integralsensor)|Hilfssensor|Bemerkung|
 |---|---|---|---|---|
 |`mqtt.yaml`|`template.yaml`|Geräte/Dienste => Helfer|Geräte/Dienste => Helfer||
-|Batterie 1 Temp|||| Akkutemperatur|
-|Batterie 2 Temp|||| Akkutemperatur|
-|Batterie 1 socLevel|||| Ladezustand Akku|
-|Batterie 2 socLevel ||||Ladezustand Akku|
+|Batterie 1 Temp|||| Akkutemperatur 1|
+|Batterie 2 Temp|||| Akkutemperatur 1|
+|Batterie 1 socLevel|||| Ladezustand Akku 1|
+|Batterie 2 socLevel ||||Ladezustand Akku 2|
 |SF Solar Input Power||solarinputpowerintegral||gesamter Eingang DC Solar|
 |Output Home Power|Solarflow Surplus Power (Hilfssensor)||sf surplus low (Hilfssensor)|DC Ausgang zum Wechselrichter [Nullen?](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure)|
 |Solar Power 1||||Solareingang 1|
@@ -25,5 +25,5 @@ Das ist die Übersicht der (meiner) verwendeten Sensoren und insbesondere ihrer 
 |Batterie 1 maxVol||||Zellspannung|
 |Batterie 1 minVol||||Zellspannung|
 |Batterie 2 maxVol||||Zellspannung|
-|Batterie 2 minVol||||<Zellspannung|
+|Batterie 2 minVol||||Zellspannung|
 ||Batterie OUT/IN|||Wert des Ladens oder Entladens in einem Sensor (Plus/Minus)|
