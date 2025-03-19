@@ -1,7 +1,7 @@
 Das ist die Übersicht der (meiner) verwendeten Sensoren und insbesondere ihrer Beziehung zueinander.
 * Spalte 1: Das sind die Originalsensoren von Zendure (über MQTT zur Verfügung gestellt) und gepflegt in der `mqtt.yaml`.
 * Spalte 2: Diese Sensoren korrigieren Schwächen Ihrer Quell-Sensoren, z.B. das NICHT-Nullen, wenn NULL), diese Sensoren werden in der `template.yaml` definiert und beziehen sich auf die Originalsensoren
-* Spalte 3: Zendure stellt nur Powersensoren zur Verfügung, um z.B. aber den Energiewert des Solarinputs darzustellen, muss ein weiterer Sensor angelegt werden (Integralsensor), die Integralsensoren verwenden ebenfalls die Originalsensoren
+* Spalte 3: Zendure stellt nur Powersensoren zur Verfügung, um z.B. aber den Energiewert des Solarinputs darzustellen, muss ein weiterer Sensor angelegt werden (Integralsensor), die Integralsensoren verwenden ebenfalls die Original- oder abgeleiteten Sensoren.
 * Spalte 4: Hier werden Hilfssensoren aufgeführt, die benötigt werden, für die in Spalte 2 aufgeführten Sensoren.
 
 
