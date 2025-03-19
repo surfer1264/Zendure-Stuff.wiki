@@ -13,7 +13,7 @@ Das ist die Übersicht der (meiner) verwendeten Sensoren und insbesondere ihrer 
 |Batterie 1 socLevel|||| Ladezustand Akku 1|
 |Batterie 2 socLevel ||||Ladezustand Akku 2|
 |SF Solar Input Power||solarinputpowerintegral||gesamter Eingang DC Solar|
-|Output Home Power|Solarflow Surplus Power (Hilfssensor)||sf surplus low (Hilfssensor)|DC Ausgang zum Wechselrichter [Nullen?](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure)|
+|Output Home Power|SF Output Home Power Filtered; Solarflow Surplus Power (Hilfssensor)||sf surplus low (Hilfssensor)|DC Ausgang zum Wechselrichter [Nullen?](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure)|
 |Solar Power 1||||Solareingang 1|
 |Solar Power 2||||Solareingang 2|
 |SF Pack Input Power|SF Pack Input Power Filtered|packinputpowerintegral||Energieabgabe Akku ans Hausnetz [Nullen?](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure)|
