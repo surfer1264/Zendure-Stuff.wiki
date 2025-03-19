@@ -1,5 +1,5 @@
 
-|Original-Sensor|abgeleiteteter Sensor zum NULLEN|Energiesensor (Helfer Integralsensor)|Hilfssensor|Bemerkung|
+|Original-Sensor|abgeleiteteter Sensor zum NULLEN|Energiesensor für Energie-Dashboard (Helfer Integralsensor)|Hilfssensor|Bemerkung|
 |---|---|---|---|---|
 |Batterie 1 Temp|||| Akkutemperatur|
 |Batterie 2 Temp|||| Akkutemperatur|
