@@ -122,10 +122,10 @@ Und mit diesen beiden neuen Sensoren könnt Ihr im HA-Energie-Dashboard Euren Ak
     device_class: "power"
     state_class: "measurement"
     state: >
-      {{ (states('sensor.sf_output_pack_power_filtered_2') | float(default=0)) - (states('sensor.sf_pack_input_power_filtered') | float(default=0)) }}
+      {{ (states('sensor.sf_output_pack_power_filtered') | float(default=0)) - (states('sensor.sf_pack_input_power_filtered') | float(default=0)) }}
 ```
 
-Der **Sensor** liefert die Differenz zw. den **oben neu angelegten Sensoren** `output_pack_power_filtered_2` und `pack_input_power_filtered`
+Der **Sensor** liefert die Differenz zw. den **oben neu angelegten Sensoren** `output_pack_power_filtered` und `pack_input_power_filtered`
 Damit lässt sich folgende Analoganzeige bedienen (Rot: Negativ/Entladen; Grün: Positiv/Laden)
 
 ![image](https://github.com/user-attachments/assets/1f94c765-38df-4f7f-b4ae-719369e34f54)
