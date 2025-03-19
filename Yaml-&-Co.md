@@ -15,6 +15,7 @@ Wenn Ihr die Files nutzt:
 
 
 Folgende Sensoren sind in der yaml (für 2 Akkus) angelegt; hier nur der Name-Auszug:
+Passt ggf. die Namensgebung nach Euren Bedürfnissen an.
 
 sensor:
 - name: "Batterie 1 maxTemp" (Akkutemperatur)
