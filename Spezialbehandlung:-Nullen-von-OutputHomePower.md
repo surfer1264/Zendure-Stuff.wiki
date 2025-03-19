@@ -138,6 +138,8 @@ Mit den zwei Parametern kann man jetzt etwas spielen:
 * der Differenzgrenze (hier 15 W) 
 * der Zeitgrenze (hier 10 Sekunden)
 
+(Nachtrag: ich habe aus 10 sek mal 1 Minute gemacht. Verhindert das zu schnelle: vorallem falsche Nullen.)
+
 Muss man das alles machen?
 
 Auf keinen Fall. 😀
