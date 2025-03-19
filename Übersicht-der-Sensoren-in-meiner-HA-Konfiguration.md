@@ -1,7 +1,7 @@
 
 |Original-Sensor|abgeleiteteter Sensor zum NULLEN|Energiesensor für Energie-Dashboard (Helfer Integralsensor)|Hilfssensor|Bemerkung|
 |---|---|---|---|---|
-|mqtt.yaml|template.yaml|---|---|---|
+|mqtt.yaml|template.yaml||||
 |Batterie 1 Temp|||| Akkutemperatur|
 |Batterie 2 Temp|||| Akkutemperatur|
 |Batterie 1 socLevel|||| Ladezustand Akku|
