@@ -1,4 +1,4 @@
-**Output Home Power** wird auch nicht sauber genullt
+**Output Home Power** (DC-Ausgang des Hubs) wird auch nicht sauber genullt
 
 Im Vergleich zu den beiden Akkusensoren lässt sich hier nicht ganz easy anhand von `pack state` der Null-Zustand ableiten, denn auch im Standby produzieren die Panels weiter und schieben im Zweifel Energie ins Haus.
 
