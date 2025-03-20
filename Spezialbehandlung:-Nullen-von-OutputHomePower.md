@@ -120,11 +120,14 @@ Wir bauen den neuen abgeleiteten Sensor für `Output Home Power`. Folgender Code
     state: >-
       {% set pack_state = states('sensor.solarflow_pack_state') | string %}
       {% set output_home = states('sensor.solarflow_output_home_power') | float(default=0)  %}
+      {% set input_power = states('sensor.sf_pack_input_power_filtered') | float(default=0) %}
       {% set surplus_low = states('input_boolean.sf_surplus_low') == 'on' | float(default=0) %}
       {% if surplus_low and pack_state in ['0', '1'] %}
         0
+      {% elif input_power == 0 %}
+        0
       {% else %}
-        {{ output_home  }}
+        {{ output_home }}
       {% endif %}
 ```
 
