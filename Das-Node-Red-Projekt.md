@@ -68,7 +68,7 @@ In diesem FLow werden folgende Daten zu einer Nachricht zusammengefasst:
 
 ### 5. Akku fällt unter Min-Wert; letzte Kalibrierung zu lange her
 
-Dieser Flow wird automatisch angestoßen, wenn die Zellspannung(en) _minVol_ und die _letzte Kalibrierung_ die konfigurierten Werte über-/unetrschreiten (Siehe Konfigurationsflow)).
+Dieser Flow wird automatisch angestoßen, wenn die Zellspannung(en) _minVol_ und die _letzte Kalibrierung_ die konfigurierten Werte über-/unterschreiten (Siehe Konfigurationsflow)).
  -  wird _batterie_kritisch_ auf _on_ gesetzt
  
 Dieser Flow setzt natürlich voraus, dass die Zellspannungsdaten der Akkus im HA verfügbar gemacht wurden !! (siehe Vorbereitungen)
@@ -79,7 +79,7 @@ Dieser Flow setzt natürlich voraus, dass die Zellspannungsdaten der Akkus im HA
 
 Dieser Flow wird automatisch aufgerufen, wenn sich _batterie_kritisch_ ändert
  - wird _batterie_kritisch_ "on" (Ergebnis von Flow 5), wird der Wechselrichter deaktiviert
- - wird _batterie_kritisch_ "off", (Ergebnis von FLow 2) wird der Wechselrichter aktiviert
+ - wird _batterie_kritisch_ "off", (Ergebnis von Flow 2) wird der Wechselrichter aktiviert
  - der Kommunikationsflow wird aufgerufen
  - wird eine Nachricht in die Konsole geschrieben
 
