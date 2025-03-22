@@ -18,6 +18,12 @@ Folgende Entities der HA-Integrationen werden verwendet:
 ## Dokumentation
 Die Umsetzung erfolgt mit Node-Red. Mein Ziel mit dem Project war auch ein paar Konzepte mit Node-Red auszuprobieren (E-Mail versenden, Dateien schreiben, join-Node, function-Node, etc.). Auf die Konzepte selbst gehe ich nicht im Detail ein. Ein paar Dinge sind ggf. überflüssig geworden. Bedient Euch und passt an. 
 
+### Konfigurationsflow
+In diesem FLow werden zwei FLow-Variablen gesetzt.
+ - _minVol_SOLL_ gegen diesen Wert wird die untere Zellspannung der Akkus geprüft. Wird der Wert von einem Akku unterschritten wird die Variabe _Batterie kritisch_ auf "on" gesetzt.
+ - _check_kalibrierung_ gegen diesen Wert wird der Wert der letzten Kalibrierung geprüft. Wird der Wert überschritten wird die Variabe _Batterie kritisch_ auf "on" gesetzt.
+
+ Dieser FLow ist dafür gedacht, eine individuelle Konfiguration zu ermöglichen, ohne in den einzelnen Nodes/FLows nach diesen Werten zu suchen.
 
 ### 1. Hilfsflows
  1. Der erste Hilfsflow setzt den Helfer _Letzte Kalibrierung_ auf den Wert 0 (eine Art Reset). Dieser Flow kann auch verwendet werden, um jeden anderen Wert einzustellen.
@@ -33,18 +39,16 @@ Ist _electriclevel_ = 100%
  - wird der Helfer _Letzte Kalibierung_ auf "0" (heute) gesetzt. (Wird in diversen Flows abgefragt)
  - wird der Helfer _ladung_erreicht_ auf TRUE gesetzt. (Nutze ich zum Rausschreiben in eine Datei)
  - wird der Counter-Helfer _akku_voll_ inkementiert. (Ich will damit zählen wie oft der Akku auf 100% geht.)
- - wird _batterie_kritisch_ auf _False_ / _Off_ gesetzt.
- - wird der Wechselrichter auf AN gesetzt. 
+ - wird _batterie_kritisch_ auf _Off_ gesetzt. (Hiermit wird der WR gsteuert (An/Aus), indem Flow 6 "WR Steuerung" aufgerufen wird))
  - wird eine Nachricht in die Konsole geschrieben zum Akkustand 100%
  - wird der Kommunikationsflow aufgerufen
 
-
 Dieser Flow hebt damit eine (mögliche) Einspeisesperre auf, die im FLow 5 "Überprüfung kritischer Werte" und FLow 6 "kritische Zellspannung" gesetzt wird.
 
-### 3. Lade und Update des Helfers _Letzte Kalibrierung_
+### 3. Inkrementiere _Letzte Kalibrierung_ täglich
 Dieser FLow wird täglich eine Stunde nach Sonnenaufgang ausgeführt.
 Bedeutung: Wieviel Tage sind vergangen seit letzter Ladung auf 100%?
-Hier wird der Helfer _Letzte Kalibierung_
+Hier wird der Helfer _Letzte Kalibierung_ 
 - um den Wert 1 erhöht
 - der Kommunikationsflow wird aufgerufen
 
@@ -62,28 +66,30 @@ In diesem FLow werden folgende Daten zu einer Nachricht zusammengefasst:
 
  Es wird ein Datensatz (CSV-Datei) erzeugt im Verzeichnis: /addon_configs/a0d7b954_nodered zur externen Weiterverarbeitung.
 
-### 5. Alarm, wenn Zellspannung kritisch (unter 3,05V) und letzte Kalibrierung zu lange her (>21 Tage)
+### 5. Akku fällt unter Min-Wert; letzte Kalibrierung zu lange her
 
-Dieser Flow überprüft die Zellspannung(en) _minVol_ (<3,05V) und die _letzte Kalibrierung_ >21 Tage).
-Liegt die Zellspannung unterhalb 3,05V und _letzte Kalibrierung_ >21 Tage
- -  wird der Wechselrichter auf AUS gesetzt
- -  wird _batterie_kritisch_ auf TRUE / ON gesetzt
- -  wird eine Nachricht in die Konsole geschrieben
- -  der Kommunikationsflow aufgerufen
-
-In diesem Flow müsst Ihr ggf. Eure Anpassungen machen zur Überwachung der _min Vol_ oder _letzten Kalibrierung_.
-Dieser Flow setzt voraus, dass die Zellspannungsdaten der Akkus im HA verfügbar gemacht wurden !! (siehe Vorbereitungen)
+Dieser Flow wird automatisch angestoßen, wenn die Zellspannung(en) _minVol_ und die _letzte Kalibrierung_ die konfigurierten Werte über-/unetrschreiten (Siehe Konfigurationsflow)).
+ -  wird _batterie_kritisch_ auf _on_ gesetzt
+ 
+Dieser Flow setzt natürlich voraus, dass die Zellspannungsdaten der Akkus im HA verfügbar gemacht wurden !! (siehe Vorbereitungen)
 
 (Bemerkung: Dieser Flow wurde bei mir noch nie ausgelöst!)
 
-### 6. Überprüfung kritischer Werte
+### 6. Wechselrichter Steuerung
+
+Dieser Flow wird automatisch aufgerufen, wenn sich _batterie_kritisch_ ändert
+ - wird _batterie_kritisch_ "on" (Ergebnis von Flow 5), wird der Wechselrichter deaktiviert
+ - wird _batterie_kritisch_ "off", (Ergebnis von FLow 2) wird der Wechselrichter aktiviert
+ - der Kommunikationsflow wird aufgerufen
+ - wird eine Nachricht in die Konsole geschrieben
+
+
+### 7. Überprüfung kritischer Werte
 
 Ob dieser Flow (noch) sinnvoll ist, ist fraglich.
 Der Wert Wechselrichter AN/AUS scheint flüchtig zu sein (zumindest war er es mal).
 Der WR  geht z.B. in den Standby wenn keine Eingangsspannung anliegt. Die Einstellungen sind daher flüchtig. 
 Wenn das so wäre, würde der WR aufwachen und wieder Energie einspeisen, 
 
-Um die Funktion sicherzustellen, wird dieser Flow daher alle 120 Minuten aufgerufen und überprüft _batterie_kritisch_== _true_. Sind die Eingangsvoraussetzungen unverändert, werden die Einstellungen (WR AUS) daher aufgefrischt.
-   
+Um die Funktion sicherzustellen, wird dieser Flow daher alle 120 Minuten aufgerufen und überprüft _batterie_kritisch_== "on". Sind die Eingangsvoraussetzungen unverändert, werden die Einstellungen (WR AUS) daher aufgefrischt.
 
-(Bemerkung: Dieser Flow wurde bei mir noch nie ausgelöst!)
