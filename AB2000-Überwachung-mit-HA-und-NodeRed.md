@@ -4,13 +4,22 @@ LiFePO-Akkus sollten regelmäßig kalibriert werden. Dies bedeutet ein Zellabgle
 Es gibt in den Zendure Systemen (SF1200/SF2000) keinen Mechanismus, der dies automatisch organisiert. 
 Erzwungen werden kann das Laden auf 100% nur (insbesondere im Winter) durch Deaktivieren aller Einspeisemodis.
 
-Mein Ziel war es zunächst über eine externe Automatisierung die Ladung auf 100% zu erzwingen, wenn x Tage (x = konfigurierbar) kein Zellableich stattgefunden hat. Die **Einspeisung wird dabei lokal über den Wechselrichter unterbunden**, damit keine weitere Entladung stattfindet. Nach Erreichen der 100% Grenze wird die Einspeisung wieder freigegeben.
+Gefährlich sind auch Tiefentladungen, wenn man sie nicht frühzeitig bemerkt.
 
-Mittlerweile hat sich mein Ansatz leicht gewandelt. **Die Zellspannung ist der entscheidende Faktor.** Mein Akku konnte im Dezember 2024 26 Tage ohne das Aufladen auf 100% überleben. Die **Überwachung der Zellspannung** ist zielführender und wird kombiniert mit der **Überwachung der letzten Kalibrierung**.
+Folgendes Projekt überwacht:
+- die unteren Zellspannungen der Akkus
+- überwacht den Zeitraum seit letzter Kalibrierung auf 100%
+- riegelt bei Überschreiten bzw. Unterschreiten der Zielwerte den Wechselrichter ab. 
+
+Erreicht wird damit:
+- Entladung wird unterbunden
+- Tiefentladung der Akkus wird unterbunden
+- das Aufladen auf 100% forciert
+- nach Erreichen der 100% Grenze wird die Einspeisung wieder freigegeben.
 
 
 ## Disclaimer
-Dies ist ein experimentelles Projekt. Anwendung auf eigene Gefahr und Verantwortung.
+Dies ist ein experimentelles Projekt. Anwendung auf eigene Gefahr und Verantwortung. Testet gut, macht Euch mit dem Projekt vertraut und konfiguriert es nach Euren Wünschen. 
 Anpassungen werden ggf. erforderlich sein bezugnehmend auf Eure Gesamtkonfiguration.
 
 ## Meine Konfiguration
