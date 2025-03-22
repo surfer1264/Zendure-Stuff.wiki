@@ -28,3 +28,7 @@ Das ist die Übersicht der (meiner) verwendeten Sensoren und insbesondere **ihre
 |Batterie 2 maxVol||||Zellspannung|
 |Batterie 2 minVol||||Zellspannung|
 ||Batterie OUT/IN|||Wert des Ladens oder Entladens in einem Sensor (Plus/Minus)|
+
+All diese Sensoren finden sich am Ende in folgendem HA_Dashboard wieder:
+
+![image](https://github.com/user-attachments/assets/ccc24205-7745-4c16-a92e-8ad5f4861163)
