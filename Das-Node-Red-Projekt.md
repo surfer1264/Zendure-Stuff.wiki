@@ -19,7 +19,7 @@ Folgende Entities der HA-Integrationen werden verwendet:
 Die Umsetzung erfolgt mit Node-Red. Mein Ziel mit dem Project war auch ein paar Konzepte mit Node-Red auszuprobieren (E-Mail versenden, Dateien schreiben, join-Node, function-Node, etc.). Auf die Konzepte selbst gehe ich nicht im Detail ein. Ein paar Dinge sind ggf. überflüssig geworden. Bedient Euch und passt an. 
 
 ### Konfigurationsflow
-In diesem FLow werden zwei FLow-Variablen gesetzt.
+In diesem Flow werden zwei allgemeine Flow-Variablen gesetzt.
  - _minVol_SOLL_ gegen diesen Wert wird die untere Zellspannung der Akkus geprüft. Wird der Wert von einem Akku unterschritten wird die Variabe _Batterie kritisch_ auf "on" gesetzt.
  - _check_kalibrierung_ gegen diesen Wert wird der Wert der letzten Kalibrierung geprüft. Wird der Wert überschritten wird die Variabe _Batterie kritisch_ auf "on" gesetzt.
 
