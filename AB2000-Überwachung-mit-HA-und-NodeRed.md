@@ -37,10 +37,10 @@ Die Basis und tiefe Details für die Zendure Anbindung findet Ihr hier bei [z-ma
 Also man braucht (**für meine Konfiguration**)
 
  - eine Home Assistent Installation (Ich nutze den HA Green)
- - den HACS Community Store [HACS](https://www.simon42.com/hacs-installieren-home-assistant/#was-ist-mit-dem-update-auf-hacs-20), für die Hoymiles Integration
+ - den HACS Community Store [HACS] (optional)(https://www.simon42.com/hacs-installieren-home-assistant/#was-ist-mit-dem-update-auf-hacs-20), für die Hoymiles Integration
  - Mosqitto-Broker (ein HA Add-on)
  - eine Node-Red HA-Installation (ein HA Add-on), Deaktivieren der SSL Option
- - Studio Code Server (ein HA Add-on) ist eine gute Empfehlung zum Editieren von Konfigurationsdateien
+ - Studio Code Server (ein HA Add-on) (optional) ist eine gute Empfehlung zum Editieren von Konfigurationsdateien
  - eine [Hoymiles Integration](https://github.com/suaveolent/ha-hoymiles-wifi), wenn man einen Hoymiles Wechselrichter und die dazugehörige [DTU Wlite S](https://www.amazon.de/Hoymiles-DTU-Wlite-S-Datenübertragungseinheit-Mikrowechselrichter-Steuersatz/dp/B0CNJ1D9ZT?th=1) hat, ansonsten müsst ihr schauen, was für Euren WR so an Paketen existiert. Die Hoymiles Integration erhält man über den HACS.
  - eine [Zendure Integration](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/). Hier ist beschrieben:
       - **Schritt1:** wie man sich den Zugang zu den MQTT-Daten organisiert (appKey/deviceID). 
