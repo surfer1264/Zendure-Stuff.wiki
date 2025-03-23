@@ -37,7 +37,7 @@ Die Basis und tiefe Details für die Zendure Anbindung findet Ihr hier bei [z-ma
 Also man braucht (**für meine Konfiguration**)
 
  - eine Home Assistent Installation (Ich nutze den HA Green)
- - den HACS Community Store [HACS] (optional)(https://www.simon42.com/hacs-installieren-home-assistant/#was-ist-mit-dem-update-auf-hacs-20), für die Hoymiles Integration
+ - den HACS Community Store (optional) [HACS](https://www.simon42.com/hacs-installieren-home-assistant/#was-ist-mit-dem-update-auf-hacs-20), für die Hoymiles Integration
  - Mosqitto-Broker (ein HA Add-on)
  - eine Node-Red HA-Installation (ein HA Add-on), Deaktivieren der SSL Option
  - Studio Code Server (ein HA Add-on) (optional) ist eine gute Empfehlung zum Editieren von Konfigurationsdateien
