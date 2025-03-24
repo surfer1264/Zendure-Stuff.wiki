@@ -43,7 +43,7 @@ Denkt dran in der `mqtt.yaml` zu ersetzen.
 `<deviceID> `
 `<appKey/deviceID>`
 `<EurePVHubSeriennummer>`
-`<Seriennummer der Akkus>`
+`<Seriennummer Akku x>`
 
 Die eckigen Klammern müssen alle verschwunden sein.
 
