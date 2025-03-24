@@ -12,9 +12,8 @@ Folgendes Projekt überwacht:
 - riegelt bei Überschreiten bzw. Unterschreiten der Zielwerte den Wechselrichter ab. 
 
 Erreicht wird damit:
-- Entladung wird unterbunden
 - Tiefentladung der Akkus wird unterbunden
-- das Aufladen auf 100% forciert
+- ggf. das Aufladen auf 100% forciert
 - nach Erreichen der 100% Grenze wird die Einspeisung wieder freigegeben.
 
 
