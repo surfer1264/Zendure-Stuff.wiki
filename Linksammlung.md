@@ -14,6 +14,8 @@ https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant
 
 https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/
 
+https://github.com/Zendure/developer-device-data-report
+
 
 
 
