@@ -1,32 +1,30 @@
 
-Offizielle Zendure Schnittstelle
+## Offizielle Zendure Schnittstelle
 
 [Zendure Operating System v1.0.0](https://github.com/Zendure/developer-device-data-report)
 
 
-Grundlegende Einbindung unter Verwendung der Zendure Schnittstelle in HomeAssistent (automatische Erkennung)
+## Grundlegende Einbindung unter Verwendung der Zendure Schnittstelle in HomeAssistent (automatische Erkennung)
 
 [Anleitung: Zendure SolarFlow & SuperBase in Home Assistent einbinden](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-)assistent-einbinden/
 
 
-Beste und umfängliche Dokumentation der Zendure-Einbindung und des Anlegens der Sensoren 
+## Beste und umfängliche Dokumentation der Zendure-Einbindung und des Anlegens der Sensoren 
 
 [SolarFlow in Home Assistant einbinden](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant)
 
 
-Tools & Integrationen
+## Tools & Integrationen
 
 [Solarflow Tools and Integrations](https://github.com/reinhard-brandstaedter/solarflow)
 
 
-Zendure Systeme lokal anbinden (ohne Cloudzugang)
+## Zendure Systeme lokal anbinden (ohne Cloudzugang)
 
 [Zendure Solarflow - Daten an lokalen mqtt-Broker senden und in Homeassistant abfragen und steuern](https://github.com/Schwippser/Solarflow-mqtt-HA)
 
 
-
-
-ioBroker
+## ioBroker
 
 [Zendure Cloud Disconnector](https://github.com/nograx/zendure-cloud-disconnector)
 
