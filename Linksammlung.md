@@ -6,7 +6,7 @@
 
 ### Grundlegende Einbindung unter Verwendung der Zendure Schnittstelle in HomeAssistent (automatische Erkennung)
 
-[Anleitung: Zendure SolarFlow & SuperBase in Home Assistent einbinden](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-)assistent-einbinden/
+[Anleitung: Zendure SolarFlow & SuperBase in Home Assistent einbinden](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/)
 
 
 ### Beste und umfängliche Dokumentation der Zendure-Einbindung und des Anlegens der Sensoren 
