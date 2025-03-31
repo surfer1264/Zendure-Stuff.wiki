@@ -51,6 +51,7 @@ Also man braucht (**für meine Konfiguration**)
         - ```curl -i -v --json "{'snNumber': 'EureHubSeriennummer', 'account': 'EureEmailadresse'}" https://app.zendure.tech/eu/developer/api/apply```
       - Als Antwort erhält man `appkey `und `secret` und die `mqtturl` in folgender Form (diese Daten gut merken)
         - ```{"code":200,"success":true,"data":{"appKey":"EuerAppKey","secret":"EuerAppSecret","mqttUrl":"mqtt.zen-iot.com","port":1883},"msg":"Successful operation"}```
+      - Die URL des Brokers und der Port wurden euch ebenfalls mit der o.a. Antwort geliefert: `mqtt.zen-iot.com` oder `mqtt-eu.zen-iot.com` mit Port 1883. Verwendet die richtige URL (und nicht irgendeine, die Ihr irgendwo aufgeschnappt habt.)
       - Wenn Ihr der [Zendure Integration](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/) gut gefolgt seid (**Schritt2**), dann ist der Mosquitto-Broker nun richtig konfiguriert und die Topics Deines Zendure-Systems sind im HA sichtbar und verwendbar. Ab hier kann es im HA schon losgehen!!
 
 - **Schritt3:** Wenn man jetzt noch seine eigene Konfiguration bauen will, muss man etwas tiefer in die Konfiguration einsteigen. 
