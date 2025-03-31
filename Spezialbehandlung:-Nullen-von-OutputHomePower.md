@@ -132,13 +132,13 @@ Diesen neuen Sensor nutzt Ihr nun im HA-Dashboard, und er wird zuverlässig NULL
 
 ## Fazit
 
-WENN Hub im Modus Stand-by (0) oder Akku_Laden (1) ist UND sich die Differenz zwischen **Solar_Input** und **Output_Pack** für mindestens 10 Sekunden unter 15W bewegt, DANN kann `Output Home Power` auf NULL gesetzt werden. 
+WENN Hub im Modus Stand-by (0) oder Akku_Laden (1) ist UND sich die Differenz zwischen **Solar_Input** und **Output_Pack** für mindestens 10 Sekunden unter 15W bewegt, DANN kann `Output Home Power Filtered` auf NULL gesetzt werden. 
 
 Mit den zwei Parametern kann man jetzt etwas spielen:
 * der Differenzgrenze (hier 15 W) 
 * der Zeitgrenze (hier 10 Sekunden)
 
-(Nachtrag: ich habe aus 10 sek mal 1 Minute gemacht. Verhindert das zu schnelle: vorallem falsche Nullen.)
+(Nachtrag: ich habe aus 10 Sek. mal 1 Minute und 10 Sek gemacht. Verhindert das zu schnelle: vor allem falsche Nullen.)
 
 Muss man das alles machen?
 
