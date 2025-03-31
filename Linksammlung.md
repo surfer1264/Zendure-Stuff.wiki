@@ -1,20 +1,28 @@
-https://github.com/nograx/zendure-cloud-disconnector
 
-https://github.com/nograx/ioBroker.zendure-solarflow
+[Zendure Cloud Disconnector](https://github.com/nograx/zendure-cloud-disconnector)
 
-https://github.com/nograx/ioBroker.zendure-solarflow/wiki/ioBroker-Adapter-zum-Steuern-und-Auslesen-des-Solarflow-Ger%C3%A4tes-in-Home-Assistant-nutzen
+[Zendure Solarflow adapter for ioBroker](https://github.com/nograx/ioBroker.zendure-solarflow)
 
-https://www.iobroker.net/#en/adapters/adapterref/iobroker.zendure-solarflow/README.md
+[Zendure Solarflow adapter for ioBroker](https://www.iobroker.net/#en/adapters/adapterref/iobroker.zendure-solarflow/README.md)
 
-https://github.com/reinhard-brandstaedter/solarflow
+[ioBroker Adapter zum Steuern und Auslesen des Solarflow Gerätes in Home Assistant nutzen](https://github.com/nograx/ioBroker.zendure-solarflow/wiki/ioBroker-Adapter-zum-Steuern-und-Auslesen-des-Solarflow-Ger%C3%A4tes-in-Home-Assistant-nutzen)
 
-https://github.com/Schwippser/Solarflow-mqtt-HA
 
-https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant
+[Solarflow Tools and Integrations](https://github.com/reinhard-brandstaedter/solarflow)
 
-https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/
+[Zendure Solarflow - Daten an lokalen mqtt-Broker senden und in Homeassistant abfragen und steuern](https://github.com/Schwippser/Solarflow-mqtt-HA)
 
-https://github.com/Zendure/developer-device-data-report
+
+[SolarFlow in Home Assistant einbinden](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant)
+
+
+Grundlegende Einbindung unter Verwendung der Zendure Schnittstelle in HomeAssistent (automatische Erkennung)
+
+[Anleitung: Zendure SolarFlow & SuperBase in Home Assistent einbinden](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-)assistent-einbinden/
+
+Offizielle Zendure Schnittstelle
+
+[Zendure Operating System v1.0.0](https://github.com/Zendure/developer-device-data-report)
 
 
 
