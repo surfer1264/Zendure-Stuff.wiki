@@ -32,4 +32,6 @@
 
 [Zendure Solarflow adapter for ioBroker](https://www.iobroker.net/#en/adapters/adapterref/iobroker.zendure-solarflow/README.md)
 
+### ioBroker meets HomeAssistent
+
 [ioBroker Adapter zum Steuern und Auslesen des Solarflow Gerätes in Home Assistant nutzen](https://github.com/nograx/ioBroker.zendure-solarflow/wiki/ioBroker-Adapter-zum-Steuern-und-Auslesen-des-Solarflow-Ger%C3%A4tes-in-Home-Assistant-nutzen)
