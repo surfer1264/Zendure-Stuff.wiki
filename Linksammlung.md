@@ -13,16 +13,19 @@
 [Zendure Solarflow - Daten an lokalen mqtt-Broker senden und in Homeassistant abfragen und steuern](https://github.com/Schwippser/Solarflow-mqtt-HA)
 
 
-[SolarFlow in Home Assistant einbinden](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant)
+Offizielle Zendure Schnittstelle
+
+[Zendure Operating System v1.0.0](https://github.com/Zendure/developer-device-data-report)
 
 
 Grundlegende Einbindung unter Verwendung der Zendure Schnittstelle in HomeAssistent (automatische Erkennung)
 
 [Anleitung: Zendure SolarFlow & SuperBase in Home Assistent einbinden](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-)assistent-einbinden/
 
-Offizielle Zendure Schnittstelle
+Beste und umfängliche Dokumentation der Einbindung und des Anlegens der Sensoren 
 
-[Zendure Operating System v1.0.0](https://github.com/Zendure/developer-device-data-report)
+[SolarFlow in Home Assistant einbinden](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant)
+
 
 
 
