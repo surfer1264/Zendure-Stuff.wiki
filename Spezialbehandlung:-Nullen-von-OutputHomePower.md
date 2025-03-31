@@ -61,7 +61,7 @@ einen Template-Sensor `Solarflow Surplus Power` bauen, der nur die `Differenz` a
       {{ solar_input - output_pack }}
 ```
 
-Hier wird nur die Differenz zwischen Solar_Input und output_pack gebildet.
+Hier wird nur die Differenz zwischen `solar_input_power` und `output_pack_power` gebildet.
 
 
 **Zweitens:**
