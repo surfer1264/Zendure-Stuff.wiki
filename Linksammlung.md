@@ -1,18 +1,4 @@
 
-[Zendure Cloud Disconnector](https://github.com/nograx/zendure-cloud-disconnector)
-
-[Zendure Solarflow adapter for ioBroker](https://github.com/nograx/ioBroker.zendure-solarflow)
-
-[Zendure Solarflow adapter for ioBroker](https://www.iobroker.net/#en/adapters/adapterref/iobroker.zendure-solarflow/README.md)
-
-[ioBroker Adapter zum Steuern und Auslesen des Solarflow Gerätes in Home Assistant nutzen](https://github.com/nograx/ioBroker.zendure-solarflow/wiki/ioBroker-Adapter-zum-Steuern-und-Auslesen-des-Solarflow-Ger%C3%A4tes-in-Home-Assistant-nutzen)
-
-
-[Solarflow Tools and Integrations](https://github.com/reinhard-brandstaedter/solarflow)
-
-[Zendure Solarflow - Daten an lokalen mqtt-Broker senden und in Homeassistant abfragen und steuern](https://github.com/Schwippser/Solarflow-mqtt-HA)
-
-
 Offizielle Zendure Schnittstelle
 
 [Zendure Operating System v1.0.0](https://github.com/Zendure/developer-device-data-report)
@@ -27,7 +13,19 @@ Beste und umfängliche Dokumentation der Einbindung und des Anlegens der Sensore
 [SolarFlow in Home Assistant einbinden](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant)
 
 
+Zendure Systeme lokal anbinden (ohne Cloudzugang)
+
+[Zendure Solarflow - Daten an lokalen mqtt-Broker senden und in Homeassistant abfragen und steuern](https://github.com/Schwippser/Solarflow-mqtt-HA)
+
+[Solarflow Tools and Integrations](https://github.com/reinhard-brandstaedter/solarflow)
 
 
+ioBroker
 
+[Zendure Cloud Disconnector](https://github.com/nograx/zendure-cloud-disconnector)
 
+[Zendure Solarflow adapter for ioBroker](https://github.com/nograx/ioBroker.zendure-solarflow)
+
+[Zendure Solarflow adapter for ioBroker](https://www.iobroker.net/#en/adapters/adapterref/iobroker.zendure-solarflow/README.md)
+
+[ioBroker Adapter zum Steuern und Auslesen des Solarflow Gerätes in Home Assistant nutzen](https://github.com/nograx/ioBroker.zendure-solarflow/wiki/ioBroker-Adapter-zum-Steuern-und-Auslesen-des-Solarflow-Ger%C3%A4tes-in-Home-Assistant-nutzen)
