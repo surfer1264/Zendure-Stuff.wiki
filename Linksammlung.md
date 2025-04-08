@@ -14,6 +14,10 @@
 [SolarFlow in Home Assistant einbinden](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant)
 
 
+### HACS Integration
+[HA Integration Zendure Poer Manager](https://github.com/FireSon/Zendure-HA )
+
+
 ### Tools & Integrationen
 
 [Solarflow Tools and Integrations](https://github.com/reinhard-brandstaedter/solarflow)
