@@ -18,7 +18,7 @@
 [HA Integration Zendure Power Manager](https://github.com/FireSon/Zendure-HA )
 
 
-### Tools & Integrationen
+### Tools & Integrationen (R. Brandstaedter)
 
 [Solarflow Tools and Integrations](https://github.com/reinhard-brandstaedter/solarflow)
 
