@@ -15,7 +15,7 @@
 
 
 ### HACS Integration
-[HA Integration Zendure Poer Manager](https://github.com/FireSon/Zendure-HA )
+[HA Integration Zendure Power Manager](https://github.com/FireSon/Zendure-HA )
 
 
 ### Tools & Integrationen
