@@ -9,12 +9,12 @@
 [Anleitung: Zendure SolarFlow & SuperBase in Home Assistent einbinden](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/)
 
 
-### Beste und umfängliche Dokumentation der Zendure-Einbindung und des Anlegens der Sensoren 
+### Beste und umfängliche Dokumentation der Zendure-Einbindung und des Anlegens der Sensoren (zmaster42)
 
 [SolarFlow in Home Assistant einbinden](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant)
 
 
-### HACS Integration
+### HA/HACS Integration 2025
 [HA Integration Zendure Power Manager](https://github.com/FireSon/Zendure-HA )
 
 
