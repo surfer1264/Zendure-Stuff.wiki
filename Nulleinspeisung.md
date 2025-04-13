@@ -42,7 +42,7 @@ Ontop wird der verbleibende Fehler zum Regelbereich regelmäßig kumuliert (`iSu
 
 ## Download
 
-[Download des NoedRed-Flows](https://github.com/surfer1264/Zendure-Stuff/blob/main/Nulleinspeisung)
+[Download des NodeRed-Flows](https://github.com/surfer1264/Zendure-Stuff/blob/main/Nulleinspeisung)
 
 ## Der NodeRed-Code
 ```
