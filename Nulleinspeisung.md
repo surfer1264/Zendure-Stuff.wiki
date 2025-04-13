@@ -2,6 +2,8 @@
 Ziel ist Nulleinspeisung mit Hysterese.
 Dies bedeutet die Regelung arbeitet nicht absolut auf NULL sondern bringt den zu regelnden Wert in den durch die Hysterese definierten Regelbereich.
 
+![image](https://github.com/user-attachments/assets/337fbd2d-20ff-4303-af44-04f3db8a3a57)
+
 
 ## Voraussetzungen
  - ein Shelly 3EM:` sensor.wohnung_channel_a_power` Dieser Sensor bildet den realen Bezug des Haushalts ab.
@@ -34,6 +36,9 @@ Der hier berechnete Ausgabewert wird natürlich immer auf den Wertebereich 0..10
 
 Ontop wird der verbleibende Fehler zum Regelbereich regelmäßig kumuliert (`iSumme`) und führt je nach Vorzeichen des Fehlers zu einer Verstärkung oder Reduktion des **Delta-Wertes**.
 
+Download des Node-Red-Flows
+
+´´´
 
 
 
