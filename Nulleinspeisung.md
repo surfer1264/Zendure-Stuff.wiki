@@ -17,7 +17,7 @@ Die Variable `WRLeistung` ist auf den Sollwert des WRs zu setzen.
 Ich nutze einen HMS-800-2T mit 800W Ausgangsleistung.
 
 Die Variable `Sollwert` legt die zu regelnde Zielgröße fest. Hier könnte also auch ein abweichender Wert als NULL definiert werden.
-Zusmamen mit der Hysterese kann man so Regelbereiche defnieren. (z.B. von -10W..0...10W; oder 0W...10...20W).
+Zusammen mit der Hysterese kann man so Regelbereiche definieren. (z.B. von -10W..0...10W; oder 0W...10...20W).
 
 Die Variable `Hysterese` definiert den Regelbereich.
 Liegt der Istwert innerhalb der Hysterese reagiert der Regler nicht.
