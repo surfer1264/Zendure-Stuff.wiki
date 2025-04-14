@@ -5,9 +5,8 @@ Dies bedeutet die Regelung arbeitet nicht absolut auf NULL sondern bringt den zu
 ![image](https://github.com/user-attachments/assets/337fbd2d-20ff-4303-af44-04f3db8a3a57)
 
 ## Voraussetzungen
- - Ihr nutzt NodeRed, HomeAssistent
  - ein Shelly 3EM:` sensor.wohnung_channel_a_power` Dieser Sensor bildet den realen Bezug des Haushalts ab.
- - ein Hoymiles WR, dessen Ausgangssignal sich ändern lässt:` number.dtu_leistungsbegrenzung`. Dieser Sensor ist beim Hoymiles ein Prozentwert. 0% entspricht **geschlossen**; 100% entspricht **offen**; vergleichbares gibt es sicher auch bei anderen WRs
+ - ein Hoymiles WR, dessen Ausgangssignal sich ändern lässt:` number.dtu_leistungsbegrenzung`. Dieser Sensor ist beim Hoymiles ein Prozentwert. 0% entspricht **geschlossen**; 100% entspricht **offen**
 
 ## Initialisierung
  Hier werden nur Startwerte gesetzt, die in der Reglerroutine Verwendung finden.
@@ -16,18 +15,27 @@ Dies bedeutet die Regelung arbeitet nicht absolut auf NULL sondern bringt den zu
 Die Variable `WRLeistung` ist auf den Sollwert des WRs zu setzen.
 Ich nutze einen HMS-800-2T mit 800W Ausgangsleistung.
 
-Die Variable `Sollwert` legt die zu regelnde Zielgröße fest. Hier könnte also auch ein abweichender Wert als NULL definiert werden.
-Zusammen mit der Hysterese kann man so Regelbereiche definieren. (z.B. von -10W..0...10W; oder 0W...10...20W).
+Die Variable `Sollwert` legt die zu regelnde ZIelgröße fest. Hier könnte also auch ein abweichender Wert als NULL definiert werden.
+Zusmamen mit der Hysterese kann man so Regelbereiche defnieren. (z.B. von -10W..0...10W; oder 0W...10...20W).
 
 Die Variable `Hysterese` definiert den Regelbereich.
-Liegt der Istwert innerhalb der Hysterese reagiert der Regler nicht.
+Bei einer Hysterese von 10(W) reagiert der Regler nicht, wenn der Sollwert zwischen z.B: +10W und -10W pendelt (bei einem Sollwert von Null)
 
 ## Arbeitsweise
 Der Flow startet alle drei Sekunden.
 
-Der Flow ermittelt den Istwert und damit die Abweichung zum Sollwert (`Fehler`)
+Er prüft, ob der Solarflow überhaupt Online ist. (im WLAN: `device_tracker.solarhub` ). Dies ist ein Sensor, den die FritzBox zur Verfügung stellt.
+Er prüft, ob überhaupt schon Energie ausgeliefert wird. (`sensor.sf_output_home_power_filtered`). Dies ist ein Sensor des Zendure Solarflows.
+Diese ersten zwei Schritte sollen sicherstellen, dass der Flow überhaupt nur arbeitet, wenn sinnvoll (z.B. Hub ist nachts ausgeschaltet, oder Hub liefert noch keine Energie, weil Entladegrenze erreicht)
 
-Der `Fehler `wird umgerechnet auf die prozentuale Abweichung (**Delta**) zur maximalen WR-Leistung.
+Der Flow ermittelt die Abweichung zum Sollwert.
+
+Der Sollwert wird umgerechnet auf die prozentuale Abweichung (**Delta**) zur maximalen WR-Leistung.
+
+Beispiel: Der Shelly3EM meldet einen Bezug von 100W. Dies entspricht einem **Delta** 12,5% der Wechselrichterleistung.
+
+Im Ergebnis wird der Wechselrichter um diesen Prozentwert **Delta**) beaufschlagt, im vorliegenden Beispiel um 12,5% weiter geöffnet, was eben genau 100W entspricht.
+Der hier berechnete Ausgabewert wird natürlich immer auf den Wertebereich 0..100% begrenzt.
 
 Beispiel: Der Shelly3EM meldet einen Bezug von 100W. Diese Abweichung vom Sollwert entspricht einem **Delta** 12,5% der Wechselrichterleistung (von 800W).
 
