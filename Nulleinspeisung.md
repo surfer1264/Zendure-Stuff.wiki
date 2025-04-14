@@ -2,7 +2,7 @@
 ![image](https://github.com/user-attachments/assets/b35ee579-8f5d-4bfe-8124-1fcbf29a95fa)
 
 ## Disclaimer
-Die HACS Integration für Hoymiles WR sagt: "Bitte verwenden Sie die Strombegrenzungsfunktion nicht für die Nulleinspeisung, da dies zu einer Beschädigung des Wechselrichters durch übermäßiges Schreiben in das EEPROM führen kann."
+Die HACS Integration für Hoymiles WR sagt: "Bitte verwenden Sie die [Strombegrenzungsfunktion](https://github.com/suaveolent/ha-hoymiles-wifi) nicht für die Nulleinspeisung, da dies zu einer Beschädigung des Wechselrichters durch übermäßiges Schreiben in das EEPROM führen kann."
 
 Folgende Implementierung zeigt daher exemplarisch eine Reglerimplementierung, die sehr genau und zeitnah den gewünschten Energiebedarf bereitstellt.
 
