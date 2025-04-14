@@ -42,12 +42,7 @@ Beispiel: Der Shelly3EM meldet einen Bezug von 100W. Dies entspricht einem **Del
 Im Ergebnis wird der Wechselrichter um diesen Prozentwert **Delta**) beaufschlagt, im vorliegenden Beispiel um 12,5% weiter geöffnet, was eben genau 100W entspricht.
 Der hier berechnete Ausgabewert wird natürlich immer auf den Wertebereich 0..100% begrenzt.
 
-Beispiel: Der Shelly3EM meldet einen Bezug von 100W. Diese Abweichung vom Sollwert entspricht einem **Delta** 12,5% der Wechselrichterleistung (von 800W).
-
-Im Ergebnis wird der Ausgang des Wechselrichter um diesen Prozentwert **Delta**) beaufschlagt, im vorliegenden Beispiel um 12,5% weiter geöffnet, was eben genau 100W entspricht.
-Der hier berechnete Ausgabewert wird natürlich immer auf den Wertebereich 0..100% begrenzt.
-
-Ontop wird der verbleibende Fehler zum Regelbereich regelmäßig kumuliert (`iSumme`) und führt je nach Vorzeichen des Fehlers zu einer Verstärkung oder Reduktion des **Delta-Wertes**. Hier geht es um das Feinjustieren.
+Die Regelgenauigkeit (oder der Regelfehler) liegt bei 8W (bei Verwendung eines Hoymiles WR mit 800W Sollleistung). Dies liegt daran, dass die Regelgrösse hier ein ganzzahliger Prozentwert ist. 1% von 800W ist damit die kleinste Regeländerung, die möglich ist.
 
 ## Einstellung am SolarFlow
 
