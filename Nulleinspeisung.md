@@ -1,5 +1,5 @@
 
-![image](https://github.com/user-attachments/assets/337fbd2d-20ff-4303-af44-04f3db8a3a57)
+![image](https://github.com/user-attachments/assets/b35ee579-8f5d-4bfe-8124-1fcbf29a95fa)
 
 # Einfacher Regler
 Ziel ist Nulleinspeisung (oder Nullbezug) mit Hysterese. Dies bedeutet die Regelung arbeitet nicht absolut auf NULL sondern bringt den zu regelnden Wert in den durch die Hysterese definierten Regelbereich.
