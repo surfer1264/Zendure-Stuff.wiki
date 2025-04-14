@@ -25,7 +25,7 @@ Bei einer Hysterese von 10(W) reagiert der Regler nicht, wenn der Sollwert zwisc
 Die Variable `MAXEinspeisung` begrenzt die Ausgabe auf einen Prozentwert.
 Beispiel: MAXEinspeisung = 50
 
-50 bedeutet Begrenzung auf 50% der Leistung des WR (bei einem 800W WR also auf 400W).
+**Beispiel**: 50 bedeutet Begrenzung auf 50% der Leistung des WR (bei einem 800W WR also auf 400W).
 Liegt der Hausbedarf unterhalb der 400W, greift die Regelung. Liegt der Hausbedarf oberhalb der 400W, wird die Lieferung auf 400W begrenzt.
 
 ## Arbeitsweise
@@ -38,7 +38,7 @@ Der Flow ermittelt die Abweichung zum Sollwert.
 
 Der Sollwert wird umgerechnet auf die prozentuale Abweichung (**Delta**) zur maximalen WR-Leistung.
 
-Beispiel: Der Shelly3EM meldet einen Bezug von 100W. Dies entspricht einem **Delta** 12,5% der Wechselrichterleistung.
+**Beispiel**: Der Shelly3EM meldet einen Bezug von 100W. Dies entspricht einem **Delta** 12,5% der Wechselrichterleistung.
 
 Im Ergebnis wird der Wechselrichter um diesen Prozentwert **Delta**) beaufschlagt, im vorliegenden Beispiel um 12,5% weiter geöffnet, was eben genau 100W entspricht.
 Der hier berechnete Ausgabewert wird natürlich immer auf den Wertebereich 0..100% begrenzt.
