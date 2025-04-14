@@ -1,4 +1,4 @@
-# Einfacher PI Regler
+# Einfacher Regler
 Ziel ist Nulleinspeisung (oder Nullbezug) mit Hysterese.
 Dies bedeutet die Regelung arbeitet nicht absolut auf NULL sondern bringt den zu regelnden Wert in den durch die Hysterese definierten Regelbereich.
 
