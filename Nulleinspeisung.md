@@ -16,11 +16,17 @@ Durch Definition des Sollwertes mit Offset lässt sich Nulleinspeisung (keine Ei
 Die Variable `WRLeistung` ist auf den Sollwert des WRs zu setzen.
 Ich nutze einen HMS-800-2T mit 800W Ausgangsleistung.
 
-Die Variable `Sollwert` legt die zu regelnde ZIelgröße fest. Hier könnte also auch ein abweichender Wert als NULL definiert werden.
-Zusmamen mit der Hysterese kann man so Regelbereiche defnieren. (z.B. von -10W..0...10W; oder 0W...10...20W).
+Die Variable `Sollwert` legt die zu regelnde Zielgröße fest. Hier könnte also auch ein abweichender Wert als NULL definiert werden.
+
+Varianten:
+* Sollwert = 0 (Regeln auf 0)
+* Sollwert = negativ (z.B: -20W, Nullbezug realisieren)
+* Sollwert = positiv (z.B: 20W, Nulleispeisung realisieren)
 
 Die Variable `Hysterese` definiert den Regelbereich.
 Bei einer Hysterese von 10(W) reagiert der Regler nicht, wenn der Sollwert zwischen z.B: +10W und -10W pendelt (bei Sollwert von Null).
+
+Zusammen mit der Hysterese kann man so Regelbereiche defnieren. (z.B. von -10W..0...10W; oder 0W...10...20W).
 
 Die Variable `MAXEinspeisung` begrenzt die Ausgabe auf einen Prozentwert.
 Beispiel: MAXEinspeisung = 50
