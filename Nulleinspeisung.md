@@ -1,6 +1,8 @@
 # Einfacher PI Regler
-Ziel ist Nulleinspeisung mit Hysterese.
+Ziel ist Nulleinspeisung (oder Nullbezug) mit Hysterese.
 Dies bedeutet die Regelung arbeitet nicht absolut auf NULL sondern bringt den zu regelnden Wert in den durch die Hysterese definierten Regelbereich.
+
+Durch Definition des Sollwertes mit Offset lässt sich Nulleinspeisung (keine Einspeisung ins Netz) oder Nullbezug (kein Bezug aus dem Netz) realisieren.
 
 ![image](https://github.com/user-attachments/assets/337fbd2d-20ff-4303-af44-04f3db8a3a57)
 
@@ -15,17 +17,20 @@ Dies bedeutet die Regelung arbeitet nicht absolut auf NULL sondern bringt den zu
 Die Variable `WRLeistung` ist auf den Sollwert des WRs zu setzen.
 Ich nutze einen HMS-800-2T mit 800W Ausgangsleistung.
 
-Die Variable `Sollwert` legt die zu regelnde ZIelgröße fest. Hier könnte also auch ein abweichender Wert als NULL definiert werden.
-Zusmamen mit der Hysterese kann man so Regelbereiche defnieren. (z.B. von -10W..0...10W; oder 0W...10...20W).
+Die Variable `Sollwert` legt die zu regelnde Zielgröße fest. Hier könnte also auch ein abweichender Wert als NULL definiert werden. Positive Werte (Nulleinspeisung), negative Werte (Nullbezug).
 
 Die Variable `Hysterese` definiert den Regelbereich.
 Bei einer Hysterese von 10(W) reagiert der Regler nicht, wenn der Sollwert zwischen z.B: +10W und -10W pendelt (bei einem Sollwert von Null)
 
+Zusammen mit der Hysterese kann man so Regelbereiche defnieren. (z.B. von -10W..0...10W; oder 0W...10...20W).
+
+
 ## Arbeitsweise
 Der Flow startet alle drei Sekunden.
 
-Er prüft, ob der Solarflow überhaupt Online ist. (im WLAN: `device_tracker.solarhub` ). Dies ist ein Sensor, den die FritzBox zur Verfügung stellt.
-Er prüft, ob überhaupt schon Energie ausgeliefert wird. (`sensor.sf_output_home_power_filtered`). (siehe [Nullen von OutputHomePower](https://github.com/surfer1264/Zendure-Stuff/wiki/Spezialbehandlung:-Nullen-von-OutputHomePower)) Dies ist ein Sensor des Zendure Solarflows.
+* Er prüft, ob der Solarflow überhaupt Online ist. (im WLAN: `device_tracker.solarhub` ). Dies ist ein Sensor, den die FritzBox zur Verfügung stellt.
+* Er prüft, ob überhaupt schon Energie ausgeliefert wird. (`sensor.sf_output_home_power_filtered`). (siehe [Nullen von OutputHomePower](https://github.com/surfer1264/Zendure-Stuff/wiki/Spezialbehandlung:-Nullen-von-OutputHomePower)) Dies ist ein Sensor des Zendure Solarflows.
+
 Diese ersten zwei Schritte sollen sicherstellen, dass der Flow überhaupt nur arbeitet, wenn sinnvoll (z.B. Hub ist nachts ausgeschaltet, oder Hub liefert noch keine Energie, weil Entladegrenze erreicht)
 
 Der Flow ermittelt die Abweichung zum Sollwert.
