@@ -1,8 +1,15 @@
 
 ![image](https://github.com/user-attachments/assets/b35ee579-8f5d-4bfe-8124-1fcbf29a95fa)
 
+## Disclaimer
+Die HACS Integration für Hoymiles WR sagt: "Bitte verwenden Sie die Strombegrenzungsfunktion nicht für die Nulleinspeisung, da dies zu einer Beschädigung des Wechselrichters durch übermäßiges Schreiben in das EEPROM führen kann."
+
+Folgende Implementierung zeigt daher exemplarisch eine Reglerimplementierung, die sehr genau und zeitnah den gewünschten Energiebedarf bereitstellt.
+
+Use at your own risk!
+
 # Einfacher Regler
-Ziel ist Nulleinspeisung (oder Nullbezug) mit Hysterese. Dies bedeutet die Regelung arbeitet nicht absolut auf NULL sondern bringt den zu regelnden Wert in den durch die Hysterese definierten Regelbereich.
+Ziel ist Nulleinspeisung (oder Nullbezug) mit Hysterese. Dies bedeutet, die Regelung arbeitet nicht absolut auf NULL sondern bringt den zu regelnden Wert in den durch die Hysterese definierten Regelbereich.
 Durch Definition des Sollwertes mit Offset lässt sich Nulleinspeisung (keine Einspeisung ins Netz) oder Nullbezug (kein Bezug aus dem Netz) realisieren.
 
 ## Voraussetzungen
