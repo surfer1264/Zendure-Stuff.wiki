@@ -25,7 +25,7 @@ Bei einer Hysterese von 10(W) reagiert der Regler nicht, wenn der Sollwert zwisc
 Der Flow startet alle drei Sekunden.
 
 Er prüft, ob der Solarflow überhaupt Online ist. (im WLAN: `device_tracker.solarhub` ). Dies ist ein Sensor, den die FritzBox zur Verfügung stellt.
-Er prüft, ob überhaupt schon Energie ausgeliefert wird. (`sensor.sf_output_home_power_filtered`). (siehe [Nullen von OutputHomePower] )(https://github.com/surfer1264/Zendure-Stuff/wiki/Spezialbehandlung:-Nullen-von-OutputHomePower) Dies ist ein Sensor des Zendure Solarflows.
+Er prüft, ob überhaupt schon Energie ausgeliefert wird. (`sensor.sf_output_home_power_filtered`). (siehe [Nullen von OutputHomePower](https://github.com/surfer1264/Zendure-Stuff/wiki/Spezialbehandlung:-Nullen-von-OutputHomePower)) Dies ist ein Sensor des Zendure Solarflows.
 Diese ersten zwei Schritte sollen sicherstellen, dass der Flow überhaupt nur arbeitet, wenn sinnvoll (z.B. Hub ist nachts ausgeschaltet, oder Hub liefert noch keine Energie, weil Entladegrenze erreicht)
 
 Der Flow ermittelt die Abweichung zum Sollwert.
