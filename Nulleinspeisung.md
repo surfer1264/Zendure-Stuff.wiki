@@ -5,8 +5,8 @@ Dies bedeutet die Regelung arbeitet nicht absolut auf NULL sondern bringt den zu
 ![image](https://github.com/user-attachments/assets/337fbd2d-20ff-4303-af44-04f3db8a3a57)
 
 ## Voraussetzungen
- - ein Shelly 3EM:` sensor.wohnung_channel_a_power` Dieser Sensor bildet den realen Bezug des Haushalts ab.
- - ein Hoymiles WR, dessen Ausgangssignal sich ändern lässt:` number.dtu_leistungsbegrenzung`. Dieser Sensor ist beim Hoymiles ein Prozentwert. 0% entspricht **geschlossen**; 100% entspricht **offen**
+ - ein Shelly 3EM oder anderen Smartmezer, der das Verbrauchssignal im HA zur Verfügung stellt. Ich nutze den Shelly 3EM:` sensor.wohnung_channel_a_power` Dieser Sensor bildet den realen Bezug des Haushalts ab.
+ - einen Wechselrichter, dessen Ausgangssignal man mit HA beeinflussen kann. Ich habe einen Hoymiles WR, dessen Ausgangssignal sich ändern lässt über den Sensor:` number.dtu_leistungsbegrenzung`. Dieser Sensor ist beim Hoymiles ein Prozentwert. 0% entspricht **geschlossen**; 100% entspricht **offen**
 
 ## Initialisierung
  Hier werden nur Startwerte gesetzt, die in der Reglerroutine Verwendung finden.
