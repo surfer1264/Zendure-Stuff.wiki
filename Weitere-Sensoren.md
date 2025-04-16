@@ -1,6 +1,6 @@
 ## Bypass
 
-Bypass ist gesetzt, wenn `electriclevel `== 100% und der Status des Hubs im Standby steht (`packstate `== ß) 
+Bypass ist gesetzt, wenn `electriclevel `== 100% und der Status des Hubs im Standby steht (`packstate `== 0) 
 Dr folgende Sensor bildet das exakt ab und kann damit in Automatisierungen verwendet werden:
 
 Der Sensor ist 1 (Bypass aktiv) oder 0 (Bypass nicht aktiv)
