@@ -28,8 +28,8 @@ Das ist die Übersicht der (meiner) verwendeten Sensoren und insbesondere **ihre
 |Batterie 1 minVol||||Zellspannung|
 |Batterie 2 maxVol||||Zellspannung|
 |Batterie 2 minVol||||Zellspannung|
-||Batterie OUT/IN|||Wert des Ladens oder Entladens in einem Sensor (Plus/Minus)|
-||Bypass|||0: kein Bypass; 1: Bypass an|
+||[Batterie OUT/IN](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)|||Wert des Ladens oder Entladens in einem Sensor (Plus/Minus)|
+||[Bypass](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)|||0: kein Bypass; 1: Bypass an|
 
 
 ### HA Dashboard 
