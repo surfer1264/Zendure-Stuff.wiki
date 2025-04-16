@@ -39,3 +39,5 @@ Damit lässt sich folgende Analoganzeige bedienen (Rot: Negativ/Entladen; Grün:
 ![image](https://github.com/user-attachments/assets/1f94c765-38df-4f7f-b4ae-719369e34f54)
 
 **Achtung: achtet auf Eure Namensgebung!! Entitäten/Sensoren heißen bei Euch ggf. anders!!!**
+
+Beide Sensoren sind in der template.yaml zu finden im Codebereich
