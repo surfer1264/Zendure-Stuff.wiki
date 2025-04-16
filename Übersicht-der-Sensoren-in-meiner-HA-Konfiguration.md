@@ -22,7 +22,7 @@ Das ist die Übersicht der (meiner) verwendeten Sensoren und insbesondere **ihre
 |Electric Level||||gesamter Ladezustand aller Akkupacks|
 |Pack Data||||JSON mit den Daten minVol, maxVol, maxTemp, socLevel|
 |Heat State||||0: Heizung läuft nicht; 1: Heizung läuft|
-|Pass Mode||||Bypassmodus: 0: ; 1: ; 2|
+|Pass Mode||||Bypass-Modus (0: Automatisch, 1: Immer aus, 2: Immer ein)|
 |Pack State||||1: Akkus werden geladen, 0: System im Standby z.B. wegen Bypass, 2: Akkus werden entladen|
 |Batterie 1 maxVol||||Zellspannung|
 |Batterie 1 minVol||||Zellspannung|
