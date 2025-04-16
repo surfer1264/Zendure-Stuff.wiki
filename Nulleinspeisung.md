@@ -19,7 +19,7 @@ Durch Definition des Sollwertes mit Offset lässt sich Nulleinspeisung (keine Ei
 
 ## Voraussetzungen
 - einen Shelly 3EM oder anderen Smartmeter, der das Verbrauchssignal im HA zur Verfügung stellt. Ich nutze den Shelly 3EM: `sensor.wohnung_channel_a_power`Dieser Sensor bildet den realen Bezug des Haushalts ab.
-- einen Wechselrichter, dessen Ausgangssignal man mit HA beeinflussen kann. Ich habe einen Hoymiles WR, dessen Ausgangssignal sich ändern lässt über den Sensor: `number.dtu_leistungsbegrenzung`. Dieser Sensor ist beim Hoymiles ein Prozentwert. 0% entspricht geschlossen; 100% entspricht offen
+- einen Wechselrichter, dessen Ausgangssignal man mit HA beeinflussen kann. Ich habe einen Hoymiles WR, dessen Ausgangssignal sich ändern lässt über den Sensor: `number.dtu_leistungsbegrenzung`. Dieser Sensor ist beim Hoymiles ein Prozentwert. 0% entspricht _geschlossen_; 100% entspricht _offen_. Die Regelschrittweite ist durch den Prozentansatz begrenzt auf 8W (bei einem 800W WR)
 
 ## Initialisierung
  Hier werden nur Startwerte gesetzt, die in der Reglerroutine Verwendung finden.
