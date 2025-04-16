@@ -4,9 +4,14 @@
 ## Disclaimer
 Die HACS Integration für Hoymiles WR sagt: "Bitte verwenden Sie die [Strombegrenzungsfunktion](https://github.com/suaveolent/ha-hoymiles-wifi) nicht für die Nulleinspeisung, da dies zu einer Beschädigung des Wechselrichters durch übermäßiges Schreiben in das EEPROM führen kann."
 
-Folgende Implementierung zeigt daher exemplarisch eine Reglerimplementierung, die sehr genau und zeitnah den gewünschten Energiebedarf bereitstellt.
+Es ist aktuell nicht herauszubekommen, welcher Sensor des Wechselrichters genutzt wird beim Hoymiles (der permanente oder der non-permanente, letzerer wäre unkritisch).  Demnächst werde ich den Wechselrichter wechseln und den _APSystem EZ-1_ nutzen, der ebenfalls in HomeAssistent gut integrierbar ist und vor allem geeignet ist für die lokale Steuerung.
+
+Folgende Implementierung zeigt daher nur exemplarisch eine Reglerimplementierung, die sehr genau und zeitnah den gewünschten Energiebedarf bereitstellt. 
+Je nach Konfiguration ist diese als Nulleinspeisung oder Nullbezug einsetzbar. (Die Regelung lief bei mir ca. 20h ohne Probleme auf dem HA Green)
 
 Use at your own risk!
+
+Im Kern wollte ich einen funktionierenden Regelalgorithmus entwickeln. Dieser ist bisher nicht unter allen Bedingungen getestet, z.B. muss der Regler Bypass Modus pausieren. Dies ist bisher nicht abgebildet.
 
 # Einfacher Regler
 Ziel ist Nulleinspeisung (oder Nullbezug) mit Hysterese. Dies bedeutet, die Regelung arbeitet nicht absolut auf NULL sondern bringt den zu regelnden Wert in den durch die Hysterese definierten Regelbereich.
