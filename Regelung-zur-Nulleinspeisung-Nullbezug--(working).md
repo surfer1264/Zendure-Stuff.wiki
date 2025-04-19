@@ -38,7 +38,7 @@ Grundeinspeisung einstellbar|Ja, entspricht Basismodus, Grundeinstellung, | Ja|
 ### Sensoren anlegen
 
 |Sensorname|Entität|typ|
-|_____|______|_____|
+|---|---|---|
 |Regler aktiv|input_boolean.regler_aktiv|Boolsche EIngabe, Schalter|
 |Regler Hysterese|input_number.regler_hysterese|Zahlenwert-Eingabe|
 |Regler maximale Einspeisung|input_number.regler_maximale_einspeisung|Zahlenwert-Eingabe|
