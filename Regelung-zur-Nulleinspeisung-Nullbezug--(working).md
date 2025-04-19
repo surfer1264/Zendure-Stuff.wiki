@@ -25,6 +25,13 @@ Grundeinspeisung einstellbar|Ja, entspricht Basismodus, Grundeinstellung, | Ja|
 |Geschwindigkeit|Hub1200/Hub2000 sehr langsam|sofort, <3..5 Sekunden, je nach Taktung|
 |Übreschusspriorisierung|Ja, Akkuprioritätsmodus, allerdings nur mit festem Einspeisewert (100W)|Ja, Einspeisegrenze beliebig wählbar, der Regler arbeitet unterhalb dieser Grenze weiter auf den Sollwert|
 
+**Meine Konfiguration**
+Wechselrichter APSystem EZ1: Dieser Wechselrichter verfügt über 
+* eine lokale API, ist also loka an den HA angebunden
+* eine HomeAssistent-Integration, die über den HA-Store geladen werden kann
+* Shelly 3-EM, als Smartmeter, Shelly-Produkte sind gut in HomeAssistent integriert.
+* Zendure-Integration (ist nicht unbedingt erforderlich für den Regler)
+
 # Benutzung
 ![image](https://github.com/user-attachments/assets/cbd57b45-e5de-4d05-92e3-a6ac8ae4a3e6)
 
@@ -56,6 +63,8 @@ Folgende Sensoren sind nötig:
 
 Diese beiden Sensoren sind auch essentiell für das Funktionieren des Reglers und müssen ggf. von Euch durch adäquate Sensoren ersetzt werden.
 Wenn Ihr HA schon eine Weile benutzt, dann sind diese Sensoren (unter anderem Namen) bereits Teil Eurer Konfiguration.
+
+Nicht alle Wechselrichter-Hersteller bieten eine Integration für den HomeAssistent an und ihr müsst prüfen, ob es die Möglichkeit gibt die Ausgangsleistung steuern zu können. Hier hilft Euch nur Google und die HomeAssistent Community.
 
 **Achtung**: Sowohl im Dashboard-Code, als auch im Node-Red-FLow-Code, sind die Sensornamen entsprechend Eurer Namensgebung anzupassen (Das geht ganz gut mit Suchen/Ersetzen)
 
