@@ -42,6 +42,7 @@ Wechselrichter APSystem EZ1: Dieser Wechselrichter verfügt über
   * +20W, strebt eine Nulleinspeisung an
   * 0W
   * -20W, strebt einen Nullbezug an
+* Im Header zeigt das Dashboard den Status des Bypass (1:AN; 0:Aus) und den Status des Hub (0:Standby; 1:Laden; 2Entladen) an.
 
 # Installation
 ## Vorbereitung
@@ -81,11 +82,12 @@ Nicht alle Wechselrichter-Hersteller bieten eine Integration für den HomeAssist
 |Wechselrichter: APSystem EZ1|number.solar_maximale_leistung|Sterung des WR-Ausgangs|Ja|jeder WR, dessen Ausgangssignal sich über eine HA-Integration steuern lässt|
 
 Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich. 
-Alle drei Sensoren werden benutzt im Dashboard (nur Anzeige). Die letzten beiden Sensoren werden im Node-Red-Flow abgefragt. Man muss den Flow dann entsprechend anpassen.
+Alle vier Sensoren werden benutzt im Dashboard (nur Anzeige). Die letzten beiden Sensoren werden im Node-Red-Flow abgefragt. Man muss den Flow dann entsprechend anpassen.
 
 |Gerät|Entität|Nutzen|Pflicht|Alternative|
 |---|---|---|---|---|
 |Status des Bypass|sensor.sf_bypass|Meldet, ob der Solarflow-Hub im Bypass steckt|Nein|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)|
+|Status des Hub|sensor.solarflow_pack_state|Zeigt den Hubstatus an|Nein|Ist Teil der Zendure Integration|
 |Laden/Entladen|sensor.batterie_out_in|Meldet einen positiven oder negativen Powerwert|Nein|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)|
 |Einspeisesensor, Shelly Plus1PM|sensor.solarhub_power|Der 1PM ist direkt hinter dem WR installiert und meldet den exakten Einspeisewert der Anlage|Nein|Alternativ kann hier auch der Sensor für die Ausgangsleistung des WR verwendet werden, wenn die WR-Integration das anbietet.|
 
