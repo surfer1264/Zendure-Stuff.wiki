@@ -63,7 +63,8 @@ Diese beiden Sensoren sind essentiell für das Funktionieren des Reglers und mü
 Weitere Sensoren, aber nicht unbedingt erforderlich
 |Gerät|Entität|Nutzen|Pflicht|Alternative|
 |---|---|---|---|---|
-|Status des Bypass|sensor.sf_bypass|Meldet, ob der Solarflow-Hub im Bypass steckt|Nein|denkbar, Ecotracker oder andere Geräte, die sich in HomeAssistent 
+|Status des Bypass|sensor.sf_bypass|Meldet, ob der Solarflow-Hub im Bypass steckt|Nein|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)|
+|Laden/Entladen|sensor.batterie_out_in|Meldet einen positiven oder negativen Powerwert|Nein|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)|
 
 
 ### Dashboard einrichten
