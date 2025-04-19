@@ -25,7 +25,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 |Nullbezug|Nein|Ja, durch Einstellung des Sollwertes auf -20W|
 |Hysterese einstellbar|Nein|Ja, 5...20W, Hiermit entsteht ein Regelbereich|
 |Geschwindigkeit|Hub1200/Hub2000 sehr langsam|sofort, <3..5 Sekunden, je nach Taktung|
-|Übreschusspriorisierung|vergleichbar Akkuprioritätsmodus, allerdings nur mit festem Einspeisewert (100W)|Ja, Einspeisegrenze beliebig wählbar, der Regler arbeitet unterhalb dieser Grenze weiter auf den Sollwert|
+|Überschusspriorisierung|vergleichbar Akkuprioritätsmodus, allerdings nur mit festem Einspeisewert (100W)|Ja, Einspeisegrenze beliebig wählbar, der Regler arbeitet unterhalb dieser Grenze weiter auf den Sollwert|
 
 **Meine Konfiguration**
 
