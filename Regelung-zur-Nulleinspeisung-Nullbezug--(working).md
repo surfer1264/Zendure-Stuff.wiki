@@ -35,7 +35,7 @@ Grundeinspeisung einstellbar|Ja, entspricht Basismodus, Grundeinstellung, | Ja|
 
 # Installation
 ## Vorbereitung
-### Sensoren anlegen
+### Hilfs-Sensoren anlegen
 
 |Sensorname|Entität|typ|
 |---|---|---|
@@ -43,6 +43,8 @@ Grundeinspeisung einstellbar|Ja, entspricht Basismodus, Grundeinstellung, | Ja|
 |Regler Hysterese|input_number.regler_hysterese|Zahlenwert-Eingabe|
 |Regler maximale Einspeisung|input_number.regler_maximale_einspeisung|Zahlenwert-Eingabe|
 |Regler Sollwert|input_number.regler_sollwert|Zahlenwert-Eingabe|
+
+### Verwendete (notwendige) Sensoren
 
 ### Dashboard einrichten
 
