@@ -38,10 +38,11 @@ Grundeinspeisung einstellbar|Ja, entspricht Basismodus, Grundeinstellung, | Ja|
 # Installation
 ## Vorbereitung
 ### Hilfs-Sensoren anlegen
+Diese Hilfssensoren müssen angelegt werden.
 
 |Sensorname|Entität|Sensortyp|
 |---|---|---|
-|Regler aktiv|input_boolean.regler_aktiv|Boolsche EIngabe, Schalter|
+|Regler aktiv|input_boolean.regler_aktiv|Boolsche Eingabe, Schalter|
 |Regler Hysterese|input_number.regler_hysterese|Zahlenwert-Eingabe|
 |Regler maximale Einspeisung|input_number.regler_maximale_einspeisung|Zahlenwert-Eingabe|
 |Regler Sollwert|input_number.regler_sollwert|Zahlenwert-Eingabe|
