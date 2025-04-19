@@ -7,8 +7,12 @@ Folgende Implementierung zeigt eine Reglerimplementierung, die sehr genau und ze
 Die folgende Beschreibung richtet sich an Kenner und Nutzer vom HomeAssistent.
 
 # Funktion des Reglers
+Die Implementierung kombiniert 
+- eine intelligente Regelung mit frei wählbarem Sollwert
+- einer Hysteres
+- einer Einspeisebegrenzung (Akkupriorität)
 
-## Vergleich mit den Zendurefunktionen
+**Vergleich mit den Zendurefunktionen**
 |Funktion|Zendure|mein Regler|
 |---|---|---|
 |Grundeinspeisung einstellbar|Ja, entspricht Basismodus, Grundeinstellung, | Ja|
@@ -19,7 +23,7 @@ Die folgende Beschreibung richtet sich an Kenner und Nutzer vom HomeAssistent.
 |Geschwindigkeit|Hub1200/Hub2000 sehr langsam|sofort, <3..5 Sekunden, je nach Taktung|
 |Übreschusspriorisierung|Ja, Akkuprioritätsmodus, allerdings nur mit festem Einspeisewert (100W)|Ja, Einspeisegrenze beliebig wählbar, der Regler arbeitet unterhalb dieser Grenze weiter auf den Sollwert|
 
-Vorteile 
+
 
 
 # Benutzung
