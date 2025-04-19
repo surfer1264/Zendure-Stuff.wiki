@@ -5,7 +5,7 @@
 
 * [Motivation und Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
 
-* [meine mqtt.yaml](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)
+* [Meine mqtt.yaml](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)
 
 * [Das Daten Nullen-Problem](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-für-Zendure)
 
