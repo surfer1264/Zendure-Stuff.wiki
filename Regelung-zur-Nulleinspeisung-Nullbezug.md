@@ -33,6 +33,17 @@ Wechselrichter APSystem EZ1: Dieser Wechselrichter verfügt über
 * Shelly 3-EM, als Smartmeter, Shelly-Produkte sind gut in HomeAssistent integriert.
 * Zendure-Integration (ist nicht unbedingt erforderlich für den Regler)
 
+**Erweiterbarkeit**
+
+Frage: Kann die Implementierung auf mehrere Wechselrichter aufgeteilt werden? 
+
+Antwort: JA, das errechnet Korrektursignal kann in der Reglerfunktion auf zwei oder mehr WR aufgeteilt werden. 
+
+
+Frage: Aktuell wird nur Phase A des Shelly 3EM gelesen. Kann das ausgebaut werden?
+
+Antwort: JA, der Einspeisewert kann natürlich saldiert werden in der Reglerfunktion.
+
 # Benutzung
 ![image](https://github.com/user-attachments/assets/cbd57b45-e5de-4d05-92e3-a6ac8ae4a3e6)
 
