@@ -39,7 +39,7 @@ Grundeinspeisung einstellbar|Ja, entspricht Basismodus, Grundeinstellung, | Ja|
 ## Vorbereitung
 ### Hilfs-Sensoren anlegen
 
-|Sensorname|Entität|typ|
+|Sensorname|Entität|Sensortyp|
 |---|---|---|
 |Regler aktiv|input_boolean.regler_aktiv|Boolsche EIngabe, Schalter|
 |Regler Hysterese|input_number.regler_hysterese|Zahlenwert-Eingabe|
@@ -47,6 +47,16 @@ Grundeinspeisung einstellbar|Ja, entspricht Basismodus, Grundeinstellung, | Ja|
 |Regler Sollwert|input_number.regler_sollwert|Zahlenwert-Eingabe|
 
 ### Verwendete (notwendige) Sensoren
+
+- einen Shelly 3EM oder anderen Smartmeter, der das Verbrauchssignal im HA zur Verfügung stellt. Ich nutze den Shelly 3EM: `sensor.wohnung_channel_a_power` Dieser Sensor bildet den realen Bezug des Haushalts ab.
+- einen Wechselrichter, dessen Ausgangssignal man mit HA beeinflussen kann. `number.solar_maximale_leistung`
+
+
+Ich verwende folgende Sensoren
+|Gerät|Entität|Nutzen|Pflicht|Alternative|
+|---|---|---|---|---|
+|Shelly3EM, Bezug|sensor.wohnung_channel_a_power|Verbrauch des Haushaltes, Bezug|Ja|denkbar, Ecotracker oder andere Geräte, die sich in HomeAssistent integrieren können|
+|Wechselrichter: APSystem EZ1|number.solar_maximale_leistung|Sterung des WR-Ausgangs|Ja|jeder WR, dessen Ausgangssignal sich über eine HA_Integration steuern lässt|
 
 ### Dashboard einrichten
 
