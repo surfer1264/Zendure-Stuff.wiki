@@ -4,12 +4,14 @@
 
 # Funktion
 
+# Benutzung
 
-# Installtion
-
+# Installation
 ## Vorbereitung
 ### Sensoren anlegen
 
 ### Dashboard einrichten
 
 ### NodeRed-Flows einrichten
+
+### Konfiguration
