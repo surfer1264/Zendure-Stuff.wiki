@@ -54,23 +54,30 @@ Ich verwende folgende Sensoren:
 - einen Wechselrichter, dessen Ausgangssignal man mit HA beeinflussen kann. Ich nutze einen APSystem EZ1-WR: `number.solar_maximale_leistung`
 
 Diese beiden Sensoren sind auch essentiell für das Funktionieren des Reglers und müssen ggf. von Euch durch adäquate Sensoren ersetzt werden.
+Wenn Ihr HA schon eine Weile benutzt, dann sind diese Sensoren (unter anderem Namen) bereits Teil Eurer Konfiguration.
+
+**Achtung**: Sowohl im Dashboard-Code, als auch im Node-Red-FLow-Code, sind die Sensornamen entsprechend Eurer Namensgebung anzupassen (Das geht ganz gut mit Suchen/Ersetzen)
 
 |Gerät|Entität|Nutzen|Pflicht|Alternative|
 |---|---|---|---|---|
 |Shelly3EM, Bezug|sensor.wohnung_channel_a_power|Verbrauch des Haushaltes, Bezug|Ja|denkbar, Ecotracker oder andere Geräte, die sich in HomeAssistent integrieren können|
 |Wechselrichter: APSystem EZ1|number.solar_maximale_leistung|Sterung des WR-Ausgangs|Ja|jeder WR, dessen Ausgangssignal sich über eine HA-Integration steuern lässt|
 
-Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich. Beide Sensoren werden benutzt im Dashboard (nur Anzeige). Der Status Bypass Sensor wird im Node-Red-Flow abgefragt. Man muss den Flow dann entsprechend anpassen.
+Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich. 
+Alle drei Sensoren werden benutzt im Dashboard (nur Anzeige). Die letzten beiden Sensoren werden im Node-Red-Flow abgefragt. Man muss den Flow dann entsprechend anpassen.
+
 |Gerät|Entität|Nutzen|Pflicht|Alternative|
 |---|---|---|---|---|
 |Status des Bypass|sensor.sf_bypass|Meldet, ob der Solarflow-Hub im Bypass steckt|Nein|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)|
 |Laden/Entladen|sensor.batterie_out_in|Meldet einen positiven oder negativen Powerwert|Nein|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)|
-
+|Einspeisesensor, Shelly Plus1PM|sensor.solarhub_power|Der 1PM ist direkt hinrer dem WR installiert und meldet den exakten Einspeisewert der Anlage|Nein||
 
 
 ### Dashboard einrichten
 [Dashboard laden und einfügen](https://github.com/surfer1264/Zendure-Stuff/blob/main/dashboard_regelung)
 Den Code könnt Ihr über die Edit-Ansicht einfügen. Legt dafür bitte ein nagelneues Dashboard an.
+
+Bevor Ihr den Code in Euer Dashboard einfügt, ersetzt ggf. `sensor.wohnung_channel_a_power` mit Eurem Verbrauchssensor und den `sensor.solarhub_power` mit Eurem Einspeisesensor.
 
 ![image](https://github.com/user-attachments/assets/30c09930-66fe-49de-8436-e1bf3cc63105)
 
