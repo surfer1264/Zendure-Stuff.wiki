@@ -60,11 +60,12 @@ Diese beiden Sensoren sind essentiell für das Funktionieren des Reglers und mü
 |Shelly3EM, Bezug|sensor.wohnung_channel_a_power|Verbrauch des Haushaltes, Bezug|Ja|denkbar, Ecotracker oder andere Geräte, die sich in HomeAssistent integrieren können|
 |Wechselrichter: APSystem EZ1|number.solar_maximale_leistung|Sterung des WR-Ausgangs|Ja|jeder WR, dessen Ausgangssignal sich über eine HA-Integration steuern lässt|
 
-Weitere Sensoren, aber nicht unbedingt erforderlich
+Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich. Beide Sensoren werden benutzt im Dashboard (nur Anzeige). Der Status Bypass Sensor wird im Node-Red-Flow abgefragt. Man muss den Flow dann entsprechend anpassen.
 |Gerät|Entität|Nutzen|Pflicht|Alternative|
 |---|---|---|---|---|
 |Status des Bypass|sensor.sf_bypass|Meldet, ob der Solarflow-Hub im Bypass steckt|Nein|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)|
 |Laden/Entladen|sensor.batterie_out_in|Meldet einen positiven oder negativen Powerwert|Nein|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)|
+
 
 
 ### Dashboard einrichten
