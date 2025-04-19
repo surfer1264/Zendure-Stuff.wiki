@@ -18,14 +18,14 @@ Die Implementierung kombiniert
 **Vergleich mit den Zendurefunktionen**
 |Funktion|Zendure|mein HA Regler|
 |---|---|---|
-Grundeinspeisung einstellbar|Ja, entspricht Basismodus, Grundeinstellung, | Ja|
+Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 |frei wählbarer Sollwert für Regelung|Nein|Ja, -20W..+20W|
-|Nulleinspeisung|Ja, vergleichbar mit SmartCT, bleibt allerdings immmer 20..30W unter dem Nullwert|Ja, durch Einstellung des Sollwertes auf +20W|
+|Nulleinspeisung|entspricht SmartCT, bleibt allerdings immmer 20..30W unter dem Nullwert|Ja, durch Einstellung des Sollwertes auf +20W|
 |Regelung auf Null|Nein|Ja|
 |Nullbezug|Nein|Ja, durch Einstellung des Sollwertes auf -20W|
 |Hysterese einstellbar|Nein|Ja, 5...20W, Hiermit entsteht ein Regelbereich|
 |Geschwindigkeit|Hub1200/Hub2000 sehr langsam|sofort, <3..5 Sekunden, je nach Taktung|
-|Übreschusspriorisierung|Ja, Akkuprioritätsmodus, allerdings nur mit festem Einspeisewert (100W)|Ja, Einspeisegrenze beliebig wählbar, der Regler arbeitet unterhalb dieser Grenze weiter auf den Sollwert|
+|Übreschusspriorisierung|vergleichbar Akkuprioritätsmodus, allerdings nur mit festem Einspeisewert (100W)|Ja, Einspeisegrenze beliebig wählbar, der Regler arbeitet unterhalb dieser Grenze weiter auf den Sollwert|
 
 **Meine Konfiguration**
 
