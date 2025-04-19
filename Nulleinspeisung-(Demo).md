@@ -13,6 +13,8 @@ Use at your own risk!
 
 Im Kern wollte ich einen funktionierenden Regelalgorithmus entwickeln. Dieser ist bisher nicht unter allen Bedingungen getestet, z.B. muss der Regler Bypass Modus pausieren. Dies ist bisher nicht abgebildet.
 
+Den Weg mit dem Hoymiles verfolge ich nicht weiter.
+
 # Einfacher Regler
 Ziel ist Nulleinspeisung (oder Nullbezug) mit Hysterese. Dies bedeutet, die Regelung arbeitet nicht absolut auf NULL sondern bringt den zu regelnden Wert in den durch die Hysterese definierten Regelbereich.
 Durch Definition des Sollwertes mit Offset lässt sich Nulleinspeisung (keine Einspeisung ins Netz) oder Nullbezug (kein Bezug aus dem Netz) realisieren.
