@@ -69,6 +69,11 @@ Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich. Beide Senso
 
 
 ### Dashboard einrichten
+[Dashboard laden und einfügen](https://github.com/surfer1264/Zendure-Stuff/blob/main/dashboard_regelung)
+Den Code könnt Ihr über die Edit-Ansicht einfügen. Legt dafür bitte ein nagelneues Dashboard an.
+
+![image](https://github.com/user-attachments/assets/30c09930-66fe-49de-8436-e1bf3cc63105)
+
 
 ### NodeRed-Flows einrichten
 
