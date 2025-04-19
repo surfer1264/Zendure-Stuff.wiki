@@ -45,9 +45,9 @@ Wechselrichter APSystem EZ1: Dieser Wechselrichter verfügt über
 
 # Installation
 ## Vorbereitung
-Habt Ihr einen Sensor verfügbar, der Euch Euren Hausverbrauch zur Verfügung stellt? 
+Habt Ihr einen Sensor verfügbar, der Euch Euren Hausverbrauch zur Verfügung stellt? (z.B. Shelly3EM)
 
-Habt Ihr eine Möglichkeit Euren Wechselrichterausgang mit HA-Mitteln zu beeinflussen?
+Habt Ihr eine Möglichkeit Euren Wechselrichterausgang mit HA-Mitteln zu beeinflussen? (z.B: WR APSystem EZ1)
 
 Wenn Ihr beides mit JA beantwortet, dann weitermachen.
 
