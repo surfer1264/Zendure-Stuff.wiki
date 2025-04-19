@@ -70,7 +70,7 @@ Alle drei Sensoren werden benutzt im Dashboard (nur Anzeige). Die letzten beiden
 |---|---|---|---|---|
 |Status des Bypass|sensor.sf_bypass|Meldet, ob der Solarflow-Hub im Bypass steckt|Nein|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)|
 |Laden/Entladen|sensor.batterie_out_in|Meldet einen positiven oder negativen Powerwert|Nein|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)|
-|Einspeisesensor, Shelly Plus1PM|sensor.solarhub_power|Der 1PM ist direkt hinter dem WR installiert und meldet den exakten Einspeisewert der Anlage|Nein||
+|Einspeisesensor, Shelly Plus1PM|sensor.solarhub_power|Der 1PM ist direkt hinter dem WR installiert und meldet den exakten Einspeisewert der Anlage|Nein|Alternativ kann hier auch der Sensor für die Ausgangsleistung des WR verwendet werden, wenn die WR-Integration das anbietet.|
 
 
 ### Dashboard einrichten
