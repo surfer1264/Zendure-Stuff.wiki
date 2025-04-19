@@ -8,14 +8,14 @@ Die folgende Beschreibung richtet sich an Kenner und Nutzer vom HomeAssistent.
 
 # Funktion des Reglers
 Die Implementierung kombiniert 
-- eine intelligente Regelung mit frei wählbarem Sollwert
-- einer Hysteres
-- einer Einspeisebegrenzung (Akkupriorität)
+- eine intelligente Regelung mit frei wählbarem Sollwert mit
+- einer konfigurierbaren Hysterese und mit
+- einer konfigurierbaren Einspeisebegrenzung (Akkupriorität)
 
 **Vergleich mit den Zendurefunktionen**
-|Funktion|Zendure|mein Regler|
+|Funktion|Zendure|mein HA Regler|
 |---|---|---|
-|Grundeinspeisung einstellbar|Ja, entspricht Basismodus, Grundeinstellung, | Ja|
+Grundeinspeisung einstellbar|Ja, entspricht Basismodus, Grundeinstellung, | Ja|
 |frei wählbarer Sollwert für Regelung|Nein|Ja, -20W..+20W|
 |Nulleinspeisung|Ja, vergleichbar mit SmartCT, bleibt allerdings immmer 20..30W unter dem Nullwert|Ja, durch Einstellung des Sollwertes auf +20W|
 |Nullbezug|Nein|Ja, durch Einstellung des Sollwertes auf -20W|
@@ -23,14 +23,26 @@ Die Implementierung kombiniert
 |Geschwindigkeit|Hub1200/Hub2000 sehr langsam|sofort, <3..5 Sekunden, je nach Taktung|
 |Übreschusspriorisierung|Ja, Akkuprioritätsmodus, allerdings nur mit festem Einspeisewert (100W)|Ja, Einspeisegrenze beliebig wählbar, der Regler arbeitet unterhalb dieser Grenze weiter auf den Sollwert|
 
-
-
-
 # Benutzung
+![image](https://github.com/user-attachments/assets/cbd57b45-e5de-4d05-92e3-a6ac8ae4a3e6)
+
+* Der Regelalgorithmus kann aktiviert/deaktiviert werden.
+* Der Regler kann nach oben begrenzt werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt. Ist der Regler deaktiviert, entspricht die Einspeisebegrenzung exakt dem Einspeisewert.
+* Sollwert, definiert den anzustrebenden Sollwert
+  * +20W, strebt eine Nulleinspeisung an
+  * 0W
+  * -20W, strebt einen Nullbezug an
 
 # Installation
 ## Vorbereitung
 ### Sensoren anlegen
+
+|Sensorname|Entität|typ|
+|___|___|___|
+|Regler aktiv|input_boolean.regler_aktiv|Boolsche EIngabe, Schalter|
+|Regler Hysterese|input_number.regler_hysterese|Zahlenwert-Eingabe|
+|Regler maximale Einspeisung|input_number.regler_maximale_einspeisung|Zahlenwert-Eingabe|
+|Regler Sollwert|input_number.regler_sollwert|Zahlenwert-Eingabe|
 
 ### Dashboard einrichten
 
