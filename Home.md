@@ -13,7 +13,7 @@ Ich stelle hier mein Projekt vor, mit dem ich eine Überwachung realisiert habe 
 
 * [Das Node Red Projekt](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
 
-* [Nulleinspeisung (Demo)](https://github.com/surfer1264/Zendure-Stuff/wiki/Nulleinspeisung)
+* [Nulleinspeisung (Demo)](https://github.com/surfer1264/Zendure-Stuff/wiki/Nulleinspeisung-(Demo))
 
 
 Meine Anlage:
