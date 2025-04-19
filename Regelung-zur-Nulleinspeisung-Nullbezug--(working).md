@@ -48,15 +48,23 @@ Grundeinspeisung einstellbar|Ja, entspricht Basismodus, Grundeinstellung, | Ja|
 
 ### Verwendete (notwendige) Sensoren
 
+Ich verwende folgende Sensoren:
+
 - einen Shelly 3EM oder anderen Smartmeter, der das Verbrauchssignal im HA zur Verfügung stellt. Ich nutze den Shelly 3EM: `sensor.wohnung_channel_a_power` Dieser Sensor bildet den realen Bezug des Haushalts ab.
-- einen Wechselrichter, dessen Ausgangssignal man mit HA beeinflussen kann. `number.solar_maximale_leistung`
+- einen Wechselrichter, dessen Ausgangssignal man mit HA beeinflussen kann. Ich nutze einen APSystem EZ1-WR: `number.solar_maximale_leistung`
 
+Diese beiden Sensoren sind essentiell für das Funktionieren des Reglers und müssen ggf. von Euch durch adäquate Sensoren ersetzt werden.
 
-Ich verwende folgende Sensoren
 |Gerät|Entität|Nutzen|Pflicht|Alternative|
 |---|---|---|---|---|
 |Shelly3EM, Bezug|sensor.wohnung_channel_a_power|Verbrauch des Haushaltes, Bezug|Ja|denkbar, Ecotracker oder andere Geräte, die sich in HomeAssistent integrieren können|
-|Wechselrichter: APSystem EZ1|number.solar_maximale_leistung|Sterung des WR-Ausgangs|Ja|jeder WR, dessen Ausgangssignal sich über eine HA_Integration steuern lässt|
+|Wechselrichter: APSystem EZ1|number.solar_maximale_leistung|Sterung des WR-Ausgangs|Ja|jeder WR, dessen Ausgangssignal sich über eine HA-Integration steuern lässt|
+
+Weitere Sensoren, aber nicht unbedingt erforderlich
+|Gerät|Entität|Nutzen|Pflicht|Alternative|
+|---|---|---|---|---|
+|Status des Bypass|sensor.sf_bypass|Meldet, ob der Solarflow-Hub im Bypass steckt|Nein|denkbar, Ecotracker oder andere Geräte, die sich in HomeAssistent 
+
 
 ### Dashboard einrichten
 
