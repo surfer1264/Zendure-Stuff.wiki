@@ -45,6 +45,12 @@ Wechselrichter APSystem EZ1: Dieser Wechselrichter verfügt über
 
 # Installation
 ## Vorbereitung
+Habt Ihr einen Sensor verfügbar, der Euch Euren Hausverbrauch zur Verfügung stellt? 
+
+Habt Ihr eine Möglichkeit Euren Wechselrichterausgang mit HA-Mitteln zu beeinflussen?
+
+Wenn Ihr beides mit JA beantwortet, dann weitermachen.
+
 ### Hilfs-Sensoren anlegen
 Diese Hilfssensoren müssen angelegt werden.
 
