@@ -26,6 +26,7 @@ Grundeinspeisung einstellbar|Ja, entspricht Basismodus, Grundeinstellung, | Ja|
 |Übreschusspriorisierung|Ja, Akkuprioritätsmodus, allerdings nur mit festem Einspeisewert (100W)|Ja, Einspeisegrenze beliebig wählbar, der Regler arbeitet unterhalb dieser Grenze weiter auf den Sollwert|
 
 **Meine Konfiguration**
+
 Wechselrichter APSystem EZ1: Dieser Wechselrichter verfügt über 
 * eine lokale API, ist also lokal an den HA angebunden
 * eine HomeAssistent-Integration, die über den HA-Store geladen werden kann
