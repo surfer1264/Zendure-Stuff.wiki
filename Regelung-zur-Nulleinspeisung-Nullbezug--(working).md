@@ -63,7 +63,7 @@ Diese Hilfssensoren müssen angelegt werden.
 
 ### Verwendete (notwendige) Sensoren
 
-Folgende Sensoren sind nötig: 
+Folgende Sensoren sind nötig und ggf. schon vorhanden: 
 
 - einen Shelly 3EM oder anderen Smartmeter, der das Verbrauchssignal im HA zur Verfügung stellt. Ich nutze den Shelly 3EM: `sensor.wohnung_channel_a_power` Dieser Sensor bildet den realen Bezug des Haushalts ab.
 - einen Wechselrichter, dessen Ausgangssignal man mit HA beeinflussen kann. Ich nutze einen APSystem EZ1-WR: `number.solar_maximale_leistung`
