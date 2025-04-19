@@ -18,6 +18,7 @@
 * [Das Node Red Projekt](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
 
 * Nulleinspeisung
+  * [echte Regelung (Null)](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelung-zur-Nulleinspeisung-Nullbezug)
   * [Nulleinspeisung (Demo)](https://github.com/surfer1264/Zendure-Stuff/wiki/Nulleinspeisung-(Demo))
 
 * [Quellen rund um Zendure und HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
