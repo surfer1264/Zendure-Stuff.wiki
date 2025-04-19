@@ -17,7 +17,7 @@
 
 * [Das Node Red Projekt](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
 
-  * [Nulleinspeisung](https://github.com/surfer1264/Zendure-Stuff/wiki/Nulleinspeisung)
+  * [Nulleinspeisung (Demo)](https://github.com/surfer1264/Zendure-Stuff/wiki/Nulleinspeisung)
 
 * [Quellen rund um Zendure und HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
 
