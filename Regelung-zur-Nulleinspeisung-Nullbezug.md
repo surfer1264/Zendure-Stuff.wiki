@@ -3,9 +3,11 @@
 
 Folgende Implementierung zeigt eine Reglerimplementierung, die sehr genau und zeitnah einen gewünschten Energiebedarf bereitstellt. Je nach Konfiguration ist diese als Nulleinspeisung oder Nullbezug einsetzbar.
 
+
 **Use at your own risk!**
 
-Die folgende Beschreibung richtet sich an Kenner und Nutzer vom HomeAssistent.
+Die folgende Beschreibung richtet sich an Kenner und Nutzer vom HomeAssistent. Es handelt sich hier um keine Integration, die man mit einem Klick installiert. Helfer anlegen, Entitäten umbenennen, Node-Red-Knoten anpassen, ist Voraussetzung für die Einrichtung.
+Dennoch versuchte ich die Schritte so gut wie möglich zu dokumentieren.
 
 # Funktion des Reglers
 Die Implementierung kombiniert 
