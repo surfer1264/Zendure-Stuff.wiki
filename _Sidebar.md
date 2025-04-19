@@ -5,19 +5,20 @@
 
 * [Motivation und Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
 
-* [Meine mqtt.yaml](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)
+  * [Meine mqtt.yaml](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)
 
-* [Das Daten Nullen-Problem](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-für-Zendure)
+  * [Das Daten Nullen-Problem](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-für-Zendure)
 
-  * [Energiewerte für HA-Dashboard](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure#anlegen-der-integralsensoren)
-  * [outputhome Nullen](https://github.com/surfer1264/Zendure-Stuff/wiki/Spezialbehandlung:-Nullen-von-OutputHomePower)
-  * [Weitere Sensoren](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)
+    * [Energiewerte für HA-Dashboard](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure#anlegen-der-integralsensoren)
+    * [outputhome Nullen](https://github.com/surfer1264/Zendure-Stuff/wiki/Spezialbehandlung:-Nullen-von-OutputHomePower)
+    * [Weitere Sensoren](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)   
 
-* [Übersicht der verwendeten Sensoren ](https://github.com/surfer1264/Zendure-Stuff/wiki/%C3%9Cbersicht-der-Sensoren-in-meiner-HA-Konfiguration)
+  * [Übersicht der verwendeten Sensoren ](https://github.com/surfer1264/Zendure-Stuff/wiki/%C3%9Cbersicht-der-Sensoren-in-meiner-HA-Konfiguration)
 
 * [Das Node Red Projekt](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
 
-* [Nulleinspeisung (Demo)](https://github.com/surfer1264/Zendure-Stuff/wiki/Nulleinspeisung-(Demo))
+* Nulleinspeisung
+  * [Nulleinspeisung (Demo)](https://github.com/surfer1264/Zendure-Stuff/wiki/Nulleinspeisung-(Demo))
 
 * [Quellen rund um Zendure und HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
 
