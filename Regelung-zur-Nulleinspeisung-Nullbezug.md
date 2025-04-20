@@ -7,7 +7,7 @@ Folgende Implementierung zeigt eine Reglerimplementierung, die sehr genau und ze
 **Use at your own risk!**
 
 Die folgende Beschreibung richtet sich an Kenner und Nutzer vom HomeAssistent. Es handelt sich hier um keine Integration, die man mit einem Klick installiert. Helfer anlegen, Entitäten umbenennen, Node-Red-Knoten anpassen, ist Voraussetzung für die Einrichtung.
-Dennoch versuchte ich die Schritte so gut wie möglich zu dokumentieren.
+Dennoch versuche ich die Schritte der Einrichtung sehr detailliert wieder zu geben.
 
 # Funktion des Reglers
 Die Implementierung kombiniert 
