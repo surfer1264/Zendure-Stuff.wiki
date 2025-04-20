@@ -55,7 +55,8 @@ Antwort: JA, der Einspeisewert kann natürlich saldiert werden in der Reglerfunk
   * +20W, strebt eine Nulleinspeisung an
   * 0W
   * -20W, strebt einen Nullbezug an
-* Im Header zeigt das Dashboard den Status des Bypass (1:AN; 0:Aus) und den Status des Hub (0:Standby; 1:Laden; 2Entladen) an.
+* Im Header zeigt das Dashboard den Status des Bypass (1:AN; 0:Aus) und den Status des Hub (0:Standby; 1:Laden; 2:Entladen) an.
+* drei Analoganzeiger geben den Zustand wieder: den Istwert (Regelgrösse), den Einspeisewert der Solaranlage, den Lade-/Entladewert des Akkusystems
 
 # Installation
 ## Vorbereitung
