@@ -31,7 +31,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 Wechselrichter APSystem EZ1: Dieser Wechselrichter verfügt über 
 * eine lokale API, ist also lokal an den HA angebunden
-* eine HomeAssistent-Integration, die über den HA-Store geladen werden kann
+* eine [HomeAssistent-Integration](https://www.home-assistant.io/integrations/apsystems/), die über den HA-Store geladen werden kann
 * Shelly 3-EM, als Smartmeter, Shelly-Produkte sind gut in HomeAssistent integriert.
 * Zendure-Integration (ist nicht unbedingt erforderlich für den Regler)
 
