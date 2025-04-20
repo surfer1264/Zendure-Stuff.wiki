@@ -115,7 +115,7 @@ Alle vier Sensoren werden benutzt im Dashboard zur Anzeige. Die letzten beiden S
 [Dashboard laden und einfügen](https://github.com/surfer1264/Zendure-Stuff/blob/main/dashboard_regelung)
 Den Code könnt Ihr über die Edit-Ansicht im HA (siehe Bild) einfügen. Legt dafür bitte ein nagelneues Dashboard an.
 
-Bevor Ihr den Code in Euer Dashboard einfügt, ersetzt ggf. `sensor.wohnung_channel_a_power` mit Eurem Verbrauchssensor und den `sensor.solarhub_power` mit Eurem Einspeisesensor. (Suchen/Ersetzen im Quellcode geht super)
+Bevor Ihr den Code in Euer Dashboard einfügt, ersetzt ggf. `sensor.wohnung_channel_a_power` mit Eurem Verbrauchssensor, sowie `sensor.solarhub_power` und `sensor.solarflow_electric_level `mit den passenden Sensornamen. (Suchen/Ersetzen im Quellcode geht super)
 
 ![image](https://github.com/user-attachments/assets/30c09930-66fe-49de-8436-e1bf3cc63105)
 
