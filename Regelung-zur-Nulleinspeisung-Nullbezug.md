@@ -33,7 +33,7 @@ Wechselrichter APSystem EZ1: Dieser Wechselrichter verfügt über
 * eine lokale API, ist also lokal an den HA angebunden
 * eine [HomeAssistent-Integration](https://www.home-assistant.io/integrations/apsystems/), die über den HA-Store geladen werden kann
 * Shelly 3-EM, als Smartmeter, [Shelly-Produkte](https://www.home-assistant.io/integrations/shelly/) sind gut in HomeAssistent integriert.
-* Zendure-Integration (ist nicht unbedingt erforderlich für den Regler)
+* [Zendure-Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-%C3%9Cberwachung-mit-HA-und-NodeRed) (ist nicht unbedingt erforderlich für den Regler)
 
 **Erweiterbarkeit**
 
