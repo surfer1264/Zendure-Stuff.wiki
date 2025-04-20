@@ -49,7 +49,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 # Benutzung
 ![image](https://github.com/user-attachments/assets/cbd57b45-e5de-4d05-92e3-a6ac8ae4a3e6)
 
-* Der Regelalgorithmus kann aktiviert/deaktiviert werden.
+* Der Regelalgorithmus kann aktiviert/deaktiviert werden. Ist der Regler deaktiviert gilt die Einspeisegrenze als fixer Wert.
 * Der Regler kann nach oben begrenzt werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt. Ist der Regler deaktiviert, entspricht die Einspeisebegrenzung exakt dem Einspeisewert.
 * Sollwert, definiert den anzustrebenden Sollwert
   * +20W, strebt eine Nulleinspeisung an
