@@ -37,14 +37,17 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 **Erweiterbarkeit**
 
-**Frage**: Kann die Implementierung auf mehrere Wechselrichter aufgeteilt werden? 
+**Frage**: Kann die Implementierung auf mehrere Wechselrichter aufgeteilt werden?
 
 **Antwort**: JA, das errechnete Korrektursignal kann in der Reglerfunktion auf zwei oder mehr WR aufgeteilt werden. Zwei Zeilen Code, einfach.
-
 
 **Frage**: Aktuell wird nur Phase A des Shelly 3EM gelesen. Kann das ausgebaut werden?
 
 **Antwort**: JA, der Einspeisewert kann natürlich saldiert werden in der Reglerfunktion durch Abfragen der drei Eingänge.
+
+**Frage**: Wir oft fragt der Regler den Istwert ab?
+
+**Antwort**: Konfigurierbar ab 1Sekunde aufwärts, Ich arbeite mit 4 Sekunden. (Genau genug)
 
 # Benutzung
 ![image](https://github.com/user-attachments/assets/8bd9d729-9323-493c-9ff5-0fd59f76c20c)
