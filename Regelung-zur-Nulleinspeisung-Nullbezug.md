@@ -57,7 +57,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 * Sollwert, definiert den anzustrebenden Sollwert
   * +20W, strebt eine Nulleinspeisung an
   * 0W
-  * -20W, strebt einen Nullbezug an
+  * -20W, strebt einen Nullbezug an (für alle Anforderungen unterhalb der WR-Leistung)
   * die Hysterese definiert einen Regelbereich. Beispiel: Eine 10W-Hysterese bei Sollwert von 0W definiert einen Regelbereich von -10W bis +10W. Der Regler bringt den Istwert in diesen Regelbereich.
 * Im Header zeigt das Dashboard den Status des Bypass (1:AN; 0:Aus) und den Status des Hub (0:Standby; 1:Laden; 2:Entladen) an.
 * Vier Analoganzeiger geben den Zustand wieder: den Istwert (Regelgrösse vom Smartmeter), den Einspeisewert der Solaranlage (bei mir Shelly Plus1PM), den Lade-/Entladewert des Akkusystems, und den Ladezustand des Akkusystems.
