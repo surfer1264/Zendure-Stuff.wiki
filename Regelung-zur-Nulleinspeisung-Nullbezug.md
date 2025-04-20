@@ -57,7 +57,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
   * -20W, strebt einen Nullbezug an
   * die Hysterese definiert einen Regelbereich. Beispiel: Eine 10W-Hysterese bei Sollwert von 0W definiert einen Regelbereich von -10W bis +10W. Der Regler bringt den Istwert in diesen Regelbereich.
 * Im Header zeigt das Dashboard den Status des Bypass (1:AN; 0:Aus) und den Status des Hub (0:Standby; 1:Laden; 2:Entladen) an.
-* Drei Analoganzeiger geben den Zustand wieder: den Istwert (Regelgrösse), den Einspeisewert der Solaranlage, den Lade-/Entladewert des Akkusystems
+* Vier Analoganzeiger geben den Zustand wieder: den Istwert (Regelgrösse vom Smartmeter), den Einspeisewert der Solaranlage (bei mir Shelly Plus1PM), den Lade-/Entladewert des Akkusystems, und den Ladezustand des Akkusystems.
 
 # Installation
 ## Vorbereitung
@@ -105,6 +105,7 @@ Alle vier Sensoren werden benutzt im Dashboard zur Anzeige. Die letzten beiden S
 |Status des Hub|sensor.solarflow_pack_state|Zeigt den Hubstatus an|Nein|Ist Teil der [Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)|
 |Laden/Entladen|sensor.batterie_out_in|Meldet einen positiven oder negativen Powerwert|Nein|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren), Hierfür braucht man die Zendure Integration|
 |Einspeisesensor, Shelly Plus1PM|sensor.solarhub_power|Der 1PM ist direkt hinter dem WR installiert und meldet den exakten Einspeisewert der Anlage|Nein|Alternativ kann hier auch der Sensor für die Ausgangsleistung des WR verwendet werden, wenn die WR-Integration das anbietet.|
+|Ladezustand des Akkusystems|sensor.solarflow_electric_level||Nein|Ist Teil der [Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed|
 
 
 ### Dashboard einrichten
