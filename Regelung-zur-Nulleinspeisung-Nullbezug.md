@@ -96,7 +96,7 @@ Nicht alle Wechselrichter-Hersteller bieten eine Integration für den HomeAssist
 |Wechselrichter: APSystem EZ1|number.solar_maximale_leistung|Sterung des WR-Ausgangs|Ja|jeder WR, dessen Ausgangssignal sich über eine HA-Integration steuern lässt|
 
 Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich. 
-Alle vier Sensoren werden benutzt im Dashboard (nur Anzeige). Die letzten beiden Sensoren werden im Node-Red-Flow abgefragt. Man muss den Flow dann entsprechend anpassen.
+Alle vier Sensoren werden benutzt im Dashboard zur Anzeige. Die letzten beiden Sensoren werden im Node-Red-Flow abgefragt. Man muss den Flow entsprechend anpassen, wenn man die Sensoren nicht anlegen will (oder kann). Im Kapitel zur Installation des FLows gebe ich hier nochmal Hinweise.🕵️ 
 
 |Gerät|Entität|Nutzen|Pflicht|Alternative|
 |---|---|---|---|---|
