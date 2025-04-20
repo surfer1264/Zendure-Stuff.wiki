@@ -50,13 +50,14 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 ![image](https://github.com/user-attachments/assets/cbd57b45-e5de-4d05-92e3-a6ac8ae4a3e6)
 
 * Der Regelalgorithmus kann aktiviert/deaktiviert werden. Ist der Regler deaktiviert gilt die Einspeisegrenze als fixer Wert.
-* Der Regler kann nach oben begrenzt werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt. Ist der Regler deaktiviert, entspricht die Einspeisebegrenzung exakt dem Einspeisewert.
+* Der Regler kann nach oben begrenzt werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt.
 * Sollwert, definiert den anzustrebenden Sollwert
   * +20W, strebt eine Nulleinspeisung an
   * 0W
   * -20W, strebt einen Nullbezug an
+  * die Hysterese definiert einen Regelbereich. Beispiel: Eine 10W-Hysterese bei Sollwert von 0W definiert einen Regelbereich von -10W bis +10W. Der Regler bringt den Istwert in diesen Regelbereich.
 * Im Header zeigt das Dashboard den Status des Bypass (1:AN; 0:Aus) und den Status des Hub (0:Standby; 1:Laden; 2:Entladen) an.
-* drei Analoganzeiger geben den Zustand wieder: den Istwert (Regelgrösse), den Einspeisewert der Solaranlage, den Lade-/Entladewert des Akkusystems
+* Drei Analoganzeiger geben den Zustand wieder: den Istwert (Regelgrösse), den Einspeisewert der Solaranlage, den Lade-/Entladewert des Akkusystems
 
 # Installation
 ## Vorbereitung
