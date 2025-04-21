@@ -18,6 +18,9 @@ Erreicht wird damit:
 Dies ist ein experimentelles Projekt. Anwendung auf eigene Gefahr und Verantwortung. Testet gut, macht Euch mit dem Projekt vertraut und konfiguriert es nach Euren Wünschen. 
 Anpassungen werden ggf. erforderlich sein bezugnehmend auf Eure Gesamtkonfiguration.
 
+## Vorbereitungen
+eine Node-Red HomeAssistent-Installation (ein HA Add-on), Deaktivieren der SSL Option!
+
 ## Installation
 Importiere den Quellcode (  [Node-red_flow](https://github.com/surfer1264/Zendure-Stuff/blob/main/Node-red_flow)) des Flows in Deine Node-Red-Instanz und passe die Namen der Entitäten an die Namensgebung in Deiner HA-Instanz an.
 Passe die Parameter nach Deinen Wünschen an.
