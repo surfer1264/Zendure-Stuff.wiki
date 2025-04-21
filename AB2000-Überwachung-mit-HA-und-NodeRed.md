@@ -24,7 +24,6 @@ Also man braucht (**für meine Konfiguration**)
  - eine Home Assistent Installation (Ich nutze den HA Green)
  - ggf. den HACS Community Store (optional) [HACS](https://www.simon42.com/hacs-installieren-home-assistant/#was-ist-mit-dem-update-auf-hacs-20)
  - Mosqitto-Broker (ein HA Add-on)
- - eine Node-Red HA-Installation (ein HA Add-on), Deaktivieren der SSL Option
  - Studio Code Server (ein HA Add-on) (optional) ist eine gute Empfehlung zum Editieren von Konfigurationsdateien
  - Eine Wechserichter-Integration. Die WR von Hoymiles und APSystem lassen sich integrieren. Hierfür gibt es eine HA- oder HACS-Integrationen.
  - eine [Zendure Integration](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/). Hier ist beschrieben:
