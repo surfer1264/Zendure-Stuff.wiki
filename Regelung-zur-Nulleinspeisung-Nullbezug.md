@@ -44,7 +44,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 * Shelly 3EM, als Smartmeter, [Shelly-Produkte](https://www.home-assistant.io/integrations/shelly/) sind gut in HomeAssistent integriert. Der Shelly 3EM (ohne PRO) kann auch lokal über HTTP-Requests ausgelesen werden, ohne ihn von der Cloud zu trennen.
 * [Zendure-Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-%C3%9Cberwachung-mit-HA-und-NodeRed) (ist nicht unbedingt erforderlich für den Regler)
 
-**Erweiterbarkeit**
+**FAQ / Fragen**
 
 **Frage**: Kann die Implementierung auf mehrere Wechselrichter aufgeteilt werden?
 
@@ -54,9 +54,18 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 **Antwort**: JA, der Einspeisewert kann natürlich saldiert werden in der Reglerfunktion durch Abfragen der drei Eingänge.
 
-**Frage**: Wir oft fragt der Regler den Istwert ab?
+**Frage**: Wie oft fragt der Regler den Istwert ab?
 
 **Antwort**: Konfigurierbar ab 1Sekunde aufwärts, Ich arbeite mit 4 Sekunden. (Genau genug)
+
+**Frage**: Wird der Zendure Hub von der Cloud entkoppelt?
+
+**Antwort**: Nein, der Zugang über die App bleibt erhalten
+
+**Frage**: Erfolgt die Regelung über das Internet?
+
+**Antwort**: Nein, die Regelung erfolgt lokal. Der Smartmeter wird lokal ausgelesen, der Wechselrichter wird lokal angesteuert.
+
 
 # Benutzung
 ![image](https://github.com/user-attachments/assets/8bd9d729-9323-493c-9ff5-0fd59f76c20c)
