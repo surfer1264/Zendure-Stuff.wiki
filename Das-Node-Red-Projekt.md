@@ -18,7 +18,7 @@ Erreicht wird damit:
 Ihr seid mit Node-Red vertraut! Ich gehe auf keine Konzept von NodeRed ein, oder erkläre das Funktionieren einzelner Nodes.
 
 Dies ist ein experimentelles Projekt. Anwendung auf eigene Gefahr und Verantwortung. Testet gut, macht Euch mit dem Projekt vertraut und konfiguriert es nach Euren Wünschen. 
-Anpassungen werden ggf. erforderlich sein bezugnehmend auf Eure Gesamtkonfiguration.
+Anpassungen werden ggf. erforderlich sein bezugnehmend auf Eure Gesamtkonfiguration (weil Ihr andere HW einsetzt oder Eure Sensornamen anders benannt sind)
 
 
 ## Vorbereitungen
