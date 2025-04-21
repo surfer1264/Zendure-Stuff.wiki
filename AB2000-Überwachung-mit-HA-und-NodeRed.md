@@ -1,21 +1,10 @@
 # Herbeiführen einer Kalibrierung und Überwachung der Zellspannung
 ## Ziel und Motivation
 LiFePO-Akkus sollten regelmäßig kalibriert werden. Dies bedeutet ein Zellabgleich ist herbeizuführen durch das Laden der Akkus auf 100%.
-Es gibt in den Zendure Systemen (SF1200/SF2000) keinen Mechanismus, der dies automatisch organisiert. 
-Erzwungen werden kann das Laden auf 100% nur (insbesondere im Winter) durch Deaktivieren aller Einspeisemodis.
+Es gibt in den Zendure Systemen (SF1200/SF2000) keinen Mechanismus, der dies automatisch organisiert.
+Zendure bietet über die APP auch keinen detaillierten Einblick in die Akkudaten.
 
-Gefährlich sind auch Tiefentladungen, wenn man sie nicht frühzeitig bemerkt. Hierfür braucht es eine gute Überwachung.
-
-Folgendes Projekt überwacht:
-- die unteren Zellspannungen der Akkus
-- überwacht den Zeitraum seit letzter Kalibrierung auf 100%
-- riegelt bei Überschreiten bzw. Unterschreiten der Zielwerte den Wechselrichter ab. 
-
-Erreicht wird damit:
-- Tiefentladung der Akkus wird unterbunden
-- ggf. das Aufladen auf 100% forciert
-- nach Erreichen der 100% Grenze wird die Einspeisung wieder freigegeben.
-
+Zunächst bauen wir uns hier ein geeignetes Monitoring auf:
 
 ## Disclaimer
 Dies ist ein experimentelles Projekt. Anwendung auf eigene Gefahr und Verantwortung. Testet gut, macht Euch mit dem Projekt vertraut und konfiguriert es nach Euren Wünschen. 
@@ -63,14 +52,6 @@ Also man braucht (**für meine Konfiguration**)
 Nicht vergessen!! eine Zeile in die `configuration.yaml` im Home Assistent zu setzen:
 
 `mqtt: !include mqtt.yaml`
-
-
-
-## Installation
-Importiere den Quellcode (  [Node-red_flow](https://github.com/surfer1264/Zendure-Stuff/blob/main/Node-red_flow)) des Flows in Deine Node-Red-Instanz und passe die Namen der Entitäten an die Namensgebung in Deiner HA-Instanz an.
-Passe die Parameter nach Deinen Wünschen an.
-
-Hier gibt es eine kleine [Beschreibung](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt) des Projektes.
 
 
 
