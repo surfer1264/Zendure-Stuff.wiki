@@ -13,6 +13,10 @@ Erreicht wird damit:
 * ggf. das Aufladen auf 100% forciert
 * nach Erreichen der 100% Grenze wird die Einspeisung wieder freigegeben.
 
+## Disclaimer
+Dies ist ein experimentelles Projekt. Anwendung auf eigene Gefahr und Verantwortung. Testet gut, macht Euch mit dem Projekt vertraut und konfiguriert es nach Euren Wünschen. 
+Anpassungen werden ggf. erforderlich sein bezugnehmend auf Eure Gesamtkonfiguration.
+
 ## Installation
 Importiere den Quellcode (  [Node-red_flow](https://github.com/surfer1264/Zendure-Stuff/blob/main/Node-red_flow)) des Flows in Deine Node-Red-Instanz und passe die Namen der Entitäten an die Namensgebung in Deiner HA-Instanz an.
 Passe die Parameter nach Deinen Wünschen an.
