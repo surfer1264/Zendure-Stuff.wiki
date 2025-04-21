@@ -12,6 +12,8 @@ Die folgende Beschreibung richtet sich an Kenner und Nutzer vom HomeAssistent. E
 - Ihr könnt Entitäten umbenennen im Code, 
 - Ihr könnt Node-Red-Knoten anpassen,
 - Ihr könnt Integration im HA installieren, verwalten
+- ein SmartMeter ist verfügbar im HA
+- ein Wechselrichter ist verfügbar im HA
 
 Dies ist Voraussetzung für die Einrichtung.
 Dennoch versuche ich die Schritte der Einrichtung sehr detailliert wieder zu geben.
