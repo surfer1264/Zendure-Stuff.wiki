@@ -24,7 +24,7 @@ Anpassungen werden ggf. erforderlich sein bezugnehmend auf Eure Gesamtkonfigurat
 ## Meine Konfiguration
  - SF1200 (konfiguriert auf Region Global)
  - AB2000/AB1000S
- - Hoymiles HMS8002T mit [DTU Wlite S](https://www.amazon.de/Hoymiles-DTU-Wlite-S-Datenübertragungseinheit-Mikrowechselrichter-Steuersatz/dp/B0CNJ1D9ZT?th=1)
+ - WR: APSystem EZ1
  - Shelly 3EM
  - HomeAssistent-HW: [Home Assistent Green](https://www.home-assistant.io/green/)
 
@@ -36,11 +36,11 @@ Die Basis und tiefe Details für die Zendure Anbindung findet Ihr hier bei [z-ma
 Also man braucht (**für meine Konfiguration**)
 
  - eine Home Assistent Installation (Ich nutze den HA Green)
- - den HACS Community Store (optional) [HACS](https://www.simon42.com/hacs-installieren-home-assistant/#was-ist-mit-dem-update-auf-hacs-20), für die Hoymiles Integration
+ - ggf. den HACS Community Store (optional) [HACS](https://www.simon42.com/hacs-installieren-home-assistant/#was-ist-mit-dem-update-auf-hacs-20)
  - Mosqitto-Broker (ein HA Add-on)
  - eine Node-Red HA-Installation (ein HA Add-on), Deaktivieren der SSL Option
  - Studio Code Server (ein HA Add-on) (optional) ist eine gute Empfehlung zum Editieren von Konfigurationsdateien
- - eine [Hoymiles Integration](https://github.com/suaveolent/ha-hoymiles-wifi), wenn man einen Hoymiles Wechselrichter und die dazugehörige [DTU Wlite S](https://www.amazon.de/Hoymiles-DTU-Wlite-S-Datenübertragungseinheit-Mikrowechselrichter-Steuersatz/dp/B0CNJ1D9ZT?th=1) hat, ansonsten müsst ihr schauen, was für Euren WR so an Paketen existiert. Die Hoymiles Integration erhält man über den HACS.
+ - eine [Hoymiles Integration](https://github.com/suaveolent/ha-hoymiles-wifi), wenn man einen Hoymiles Wechselrichter und die dazugehörige [DTU Wlite S](https://www.amazon.de/Hoymiles-DTU-Wlite-S-Datenübertragungseinheit-Mikrowechselrichter-Steuersatz/dp/B0CNJ1D9ZT?th=1) hat, ansonsten müsst ihr schauen, was für Euren WR so an Paketen existiert. Die Hoymiles Integration erhält man über den HACS. Die WR von APSystem lassen sich auch integrieren. Hierfür gibt es eine HA-Integration.
  - eine [Zendure Integration](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/). Hier ist beschrieben:
       - **Schritt1:** wie man sich den Zugang zu den MQTT-Daten organisiert (appKey/deviceID). 
       - **Schritt2:** den Mosquitto Client einrichtet
