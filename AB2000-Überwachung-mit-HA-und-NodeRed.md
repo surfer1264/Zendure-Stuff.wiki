@@ -50,6 +50,13 @@ Nicht vergessen!! eine Zeile in die `configuration.yaml` im Home Assistent zu se
 
 `mqtt: !include mqtt.yaml`
 
+## Dashboard
+Wenn Ihr nun alles richtig gemacht habt könnt Ihr Euch ein Dashboard im HA bauen, das so aussehen könnte:
+
+![image](https://github.com/user-attachments/assets/33e0b663-c1a9-4322-b1cb-07db45b02ce3)
+
+
+
 
 
 
