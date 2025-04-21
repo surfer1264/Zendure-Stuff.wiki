@@ -4,7 +4,7 @@ LiFePO-Akkus sollten regelmäßig kalibriert werden. Dies bedeutet ein Zellabgle
 Es gibt in den Zendure Systemen (SF1200/SF2000) keinen Mechanismus, der dies automatisch organisiert. 
 Erzwungen werden kann das Laden auf 100% nur (insbesondere im Winter) durch Deaktivieren aller Einspeisemodis.
 
-Gefährlich sind auch Tiefentladungen, wenn man sie nicht frühzeitig bemerkt.
+Gefährlich sind auch Tiefentladungen, wenn man sie nicht frühzeitig bemerkt. Hierfür braucht es eine gute Überwachung.
 
 Folgendes Projekt überwacht:
 - die unteren Zellspannungen der Akkus
