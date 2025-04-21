@@ -13,6 +13,13 @@ Erreicht wird damit:
 * ggf. das Aufladen auf 100% forciert
 * nach Erreichen der 100% Grenze wird die Einspeisung wieder freigegeben.
 
+## Installation
+Importiere den Quellcode (  [Node-red_flow](https://github.com/surfer1264/Zendure-Stuff/blob/main/Node-red_flow)) des Flows in Deine Node-Red-Instanz und passe die Namen der Entitäten an die Namensgebung in Deiner HA-Instanz an.
+Passe die Parameter nach Deinen Wünschen an.
+
+Im Folgenden gibt es eine kleine des Projektes.
+
+
 ## Vorbereitungen im HA
 Um meine Flows verwenden zu können, sind im HomeAssistent folgende Helfervariablen anzulegen (Bereich Geräte und Dienste):
 
