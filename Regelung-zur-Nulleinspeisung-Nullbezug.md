@@ -105,6 +105,7 @@ Nicht alle Wechselrichter-Hersteller bieten eine Integration für den HomeAssist
 |Gerät|Entität|Nutzen|Pflicht|Alternative|
 |---|---|---|---|---|
 |Shelly3EM, Bezug|sensor.wohnung_channel_a_power|Verbrauch des Haushaltes, Bezug|Ja|denkbar, Ecotracker oder andere Geräte, die sich in HomeAssistent integrieren können|
+|Shelly3EM, Bezug|IP-Adresse des Shelly für HTTP-Request|Verbrauch des Haushaltes, Bezug|Ja|Der Shelly3EM kann lokal abgefragt werden mit `http://<IP-ADRESSE/emeter/0` 0 stehr für Phase1|
 |Wechselrichter: APSystem EZ1|number.solar_maximale_leistung|Sterung des WR-Ausgangs|Ja|jeder WR, dessen Ausgangssignal sich über eine HA-Integration steuern lässt|
 
 Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich. 
