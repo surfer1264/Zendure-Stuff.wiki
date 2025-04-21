@@ -7,10 +7,6 @@ Zendure bietet über die APP auch keinen detaillierten Einblick in die Akkudaten
 
 Zunächst bauen wir uns hier ein geeignetes Monitoring auf:
 
-## Disclaimer
-Dies ist ein experimentelles Projekt. Anwendung auf eigene Gefahr und Verantwortung. Testet gut, macht Euch mit dem Projekt vertraut und konfiguriert es nach Euren Wünschen. 
-Anpassungen werden ggf. erforderlich sein bezugnehmend auf Eure Gesamtkonfiguration.
-
 ## Meine Konfiguration
  - SF1200 (konfiguriert auf Region Global)
  - AB2000/AB1000S
