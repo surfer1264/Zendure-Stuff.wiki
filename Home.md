@@ -2,10 +2,8 @@ Welcome to the Zendure-Stuff
 
 Ich stelle hier mein Projekt vor, mit dem ich eine Überwachung realisiert habe (HomeAssistent).
 
-[Zum Projekt mit HA](https://github.com/surfer1264/Zendure-Stuff)
-
 **Beschreibungen:**
-* [Motivation und Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
+* [Hub Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
 
   * [Meine mqtt.yaml](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)
 
@@ -17,13 +15,11 @@ Ich stelle hier mein Projekt vor, mit dem ich eine Überwachung realisiert habe 
 
   * [Übersicht der verwendeten Sensoren ](https://github.com/surfer1264/Zendure-Stuff/wiki/%C3%9Cbersicht-der-Sensoren-in-meiner-HA-Konfiguration)
 
-* [Das Node Red Projekt](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
+* [Monitoring der HubDaten mit HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
 
-* Nulleinspeisung
-  * [Nulleinspeisung (Demo)](https://github.com/surfer1264/Zendure-Stuff/wiki/Nulleinspeisung-(Demo))
+* [externe Regelung mit HA bauen](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelung-zur-Nulleinspeisung-Nullbezug)
 
 * [Quellen rund um Zendure und HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
-
 
 Meine Anlage:
 
