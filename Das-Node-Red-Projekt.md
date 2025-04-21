@@ -1,4 +1,5 @@
-# Ziel und Motivation
+# Zellspannungen überwachen und handeln
+## Ziel und Motivation
 Wenn Ihr hier startet, dann habt Ihr Euch bereits die Daten des Zendure-Hubs im HA verfügbar gemacht. Jetzt gehts ans Überwachen und Eingreifen.
 
 Folgendes Projekt überwacht:
