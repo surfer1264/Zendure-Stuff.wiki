@@ -43,10 +43,9 @@ Um meine Flows verwenden zu können, sind im HomeAssistent folgende Helfervariab
 
 
 Folgende Entities der HA-Integrationen werden verwendet:
- - electriclevel (Akku-Ladezustand (alle relevanten Akkus, MQTT)
- - button.wechselrichter_ausschalten (Hoymiles WR)
- - button.wechselrichter_ansschalten (Hoymiles WR)
- - minVol (AB2000, AB1000S, MQTT)
+ - electriclevel (Akku-Ladezustand (über MQTT)
+ - switch.solar_wechselrichterstatus (EIN/AUS-Switch des APSystem EZ1, über HA-Integration APSystems)
+ - minVol (AB2000, AB1000S, über MQTT)
 
 ## Dokumentation
 Die Umsetzung erfolgt mit Node-Red. Mein Ziel mit dem Project war auch ein paar Konzepte mit Node-Red auszuprobieren (E-Mail versenden, Dateien schreiben, join-Node, function-Node, etc.). Auf die Konzepte selbst gehe ich nicht im Detail ein. Ein paar Dinge sind ggf. überflüssig geworden. Bedient Euch und passt an. 
