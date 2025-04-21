@@ -1,7 +1,5 @@
 [Home](https://github.com/surfer1264/Zendure-Stuff/wiki)
 
-[Zum Projekt mit HA](https://github.com/surfer1264/Zendure-Stuff)
-
 * [Hub Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
 
   * [Meine mqtt.yaml](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)
