@@ -26,7 +26,7 @@ Also man braucht (**für meine Konfiguration**)
  - Mosqitto-Broker (ein HA Add-on)
  - eine Node-Red HA-Installation (ein HA Add-on), Deaktivieren der SSL Option
  - Studio Code Server (ein HA Add-on) (optional) ist eine gute Empfehlung zum Editieren von Konfigurationsdateien
- - eine [Hoymiles Integration](https://github.com/suaveolent/ha-hoymiles-wifi), wenn man einen Hoymiles Wechselrichter und die dazugehörige [DTU Wlite S](https://www.amazon.de/Hoymiles-DTU-Wlite-S-Datenübertragungseinheit-Mikrowechselrichter-Steuersatz/dp/B0CNJ1D9ZT?th=1) hat, ansonsten müsst ihr schauen, was für Euren WR so an Paketen existiert. Die Hoymiles Integration erhält man über den HACS. Die WR von APSystem lassen sich auch integrieren. Hierfür gibt es eine HA-Integration.
+ - Eine Wechserichter-Integration. Die WR von Hoymiles und APSystem lassen sich integrieren. Hierfür gibt es eine HA- oder HACS-Integrationen.
  - eine [Zendure Integration](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/). Hier ist beschrieben:
       - **Schritt1:** wie man sich den Zugang zu den MQTT-Daten organisiert (appKey/deviceID). 
       - **Schritt2:** den Mosquitto Client einrichtet
