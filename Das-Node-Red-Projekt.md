@@ -29,7 +29,7 @@ eine Node-Red HomeAssistent-Installation (ein HA Add-on), Deaktivieren der SSL O
 Importiere den Quellcode (  [Node-red_flow](https://github.com/surfer1264/Zendure-Stuff/blob/main/Node-red_flow)) des Flows in Deine Node-Red-Instanz und passe die Namen der Entitäten an die Namensgebung in Deiner HA-Instanz an.
 Passe die Parameter nach Deinen Wünschen an.
 
-Im Folgenden gibt es eine kleine des Projektes.
+Im Folgenden gibt es eine Beschreibung des Projektes.
 
 
 ## Vorbereitungen im HA
