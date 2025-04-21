@@ -1,3 +1,18 @@
+# Ziel und Motivation
+Wenn Ihr hier startet, dann habt Ihr Euch bereits die Daten des Zendure-Hubs im HA verfügbar gemacht. Jetzt gehts ans Überwachen und Eingreifen.
+
+Folgendes Projekt überwacht:
+
+* die unteren Zellspannungen der Akkus
+* überwacht den Zeitraum seit letzter Kalibrierung auf 100%
+* riegelt bei Überschreiten bzw. Unterschreiten der Zielwerte den Wechselrichter ab.
+
+Erreicht wird damit:
+
+* Tiefentladung der Akkus wird unterbunden
+* ggf. das Aufladen auf 100% forciert
+* nach Erreichen der 100% Grenze wird die Einspeisung wieder freigegeben.
+
 ## Vorbereitungen im HA
 Um meine Flows verwenden zu können, sind im HomeAssistent folgende Helfervariablen anzulegen (Bereich Geräte und Dienste):
 
