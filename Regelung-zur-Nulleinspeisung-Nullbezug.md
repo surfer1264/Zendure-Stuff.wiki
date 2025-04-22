@@ -72,7 +72,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 
 # Benutzung
-![image](https://github.com/user-attachments/assets/8bd9d729-9323-493c-9ff5-0fd59f76c20c)
+![image](https://github.com/user-attachments/assets/4f5a239c-8e42-4dca-994d-2753fa1aeeb2)
 
 * Der Regelalgorithmus kann aktiviert/deaktiviert werden. Ist der Regler deaktiviert gilt die Einspeisegrenze als fixer Wert.
 * Der Regler kann nach oben begrenzt werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt.
@@ -81,8 +81,13 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
   * 0W
   * -20W, strebt einen Nullbezug an (für alle Anforderungen unterhalb der WR-Leistung)
   * die Hysterese definiert einen Regelbereich. Beispiel: Eine 10W-Hysterese bei Sollwert von 0W definiert einen Regelbereich von -10W bis +10W. Der Regler bringt den Istwert in diesen Regelbereich.
-* Im Header zeigt das Dashboard den Status des Bypass (1:AN; 0:Aus) und den Status des Hub (0:Standby; 1:Laden; 2:Entladen) an.
-* Vier Analoganzeiger geben den Zustand wieder: den Istwert (Regelgrösse vom Smartmeter), den Einspeisewert der Solaranlage (bei mir Shelly Plus1PM), den Lade-/Entladewert des Akkusystems, und den Ladezustand des Akkusystems.
+* Der Terminmodus kann aktiviert werden und bietet drei Uhrzeiten zu denen die Einspeisebegrenzung festgelegt werden kann
+  * Unterhalb der Grenze wird auf den Sollwert geregelt, nach oben wird entsprechend begrenzt.
+* Im Header zeigt das Dashboard 
+  * den Status des Bypass (1:AN; 0:Aus) 
+  * den Status des Hub (0:Standby; 1:Laden; 2:Entladen)
+  * einen Zähler für die Zahl der Regeleingriffe (24h, von 08:00 bis 08:00) 
+* Vier Analoganzeiger geben den Zustand wieder: den Istwert (Regelgröße vom Smartmeter), den Einspeisewert der Solaranlage (bei mir Shelly Plus1PM), den Lade-/Entladewert des Akkusystems, und den Ladezustand des Akkusystems.
 
 # Installation
 ## Vorbereitung
@@ -94,6 +99,7 @@ Wenn Ihr beides mit JA beantwortet, dann weitermachen.
 
 ### Hilfs-Sensoren anlegen
 Diese Hilfssensoren müssen angelegt werden.
+Nennt sie bitte auch genau so, dann lässt sich das Dashbiard fast 1:1 übernehmen.
 ![image](https://github.com/user-attachments/assets/230df4c1-06e4-4836-953f-c6babee2e3d1)
 
 |Sensorname|Entität|Sensortyp|
@@ -111,6 +117,7 @@ Diese Hilfssensoren müssen angelegt werden.
 |Regler1|input_datetime.regler1|Zeitpunkt Eingabe, nur Uhrzeit|
 |Regler2|input_datetime.regler1|Zeitpunkt Eingabe, nur Uhrzeit|
 |Regler3|input_datetime.regler1|Zeitpunkt Eingabe, nur Uhrzeit|
+
 
 ### Verwendete (notwendige) Sensoren
 
@@ -133,8 +140,9 @@ Nicht alle Wechselrichter-Hersteller bieten eine Integration für den HomeAssist
 |Shelly3EM, HA-Sensor, Bezug|sensor.wohnung_channel_a_power|Verbrauch des Haushaltes, Bezug|Optional als Alternative|Ecotracker oder andere Geräte, die sich in HomeAssistent integrieren können|
 |Wechselrichter: APSystem EZ1|number.solar_maximale_leistung|Sterung des WR-Ausgangs|Ja|jeder WR, dessen Ausgangssignal sich über eine HA-Integration steuern lässt|
 
+
 Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich. 
-Alle Sensoren werden benutzt im Dashboard zur Anzeige. Einige Sensoren werden im Node-Red-Flow abgefragt. Man muss den Flow entsprechend anpassen, wenn man die Sensoren nicht anlegen will (oder kann). Im Kapitel zur Installation des FLows gebe ich hier nochmal Hinweise.🕵️ 
+Alle Sensoren werden benutzt im Dashboard zur Anzeige. Einige Sensoren werden im Node-Red-Flow abgefragt. Man muss den Flow entsprechend anpassen, wenn man die Sensoren nicht anlegen will (oder kann). Im Kapitel zur Installation des Flows gebe ich hier nochmal Hinweise.🕵️ 
 
 |Gerät|Entität|Nutzen|im Flow benutzt|zur Anzeige|Alternative|
 |---|---|---|---|---|---|
