@@ -38,7 +38,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 |Hysterese einstellbar|Nein|Ja, 5...20W, Hiermit entsteht ein Regelbereich|
 |Geschwindigkeit|Hub1200/Hub2000 sehr langsam|sofort, <3..5 Sekunden, je nach Taktung|
 |Überschusspriorisierung|vergleichbar Akkuprioritätsmodus, allerdings nur mit festem Einspeisewert (100W)|Ja, Einspeisegrenze beliebig wählbar, der Regler arbeitet unterhalb dieser Grenze weiter auf den Sollwert|
-|flexibler Terminmodus|Terminmodus mit festen Einspeisewerten|Terminmodus mit definierten Einspeisegrenzen, unterhalb der Grenzen wird auf Sollwert ausgeregelt|
+|flexibler Terminmodus|Terminmodus mit festen Einspeisewerten, beliebig viele Termine|Terminmodus mit definierten Einspeisegrenzen, unterhalb der Grenzen wird auf Sollwert ausgeregelt, aktuell nur 3 Termine (leicht ausbaubar)|
 
 **Meine Konfiguration**
 
