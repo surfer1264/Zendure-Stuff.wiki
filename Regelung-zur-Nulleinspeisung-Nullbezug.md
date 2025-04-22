@@ -99,7 +99,7 @@ Wenn Ihr beides mit JA beantwortet, dann weitermachen.
 
 ### Hilfs-Sensoren anlegen
 Diese Hilfssensoren müssen angelegt werden.
-Nennt sie bitte auch genau so, dann lässt sich das Dashbiard fast 1:1 übernehmen.
+Nennt sie bitte auch genau so, dann lässt sich das Dashboard fast 1:1 übernehmen.
 ![image](https://github.com/user-attachments/assets/230df4c1-06e4-4836-953f-c6babee2e3d1)
 
 |Sensorname|Entität|Sensortyp|
