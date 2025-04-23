@@ -111,7 +111,6 @@ Nennt sie bitte auch genau so, dann lässt sich das Dashboard fast 1:1 übernehm
 |Regler maximale Einspeisung|input_number.regler_maximale_einspeisung|Zahlenwert-Eingabe, min:0, max: 800, Schrittweite 10|
 |Regler Sollwert|input_number.regler_sollwert|Zahlenwert-Eingabe, min:-20, max:20, Schrittweite 5|
 |Regler Zähler, zählt Regleraktivitäten|counter.regler_zahler|Zählervariable (nur Info), wird in den Node-Red Flows erzeugt|
-|Regler Initialisiere|input_button.regler_initialisiere|zum On The Fly Registrieren aller notwendigen Variablen des Flows|
 |Regler Terminmodus|input_boolean.regler_terminmodus|Boolsche Eingabe, Schalter, Terminmodus aktivieren/deaktivieren|
 |Regler Timer Auswahl|input_text.regler_timer_auswahl|Hier wird der jeweils aktive Terminmodus zwischengespeichert Date1, Date2, Date3|
 |Regler Wert1 Termin1|input_number.regler_wert1_termin1|Einspeisebegrenzung, Zahlenwert-Eingabe, min:30, max:600, Schrittweite 10|
