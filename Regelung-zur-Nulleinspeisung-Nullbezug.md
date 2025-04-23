@@ -104,13 +104,16 @@ Nennt sie bitte auch genau so, dann lässt sich das Dashboard fast 1:1 übernehm
 
 |Sensorname|Entität|Sensortyp|
 |---|---|---|
-|Regler aktiv|input_boolean.regler_aktiv|Boolsche Eingabe, Schalter|
+input_boolean.regler_aus
+|Regler Aus|input_boolean.regler_aus|Boolsche Eingabe, Schalter, HA-Algorithmus wird deaktiviert, KOMPLETT Aus!|
+|Regler aktiv|input_boolean.regler_aktiv|Boolsche Eingabe, Schalter, Hier wird nur die Reglerfunktion selbst deaktiviert, die verbleibenden HA-Energiemodi bleiben aktiv |
 |Regler Hysterese|input_number.regler_hysterese|Zahlenwert-Eingabe, min:5, max: 25, Schrittweite 5|
 |Regler maximale Einspeisung|input_number.regler_maximale_einspeisung|Zahlenwert-Eingabe, min:0, max: 800, Schrittweite 10|
 |Regler Sollwert|input_number.regler_sollwert|Zahlenwert-Eingabe, min:-20, max:20, Schrittweite 5|
 |Regler Zähler, zählt Regleraktivitäten|counter.regler_zahler|Zählervariable (nur Info), wird in den Node-Red Flows erzeugt|
 |Regler Initialisiere|input_button.regler_initialisiere|zum On The Fly Registrieren aller notwendigen Variablen des Flows|
 |Regler Terminmodus|input_boolean.regler_terminmodus|Boolsche Eingabe, Schalter, Terminmodus aktivieren/deaktivieren|
+|Regler Timer Auswahl|input_text.regler_timer_auswahl|Hier wird der jeweils aktive Terminmodus zwischengespeichert Date1, Date2, Date3|
 |Regler Wert1 Termin1|input_number.regler_wert1_termin1|Einspeisebegrenzung, Zahlenwert-Eingabe, min:30, max:600, Schrittweite 10|
 |Regler Wert2 Termin2|input_number.regler_wert2_termin2|Einspeisebegrenzung, Zahlenwert-Eingabe, min:30, max:600, Schrittweite 10|
 |Regler Wert3 Termin3|input_number.regler_wert3_termin3|Einspeisebegrenzung, Zahlenwert-Eingabe, min:30, max:600, Schrittweite 10|
@@ -136,7 +139,7 @@ Nicht alle Wechselrichter-Hersteller bieten eine Integration für den HomeAssist
 
 |Gerät|Entität|Nutzen|Pflicht|Alternative|
 |---|---|---|---|---|
-|Shelly3EM lokal, Bezug|IP-Adresse des Shelly für HTTP-Request|Verbrauch des Haushaltes, Bezug|Ja|Der Shelly3EM (ohne Pro) kann lokal abgefragt werden mit `http://<IP-ADRESSE/emeter/0`, 0 steht für Phase1|
+|Shelly3EM lokal, Bezug|IP-Adresse des Shelly für HTTP-Request|Verbrauch des Haushaltes, Bezug|Ja|Der Shelly3EM (ohne Pro) kann lokal abgefragt werden mit `http://<IP-ADRESSE>/emeter/0`, 0 steht für Phase1|
 |Shelly3EM, HA-Sensor, Bezug|sensor.wohnung_channel_a_power|Verbrauch des Haushaltes, Bezug|Optional als Alternative|Ecotracker oder andere Geräte, die sich in HomeAssistent integrieren können|
 |Wechselrichter: APSystem EZ1|number.solar_maximale_leistung|Sterung des WR-Ausgangs|Ja|jeder WR, dessen Ausgangssignal sich über eine HA-Integration steuern lässt|
 
