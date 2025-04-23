@@ -72,7 +72,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 
 # Benutzung
-![image](https://github.com/user-attachments/assets/4f5a239c-8e42-4dca-994d-2753fa1aeeb2)
+![image](https://github.com/user-attachments/assets/4def8c15-7a18-4d14-b3af-444b67f3e85c)
 
 * Der Regelalgorithmus kann aktiviert/deaktiviert werden. Ist der Regler deaktiviert gilt die Einspeisegrenze als fixer Wert.
 * Der Regler kann nach oben begrenzt werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt.
@@ -84,9 +84,11 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 * Der Terminmodus kann aktiviert werden und bietet drei Uhrzeiten zu denen die Einspeisebegrenzung festgelegt werden kann
   * Unterhalb der Grenze wird auf den Sollwert geregelt, nach oben wird entsprechend begrenzt.
 * Im Header zeigt das Dashboard 
+  * zentralen AUS-Schalter
   * den Status des Bypass (1:AN; 0:Aus) 
   * den Status des Hub (0:Standby; 1:Laden; 2:Entladen)
   * einen Zähler für die Zahl der Regeleingriffe (24h, von 08:00 bis 08:00) 
+  * die aktuelle Einspeisegrenze
 * Vier Analoganzeiger geben den Zustand wieder: den Istwert (Regelgröße vom Smartmeter), den Einspeisewert der Solaranlage (bei mir Shelly Plus1PM), den Lade-/Entladewert des Akkusystems, und den Ladezustand des Akkusystems.
 
 # Installation
