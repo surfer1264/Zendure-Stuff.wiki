@@ -100,11 +100,9 @@ Wenn Ihr beides mit JA beantwortet, dann weitermachen.
 ### Hilfs-Sensoren anlegen
 Diese Hilfssensoren müssen angelegt werden.
 Nennt sie bitte auch genau so, dann lässt sich das Dashboard fast 1:1 übernehmen.
-![image](https://github.com/user-attachments/assets/230df4c1-06e4-4836-953f-c6babee2e3d1)
 
 |Sensorname|Entität|Sensortyp|
 |---|---|---|
-input_boolean.regler_aus
 |Regler Aus|input_boolean.regler_aus|Boolsche Eingabe, Schalter, HA-Algorithmus wird deaktiviert, KOMPLETT Aus!|
 |Regler aktiv|input_boolean.regler_aktiv|Boolsche Eingabe, Schalter, Hier wird nur die Reglerfunktion selbst deaktiviert, die verbleibenden HA-Energiemodi bleiben aktiv |
 |Regler Hysterese|input_number.regler_hysterese|Zahlenwert-Eingabe, min:5, max: 25, Schrittweite 5|
