@@ -127,7 +127,7 @@ input_boolean.regler_aus
 Folgende Sensoren sind nötig und ggf. schon vorhanden: 
 
 - einen Shelly 3EM oder anderen Smartmeter, der das Verbrauchssignal im HA zur Verfügung stellt. Ich nutze den Shelly 3EM: `sensor.wohnung_channel_a_power` Dieser Sensor bildet den realen Bezug des Haushalts ab.
-  - Alternativ kann der Shelly 3EM im Übrigen auch lokal abgefragt werden (ohne ihn aus der Cloud zu nehmen): http://<IP-Adresse>/emeter/0 
+  - Alternativ kann der Shelly 3EM im Übrigen auch lokal abgefragt werden (ohne ihn aus der Cloud zu nehmen): `http://<IP-Adresse>/emeter/0 `
 - einen Wechselrichter, dessen Ausgangssignal man mit HA beeinflussen kann. Ich nutze einen APSystem EZ1-WR: `number.solar_maximale_leistung`
 
 Diese beiden Sensoren sind auch essentiell für das Funktionieren des Reglers und müssen ggf. von Euch durch adäquate Sensoren ersetzt werden.
@@ -143,6 +143,7 @@ Nicht alle Wechselrichter-Hersteller bieten eine Integration für den HomeAssist
 |Shelly3EM, HA-Sensor, Bezug|sensor.wohnung_channel_a_power|Verbrauch des Haushaltes, Bezug|Optional als Alternative|Ecotracker oder andere Geräte, die sich in HomeAssistent integrieren können|
 |Wechselrichter: APSystem EZ1|number.solar_maximale_leistung|Sterung des WR-Ausgangs|Ja|jeder WR, dessen Ausgangssignal sich über eine HA-Integration steuern lässt|
 
+### Verwendete (hilfreiche) Sensoren
 
 Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich. 
 Alle Sensoren werden benutzt im Dashboard zur Anzeige. Einige Sensoren werden im Node-Red-Flow abgefragt. Man muss den Flow entsprechend anpassen, wenn man die Sensoren nicht anlegen will (oder kann). Im Kapitel zur Installation des Flows gebe ich hier nochmal Hinweise.🕵️ 
