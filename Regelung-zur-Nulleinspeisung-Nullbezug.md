@@ -34,7 +34,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 |frei wählbarer Sollwert für Regelung|Nein|Ja, -20W..+20W|
 |Nulleinspeisung|entspricht SmartCT, bleibt allerdings immmer 20..30W unter dem Nullwert|Ja, durch Einstellung des Sollwertes auf 0..bis +20W|
 |Regelung auf Null|Nein|Ja mit Hysterese|
-|Nullbezug|Nein|Ja, durch Einstellung des Sollwertes auf -20W..bis 0W, im Rahmen der Leistungsfähigkeit des BKW versteht sich|
+|Nullbezug|Nein|Ja, durch Einstellung des Sollwertes auf -20W..bis 0W, für alle Anforderungen unterhalb der WR-Leistung|
 |Hysterese einstellbar|Nein|Ja, 5...20W, Hiermit entsteht ein Regelbereich|
 |Geschwindigkeit|Hub1200/Hub2000 sehr langsam|sofort, <3..5 Sekunden, je nach Taktung|
 |Überschusspriorisierung|vergleichbar Akkuprioritätsmodus, allerdings nur mit festem Einspeisewert (100W)|Ja, Einspeisegrenze beliebig wählbar, der Regler arbeitet unterhalb dieser Grenze weiter auf den Sollwert|
