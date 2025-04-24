@@ -63,7 +63,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 **Frage**: Wie oft fragt der Regler den Istwert ab?
 
-**Antwort**: Konfigurierbar ab 1Sekunde aufwärts, Ich arbeite mit 4 Sekunden. (Genau genug)
+**Antwort**: Konfigurierbar ab 1 Sekunde (im Flow) aufwärts, Ich arbeite mit einem 4 bzw. 5 Sekunden-Takt. (Genau genug!)
 
 **Frage**: Wird der Zendure Hub von der Cloud entkoppelt?
 
