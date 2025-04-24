@@ -150,7 +150,7 @@ Nicht alle Wechselrichter-Hersteller bieten eine Integration für den HomeAssist
 ### Verwendete (hilfreiche) Sensoren
 
 Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich. 
-Alle Sensoren werden benutzt im Dashboard zur Anzeige. Einige Sensoren werden im Node-Red-Flow abgefragt. Man muss den Flow entsprechend anpassen, wenn man die Sensoren nicht anlegen will (oder kann). Im Kapitel zur Installation des Flows gebe ich hier nochmal Hinweise.🕵️ 
+Alle Sensoren werden im Dashboard zur Anzeige benutzt. Zwei Sensoren werden im Node-Red-Flow abgefragt. Insbesondere bezüglich der Berücksichtigung des Bypass-Zustandes muss man den Flow entsprechend anpassen, wenn man dem Bypass-Sensorn nicht anlegen will (oder kann). Im Kapitel zur Installation des Flows gebe ich hier noch einmal Hinweise.🕵️ 
 
 |Gerät|Entität|Nutzen|im Flow benutzt|zur Anzeige|Alternative|
 |---|---|---|---|---|---|
