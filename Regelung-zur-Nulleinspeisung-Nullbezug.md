@@ -22,10 +22,13 @@ Dies ist Voraussetzung für die Einrichtung.
 Dennoch versuche ich die Schritte der Einrichtung sehr detailliert wieder zu geben.
 
 # Funktion des Reglers
-Die Implementierung kombiniert 
-- eine intelligente Regelung mit frei wählbarem Sollwert mit
-- einer konfigurierbaren Hysterese und mit
-- einer konfigurierbaren Einspeisebegrenzung (Akkupriorität)
+Die Implementierung ist im Kern
+- eine intelligente Regelung mit frei wählbarem Sollwert (und Hysterese) mit
+- einer frei konfigurierbaren Einspeisebegrenzung (quasi Akkupriorität)
+- mit terminierbarer Umschaltung der Einspeisebegrenzung (quasi Terminmodus included)
+
+Ein **3-1 Regler**, weil Smart-CT-Modus, Terminmodus und Akkupriomodus integriert funktionieren und nicht als ENTWEDER/ODER fungieren.
+Das ganze wird über EINE Oberfläche im HA gesteuert.
 
 **Vergleich mit den Zendurefunktionen**
 |Funktion|Zendure|mein HA Regler|
