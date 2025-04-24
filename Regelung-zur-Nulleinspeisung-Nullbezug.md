@@ -75,21 +75,22 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 ![image](https://github.com/user-attachments/assets/4def8c15-7a18-4d14-b3af-444b67f3e85c)
 
 * Der Regelalgorithmus kann aktiviert/deaktiviert werden. Ist der Regler deaktiviert gilt die Einspeisegrenze als fixer Wert.
-* Der Regler kann nach oben begrenzt werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt.
+* Der Regelausgang kann nach oben begrenzt werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt.
 * Sollwert, definiert den anzustrebenden Sollwert
-  * +20W, strebt eine Nulleinspeisung an
+  * +20W, strebt eine Nulleinspeisung an, keine Einspeisung ins Netz
   * 0W
-  * -20W, strebt einen Nullbezug an (für alle Anforderungen unterhalb der WR-Leistung)
-  * die Hysterese definiert einen Regelbereich. Beispiel: Eine 10W-Hysterese bei Sollwert von 0W definiert einen Regelbereich von -10W bis +10W. Der Regler bringt den Istwert in diesen Regelbereich.
-* Der Terminmodus kann aktiviert werden und bietet drei Uhrzeiten zu denen die Einspeisebegrenzung festgelegt werden kann
+  * -20W, strebt einen Nullbezug an (kein Bezug aus dem Netz, für alle Anforderungen unterhalb der WR-Leistung)
+  * die Hysterese definiert einen Regelbereich. Beispiel: Eine 10W-Hysterese bei Sollwert von 5W definiert einen Regelbereich von -5W bis +15W. Der Regelalgorithmus bringt den Istwert in diesen Regelbereich.
+* Der Terminmodus kann aktiviert werden und bietet drei Uhrzeiten, zu denen die Einspeisebegrenzung angepasst werden kann. Das Regelverhalten bleibt erhalten:
   * Unterhalb der Grenze wird auf den Sollwert geregelt, nach oben wird entsprechend begrenzt.
 * Im Header zeigt das Dashboard 
-  * zentralen AUS-Schalter
+  * einen zentralen AUS-Schalter ( a) für Testzwecke, b) wenn die Zendure-App die Kontrolle übernehmen soll)
   * den Status des Bypass (1:AN; 0:Aus) 
   * den Status des Hub (0:Standby; 1:Laden; 2:Entladen)
   * einen Zähler für die Zahl der Regeleingriffe (24h, von 08:00 bis 08:00) 
-  * die aktuelle Einspeisegrenze
+  * die aktuelle Einspeisegrenze (max. Regelausgang)
 * Vier Analoganzeiger geben den Zustand wieder: den Istwert (Regelgröße vom Smartmeter), den Einspeisewert der Solaranlage (bei mir Shelly Plus1PM), den Lade-/Entladewert des Akkusystems, und den Ladezustand des Akkusystems.
+* In der aktuellen Implementierung wird der Regelalgorithmus deaktiviert, wenn der Zendure-Hub in den Bypass springt und der Wechselrichter komplett geöffnet. Der Regelalgorithmus wird wieder aktiviert, wenn der Hub den Bypass verlässt. 
 
 # Installation
 ## Vorbereitung
