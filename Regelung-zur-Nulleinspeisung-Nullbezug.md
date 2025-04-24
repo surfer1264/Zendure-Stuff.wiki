@@ -71,7 +71,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 **Antwort**: Nein, die Regelung erfolgt lokal. Der Smartmeter wird lokal ausgelesen, der Wechselrichter wird lokal angesteuert.
 
 
-# Benutzung
+# Benutzung/Funktion
 ![image](https://github.com/user-attachments/assets/4def8c15-7a18-4d14-b3af-444b67f3e85c)
 
 * Der Regelalgorithmus kann aktiviert/deaktiviert werden. Ist der Regler deaktiviert gilt die Einspeisegrenze als fixer Wert.
