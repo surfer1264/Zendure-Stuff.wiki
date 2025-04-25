@@ -77,14 +77,14 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 # Benutzung/Funktion
 ![image](https://github.com/user-attachments/assets/f960347c-3fe7-4b52-bac8-c569d864da98)
 
-* Der Regelalgorithmus kann aktiviert/deaktiviert werden. Ist der Regler deaktiviert gilt die Einspeisegrenze als fixer Wert.
+* Der Regelalgorithmus kann aktiviert/deaktiviert werden. Ist der Regler deaktiviert gilt die Einspeisegrenze als fixer Wert (quasi Akkuprio).
 * Der Regelausgang kann nach oben begrenzt werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt.
 * Sollwert, definiert den anzustrebenden Sollwert
-  * +20W, strebt eine Nulleinspeisung an, keine Einspeisung ins Netz
-  * 0W
-  * -20W, strebt einen Nullbezug an (kein Bezug aus dem Netz, für alle Anforderungen unterhalb der WR-Leistung)
-  * die Hysterese definiert einen Regelbereich. Beispiel: Eine 10W-Hysterese bei Sollwert von 5W definiert einen Regelbereich von -5W bis +15W. Der Regelalgorithmus bringt den Istwert in diesen Regelbereich.
-* Der Terminmodus kann aktiviert werden und bietet drei Uhrzeiten, zu denen die Einspeisebegrenzung angepasst wird. Das Regelverhalten bleibt erhalten:
+  * +20W, strebt eine Nulleinspeisung an, keine Einspeisung ins Netz!
+  * 0W !
+  * -20W, strebt einen Nullbezug an (kein Bezug aus dem Netz, für alle Anforderungen unterhalb der WR-Leistung)!
+  * eine Hysterese definiert einen Regelbereich. Beispiel: Eine 10W-Hysterese bei Sollwert von 5W definiert einen Regelbereich von -5W bis +15W. Der Regelalgorithmus bringt den Istwert in diesen Regelbereich. 
+* Der Terminmodus kann bietet drei Uhrzeiten, zu denen die Einspeisebegrenzung täglich angepasst wird. Das Regelverhalten bleibt erhalten:
   * Unterhalb der Grenze wird auf den Sollwert geregelt, nach oben wird entsprechend begrenzt.
   * **Goodie:** Die Einspeisegrenze kann "on the fly" angepasst werden, es ist kein neuer Termin nötig! 
 * Im Header zeigt das Dashboard 
