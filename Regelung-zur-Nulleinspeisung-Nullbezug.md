@@ -75,7 +75,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 
 # Benutzung/Funktion
-![image](https://github.com/user-attachments/assets/4def8c15-7a18-4d14-b3af-444b67f3e85c)
+![image](https://github.com/user-attachments/assets/f960347c-3fe7-4b52-bac8-c569d864da98)
 
 * Der Regelalgorithmus kann aktiviert/deaktiviert werden. Ist der Regler deaktiviert gilt die Einspeisegrenze als fixer Wert.
 * Der Regelausgang kann nach oben begrenzt werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt.
@@ -92,6 +92,8 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
   * den Status des Hub (0:Standby; 1:Laden; 2:Entladen)
   * einen Zähler für die Zahl der Regeleingriffe (24h, von 08:00 bis 08:00) 
   * die aktuelle Einspeisegrenze (max. Regelausgang)
+  * den aktiven Termin an (Date1, Date2, Date3)
+
 * Vier Analoganzeiger geben den Zustand wieder: den Istwert (Regelgröße vom Smartmeter), den Einspeisewert der Solaranlage (bei mir Shelly Plus1PM), den Lade-/Entladewert des Akkusystems, und den Ladezustand des Akkusystems.
 * In der aktuellen Implementierung wird der Regelalgorithmus deaktiviert, wenn der Zendure-Hub in den Bypass springt. Der Wechselrichter wird komplett geöffnet. Der Regelalgorithmus wird wieder aktiviert, wenn der Hub den Bypass verlässt. 
 
@@ -160,6 +162,14 @@ Alle Sensoren werden im Dashboard zur Anzeige benutzt. Zwei Sensoren werden im N
 |Laden/Entladen|sensor.batterie_out_in|Meldet einen positiven oder negativen Powerwert|Nein|Ja|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren), Hierfür braucht man die Zendure Integration|
 |Einspeisesensor, Shelly Plus1PM|sensor.solarhub_power|Der 1PM ist direkt hinter dem WR installiert und meldet den exakten Einspeisewert der Anlage|im Flow benutzt|Ja|Alternativ kann hier auch der Sensor für die Ausgangsleistung des WR verwendet werden, wenn die WR-Integration das anbietet.|
 
+
+## Installation
+1. Helfervariablen1.  anlegen (wie oben angegeben), Achtet auf die Namensgebung
+2. Verwendete (notwendige) Sensoren prüfen, Namen der Sensoren aufschreiben
+3. Verwendete (hilfreiche) Sensoren prüfen, Anlegen, Namen der Sensoren aufschreiben
+4. Dashboard einrichten (nach Vorgabe)
+5. Testen, Das Dashboard sollte aussehen , wie auf dem Bild, (keine Fehler, keine fehlenden, ungültigen Sensoren sichtbar)
+6. Erst jetzt dem Node-Red widmen
 
 ### Dashboard einrichten
 [Dashboard laden und einfügen](https://github.com/surfer1264/Zendure-Stuff/blob/main/dashboard_regelung)
