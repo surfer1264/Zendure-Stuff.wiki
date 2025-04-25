@@ -167,7 +167,7 @@ Alle Sensoren werden im Dashboard zur Anzeige benutzt. Zwei Sensoren werden im N
 1. Helfervariablen anlegen (wie oben angegeben), Achtet auf die Namensgebung, bitte exakt (könnt Ihr später ändern).
 2. Verwendete (notwendige) Sensoren prüfen, Namen der Sensoren aufschreiben
 3. Verwendete (hilfreiche) Sensoren prüfen, Anlegen, Namen der Sensoren aufschreiben
-4. Dashboard einrichten (nach Vorgabe), Sensornamen, wenn nötig ändern.
+4. Dashboard einrichten (nach Vorgabe), Sensornamen, wenn nötig, ändern.
 5. Testen, das Dashboard sollte aussehen , wie auf dem Bild, (keine Fehler, keine fehlenden, ungültigen Sensoren sichtbar)
 6. Erst jetzt dem Node-Red-Code widmen
 
