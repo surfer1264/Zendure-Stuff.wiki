@@ -37,11 +37,11 @@ Dies ist auch die Stelle (siehe Disclaimer), an der ggf. die 3-Phasenabfrage ein
 Dies ist auch die Stelle (Inject-Knoten) wo die Taktung des Reglers zu verändern ist (mein Standard: 5 Sekunden).
 
 
-### (3.1) Spezial Bypass
+### (3.1) Spezial: Bypass
 Der [Bypass Sensor](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren) ist eine Ableitung von Zenduredaten. Dafür braucht man die Zendure-Integration.
 Falls Ihr das nicht habt/machen wollt...Löscht diesen Subflow einfach.
 
-### (3.2) Spezial Regelalgorithmus aktiv/deaktiv
+### (3.2) Spezial: Regelalgorithmus aktiv/deaktiv
 Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert.
 
 ![image](https://github.com/user-attachments/assets/2ccd678c-67a6-42a5-bf91-f8d98c4ea88a)
@@ -58,7 +58,6 @@ Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wiwrd jeden Morgen um 0
 ### (3.5) Spezial: Terminmodus an/aus
 Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert.
 
-
 ### (4) Reaktion auf Änderungen im Dashboard
 Daten aus dem Dashboard werden gelesen.
 
@@ -66,7 +65,7 @@ Daten aus dem Dashboard werden gelesen.
 kümmert sich um das Handling der Einspeisgrenzen, wenn der Terminservice aktiv ist.
 
 ### (6) Hilfe
-Zwei Hilfsflows
+Zwei **Hilfsflows**
 
 Debug einschalten/ausschalten. Es werden die Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben
 
