@@ -41,4 +41,6 @@ Damit lässt sich folgende Analoganzeige bedienen (Rot: Negativ/Entladen; Grün:
 
 **Achtung: achtet auf Eure Namensgebung!! Entitäten/Sensoren heißen bei Euch ggf. anders!!!**
 
-Beide Sensoren sind in der template.yaml zu finden im Codebereich
+Beide Sensoren sind in der template.yaml zu finden im Codebereich.
+
+Beide Sensoren funktionieren nur, wenn die zu Grunde liegenden Sensoren auch existieren. (Zendure Integration nötig)
