@@ -26,7 +26,7 @@ Falls Ihr das nicht habt/machen wollt...Löscht diesen Teil der Initialisierung 
 
 Hier ist der Sensor des Einspeisesensor (bei mir ein Shelly 1PluasPM) zu überprüfen. Habt Ihr keinen? diese Node löschen. 
 
-Hier die lokale Abfrage Eures Smartmeters anpassen Meist ist eine IP-Adresse gefragt.
+Hier die lokale Abfrage Eures Smartmeters anpassen. (Meist ist eine IP-Adresse gefragt.) Oder durch einen klassischen "current-state" Knoten ersetzen und den relevanten HA-Sensor auslesen).
 
 Dies ist auch die Stelle (siehe Disclaimer), an der ggf. die absolute Reglerfunktion gegen eine relative Funktion zu tauschen ist (siehe FLow (8))
 
