@@ -93,7 +93,7 @@ Verwendet Ihr den **relativen Regler**, dann sind auch die Einspeisunktionen lei
 
 ![image](https://github.com/user-attachments/assets/b72bd6e8-84ab-46f6-b533-00973876cfb6)
 
-In der Regel wird eine Payload  `msg.payload = {einspeisewert: wert3};` übergeben. Diese wäre zu ändern auf 
+In der Regel wird z.B.: eine Payload  `msg.payload = {einspeisewert: wert3};` übergeben. Diese wäre zu ändern auf 
 `msg.payload = {einspeisewert: wert3/wrmax};`
 
 
