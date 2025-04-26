@@ -189,3 +189,10 @@ Bevor Ihr den Code in Euer Dashboard einfügt, ersetzt ggf. `sensor.wohnung_chan
 [spezifische Hinweise zur Installation/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
 
 **VIEL SPASS**
+
+### Dont Forget
+Wenn ihr den HA Regler in Betrieb nehmt…
+
+Versetzt Euren Hub in den Basismodus, kein Energiemodus ist aktiv und der Hub ist voll aufgedreht!!!
+
+
