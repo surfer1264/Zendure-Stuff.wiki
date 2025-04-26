@@ -41,7 +41,7 @@ Dies ist auch die Stelle (Inject-Knoten) wo die Taktung des Reglers zu veränder
 Der [Bypass Sensor](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren) ist eine Ableitung von Zenduredaten. Dafür braucht man die Zendure-Integration.
 Falls Ihr das nicht habt/machen wollt...Löscht diesen Subflow einfach.
 
-### (3.2) Spezial
+### (3.2) Spezial Regelalgorithmus aktiv/deaktiv
 Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert.
 
 ![image](https://github.com/user-attachments/assets/2ccd678c-67a6-42a5-bf91-f8d98c4ea88a)
