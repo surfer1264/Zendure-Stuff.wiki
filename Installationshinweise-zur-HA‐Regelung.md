@@ -34,7 +34,7 @@ Dies ist auch die Stelle (siehe Disclaimer), an der ggf. die 3-Phasenabfrage ein
 
 ![image](https://github.com/user-attachments/assets/a0a74441-2ae5-4159-9e0e-f9de101da7d2)
 
-Dies ist auch die Stelle (Inject-Knoten) die Taktung des Reglers zu verändern (Standard bei mir: 5 Sekunden).
+Dies ist auch die Stelle (Inject-Knoten) wo die Taktung des Reglers zu verändern ist (mein Standard: 5 Sekunden).
 
 
 ### (3.1) Spezial Bypass
