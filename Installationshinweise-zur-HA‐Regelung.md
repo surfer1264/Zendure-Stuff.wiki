@@ -1,5 +1,5 @@
 ### Disclaimer
-Die Flows sind nummeriert.
+Die Flowgruppen sind nummeriert.
 
 In den Nodes sind die Sensornamen in jedem Fall zu überprüfen. Die Stellen sind kenntlich gemacht mit:
 
