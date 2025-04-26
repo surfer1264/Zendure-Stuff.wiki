@@ -127,7 +127,7 @@ Nennt sie bitte auch genau so, **dann lässt sich das Dashboard fast 1:1 überne
 |Regler Sollwert|input_number.regler_sollwert|Zahlenwert-Eingabe, min:-20, max:20, Schrittweite 5|
 |Regler Zähler, zählt Regleraktivitäten|counter.regler_zahler|Zählervariable (nur Info), wird in den Node-Red Flows erzeugt|
 |Regler Terminmodus|input_boolean.regler_terminmodus|Boolsche Eingabe, Schalter, Terminmodus aktivieren/deaktivieren|
-|Regler Timer Auswahl|input_text.regler_timer_auswahl|Hier wird der jeweils aktive Terminmodus zwischengespeichert Date1, Date2, Date3|
+|Regler Timer Auswahl, (aktiver Termin)|input_text.regler_timer_auswahl|Hier wird der jeweils aktive Terminmodus zwischengespeichert Date1, Date2, Date3|
 |Regler Wert1 Termin1|input_number.regler_wert1_termin1|Einspeisebegrenzung, Zahlenwert-Eingabe, min:0, max:800, Schrittweite 10|
 |Regler Wert2 Termin2|input_number.regler_wert2_termin2|Einspeisebegrenzung, Zahlenwert-Eingabe, min:0, max:800, Schrittweite 10|
 |Regler Wert3 Termin3|input_number.regler_wert3_termin3|Einspeisebegrenzung, Zahlenwert-Eingabe, min:0, max:800, Schrittweite 10|
