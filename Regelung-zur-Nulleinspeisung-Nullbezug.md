@@ -191,7 +191,7 @@ Bevor Ihr den Code in Euer Dashboard einfügt, ersetzt ggf. `sensor.wohnung_chan
 
 Ich benutze übrigens das 
 
-**iOS Themes - Dark Mode and Light Mode - **
+**iOS Themes - Dark Mode and Light Mode -**
 
 im HACS als Paket zum Download
 
