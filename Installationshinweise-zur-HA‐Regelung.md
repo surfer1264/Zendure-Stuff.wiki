@@ -77,8 +77,9 @@ Der zweite Flow fängt alle außergewöhnlichen Fehler zur Reglung (aller Flows)
 
 ### (7) Wechselrichter
 Hier müsst Ihr die konkreten WR-Sensoren und Aktionen auswählen/verändern, die zu Eurem Wechselrichter passen.
+Ggf. eine Anpassung vornehmen in der Function-Node, wenn Ihr einen Wechselrichter betreibt, der über Prozentwerte gesteuert wird. (siehe unten (8) Testflow)
 
-![image](https://github.com/user-attachments/assets/e5eba1db-6f73-4dcb-b449-647816d43eae)
+![image](https://github.com/user-attachments/assets/4d978522-8b38-4abc-a84b-9b4384a159dd)
 
 ### (8) Testflow
 
