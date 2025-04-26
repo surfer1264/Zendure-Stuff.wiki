@@ -101,7 +101,7 @@ Aus 400W Einspeisegrenze (hier wert3) wird so 400W/800W*100 = 50% (wenn wrmax = 
 
 ### Hilfestellungen zur Laufzeit
 
-Alle relevanten Variablen sind als FLow-Variablen angelegt und können zur Laufzeit abgefragt werden:
+Alle relevanten Variablen sind als FLow-Variablen angelegt und können zur Laufzeit abgefragt werden. Dies hilft zu verstehen, was zur Laufzeit passiert, wenn Ihr im Dashboard rumspielt.
 
 ![image](https://github.com/user-attachments/assets/0746b50e-59a6-46a5-9bea-256c54f2a460)
 
