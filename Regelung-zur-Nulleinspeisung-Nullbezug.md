@@ -187,3 +187,5 @@ Bevor Ihr den Code in Euer Dashboard einfügt, ersetzt ggf. `sensor.wohnung_chan
 [spezifische Hinweise zur Installation/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
 
 ### Konfiguration
+
+![IMG_0782](https://github.com/user-attachments/assets/28012b25-b426-4cb9-97cb-f76abc473a12)
