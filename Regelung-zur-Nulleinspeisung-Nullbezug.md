@@ -182,6 +182,8 @@ Bevor Ihr den Code in Euer Dashboard einfügt, ersetzt ggf. `sensor.wohnung_chan
 
 ### NodeRed-Flows einrichten
 
+[Download der Node-Red-Flows](https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung)
+
 [spezifische Hinweise zur Installation/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
 
 ### Konfiguration
