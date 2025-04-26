@@ -189,6 +189,11 @@ Bevor Ihr den Code in Euer Dashboard einfügt, ersetzt ggf. `sensor.wohnung_chan
 
 ![image](https://github.com/user-attachments/assets/30c09930-66fe-49de-8436-e1bf3cc63105)
 
+Ich benutze übrigens das 
+iOS Themes - Dark Mode and Light Mode - im HACS 
+als Theme (Background)
+
+
 ### NodeRed-Flows einrichten
 
 [Download der Node-Red-Flows](https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung)
