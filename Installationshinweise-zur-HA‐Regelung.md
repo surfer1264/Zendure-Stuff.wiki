@@ -87,11 +87,11 @@ Exemplarisch zeige ich hier, wie man 3 Phasen des Shelly 3-EM ausliest und zu ei
 ![image](https://github.com/user-attachments/assets/38c3680f-34c5-4e3a-a8f4-7a3ab0df33c7)
 
 
-Falls Ihr eine relative Ansteuerung Eures Wechserichters braucht (in Prozent, z.B. Hoymiles), dann müsst Ihr zwei Codezeilen von ihren Kommentar-Tags befreien.
+Falls Ihr eine relative Ansteuerung Eures Wechserichters braucht (in Prozent, z.B. Hoymiles), dann müsst Ihr zwei Codezeilen von ihren Kommentar-Tags befreien im Flow (7.1):
 
 ![image](https://github.com/user-attachments/assets/ae862ba9-eed6-4f9d-a0f0-4784377b06fd)
 
-An den Flow in (7.1) wird immer eine Payload in ähnlicher Form übergeben `msg.payload = {einspeisewert: wert3};` übergeben. Dies ist immer ein absoluter Wert in Watt. Wenn da ein Prozentwert rauskommen soll, dann muss die function-Node so aussehen.
+An den Flow in (7.1) wird immer eine Payload in ähnlicher Form übergeben `msg.payload = {einspeisewert: wert3};`. Dies ist immer ein absoluter Wert in Watt. Wenn da ein Prozentwert rauskommen soll, dann muss die function-Node so aussehen:
 ```
 let wrmax = flow.get("WRLeistung"); //WR-Max Leistung holen
 let regelwert = msg.payload.einspeisewert; //den Reglerwert lesen (in Watt)
