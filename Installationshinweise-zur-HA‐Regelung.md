@@ -87,16 +87,21 @@ Exemplarisch zeige ich hier, wie man 3 Phasen des Shelly 3-EM ausliest und zu ei
 ![image](https://github.com/user-attachments/assets/38c3680f-34c5-4e3a-a8f4-7a3ab0df33c7)
 
 
-Exemplarisch habe ich hier die realative Reglerfunktion gebaut, die nicht Wattwerte als Reglerwert ausgibt, sondern Prozentwerte. (z.B. relevant für Hoymiles).
-
-Verwendet Ihr den **relativen Regler**, dann sind auch die Einspeisfunktionen leicht umzubauen in den Flowgruppen (3.1), (3.2), (4.1), (4.2.), (5.2). (die  Flows mit den Verbindungen zu (7) (siehe Bild), oder viel besser…man wandelt das Reglersignal vor dem Wechselrichter im Flow 5 jeweils um.
+Exemplarisch habe ich hier die realative Reglerfunktion gebaut, die nicht Wattwerte als Reglerwert ausgibt, sondern Prozentwerte. (z.B. relevant für Hoymiles). Verwendet Ihr diesen **relativen Regler**, dann sind auch die Einspeisfunktionen leicht umzubauen in den Flowgruppen (3.1), (3.2), (4.1), (4.2.), (5.2). (die  Flows mit den Verbindungen zu (7) (siehe Bild). 
 
 ![image](https://github.com/user-attachments/assets/b72bd6e8-84ab-46f6-b533-00973876cfb6)
 
-In der Regel wird z.B.: eine Payload  `msg.payload = {einspeisewert: wert3};` übergeben. Diese wäre zu ändern auf 
-`msg.payload = {einspeisewert: wert3/wrmax*100};` 
+Noch einfacher ist es allerdings, das Reglersignal VOR der Ausgabe an den Wechserichter (im FLow 7.1) in einen Prozentwert umzuwandeln. Ein Function-Node zwischenschieben. Dann kann der Rest so bleiben.
 
-Aus 400W Einspeisegrenze (hier wert3) wird so 400W/800W*100 = 50% (wenn wrmax = 800)
+An den Flow in (7.1) wird immer eine Payload in ähnlicher Form übergeben `msg.payload = {einspeisewert: wert3};` übergeben. Diese wäre zu ändern auf 
+```
+wrmax = flow.get ("WRLeistung");
+regelwert = msg.payload.einspeisewert;
+regelwert = (regelwert/wrmax*100);
+msg.payload = {einspeisewert: regelwert};
+```
+
+Aus 400W Einspeisegrenze (hier Übergabe des wert3) wird so ein Regelwert von 400W/800W*100 = 50% (wenn wrmax = 800)
 
 
 ### Hilfestellungen zur Laufzeit
