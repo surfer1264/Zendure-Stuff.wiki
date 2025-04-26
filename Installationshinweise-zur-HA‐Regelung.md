@@ -67,7 +67,7 @@ kümmert sich um das Handling der Einspeisgrenzen, wenn der Terminservice aktiv 
 ### (6) Hilfe
 Zwei Hilfsflows
 
-Debug einschaltem/ausschalten. Es werden die Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben
+Debug einschalten/ausschalten. Es werden die Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben
 
 ![image](https://github.com/user-attachments/assets/e493bf52-a056-4a4f-9c8d-5a415ba2159c)
 
