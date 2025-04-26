@@ -63,7 +63,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 **Frage**: Wie oft fragt der Regler den Istwert ab?
 
-**Antwort**: Konfigurierbar ab 1 Sekunde (im Flow) aufwärts, Ich arbeite mit einem 4 bzw. 5 Sekunden-Takt. (Genau genug!) Kürzere Zyklen machen kaum einen Unterschied. Beispiel: die verzögerte Regelung auf eine Anforderung von 600W macht pro Sekunde einen “Verlust” oder “Gewinn” von 0,16 Wh pro Sekunde aus. Auch wenn das 100 mal am Tag passiert, dann sind das 16 Wh am Tag. Selbst wenn der HA das alles schnell kann, die Umschaltträgheit von Hub und WR liegen über einer Sekunde.
+**Antwort**: Konfigurierbar ab 1 Sekunde (im Flow) aufwärts, Ich arbeite mit einem 4 bzw. 5 Sekunden-Takt. (Genau genug!) Kürzere Zyklen machen kaum einen Unterschied. Beispiel: die verzögerte Regelung auf eine Anforderung von 600W macht pro Sekunde einen “Verlust” oder “Gewinn” von 0,16 Wh aus. Auch wenn das 100 mal am Tag passiert, dann sind das 16 Wh am Tag. Selbst wenn der HA das alles schnell kann, die Umschaltträgheit von Hub und WR liegen über einer Sekunde.
 
 **Frage**: Wird der Zendure Hub von der Cloud entkoppelt?
 
@@ -73,6 +73,13 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 **Antwort**: Nein, die Regelung erfolgt lokal. Der Smartmeter wird lokal ausgelesen, der Wechselrichter wird lokal angesteuert.
 
+**Frage**: Wird eine Zendure API genutzt?
+
+**Antwort**: Nein, der Hub arbeitet im Basimodus, ist maximal geöffnet in Richtung WR Ausgang. Lediglich der WR wird angesteuert.
+
+**Frage**: Können andere Smartmeter und Wechselrichter genutzt werden?
+
+**Antwort**: Ja, wenn es eine relevante HA Integration gibt. Die zur Verfügung gestellten Flows sind dann ggf. anzupassen.
 
 # Benutzung/Funktion
 ![IMG_0782](https://github.com/user-attachments/assets/28012b25-b426-4cb9-97cb-f76abc473a12)
