@@ -63,7 +63,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 **Frage**: Wie oft fragt der Regler den Istwert ab?
 
-**Antwort**: Konfigurierbar ab 1 Sekunde (im Flow) aufwärts, Ich arbeite mit einem 4 bzw. 5 Sekunden-Takt. (Genau genug!)
+**Antwort**: Konfigurierbar ab 1 Sekunde (im Flow) aufwärts, Ich arbeite mit einem 4 bzw. 5 Sekunden-Takt. (Genau genug!) Kürzere Zyklen machen kaum einen Unterschied. Beispiel: die verzögerte Regelung auf eine Anforderung von 600W macht pro Sekunde einen “Verlust” oder “Gewinn” von 0,16 Wh pro Sekunde aus. Auch wenn das 100 mal am Tag passiert, dann sind das 16 Wh am Tag. Selbst wenn der HA das alles schnell kann, die Umschaltträgheit von Hub und WR liegen über einer Sekunde.
 
 **Frage**: Wird der Zendure Hub von der Cloud entkoppelt?
 
