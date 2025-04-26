@@ -75,7 +75,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 
 # Benutzung/Funktion
-![image](https://github.com/user-attachments/assets/f960347c-3fe7-4b52-bac8-c569d864da98)
+![IMG_0782](https://github.com/user-attachments/assets/28012b25-b426-4cb9-97cb-f76abc473a12)
 
 * Der Regelalgorithmus kann aktiviert/deaktiviert werden. Ist der Regler deaktiviert gilt die Einspeisegrenze als fixer Wert (quasi Akkuprio).
 * Der Regelausgang kann nach oben begrenzt werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt.
@@ -186,6 +186,4 @@ Bevor Ihr den Code in Euer Dashboard einfügt, ersetzt ggf. `sensor.wohnung_chan
 
 [spezifische Hinweise zur Installation/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
 
-### Konfiguration
-
-![IMG_0782](https://github.com/user-attachments/assets/28012b25-b426-4cb9-97cb-f76abc473a12)
+**VIEL SPASS**
