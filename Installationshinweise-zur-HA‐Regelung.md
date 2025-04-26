@@ -97,7 +97,11 @@ In der Regel wird z.B.: eine Payload  `msg.payload = {einspeisewert: wert3};` ü
 `msg.payload = {einspeisewert: wert3/wrmax};`
 
 
+### Hilfestellungen zur Laufzeit
 
+Alle relevanten Variablen sind als FLow-Variablen angelegt und können zur Laufzeit abgefragt werden:
+
+![image](https://github.com/user-attachments/assets/0746b50e-59a6-46a5-9bea-256c54f2a460)
 
 
 
