@@ -103,6 +103,7 @@ return msg;
 
 Aus 400W Einspeisegrenze (hier Übergabe des wert3) wird so ein Regelwert von 400W/800W*100 = 50% (wenn wrmax = 800)
 
+Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren.
 
 ### Hilfestellungen zur Laufzeit
 
