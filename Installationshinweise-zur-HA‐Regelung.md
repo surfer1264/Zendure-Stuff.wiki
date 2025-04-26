@@ -21,6 +21,77 @@ Falls Ihr das nicht habt/machen wollt...Löscht diesen Teil der Initialisierung 
 
 ![image](https://github.com/user-attachments/assets/94729472-c709-4f4d-b16c-e0e3b629a349)
 
+### (2) Reglerfunktion
+
+Hier ist der Sensor des Einspeisesensor (bei mir ein Shelly 1PluasPM) zu überprüfen. Habt Ihr keinen? diese Node löschen. 
+
+Hier die lokale Abfrage Eures Smartmeters anpassen Meist ist eine IP-Adresse gefragt.
+
+Dies ist auch die Stelle (siehe Disclaimer), an der ggf. die absolute Reglerfunktion gegen eine relative Funktion zu tauschen ist (siehe FLow (8))
+
+Dies ist auch die Stelle (siehe Disclaimer), an der ggf. die 3-Phasenabfrage einzubauen ist (siehe FLow (8))
+
+![image](https://github.com/user-attachments/assets/a0a74441-2ae5-4159-9e0e-f9de101da7d2)
+
+Dies ist auch die Stelle (Inject-Knoten) die Taktung des Reglers zu verändern (Standard bei mir: 5 Sekunden).
+
+
+### (3.1) Spezial Bypass
+Der [Bypass Sensor](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren) ist eine Ableitung von Zenduredaten. Dafür braucht man die Zendure-Integration.
+Falls Ihr das nicht habt/machen wollt...Löscht diesen Subflow einfach.
+
+### (3.2) Spezial
+Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert.
+
+![image](https://github.com/user-attachments/assets/2ccd678c-67a6-42a5-bf91-f8d98c4ea88a)
+
+### (3.3) Spezial: Ausfall Smartmeter
+Wenn der Smartmeter ausfällt, dann wird der WR gestoppt, um ein undefiniertes Verhalten zu verhindern (Hub läuft weiter und lädt Akku).
+Diesen Flow kann man auch löschen. Hat sonst keine andere Funktion.
+
+![image](https://github.com/user-attachments/assets/01e36b03-1cb3-48cd-b85f-163db14123e9)
+
+### (3.4) Spezial: Counter zurücksetzen
+Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wiwrd jeden Morgen um 08:00 zurückgesetzt.
+
+### (3.5) Spezial: Terminmodus an/aus
+Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert.
+
+
+### (4) Reaktion auf Änderungen im Dashboard
+Daten aus dem Dashboard werden gelesen.
+
+### (5) Terminmodus
+kümmert sich um das Handling der Einspeisgrenzen, wenn der Terminservice aktiv ist.
+
+### (6) Hilfe
+Zwei Hilfsflows
+
+Debug einschaltem/ausschalten. Es werden die Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben
+
+![image](https://github.com/user-attachments/assets/e493bf52-a056-4a4f-9c8d-5a415ba2159c)
+
+Der zweite Flow fängt alle außergewöhnlichen Fehler zur Reglung (aller Flows)
+
+![image](https://github.com/user-attachments/assets/beece393-ff2b-447b-ac93-88f51f6e9896)
+
+### (7) Wechselrichter
+Hier müsst Ihr die konkreten WR-Sensoren und Aktionen auswählen/verändern, die zu Eurem Wechselrichter passen.
+
+![image](https://github.com/user-attachments/assets/e5eba1db-6f73-4dcb-b449-647816d43eae)
+
+### (8) Testflow
+
+Exemplarisch zeige ich hier, wie man 3 Phasen des Shelly 3-EM ausliest und zu einer "TotalPower" verarbeitet.
+
+Exemplarisch habe ich hier die realative Reglerfunktion gebaut, die nicht Wattwerte als Reglerwert ausgibt, sondern Prozentwerte. (z.B. relevant für Hoymiles)
+
+Dieser Testflow "liegt hier nur rum"
+
+
+
+
+
 
 
 
