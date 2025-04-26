@@ -13,6 +13,7 @@ In den Nodes sind die Sensornamen in jedem Fall zu überprüfen. Die Stellen sin
 
 ### (1.1) Initialisierung
 Es werden grundlegende Variablen initialisiert. Unter anderem die Wechselrichter-Parameter WRmax und WRmin. Bitte hier korrekt setzen (keine Mondwerte)
+
 ![image](https://github.com/user-attachments/assets/ad4da1e5-1f4e-423c-9085-a75401ffcd3f)
 
 ### (1.2) Initialisierung Termindaten
