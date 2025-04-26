@@ -7,7 +7,7 @@ In den Nodes sind die Sensornamen in jedem Fall zu überprüfen. Die Stellen sin
 
 **Achtung**: 
 * Ich nutze einen WR, der "absolut" angesteuert wird (mit Wattzahlen). Die Flows sind 1:1 verwendbar.
-* Es gibt auch WRs, die relativ angesteuert werden (Prozentzahl). Der Regelflow muss angepasst werden. Vorarbeit siehe FLow **(8) Testflow**. Weitere Hinweise siehe auch unten unter **(8) Testflows**
+* Es gibt auch WRs, die relativ angesteuert werden (Prozentzahl). Weitere Hinweise siehe auch unten unter **(8) Testflows**
 * Wer drei Phasen seines Smartmeters auslesen will, muss ebenfalls eine leichte Anpassung vornehmen. Vorarbeit siehe Flow **(8) Testflow**
 
 
@@ -87,18 +87,17 @@ Exemplarisch zeige ich hier, wie man 3 Phasen des Shelly 3-EM ausliest und zu ei
 ![image](https://github.com/user-attachments/assets/38c3680f-34c5-4e3a-a8f4-7a3ab0df33c7)
 
 
-Exemplarisch habe ich hier die realative Reglerfunktion gebaut, die nicht Wattwerte als Reglerwert ausgibt, sondern Prozentwerte. (z.B. relevant für Hoymiles). Verwendet Ihr diesen **relativen Regler**, dann sind auch die Einspeisfunktionen leicht umzubauen in den Flowgruppen (3.1), (3.2), (4.1), (4.2.), (5.2). (die  Flows mit den Verbindungen zu (7) (siehe Bild). 
+Falls Ihr eine relative Ansteuerung Eures Wechserichters braucht (in Prozent, z.B. Hoymiles), dann müsst Ihr zwei Codezeilen von ihren Kommentar-Tags befreien.
 
-![image](https://github.com/user-attachments/assets/b72bd6e8-84ab-46f6-b533-00973876cfb6)
+![image](https://github.com/user-attachments/assets/ae862ba9-eed6-4f9d-a0f0-4784377b06fd)
 
-Noch einfacher ist es allerdings, das Reglersignal VOR der Ausgabe an den Wechserichter (im FLow 7.1) in einen Prozentwert umzuwandeln. Ein Function-Node zwischenschieben. Dann kann der Rest so bleiben.
-
-An den Flow in (7.1) wird immer eine Payload in ähnlicher Form übergeben `msg.payload = {einspeisewert: wert3};` übergeben. Diese wäre zu ändern auf 
+An den Flow in (7.1) wird immer eine Payload in ähnlicher Form übergeben `msg.payload = {einspeisewert: wert3};` übergeben. Dies ist immer ein absoluter Wert in Watt. Wenn da ein Prozentwert rauskommen soll, dann muss die function-Node so aussehen.
 ```
-wrmax = flow.get ("WRLeistung");
-regelwert = msg.payload.einspeisewert;
-regelwert = (regelwert/wrmax*100);
-msg.payload = {einspeisewert: regelwert};
+let wrmax = flow.get("WRLeistung"); //WR-Max Leistung holen
+let regelwert = msg.payload.einspeisewert; //den Reglerwert lesen (in Watt)
+regelwert = (regelwert / wrmax * 100); // den Reglerwert umrechnen in %
+msg.payload = { einspeisewert: regelwert }; //die payload neu befüllen
+return msg;
 ```
 
 Aus 400W Einspeisegrenze (hier Übergabe des wert3) wird so ein Regelwert von 400W/800W*100 = 50% (wenn wrmax = 800)
