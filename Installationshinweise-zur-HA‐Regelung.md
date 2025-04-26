@@ -89,12 +89,14 @@ Exemplarisch zeige ich hier, wie man 3 Phasen des Shelly 3-EM ausliest und zu ei
 
 Exemplarisch habe ich hier die realative Reglerfunktion gebaut, die nicht Wattwerte als Reglerwert ausgibt, sondern Prozentwerte. (z.B. relevant für Hoymiles).
 
-Verwendet Ihr den **relativen Regler**, dann sind auch die Einspeisunktionen leicht umzubauen in den Flowgruppen (3.1), (3.2), (4.1), (4.2.), (5.2).
+Verwendet Ihr den **relativen Regler**, dann sind auch die Einspeisfunktionen leicht umzubauen in den Flowgruppen (3.1), (3.2), (4.1), (4.2.), (5.2). (die  Flows mit den Verbindungen zu (7) (siehe Bild)
 
 ![image](https://github.com/user-attachments/assets/b72bd6e8-84ab-46f6-b533-00973876cfb6)
 
 In der Regel wird z.B.: eine Payload  `msg.payload = {einspeisewert: wert3};` übergeben. Diese wäre zu ändern auf 
-`msg.payload = {einspeisewert: wert3/wrmax};`
+`msg.payload = {einspeisewert: wert3/wrmax*100};` 
+
+Aus 400W Einspeisegrenze (hier wert3) wird so 400W/800W*100 = 50% (wenn wrmax = 800)
 
 
 ### Hilfestellungen zur Laufzeit
