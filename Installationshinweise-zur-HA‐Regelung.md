@@ -84,11 +84,17 @@ Hier müsst Ihr die konkreten WR-Sensoren und Aktionen auswählen/verändern, di
 
 Exemplarisch zeige ich hier, wie man 3 Phasen des Shelly 3-EM ausliest und zu einer "TotalPower" verarbeitet.
 
-Exemplarisch habe ich hier die realative Reglerfunktion gebaut, die nicht Wattwerte als Reglerwert ausgibt, sondern Prozentwerte. (z.B. relevant für Hoymiles)
-
-Dieser Testflow "liegt hier nur rum"
+![image](https://github.com/user-attachments/assets/38c3680f-34c5-4e3a-a8f4-7a3ab0df33c7)
 
 
+Exemplarisch habe ich hier die realative Reglerfunktion gebaut, die nicht Wattwerte als Reglerwert ausgibt, sondern Prozentwerte. (z.B. relevant für Hoymiles).
+
+Verwendet Ihr den **relativen Regler**, dann sind auch die Einspeisunktionen leicht umzubauen in den Flowgruppen (3.1), (3.2), (4.1), (4.2.), (5.2).
+
+![image](https://github.com/user-attachments/assets/b72bd6e8-84ab-46f6-b533-00973876cfb6)
+
+In der Regel wird eine Payload  `msg.payload = {einspeisewert: wert3};` übergeben. Diese wäre zu ändern auf 
+`msg.payload = {einspeisewert: wert3/wrmax};`
 
 
 
