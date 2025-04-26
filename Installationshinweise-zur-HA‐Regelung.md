@@ -53,7 +53,7 @@ Diesen Flow kann man auch löschen. Hat sonst keine andere Funktion.
 ![image](https://github.com/user-attachments/assets/01e36b03-1cb3-48cd-b85f-163db14123e9)
 
 ### (3.4) Spezial: Counter zurücksetzen
-Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wiwrd jeden Morgen um 08:00 zurückgesetzt.
+Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
 
 ### (3.5) Spezial: Terminmodus an/aus
 Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert.
