@@ -70,6 +70,8 @@ Der Ausfall (oder Neustarts) der Shellys wird gemeldet und die Debugnachrichten 
 
 ![image](https://github.com/user-attachments/assets/0f2f7400-edf0-43ab-b6e1-804e4f6b3ddb)
 
+![image](https://github.com/user-attachments/assets/55fead84-3450-4c7a-a8f9-b4cae5d12e17)
+
 ### (4) Reaktion auf Änderungen im Dashboard
 Daten aus dem Dashboard werden gelesen. Dieser Subflow stellt sicher, dass Änderungen an den Parametern sofort erfolgen, “on the fly”
 
@@ -81,9 +83,12 @@ Zwei **Hilfsflows**
 
 Debug einschalten/ausschalten. Es werden diverse Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben. Hilft zur Laufzeit zu verstehen, welche Daten aktualisiert werden.
 
-Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows) ab und listet sie in der Debug-Spalte auf.
+Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows) ab, listet sie in der Debug-Spalte auf und schreibt einen Eintrag ins Fehlerlog zur späteren Auswertung
 
-![image](https://github.com/user-attachments/assets/25be5907-e401-4268-9409-5474aba7048f)
+![image](https://github.com/user-attachments/assets/596a1f1e-d07d-4c71-bc19-afc21b4b736c)
+
+![image](https://github.com/user-attachments/assets/55fead84-3450-4c7a-a8f9-b4cae5d12e17)
+
 
 ### (7) Wechselrichter
 Hier müsst Ihr die konkreten WR-Sensoren und Aktionen auswählen/verändern, die zu Eurem Wechselrichter passen.
