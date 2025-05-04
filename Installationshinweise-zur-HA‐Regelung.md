@@ -75,11 +75,8 @@ Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows
 
 ### (7) Wechselrichter
 Hier müsst Ihr die konkreten WR-Sensoren und Aktionen auswählen/verändern, die zu Eurem Wechselrichter passen.
-In jedem Fall ist hier eine Anpassung vorzunehmen in der Function-Node, wenn Ihr einen Wechselrichter betreibt, der über Prozentwerte gesteuert wird. 
 
-![image](https://github.com/user-attachments/assets/4d978522-8b38-4abc-a84b-9b4384a159dd)
-
-Falls Ihr eine relative Ansteuerung Eures Wechserichters braucht (in Prozent, z.B. Hoymiles), dann müsst Ihr zwei Codezeilen von ihren Kommentar-Tags befreien in der Routine (7.1):
+Falls Ihr eine relative Ansteuerung Eures Wechselrichters braucht (in Prozent, z.B. Hoymiles), dann müsst Ihr zwei Codezeilen von ihren Kommentar-Tags befreien in der Routine (7.1):
 
 ![image](https://github.com/user-attachments/assets/ae862ba9-eed6-4f9d-a0f0-4784377b06fd)
 
@@ -96,6 +93,9 @@ Aus 400W Einspeisegrenze (hier Übergabe des wert3) wird so ein Regelwert von 40
 
 Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren.
 
+![image](https://github.com/user-attachments/assets/4d978522-8b38-4abc-a84b-9b4384a159dd)
+
+(7.2) reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus / Ein.
 
 ### (8) Testflow
 
