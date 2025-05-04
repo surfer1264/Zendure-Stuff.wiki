@@ -105,6 +105,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 * Vier Analoganzeiger geben den Zustand wieder: den Istwert (Regelgröße vom Smartmeter), den Einspeisewert der Solaranlage (bei mir Shelly Plus1PM), den Lade-/Entladewert des Akkusystems, und den Ladezustand des Akkusystems.
 * In der aktuellen Implementierung wird der Regelalgorithmus deaktiviert, wenn der Zendure-Hub in den Bypass springt. Der Wechselrichter wird komplett geöffnet. Der Regelalgorithmus wird wieder aktiviert, wenn der Hub den Bypass verlässt. 
+* In der aktuellen Implementierung habe ich einen IgnoreBypass-Schalter eingeführt, der dafür sorgen soll, dass der Regler weiter arbeitet und nur den Bedarf der Wohnung reguliert. **Vorteil:** Der Hub geht in den Bypass und trennt die Akkus von der Ladespannung. Über den Wechselrichter wird trotzdem nur der Bedarf des Haushalts bedient.
 
 # Installation
 ## Vorbereitung
