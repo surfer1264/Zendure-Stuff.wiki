@@ -48,12 +48,18 @@ Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. E
 
 ### (3.3) Spezial: Ausfall Smartmeter
 Wenn der Smartmeter ausfällt (kann ja mal vorkommen), dann wird der WR gestoppt, um ein undefiniertes Verhalten zu verhindern (Hub läuft weiter und lädt Akku). Dieser Flow nutzt einen Device- Tracker-Sensor aus der  FRITZ!Box-Tool-Integration.
-Diesen Flow kann man auch löschen. Hat sonst keine andere Funktion.
+
+Nachdem Wiederanmelden des Shelly werden die gesamten Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers täglich sicherzustellen.
 
 ![image](https://github.com/user-attachments/assets/01e36b03-1cb3-48cd-b85f-163db14123e9)
 
 ### (3.4) Spezial: Counter zurücksetzen
 Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
+
+Gleichzeitig werden hier die gesamten Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers täglich sicherzustellen
+
+![image](https://github.com/user-attachments/assets/3d377a5e-0cb2-4992-91ae-879f2b1c7188)
+
 
 ### (3.5) Spezial: Terminmodus an/aus
 Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert.
@@ -61,6 +67,7 @@ Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert.
 ### (3.6) Spezial: Verfügbarkeit der Shellys melden
 
 Der Ausfall (oder Neustarts) der Shellys wird gemeldet und die Debugnachrichten werden in eine Datei geschrieben. 
+
 ![image](https://github.com/user-attachments/assets/0f2f7400-edf0-43ab-b6e1-804e4f6b3ddb)
 
 ### (4) Reaktion auf Änderungen im Dashboard
