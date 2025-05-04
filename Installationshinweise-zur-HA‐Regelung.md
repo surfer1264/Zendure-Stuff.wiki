@@ -58,6 +58,13 @@ Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08
 ### (3.5) Spezial: Terminmodus an/aus
 Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert.
 
+![image](https://github.com/user-attachments/assets/86fe1750-34b0-459a-8e15-5cffd9a3c290)
+
+### (3.6) Spezial: Verfügbarkeit der Shellys melden
+
+Der Ausfall (oder Neustarts) der Shellys wird gemeldet und die Debugnachrichten werden in eine Datei geschrieben. 
+![image](https://github.com/user-attachments/assets/0f2f7400-edf0-43ab-b6e1-804e4f6b3ddb)
+
 ### (4) Reaktion auf Änderungen im Dashboard
 Daten aus dem Dashboard werden gelesen. Dieser Subflow stellt sicher, dass Änderungen an den Parametern sofort erfolgen, “on the fly”
 
