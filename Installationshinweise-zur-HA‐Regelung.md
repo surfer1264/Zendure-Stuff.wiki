@@ -67,11 +67,9 @@ Zwei **Hilfsflows**
 
 Debug einschalten/ausschalten. Es werden diverse Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben. Hilft zur Laufzeit zu verstehen, welche Daten aktualisiert werden.
 
-
-
 Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows) ab und listet sie in der Debug-Spalte auf.
 
-![image](https://github.com/user-attachments/assets/beece393-ff2b-447b-ac93-88f51f6e9896)
+![image](https://github.com/user-attachments/assets/25be5907-e401-4268-9409-5474aba7048f)
 
 ### (7) Wechselrichter
 Hier müsst Ihr die konkreten WR-Sensoren und Aktionen auswählen/verändern, die zu Eurem Wechselrichter passen.
