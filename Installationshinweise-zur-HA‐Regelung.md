@@ -18,7 +18,7 @@ Es werden grundlegende Variablen initialisiert. Unter anderem die Wechselrichter
 
 ### (1.2) Initialisierung Termindaten
 Der [Bypass Sensor](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren) ist eine Ableitung von Zenduredaten. Dafür braucht man die Zendure-Integration.
-Falls Ihr das nicht habt/machen wollt...Löscht diesen Teil der Initialisierung raus.
+Falls Ihr das nicht habt/machen wollt...Löscht (oder besser deaktiviert) diesen Teil der Initialisierung.
 
 ![image](https://github.com/user-attachments/assets/94729472-c709-4f4d-b16c-e0e3b629a349)
 
