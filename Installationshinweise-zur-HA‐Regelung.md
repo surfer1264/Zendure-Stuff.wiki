@@ -26,15 +26,13 @@ Falls Ihr das nicht habt/machen wollt...Löscht (oder besser deaktiviert) diesen
 
 Hier ist der Sensor des Einspeisesensor (bei mir ein Shelly 1PluasPM) zu überprüfen. Habt Ihr keinen? diese Node löschen. Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion nicht mehr aufgerufen. Das Entfernen dieser Node ist aber unschädlich.
 
-Hier die lokale Abfrage Eures Smartmeters anpassen. (Die IP-Adresse des SmartMeters ist gefragt.) Oder ihr ersetzt die Node durch einen klassischen "current-state" Knoten und lest den relevanten HA-Sensor aus).
+Dann die lokale Abfrage Eures Smartmeters anpassen. (Die IP-Adresse des SmartMeters ist gefragt.) Oder ihr ersetzt die Node durch einen klassischen "current-state" Knoten und lest den relevanten HA-Power-Sensor des Shelly 3EM oder anderen Smartmesters aus).
 
-Dies ist auch die Stelle (siehe Disclaimer), an der ggf. die **absolute** Reglerfunktion gegen eine **relative** Funktion zu tauschen ist (siehe FLow (8)), je nach Wechselrichter.
-
-Dies ist auch die Stelle (siehe Disclaimer), an der ggf. die 3-Phasenabfrage einzubauen ist (siehe FLow (8)).
+Falls Ihr schon drei Phasen betrachten wollt, ist an dieser Stelle die 3-Phasenabfrage einzubauen ist (siehe Beispiel-Flow unter (8)).
 
 ![image](https://github.com/user-attachments/assets/a0a74441-2ae5-4159-9e0e-f9de101da7d2)
 
-Dies ist auch die Stelle (Inject-Knoten) wo die Taktung des Reglers zu verändern ist (mein Standard: 5 Sekunden).
+Im Inject-Knoten dieser Routine könnt Ihr die Taktung des Reglers anpassen (mein Standard: 5 Sekunden).
 
 
 ### (3.1) Spezial: Bypass
