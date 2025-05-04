@@ -7,7 +7,7 @@ In den Nodes sind die Sensornamen in jedem Fall zu überprüfen. Die Stellen sin
 
 **Achtung**: 
 * Ich nutze einen WR, der "absolut" angesteuert wird (mit Wattzahlen). Die Flows sind 1:1 verwendbar.
-* Es gibt auch WRs, die relativ angesteuert werden (Prozentzahl). Weitere Hinweise siehe auch unten unter **(8) Testflows**
+* Es gibt auch WRs, die relativ angesteuert werden (Prozentzahl). Weitere Hinweise siehe auch unten unter **(7) Wechselrichter**
 * Wer drei Phasen seines Smartmeters auslesen will, muss ebenfalls eine leichte Anpassung vornehmen. Vorarbeit siehe Flow **(8) Testflow**
 
 
