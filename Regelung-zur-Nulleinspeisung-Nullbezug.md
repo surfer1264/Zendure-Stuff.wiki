@@ -14,12 +14,13 @@ Die folgende Beschreibung richtet sich an Kenner und Nutzer vom HomeAssistent. E
 - Ihr könnt Entitäten umbenennen im Code, 
 - Ihr könnt Node-Red-Knoten anpassen,
 - Ihr könnt Integration im HA installieren, verwalten
-- ein SmartMeter ist verfügbar im HA
+- Ihr könnt das Debugging nutzen,
+- ein SmartMeter ist verfügbar im HA,
 - ein Wechselrichter ist verfügbar im HA
 - idealerweise habt Ihr auch die Entitiäten der [Zendure-Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-%C3%9Cberwachung-mit-HA-und-NodeRed) verfügbar. Sie sind hilfreich, aber für die Regelung selbst nicht notwendig!
 
 Dies ist Voraussetzung für die Einrichtung.
-Dennoch versuche ich die Schritte der Einrichtung sehr detailliert wieder zu geben.
+Dennoch versuche ich die Schritte der Einrichtung sehr detailliert wieder zu geben. Grundverständnis von NodeRed-Konzepten ist vorausgesetzt.
 
 # Funktion des Reglers
 Die Implementierung ist im Kern
