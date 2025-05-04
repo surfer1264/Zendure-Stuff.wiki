@@ -97,16 +97,17 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
   * **Goodie:** Die Einspeisegrenze kann "on the fly" angepasst werden, es ist kein neuer Termin nötig, daher reichen die drei Schaltzeiten auch völlig ( meiner Meinung nach )
 * Im Header zeigt das Dashboard 
   * einen zentralen AUS-Schalter ( a) für Testzwecke, b) wenn die Zendure-App die Kontrolle übernehmen soll)
+  * einen Schalter IgnoreBypass
   * den Status des Bypass (1:AN; 0:Aus) 
   * den Status des Hub (0:Standby; 1:Laden; 2:Entladen)
   * einen Zähler für die Zahl der Regeleingriffe (24h, von 08:00 bis 08:00) 
   * die aktuelle Einspeisegrenze (max. Regelausgang)
   * den aktiven Termin an (Date1, Date2, Date3)
-  * den Gesamtstatus der Akkus
+  * den Gesamtstatus der Akkus (electriclevel)
 
 ![image](https://github.com/user-attachments/assets/25725216-f1de-42a7-ba0c-fd5de821ae21)
 
-* Vier Analoganzeiger geben den Zustand wieder: den Istwert (Regelgröße vom Smartmeter), den Einspeisewert der Solaranlage (bei mir Shelly Plus1PM), den Lade-/Entladewert des Akkusystems, und den Ladezustand des Akkusystems.
+* Diverse Analoganzeiger geben den Zustand wieder: den Istwert (Regelgröße vom Smartmeter), den Einspeisewert der Solaranlage (bei mir Shelly Plus1PM), den Lade-/Entladewert des Akkusystems, und den Ladezustand des Akkusystems.
 * In der aktuellen Implementierung wird der Regelalgorithmus deaktiviert, wenn der Zendure-Hub in den Bypass springt. Der Wechselrichter wird komplett geöffnet. Der Regelalgorithmus wird wieder aktiviert, wenn der Hub den Bypass verlässt. 
 * In der aktuellen Implementierung habe ich einen IgnoreBypass-Schalter eingeführt, der dafür sorgen soll, dass der Regler weiter arbeitet und nur den Bedarf der Wohnung reguliert. **Vorteil:** Der Hub geht in den Bypass und trennt die Akkus von der Ladespannung. Über den Wechselrichter wird trotzdem nur der Bedarf des Haushalts bedient. (Achtung: der Schalter für IgnoreBypass ist im Bild oben nicht enthalten und kann als weiteres Badge hinzugefügt werden.)
 
