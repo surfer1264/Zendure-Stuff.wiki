@@ -57,40 +57,33 @@ Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08
 Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert.
 
 ### (4) Reaktion auf Änderungen im Dashboard
-Daten aus dem Dashboard werden gelesen. Dieser Subflow stellt die sicher, dass Änderungen an den Parametern sofort erfolgen, “ on the fly”
+Daten aus dem Dashboard werden gelesen. Dieser Subflow stellt sicher, dass Änderungen an den Parametern sofort erfolgen, “on the fly”
 
 ### (5) Terminmodus
-kümmert sich um das Handling der Einspeisgrenzen, wenn der Terminservice aktiv ist. Stichwort Terminüberwachung. (läuft einmal pro Minute)
+kümmert sich um das Handling der Einspeisegrenzen, wenn der Terminservice aktiv ist. Stichwort Terminüberwachung. (läuft einmal pro Minute)
 
 ### (6) Hilfe
 Zwei **Hilfsflows**
 
-Debug einschalten/ausschalten. Es werden die Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben.
+Debug einschalten/ausschalten. Es werden diverse Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben. Hilft zur Laufzeit zu verstehen, welche Daten aktualisiert werden.
 
 ![image](https://github.com/user-attachments/assets/e493bf52-a056-4a4f-9c8d-5a415ba2159c)
 
-Der zweite Flow fängt alle außergewöhnlichen Fehler zur Reglung (aller Flows) ab und listet sie in der Debug-Spalte auf.
+Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows) ab und listet sie in der Debug-Spalte auf.
 
 ![image](https://github.com/user-attachments/assets/beece393-ff2b-447b-ac93-88f51f6e9896)
 
 ### (7) Wechselrichter
 Hier müsst Ihr die konkreten WR-Sensoren und Aktionen auswählen/verändern, die zu Eurem Wechselrichter passen.
-Ggf. eine Anpassung vornehmen in der Function-Node, wenn Ihr einen Wechselrichter betreibt, der über Prozentwerte gesteuert wird. (siehe unten (8) Testflow)
+In jedem Fall ist hier eine Anpassung vorzunehmen in der Function-Node, wenn Ihr einen Wechselrichter betreibt, der über Prozentwerte gesteuert wird. 
 
 ![image](https://github.com/user-attachments/assets/4d978522-8b38-4abc-a84b-9b4384a159dd)
 
-### (8) Testflow
-
-Exemplarisch zeige ich hier, wie man 3 Phasen des Shelly 3-EM ausliest und zu einer "TotalPower" verarbeitet.
-
-![image](https://github.com/user-attachments/assets/38c3680f-34c5-4e3a-a8f4-7a3ab0df33c7)
-
-
-Falls Ihr eine relative Ansteuerung Eures Wechserichters braucht (in Prozent, z.B. Hoymiles), dann müsst Ihr zwei Codezeilen von ihren Kommentar-Tags befreien im Flow (7.1):
+Falls Ihr eine relative Ansteuerung Eures Wechserichters braucht (in Prozent, z.B. Hoymiles), dann müsst Ihr zwei Codezeilen von ihren Kommentar-Tags befreien in der Routine (7.1):
 
 ![image](https://github.com/user-attachments/assets/ae862ba9-eed6-4f9d-a0f0-4784377b06fd)
 
-An den Flow in (7.1) wird immer eine Payload in ähnlicher Form übergeben `msg.payload = {einspeisewert: wert3};`. Dies ist immer ein absoluter Wert in Watt. Wenn da ein Prozentwert rauskommen soll, dann muss die function-Node so aussehen:
+An die Routine in (7.1) wird immer eine Payload in ähnlicher Form übergeben `msg.payload = {einspeisewert: wert3};`. Dies ist immer ein absoluter Wert in Watt. Wenn da ein Prozentwert rauskommen soll, dann muss die function-Node so aussehen:
 ```
 let wrmax = flow.get("WRLeistung"); //WR-Max Leistung holen
 let regelwert = msg.payload.einspeisewert; //den Reglerwert lesen (in Watt)
@@ -102,6 +95,16 @@ return msg;
 Aus 400W Einspeisegrenze (hier Übergabe des wert3) wird so ein Regelwert von 400W/800W*100 = 50% (wenn wrmax = 800)
 
 Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren.
+
+
+### (8) Testflow
+
+Exemplarisch zeige ich hier, wie man 3 Phasen des Shelly 3-EM ausliest und zu einer "TotalPower" verarbeitet.
+
+![image](https://github.com/user-attachments/assets/38c3680f-34c5-4e3a-a8f4-7a3ab0df33c7)
+
+
+
 
 ### Hilfestellungen zur Laufzeit
 
