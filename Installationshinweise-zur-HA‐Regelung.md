@@ -30,7 +30,7 @@ Dann die lokale Abfrage Eures Smartmeters anpassen. (Die IP-Adresse des SmartMet
 
 Falls Ihr schon drei Phasen betrachten wollt, ist an dieser Stelle die 3-Phasenabfrage einzubauen ist (siehe Beispiel-Flow unter (8)).
 
-![image](https://github.com/user-attachments/assets/a0a74441-2ae5-4159-9e0e-f9de101da7d2)
+![image](https://github.com/user-attachments/assets/983e130c-7435-479e-952f-5ec5a2a57348)
 
 Im Inject-Knoten dieser Routine könnt Ihr die Taktung des Reglers anpassen (mein Standard: 5 Sekunden).
 
