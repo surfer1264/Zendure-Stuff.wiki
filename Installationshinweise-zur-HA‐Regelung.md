@@ -93,7 +93,7 @@ Aus 400W Einspeisegrenze (hier Übergabe des wert3) wird so ein Regelwert von 40
 
 Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren.
 
-![image](https://github.com/user-attachments/assets/4d978522-8b38-4abc-a84b-9b4384a159dd)
+![image](https://github.com/user-attachments/assets/994b084f-dbe7-4266-92a9-da9895fc48ee)
 
 (7.2) reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus / Ein.
 
