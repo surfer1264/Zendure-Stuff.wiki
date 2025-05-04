@@ -67,7 +67,7 @@ Zwei **Hilfsflows**
 
 Debug einschalten/ausschalten. Es werden diverse Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben. Hilft zur Laufzeit zu verstehen, welche Daten aktualisiert werden.
 
-![image](https://github.com/user-attachments/assets/e493bf52-a056-4a4f-9c8d-5a415ba2159c)
+![image](https://github.com/user-attachments/assets/88d4408f-e708-454b-bd91-5a48c9596afe)
 
 Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows) ab und listet sie in der Debug-Spalte auf.
 
