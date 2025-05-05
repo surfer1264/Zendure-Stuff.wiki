@@ -36,10 +36,7 @@ Im Inject-Knoten dieser Routine könnt Ihr die Taktung des Reglers anpassen (mei
 
 
 ### (3.1) Spezial: Bypass
-Der [Bypass Sensor](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren) ist eine Ableitung von Zenduredaten. Dafür braucht man die Zendure-Integration.
-Falls Ihr das nicht habt/machen wollt...Löscht diese Routine einfach. Unschädlich.
-
-![image](https://github.com/user-attachments/assets/61bd392d-6d84-4908-b88e-903e30c262e5)
+Gelöscht
 
 ### (3.2) Spezial: Regelalgorithmus aktiv/deaktiv
 Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen Fixeinspeisung und Regelung.
