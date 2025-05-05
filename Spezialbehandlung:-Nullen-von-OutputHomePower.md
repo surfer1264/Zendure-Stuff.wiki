@@ -6,7 +6,7 @@ Wann kann OutputHomePower NULL werden?
 * wenn der Hub im Standby ist oder nur den Akku lädt (also `packstate` in [0,1]) 
 
 und
-* wenn die `Differenz` aus `solar_input_power` und `output_pack_power` kleiner ist als der geringste Einspeisewert des Hubs. Beim SF1200 sind das 23W, die ich da sehe.
+* wenn die `Differenz` aus `solar_input_power` und `output_pack_power` (Akku laden) kleiner ist als der geringste Einspeisewert des Hubs. Beim SF1200 sind das so um die 20W, die ich da sehe.
 
 dann
 * kann es keine **Output Home Power** geben, also NULL.
@@ -76,7 +76,7 @@ Den Boolean benötigen wir gleich in folgender Automatisierung.
 Eine Automatisierung anlegen. Den folgenden Code in die `automatisierungs.yaml` kopieren.
 
 ```
-- alias: "Setze sf_surplus_low, **wenn 10s unter 15W**"
+- alias: "Setze sf_surplus_low, **wenn 70s unter 15W**"
   triggers:
   - trigger: numeric_state
     entity_id: sensor.solarflow_surplus_power
@@ -102,7 +102,7 @@ Eine Automatisierung anlegen. Den folgenden Code in die `automatisierungs.yaml` 
   mode: single
 ```
 
-Wenn die Differenz (aus Schritt1) über 10 Sekunden unter (hier) 15W liegt, dann wird der Boolean (aus Schritt2) ON (wahr). Wenn die Differenz wieder größer ist als 15, dann wird der Boolean auf OFF (falsch) gesetzt.
+Wenn die Differenz (aus Schritt1) über 70 Sekunden unter (hier) 15W liegt, dann wird der Boolean (aus Schritt2) ON (wahr). Wenn die Differenz wieder größer ist als 15, dann wird der Boolean auf OFF (falsch) gesetzt.
 
 Mit dem Boolean wird also die Wahrscheinlichkeit abgebildet, dass `Output Home Power` tatsächlich NULL ist.
 Und diesen Zustand nutzen wir nun in unserem Template für unseren neuen **Output Home Power Filtered** - Sensor im Schritt4.
@@ -132,13 +132,11 @@ Diesen neuen Sensor nutzt Ihr nun im HA-Dashboard, und er wird zuverlässig NULL
 
 ## Fazit
 
-WENN Hub im Modus Stand-by (0) oder Akku_Laden (1) ist UND sich die Differenz zwischen **Solar_Input** und **Output_Pack** für mindestens 10 Sekunden unter 15W bewegt, DANN kann `Output Home Power Filtered` auf NULL gesetzt werden. 
+WENN Hub im Modus Stand-by (0) oder Akku_Laden (1) ist UND sich die Differenz zwischen **Solar_Input** und **Output_Pack** (Akku LAden) für mindestens 70 Sekunden unter 15W bewegt, DANN kann `Output Home Power Filtered` auf NULL gesetzt werden. 
 
 Mit den zwei Parametern kann man jetzt etwas spielen:
 * der Differenzgrenze (hier 15 W) 
-* der Zeitgrenze (hier 10 Sekunden)
-
-(Nachtrag: ich habe aus 10 Sek. mal 1 Minute und 10 Sek gemacht. Verhindert das zu schnelle: vor allem falsche Nullen.)
+* der Zeitgrenze (hier 70 Sekunden)
 
 Muss man das alles machen?
 
