@@ -97,7 +97,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
   * **Goodie:** Die Einspeisegrenze kann "on the fly" angepasst werden, es ist kein neuer Termin nötig, daher reichen die drei Schaltzeiten auch völlig ( meiner Meinung nach )
 * Im Header zeigt das Dashboard 
   * einen zentralen AUS-Schalter ( a) für Testzwecke, b) wenn die Zendure-App die Kontrolle übernehmen soll)
-  * einen Schalter IgnoreBypass
+  * einen Schalter IgnoreBypass (ohne Funktion)
   * den Status des Bypass (1:AN; 0:Aus) 
   * den Status des Hub (0:Standby; 1:Laden; 2:Entladen)
   * einen Zähler für die Zahl der Regeleingriffe (24h, von 08:00 bis 08:00) 
