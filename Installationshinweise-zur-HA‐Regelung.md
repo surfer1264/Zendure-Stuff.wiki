@@ -31,7 +31,7 @@ Dann die lokale Abfrage Eures Smartmeters anpassen. (Die IP-Adresse des SmartMet
 
 Falls Ihr schon drei Phasen betrachten wollt, ist an dieser Stelle die 3-Phasenabfrage einzubauen ist (siehe Beispiel-Flow unter (8)).
 
-![image](https://github.com/user-attachments/assets/f5577656-4919-4376-a4de-c858e267764d)
+![image](https://github.com/user-attachments/assets/a1224e20-196f-4cf0-92bb-82b435900e59)
 
 Im Inject-Knoten dieser Routine könnt Ihr die Taktung des Reglers anpassen (mein Standard: 5 Sekunden).
 In der Reglerroutine wird die Flowvariable `bypass `abgefragt. Es findet keine Reglerfunktion statt, wenn die Flowvariable den Wert 1 liefert. Dies bedeutet ein Zendure-Bypass wird durchgeschliffen.
