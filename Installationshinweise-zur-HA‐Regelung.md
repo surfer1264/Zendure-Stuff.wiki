@@ -46,9 +46,9 @@ Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. E
 ![image](https://github.com/user-attachments/assets/2ccd678c-67a6-42a5-bf91-f8d98c4ea88a)
 
 ### (3.3) Spezial: Ausfall Smartmeter
-Wenn der Smartmeter ausfällt (kann ja mal vorkommen), dann wird der WR gestoppt, um ein undefiniertes Verhalten zu verhindern (Hub läuft weiter und lädt Akku). Dieser Flow nutzt einen Device- Tracker-Sensor aus der  FRITZ!Box-Tool-Integration.
+Wenn der Smartmeter ausfällt (kann ja mal vorkommen), dann wird der WR gedrosselt auf 80W, um ein undefiniertes Verhalten zu verhindern (Hub läuft weiter und lädt Akku). Dieser Flow nutzt einen Device- Tracker-Sensor aus der  FRITZ!Box-Tool-Integration.
 
-Nachdem Wiederanmelden des Shelly werden die gesamten Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers täglich sicherzustellen.
+Nach dem Wiederanmelden des Shelly werden die gesamten Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers täglich sicherzustellen.
 
 ![image](https://github.com/user-attachments/assets/01e36b03-1cb3-48cd-b85f-163db14123e9)
 
@@ -124,7 +124,7 @@ Exemplarisch zeige ich hier, wie man 3 Phasen des Shelly 3-EM ausliest und zu ei
 
 ### Hilfestellungen zur Laufzeit
 
-Alle relevanten Variablen sind als FLow-Variablen angelegt und können zur Laufzeit abgefragt werden. Dies hilft zu verstehen, was zur Laufzeit passiert, wenn Ihr im Dashboard rumspielt.
+Alle relevanten Variablen sind als Flow-Variablen angelegt und können zur Laufzeit abgefragt werden. Dies hilft zu verstehen, was zur Laufzeit passiert, wenn Ihr im Dashboard rumspielt.
 
 ![image](https://github.com/user-attachments/assets/0746b50e-59a6-46a5-9bea-256c54f2a460)
 
