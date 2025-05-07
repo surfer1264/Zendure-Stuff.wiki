@@ -172,8 +172,7 @@ Alle Sensoren werden im Dashboard zur Anzeige benutzt. Zwei Sensoren werden im N
 
 |Gerät|Entität|Nutzen|im Flow benutzt|zur Anzeige|Alternative|
 |---|---|---|---|---|---|
-|Status des Bypass|sensor.sf_bypass|Meldet, ob der Solarflow-Hub im Bypass steckt|im Flow benutzt|Nein|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren), Hierfür braucht man die Zendure-Integration|
-|SocLevel der Accus|sensor.electriclevel|Meldet, ob die Akkus voll sind, Indiiz für Bypass|im Flow benutzt|Ja| Hierfür braucht man die Zendure-Integration|
+|Status des Bypass|sensor.sf_bypass|Meldet, ob der Solarflow-Hub im Bypass steckt|Nein|Ja|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren), Hierfür braucht man die Zendure-Integration|
 |Status des Hub|sensor.solarflow_pack_state|Zeigt den Hubstatus an|Nein|Ja|Ist Teil der [Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)|
 |Ladezustand des Akkusystems|sensor.solarflow_electric_level||Nein|Ja|Ist Teil der [Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)|
 |Laden/Entladen|sensor.batterie_out_in|Meldet einen positiven oder negativen Powerwert|Nein|Ja|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren), Hierfür braucht man die Zendure Integration|
