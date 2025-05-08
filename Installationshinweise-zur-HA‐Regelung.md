@@ -98,7 +98,7 @@ Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows
 ### (7) Wechselrichter
 Hier müsst Ihr die konkreten WR-Sensoren und Aktionen auswählen/verändern, die zu Eurem Wechselrichter passen.
 
-Falls Ihr eine relative Ansteuerung Eures Wechselrichters braucht (in Prozent, z.B. Hoymiles), dann müsst Ihr zwei Codezeilen von ihren Kommentar-Tags befreien in der Routine (7.1):
+Falls Ihr eine relative Ansteuerung Eures Wechselrichters braucht (in Prozent, z.B. Hoymiles), dann müsst Ihr zwei Codezeilen von ihren Kommentar-Tags in der function node "Umwandeln" befreien in der Routine (7.1):
 
 ![image](https://github.com/user-attachments/assets/88d4408f-e708-454b-bd91-5a48c9596afe)
 
