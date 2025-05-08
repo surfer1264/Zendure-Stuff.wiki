@@ -33,7 +33,12 @@ Falls Ihr schon drei Phasen betrachten wollt, ist an dieser Stelle die 3-Phasena
 
 Im Inject-Knoten dieser Routine könnt Ihr die Taktung des Reglers anpassen (mein Standard: 5 Sekunden).
 
-In der Reglerroutine wird die Flowvariable `bypass `abgefragt. Es findet keine Reglerfunktion statt, wenn die Flowvariable den Wert 0 liefert. Dies bedeutet ein Zendure-Bypass wird durchgeschliffen. (Der Bypass wird erkannt, wenn die Akkus bei 100% stehen)
+In der Reglerroutine wird die Flowvariable `bypass `abgefragt. Es findet **keine Reglerfunktion** statt, wenn die Flowvariable `bypass `den Wert 1 liefert. Dies bedeutet ein Zendure-Bypass wird durchgeschliffen. (Der Bypass wird erkannt, wenn die Akkus bei 100% stehen)
+
+**Bemerkung:** Die Reglerroutine bildet für den Fall: "Bypass ist aktiv im Solarflow" etwas das Verhalten des Hubs (hier SF1200) nach.
+Der Hub fährt die Panelleistung runter, um lastfrei das Bypass-Releais zu schalten. 
+Die Reglerroutine setzt den Ausgang des WR auf NULL, wenn Zendure-Sensor `electriclevel `100% meldet. Dies soll sicherstellen, dass der Wechselrichter nicht auf einen Schlag eine hohe Leistung abfordert. Damit die Bypass-Energie der Panels dann jedoch durchgelassen wird, wird in der Reglerroutine in 50W Schritten der Wechselrichter geöffnet. (bei 600W = 12 Schritte; bei einem Takt von 5 Sekunden in 60 Sekunden.
+
 
 
 ### (3.1) Spezial: Bypass
