@@ -22,17 +22,18 @@ Falls Ihr das nicht habt/machen wollt...Löscht (oder besser deaktiviert) diesen
 
 ### (2) Reglerfunktion
 
-Hier ist der Sensor des Einspeisesensor (bei mir ein Shelly 1PluasPM) zu überprüfen. Habt Ihr keinen? diese Node löschen. 
-Idee war: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion nicht mehr aufgerufen. Das Entfernen dieser Node ist aber unschädlich.
+Hier ist der Einspeisesensor (bei mir ein Shelly 1PluasPM) zu überprüfen. 
+Idee ist: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Das Entfernen dieser Node ist daher  unschädlich.
 
-Dann die lokale Abfrage Eures Smartmeters anpassen. (Die IP-Adresse des SmartMeters ist gefragt.) Oder ihr ersetzt die Node durch einen klassischen "current-state" Knoten und lest den relevanten HA-Power-Sensor des Shelly 3EM oder anderen Smartmesters aus).
+Passt die Abfrage Eures Smartmeters an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten).
 
 Falls Ihr schon drei Phasen betrachten wollt, ist an dieser Stelle die 3-Phasenabfrage einzubauen ist (siehe Beispiel-Flow unter (8)).
 
 ![image](https://github.com/user-attachments/assets/a1224e20-196f-4cf0-92bb-82b435900e59)
 
 Im Inject-Knoten dieser Routine könnt Ihr die Taktung des Reglers anpassen (mein Standard: 5 Sekunden).
-In der Reglerroutine wird die Flowvariable `bypass `abgefragt. Es findet keine Reglerfunktion statt, wenn die Flowvariable den Wert 1 liefert. Dies bedeutet ein Zendure-Bypass wird durchgeschliffen.
+
+In der Reglerroutine wird die Flowvariable `bypass `abgefragt. Es findet keine Reglerfunktion statt, wenn die Flowvariable den Wert 0 liefert. Dies bedeutet ein Zendure-Bypass wird durchgeschliffen. (Der Bypass wird erkannt, wenn die Akkus bei 100% stehen)
 
 
 ### (3.1) Spezial: Bypass
@@ -46,14 +47,14 @@ Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. E
 ### (3.3) Spezial: Ausfall Smartmeter
 Wenn der Smartmeter ausfällt (kann ja mal vorkommen), dann wird der WR gedrosselt auf 80W, um ein undefiniertes Verhalten zu verhindern (Hub läuft weiter und lädt Akku). Dieser Flow nutzt einen Device- Tracker-Sensor aus der  FRITZ!Box-Tool-Integration.
 
-Nach dem Wiederanmelden des Shelly werden die gesamten Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers täglich sicherzustellen.
+Nach dem Wiederanmelden des Shelly werden die gesamten Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers sicherzustellen.
 
 ![image](https://github.com/user-attachments/assets/01e36b03-1cb3-48cd-b85f-163db14123e9)
 
 ### (3.4) Spezial: Counter zurücksetzen
 Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
 
-Gleichzeitig werden hier die gesamten Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers täglich sicherzustellen
+Gleichzeitig werden hier die Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers täglich sicherzustellen
 
 ![image](https://github.com/user-attachments/assets/3d377a5e-0cb2-4992-91ae-879f2b1c7188)
 
@@ -70,10 +71,11 @@ Der Ausfall (oder Neustarts) der Shellys wird gemeldet und die Debugnachrichten 
 ![image](https://github.com/user-attachments/assets/55fead84-3450-4c7a-a8f9-b4cae5d12e17)
 
 ### (4) Reaktion auf Änderungen im Dashboard
-Daten aus dem Dashboard werden gelesen. Dieser Subflow stellt sicher, dass Änderungen an den Parametern sofort erfolgen, “on the fly”
+Daten aus dem Dashboard werden gelesen. Diese Routine stellt sicher, dass Änderungen an den Parametern sofort erfolgen, “on the fly”
 
 ### (5) Terminmodus
 kümmert sich um das Handling der Einspeisegrenzen, wenn der Terminservice aktiv ist. Stichwort Terminüberwachung. (läuft einmal pro Minute)
+Die Einspeisegrenzen können damit auch "on the fly" verändert werden.
 
 ### (6) Hilfe
 Zwei **Hilfsflows**
