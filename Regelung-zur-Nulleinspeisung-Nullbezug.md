@@ -126,7 +126,7 @@ Nennt sie bitte auch genau so, **dann lässt sich das Dashboard fast 1:1 überne
 
 |Sensorname|Entität|Sensortyp|
 |---|---|---|
-|Regler Total Aus, legt die komplette Implementierung lahm|input_boolean.regler_aus|Boolsche Eingabe, Schalter, KOMPLETT Aus!|
+|Regler Total Aus|input_boolean.regler_aus|Boolsche Eingabe, Schalter, Deaktivierung der Implementierung!|
 |Regel-Algorithmus aktiv|input_boolean.regler_aktiv|Boolsche Eingabe, Schalter, Hier wird nur die Reglerfunktion selbst deaktiviert, die verbleibenden HA-Energiemodi bleiben aktiv|
 |Regler WR Aus|input_boolean.regler_wr_aus|Boolsche Eingabe, Schalter, Wechselrichter EIN/AUS|
 |Regler Hysterese|input_number.regler_hysterese|Zahlenwert-Eingabe, min:5, max: 25, Schrittweite 5|
