@@ -65,7 +65,7 @@ Gleichzeitig werden hier die Flowvariablen erneut initialisiert, um das korrekte
 
 
 ### (3.5) Spezial: Terminmodus an/aus
-Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert.
+Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert. Drei Schaltzeitpunkte können definiert werden mit den jeweiligen Einspeisegrenzen. 
 
 ### (3.6) Spezial: Verfügbarkeit der Shellys melden
 
@@ -80,7 +80,7 @@ Daten aus dem Dashboard werden gelesen. Diese Routine stellt sicher, dass Änder
 
 ### (5) Terminmodus
 kümmert sich um das Handling der Einspeisegrenzen, wenn der Terminservice aktiv ist. Stichwort Terminüberwachung. (läuft einmal pro Minute)
-Die Einspeisegrenzen können damit auch "on the fly" verändert werden.
+Die Einspeisegrenzen können damit auch "on the fly" verändert werden. (das ist ein großer Vorteil ggü. dem Zendure Terminmodus)
 
 ### (6) Hilfe
 Zwei **Hilfsflows**
