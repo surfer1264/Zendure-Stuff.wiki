@@ -1,7 +1,7 @@
 ### Disclaimer
-Die Flowgruppen sind nummeriert.
+Die Flowgroutinen sind nummeriert.
 
-In den Nodes sind die Sensornamen in jedem Fall zu überprüfen. Die Stellen sind kenntlich gemacht mit:
+In den Nodes sind die Sensornamen in jedem Fall zu überprüfen. Die Stellen sind kenntlich gemacht mit dem Commentarnode:
 
 ![image](https://github.com/user-attachments/assets/3ab5add4-3d34-432f-bbab-9555e311c39c)
 
