@@ -69,11 +69,12 @@ Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert. Drei Sc
 
 ### (3.6) Spezial: Verfügbarkeit der Shellys melden
 
-Der Ausfall (oder Neustarts) der Shellys wird gemeldet und die Debugnachrichten werden in eine Datei geschrieben. 
+Der Ausfall (oder Neustarts) der Shellys wird gemeldet und die Debugnachrichten werden in eine Datei (debug-log.txt) geschrieben. 
 
 ![image](https://github.com/user-attachments/assets/0f2f7400-edf0-43ab-b6e1-804e4f6b3ddb)
 
-![image](https://github.com/user-attachments/assets/55fead84-3450-4c7a-a8f9-b4cae5d12e17)
+![image](https://github.com/user-attachments/assets/846df304-b59a-4b3d-aa34-b4a42c06881d)
+
 
 ### (4) Reaktion auf Änderungen im Dashboard
 Daten aus dem Dashboard werden gelesen. Diese Routine stellt sicher, dass Änderungen an den Parametern sofort erfolgen, “on the fly”
@@ -87,7 +88,7 @@ Zwei **Hilfsflows**
 
 Debug einschalten/ausschalten. Es werden diverse Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben. Hilft zur Laufzeit zu verstehen, welche Daten aktualisiert werden.
 
-Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows) ab, listet sie in der Debug-Spalte auf und schreibt einen Eintrag ins Fehlerlog zur späteren Auswertung
+Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows) ab, listet sie in der Debug-Spalte auf und schreibt einen Eintrag ins Fehlerlog (debug-log.txt) zur späteren Auswertung.
 
 ![image](https://github.com/user-attachments/assets/596a1f1e-d07d-4c71-bc19-afc21b4b736c)
 
