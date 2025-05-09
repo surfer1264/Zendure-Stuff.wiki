@@ -30,9 +30,9 @@ Falls Ihr das nicht habt/machen wollt...deaktiviert diesen Teil der Initialisier
 Erstens: Hier ist der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** zu überprüfen und die Entität auszutauschen.
 **Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Das Entfernen dieser Node ist daher  unschädlich.
 
-Zweitens: Passt die Abfrage Eures Smartmeters an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten).
+Zweitens: Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten).
 
-Falls Ihr schon drei Phasen betrachten wollt, ist an dieser Stelle die 3-Phasenabfrage einzubauen ist (siehe Beispiel-Flow unter (8)). (Würde ich erst später machen, wenn mal alles läuft)
+Falls Ihr drei Phasen betrachten wollt, ist an dieser Stelle die 3-Phasenabfrage einzubauen (siehe Beispiel-Flow unter (8)). (Würde ich erst später machen, wenn mal alles läuft)
 
 ![image](https://github.com/user-attachments/assets/a1224e20-196f-4cf0-92bb-82b435900e59)
 
