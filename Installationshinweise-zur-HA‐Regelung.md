@@ -112,7 +112,7 @@ Hier müsst Ihr die **konkreten WR-Sensoren und Aktionen auswählen/verändern**
 
 Falls Ihr eine relative Ansteuerung Eures Wechselrichters braucht (in Prozent, z.B. Hoymiles), dann müsst Ihr zwei Codezeilen von ihren Kommentar-Tags in der function node "Umwandeln" befreien in der Routine (7.1):
 
-![image](https://github.com/user-attachments/assets/88d4408f-e708-454b-bd91-5a48c9596afe)
+![image](https://github.com/user-attachments/assets/3c2f52b3-bc24-4a50-9d8e-9c2b8ceb3bdb)
 
 An die Routine in (7.1) wird immer eine Payload in ähnlicher Form übergeben `msg.payload = {einspeisewert: wert3};`. Dies ist immer ein absoluter Wert in Watt. Wenn da ein Prozentwert rauskommen soll, dann muss die function-Node so aussehen:
 ```
