@@ -25,7 +25,7 @@ Falls Ihr das nicht habt/machen wollt...Löscht (oder besser deaktiviert) diesen
 
 ### (2) Reglerfunktion
 
-Hier ist der Einspeisesensor (bei mir ein Shelly 1PluasPM) zu überprüfen und die Entität auszutauschen.
+Hier ist der Einspeisesensor (bei mir ein Shelly 1PlusPM) zu überprüfen und die Entität auszutauschen.
 Idee ist: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Das Entfernen dieser Node ist daher  unschädlich.
 
 Passt die Abfrage Eures Smartmeters an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten).
@@ -49,7 +49,7 @@ Gelöscht
 
 ### (3.2) Spezial: Regelalgorithmus aktiv/deaktiv
 Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen Fixeinspeisung und Regelung.
-Hier ist der Einspeisesensorname (bei mir ein Shelly 1PluasPM) zu überprüfen und ggf. zu ersetzen.
+Hier ist der Einspeisesensorname (bei mir ein Shelly 1PlusPM) zu überprüfen und ggf. zu ersetzen.
 
 ![image](https://github.com/user-attachments/assets/2ccd678c-67a6-42a5-bf91-f8d98c4ea88a)
 
