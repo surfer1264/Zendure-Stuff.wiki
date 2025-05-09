@@ -3,7 +3,7 @@ Die Flowroutinen sind nummeriert. Meine Erklärungen beziehen sich auf diese Num
 
 Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail funktioniert, das müsst ihr ggf. selbst erschließen. Die Doku sollte jedoch für den Grundeinstieg hilfreich sein.
 
-In den Nodes sind die Sensornamen in jedem Fall zu überprüfen. Die Stellen sind kenntlich gemacht mit dem Commentarnode:
+**In den Nodes sind die Sensornamen in jedem Fall zu überprüfen. Die Stellen sind kenntlich gemacht mit dem Commentarnode:**
 
 ![image](https://github.com/user-attachments/assets/3ab5add4-3d34-432f-bbab-9555e311c39c)
 
