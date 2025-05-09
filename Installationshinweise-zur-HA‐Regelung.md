@@ -14,36 +14,35 @@ Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail fun
 
 
 ### (1.1) Initialisierung
-Es werden grundlegende Variablen initialisiert. Unter anderem die Wechselrichter-Parameter WRmax und WRmin. Bitte hier korrekt setzen (keine Mondwerte)
+Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselrichter-Parameter WRmax und WRmin**. Bitte hier korrekt setzen (keine Mondwerte). 
 
 ![image](https://github.com/user-attachments/assets/ad4da1e5-1f4e-423c-9085-a75401ffcd3f)
 
 ### (1.2) Initialisierung Termindaten
-Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man die Zendure-Integration.
-Falls Ihr das nicht habt/machen wollt...Löscht (oder besser deaktiviert) diesen Teil der Initialisierung.
+Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man die **Zendure-Integration**.
+Falls Ihr das nicht habt/machen wollt...deaktiviert diesen Teil der Initialisierung.
 
 <img width="807" alt="image" src="https://github.com/user-attachments/assets/a98bb6d5-d640-40e8-a4c0-24ddff6e01d9" />
 
 
 ### (2) Reglerfunktion
 
-Hier ist der Einspeisesensor (bei mir ein Shelly 1PlusPM) zu überprüfen und die Entität auszutauschen.
-Idee ist: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Das Entfernen dieser Node ist daher  unschädlich.
+Erstens: Hier ist der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** zu überprüfen und die Entität auszutauschen.
+**Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Das Entfernen dieser Node ist daher  unschädlich.
 
-Passt die Abfrage Eures Smartmeters an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten).
+Zweitens: Passt die Abfrage Eures Smartmeters an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten).
 
-Falls Ihr schon drei Phasen betrachten wollt, ist an dieser Stelle die 3-Phasenabfrage einzubauen ist (siehe Beispiel-Flow unter (8)).
+Falls Ihr schon drei Phasen betrachten wollt, ist an dieser Stelle die 3-Phasenabfrage einzubauen ist (siehe Beispiel-Flow unter (8)). (Würde ich erst später machen, wenn mal alles läuft)
 
 ![image](https://github.com/user-attachments/assets/a1224e20-196f-4cf0-92bb-82b435900e59)
 
-Im Inject-Knoten dieser Routine könnt Ihr die Taktung des Reglers anpassen (mein Standard: 5 Sekunden).
+Drittens: Im Inject-Knoten dieser Routine könnt Ihr die **Taktung des Reglers** anpassen (mein Standard: 5 Sekunden). (Erst später damit spielen!!!)
 
-In der Reglerroutine wird die Flowvariable `bypass `abgefragt. Es findet **keine Reglerfunktion** statt, wenn die Flowvariable `bypass `den Wert 1 liefert. Dies bedeutet ein Zendure-Bypass wird durchgeschliffen. (Der Bypass wird erkannt, wenn die Akkus bei 100% stehen)
+**Info: **In der Reglerroutine wird die Flowvariable `bypass `abgefragt. Es findet **keine Reglerfunktion** statt, wenn die Flowvariable `bypass `den Wert 1 liefert. Dies bedeutet ein Zendure-Bypass wird durchgeschliffen. (Der Bypass wird erkannt, wenn die Akkus bei 100% stehen)
 
 **Bemerkung:** Die Reglerroutine bildet für den Fall: "Bypass ist aktiv im Solarflow" etwas das Verhalten des Hubs (hier SF1200) nach.
 Der Hub fährt die Panelleistung runter, um lastfrei das Bypass-Releais zu schalten. 
 Die Reglerroutine setzt den Ausgang des WR auf NULL, wenn Zendure-Sensor `electriclevel `100% meldet. Dies soll sicherstellen, dass der Wechselrichter nicht auf einen Schlag eine hohe Leistung abfordert. Damit die Bypass-Energie der Panels dann jedoch durchgelassen wird, wird in der Reglerroutine in 50W Schritten der Wechselrichter geöffnet. (bei 600W = 12 Schritte; bei einem Takt von 5 Sekunden in 60 Sekunden.
-
 
 
 ### (3.1) Spezial: Bypass
@@ -51,7 +50,7 @@ Gelöscht
 
 ### (3.2) Spezial: Regelalgorithmus aktiv/deaktiv
 Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen Fixeinspeisung und Regelung.
-Hier ist der Einspeisesensorname (bei mir ein Shelly 1PlusPM) zu überprüfen und ggf. zu ersetzen.
+Hier ist der **Einspeisesensorname (bei mir ein Shelly 1PlusPM)** zu überprüfen und ggf. zu ersetzen.
 
 ![image](https://github.com/user-attachments/assets/2ccd678c-67a6-42a5-bf91-f8d98c4ea88a)
 
@@ -77,7 +76,9 @@ Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert. Drei Sc
 
 ### (3.6) Spezial: Verfügbarkeit der Shellys melden
 
-Der Ausfall (oder Neustarts) der Shellys wird gemeldet und die Debugnachrichten werden in eine Datei (debug-log.txt) geschrieben. 
+Der Ausfall (oder Neustarts) der (beiden) Shellys wird gemeldet und die Debugnachrichten werden in eine Datei (debug-log.txt) geschrieben. 
+
+(Diese Routine kann auch deaktiviert werden, sie ist für die Regelfunktion selbst nicht nötig. Wenn Ihr sie benutzt, passt die Device.tracker an. (bei mir aus der FritzBox-Tool Integration.)
 
 ![image](https://github.com/user-attachments/assets/0f2f7400-edf0-43ab-b6e1-804e4f6b3ddb)
 
@@ -85,10 +86,10 @@ Der Ausfall (oder Neustarts) der Shellys wird gemeldet und die Debugnachrichten 
 
 
 ### (4) Reaktion auf Änderungen im Dashboard
-Daten aus dem Dashboard werden gelesen. Diese Routine stellt sicher, dass Änderungen an den Parametern sofort erfolgen, “on the fly”
+Daten aus dem Dashboard werden gelesen. Diese Routine stellt sicher, dass Änderungen an den Parametern sofort erfolgen, “on the fly”.
 
 ### (5) Terminmodus
-kümmert sich um das Handling der Einspeisegrenzen, wenn der Terminservice aktiv ist. Stichwort Terminüberwachung. (läuft einmal pro Minute)
+Diese Routine kümmert sich um das Handling der Einspeisegrenzen, wenn der Terminservice aktiv ist. Stichwort Terminüberwachung. (läuft einmal pro Minute)
 Die Einspeisegrenzen können damit auch "on the fly" verändert werden. (das ist ein großer Vorteil ggü. dem Zendure Terminmodus)
 
 ### (6) Hilfe
@@ -125,6 +126,8 @@ return msg;
 Aus 400W Einspeisegrenze (hier Übergabe des wert3) wird so ein Regelwert von 400W/800W*100 = 50% (wenn wrmax = 800)
 
 Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren.
+
+**Dringende Empfehlung:** Baut Euch einen kleinen Testflow, nehmt einen function-Node, initialisiert dort einen Einspeisewert und übergebt diesen an Euren WR. Es ist wahrscheinlich, dass diverse WR's divers angesprochen werden. Das solltet Ihr vorher rausbekommen. Diese Erfahrungen dann mappen.
 
 
 (7.2) reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus / Ein.
