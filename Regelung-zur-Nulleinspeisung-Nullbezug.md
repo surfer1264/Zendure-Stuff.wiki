@@ -83,7 +83,9 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 **Antwort**: Ja, wenn es eine relevante HA Integration gibt. Die zur Verfügung gestellten Flows sind dann ggf. anzupassen.
 
 # Benutzung/Funktion
-![IMG_0782](https://github.com/user-attachments/assets/28012b25-b426-4cb9-97cb-f76abc473a12)
+
+<img width="1153" alt="image" src="https://github.com/user-attachments/assets/5e940f2a-6533-4280-815a-d08ae2467b84" />
+
 
 * Der Regelalgorithmus kann aktiviert/deaktiviert werden. Ist der Regler deaktiviert gilt die Einspeisegrenze als fixer Wert (quasi Akkuprio).
 * Der Regelausgang kann nach oben begrenzt werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt.
