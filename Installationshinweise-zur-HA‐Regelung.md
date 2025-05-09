@@ -1,5 +1,5 @@
 ### Disclaimer
-Die Flowgroutinen sind nummeriert.
+Die Flowroutinen sind nummeriert.
 
 In den Nodes sind die Sensornamen in jedem Fall zu überprüfen. Die Stellen sind kenntlich gemacht mit dem Commentarnode:
 
