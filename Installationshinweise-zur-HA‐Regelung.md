@@ -56,7 +56,7 @@ Hier ist der Einspeisesensorname (bei mir ein Shelly 1PlusPM) zu überprüfen un
 ![image](https://github.com/user-attachments/assets/2ccd678c-67a6-42a5-bf91-f8d98c4ea88a)
 
 ### (3.3) Spezial: Ausfall Smartmeter
-Wenn der Smartmeter ausfällt (kann ja mal vorkommen), dann wird der WR gedrosselt auf 80W, um ein undefiniertes Verhalten zu verhindern (Hub läuft weiter und lädt Akku). Dieser Flow nutzt einen Device- Tracker-Sensor aus der  FRITZ!Box-Tool-Integration.
+Wenn der Smartmeter ausfällt (kann ja mal vorkommen), dann wird der WR gedrosselt auf 80W, um ein undefiniertes Verhalten zu verhindern (Hub läuft weiter und lädt Akku). Dieser Flow nutzt einen **Device-Tracker-Sensor** aus der  FRITZ!Box-Tool-Integration (über den HA-Store nachladbar). Mein Device Tracker Sensor für den Shelly 3EM heißt bspw.: `device_tracker.shellyem3_349454718efc`
 
 (Diese Routine kann auch deaktiviert werden, sie ist für die Regelfunktion selbst nicht nötig. Habt ihr keine FRITZ!Box, gibt es auch immer andere Möglichkeiten, die Verfügbarkeit eines Gerätes abzufragen. ChatGPT wird Euch Vorschläge unterbreiten.)
 
@@ -106,8 +106,8 @@ Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows
 ### (7) Wechselrichter
 Hier müsst Ihr die **konkreten WR-Sensoren und Aktionen auswählen/verändern**, die zu Eurem Wechselrichter passen. 
 
-* z.B: Hoymiles: number.dtu_leistungsbegrenzung (relative Ansteuerung in %; 0% geschlossen, 100% offen)
-* z.B: EZ1: number.solar_maximale_leistung (absolute Ansteuerung in W)
+* z.B: Hoymiles HMS8002T: number.dtu_leistungsbegrenzung (relative Ansteuerung in %; 0% geschlossen, 100% offen)
+* z.B: APSystemEZ1: number.solar_maximale_leistung (absolute Ansteuerung in W)
 
 Falls Ihr eine relative Ansteuerung Eures Wechselrichters braucht (in Prozent, z.B. Hoymiles), dann müsst Ihr zwei Codezeilen von ihren Kommentar-Tags in der function node "Umwandeln" befreien in der Routine (7.1):
 
