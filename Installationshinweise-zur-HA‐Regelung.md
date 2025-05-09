@@ -126,17 +126,16 @@ Aus 400W Einspeisegrenze (hier Übergabe des wert3) wird so ein Regelwert von 40
 
 Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren.
 
-![image](https://github.com/user-attachments/assets/994b084f-dbe7-4266-92a9-da9895fc48ee)
 
 (7.2) reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus / Ein.
 
-### (8) Testflow
+![image](https://github.com/user-attachments/assets/994b084f-dbe7-4266-92a9-da9895fc48ee)
 
-Exemplarisch zeige ich hier, wie man 3 Phasen des Shelly 3-EM ausliest und zu einer "TotalPower" verarbeitet.
+### (8) Testroutinen
+
+Diese Routinen sind nicht eingebunden zur Laufzeit. Exemplarisch zeige ich hier, wie man 3 Phasen des Shelly 3-EM ausliest und zu einer "TotalPower" verarbeitet.
 
 ![image](https://github.com/user-attachments/assets/38c3680f-34c5-4e3a-a8f4-7a3ab0df33c7)
-
-
 
 
 ### Hilfestellungen zur Laufzeit
