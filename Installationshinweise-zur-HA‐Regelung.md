@@ -104,7 +104,10 @@ Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows
 
 
 ### (7) Wechselrichter
-Hier müsst Ihr die konkreten WR-Sensoren und Aktionen auswählen/verändern, die zu Eurem Wechselrichter passen.
+Hier müsst Ihr die **konkreten WR-Sensoren und Aktionen auswählen/verändern**, die zu Eurem Wechselrichter passen. 
+
+* z.B: Hoymiles: number.dtu_leistungsbegrenzung (relative Ansteuerung in %; 0% geschlossen, 100% offen)
+* z.B: EZ1: number.solar_maximale_leistung (absolute Ansteuerung in W)
 
 Falls Ihr eine relative Ansteuerung Eures Wechselrichters braucht (in Prozent, z.B. Hoymiles), dann müsst Ihr zwei Codezeilen von ihren Kommentar-Tags in der function node "Umwandeln" befreien in der Routine (7.1):
 
