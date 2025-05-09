@@ -105,7 +105,7 @@ Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows
 
 
 ### (7) Wechselrichter
-Hier müsst Ihr die **konkreten WR-Sensoren und Aktionen auswählen/verändern**, die zu Eurem Wechselrichter passen. (Info: Die aktuelle Routine setzt auf eine **absolute Ansteuerung** des WR.)
+Hier müsst Ihr die **konkreten WR-Sensoren und Aktionen auswählen/verändern**, die zu Eurem Wechselrichter passen. (Info: Die aktuelle Routine setzt auf eine **absolute Ansteuerung** des WR.) Beispiele sind:
 
 * z.B: Hoymiles HMS8002T: number.dtu_leistungsbegrenzung (relative Ansteuerung in %; 0% geschlossen, 100% offen)
 * z.B: APSystemEZ1: number.solar_maximale_leistung (absolute Ansteuerung in W)
