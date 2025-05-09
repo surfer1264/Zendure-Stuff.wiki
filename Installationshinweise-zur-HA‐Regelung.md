@@ -20,6 +20,9 @@ Es werden grundlegende Variablen initialisiert. Unter anderem die Wechselrichter
 Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man die Zendure-Integration.
 Falls Ihr das nicht habt/machen wollt...Löscht (oder besser deaktiviert) diesen Teil der Initialisierung.
 
+<img width="807" alt="image" src="https://github.com/user-attachments/assets/a98bb6d5-d640-40e8-a4c0-24ddff6e01d9" />
+
+
 ### (2) Reglerfunktion
 
 Hier ist der Einspeisesensor (bei mir ein Shelly 1PluasPM) zu überprüfen und die Entität auszutauschen.
