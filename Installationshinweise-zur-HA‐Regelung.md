@@ -105,12 +105,12 @@ Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows
 
 
 ### (7) Wechselrichter
-Hier müsst Ihr die **konkreten WR-Sensoren und Aktionen auswählen/verändern**, die zu Eurem Wechselrichter passen. 
+Hier müsst Ihr die **konkreten WR-Sensoren und Aktionen auswählen/verändern**, die zu Eurem Wechselrichter passen. (Info: Die aktuelle Routine setzt auf eine **absolute Ansteuerung** des WR.)
 
 * z.B: Hoymiles HMS8002T: number.dtu_leistungsbegrenzung (relative Ansteuerung in %; 0% geschlossen, 100% offen)
 * z.B: APSystemEZ1: number.solar_maximale_leistung (absolute Ansteuerung in W)
 
-Falls Ihr eine relative Ansteuerung Eures Wechselrichters braucht (in Prozent, z.B. Hoymiles), dann müsst Ihr zwei Codezeilen von ihren Kommentar-Tags in der function node "Umwandeln" befreien in der Routine (7.1):
+Falls Ihr eine **relative Ansteuerung** Eures Wechselrichters braucht (in Prozent, z.B. Hoymiles), dann müsst Ihr zwei Codezeilen von ihren Kommentar-Tags in der function node "Umwandeln" befreien in der Routine (7.1):
 
 ![image](https://github.com/user-attachments/assets/3c2f52b3-bc24-4a50-9d8e-9c2b8ceb3bdb)
 
@@ -124,6 +124,8 @@ return msg;
 ```
 
 Aus 400W Einspeisegrenze (hier Übergabe des wert3) wird so ein Regelwert von 400W/800W*100 = 50% (wenn wrmax = 800)
+
+Falls Ihr einen Hoymiles nutzt (relative Ansteuerung), dann ist im obigen gezeigten Flow "Setze Hoymiles WR" zu aktivieren und "Setze WR EZ1 Output" zu deaktivieren.
 
 Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren.
 
