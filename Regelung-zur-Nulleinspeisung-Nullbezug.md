@@ -232,5 +232,6 @@ Bevor Ihr den Schalter "Regler Total Aus" wieder aktiviert.....
 * Versetzt den Solarflow-Hub in den Basismodus, bedeutet kein Energiemodus, kein CT-Modus, kein IAM ist aktiv.
 * Definiert eine Ausgangsleistung im Hub für den Start (muss ja nicht gleich volle Pulle sein)
 
+**und Los Gehts!**
 
 
