@@ -93,7 +93,6 @@ Diese Routine kümmert sich um das Handling der Einspeisegrenzen, wenn der Termi
 Die Einspeisegrenzen können damit auch "on the fly" verändert werden. (das ist ein großer Vorteil ggü. dem Zendure Terminmodus)
 
 **Hinweis:**
-
 ![image](https://github.com/user-attachments/assets/11aa69ad-6de3-4ef9-8912-6a90cf0a08dc)
 
 Ihr seht in der Kopfzeile den aktiven Terminbereich/Regler (hier Date2). Es kann vorkommen, dass die Anzeige nicht passt. Beispiel Es ist 12:00 und in der Kopfzeile steht "Date3" (obwohl das der Zeitbereich für Date2 ist)
