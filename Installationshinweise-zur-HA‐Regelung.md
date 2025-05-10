@@ -96,7 +96,7 @@ Die Einspeisegrenzen können damit auch "on the fly" verändert werden. (das ist
 
 ![image](https://github.com/user-attachments/assets/11aa69ad-6de3-4ef9-8912-6a90cf0a08dc)
 
-Ihr seht in der Kopfzeile den aktiven Terminbereich/Regler (hier Date2). Es kann vorkommen, dass die Anzeige nicht passt. **Beispiel:**Es ist 12:00 und in der Kopfzeile steht "Date3" (obwohl das der Zeitbereich für Date2 ist)
+Ihr seht in der Kopfzeile den aktiven Terminbereich/Regler (hier Date2). Es kann vorkommen, dass die Anzeige nicht passt. **Beispiel:** Es ist 12:00 und in der Kopfzeile steht "Date3" (obwohl das der Zeitbereich für Date2 ist)
 Gründe sind in der Regel: Zum Zeitpunkt der Umschaltung war der HA nicht aktiv (Update, Deploy des Node-Red-Codes, deaktivierte Flows, etc.)
 
 Mit dem regulären Erreichen des nächsten Termins wird der Zustand jedoch korrigiert. Falls Ihr das sofort korrigieren wollt, Klickt auf den Badge in der Kopfzeile und ändert den Wert z.B. von "Date3" auf "Date2" entsprechend des Zeitfensters.
