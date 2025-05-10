@@ -127,7 +127,7 @@ Aus 400W Einspeisegrenze (hier Übergabe des wert3) wird so ein Regelwert von 40
 
 Falls Ihr einen Hoymiles nutzt (relative Ansteuerung), dann ist im obigen gezeigten Flow "Setze Hoymiles WR" zu aktivieren und "Setze WR EZ1 Output" zu deaktivieren.
 
-Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren.
+Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort seht Ihr welche Daten an den Regler weitergegeben werden.
 
 **Dringende Empfehlung:** Baut Euch einen kleinen Testflow, nehmt einen function-Node, initialisiert dort einen Einspeisewert und übergebt diesen an Euren WR. Es ist wahrscheinlich, dass diverse WR's divers angesprochen werden. Das solltet Ihr vorher rausbekommen. Diese Erfahrungen dann mappen.
 
