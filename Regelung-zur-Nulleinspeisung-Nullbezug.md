@@ -184,7 +184,7 @@ Für die Bypass-Erkennung nutze ich aktuell `electriclevel ` in den Node-Red-Flo
 |Ladezustand des Akkusystems|sensor.solarflow_electric_level||Ja|Ja|Ist Teil der [Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)|
 |Laden/Entladen|sensor.batterie_out_in|Meldet einen positiven oder negativen Powerwert|Nein|Ja|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren), Hierfür braucht man die Zendure Integration|
 |Einspeisesensor, Shelly Plus1PM|sensor.solarhub_power|Der 1PM ist direkt hinter dem WR installiert und meldet den exakten Einspeisewert der Anlage|Ja|Ja|Alternativ kann hier auch der Sensor für die Ausgangsleistung des WR verwendet werden, wenn die WR-Integration das anbietet.|
-|Device Tracker|Device Tracker der Fritz!Box-Tool-Integration|hilfreich zur Überwachung der Shelly-Geräte, aber nicht notwendig für die Regelung selbst|Ja|Nein||
+|zwei Device Tracker|Device Tracker der Fritz!Box-Tool-Integration|hilfreich zur Überwachung der Shelly-Geräte, aber nicht notwendig für die Regelung selbst|Ja|Nein||
 
 
 ## Installation
