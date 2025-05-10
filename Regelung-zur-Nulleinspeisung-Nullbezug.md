@@ -97,9 +97,10 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 * Der Terminmodus bietet drei Uhrzeiten, zu denen die Einspeisebegrenzung täglich angepasst wird. Das Regelverhalten bleibt erhalten:
   * Unterhalb der Grenze wird auf den Sollwert geregelt, nach oben wird entsprechend begrenzt.
   * **Goodie:** Die Einspeisegrenze kann "on the fly" angepasst werden, es ist kein neuer Termin nötig, daher reichen die drei Schaltzeiten auch völlig ( meiner Meinung nach )
+* Der Wechselrichter kann deaktiviert werden (absolute Akkupriorisierung)
 * Im Header zeigt das Dashboard 
-  * einen zentralen AUS-Schalter ( a) für Testzwecke, b) wenn die Zendure-App die Kontrolle übernehmen soll)
-  * einen Schalter IgnoreBypass (ohne Funktion)
+  * einen zentralen AUS-Schalter ( a) für Testzwecke, b) wenn die Zendure-App die Kontrolle übernehmen soll), dieser zentrale Schalter blockiert nur den Ausgang zum Wechselrichter und daher gut zum Testen geeignet.
+  * einen Schalter IgnoreBypass (noch ohne Funktion)
   * den Status des Bypass (1:AN; 0:Aus) 
   * den Status des Hub (0:Standby; 1:Laden; 2:Entladen)
   * einen Zähler für die Zahl der Regeleingriffe (24h, von 08:00 bis 08:00) 
@@ -220,9 +221,15 @@ im HACS als Paket zum Download
 
 **VIEL SPASS**
 
-### Dont Forget
-Wenn ihr den HA Regler in Betrieb nehmt…
+### TESTEN
+Zum Testen und Werte beobachten: Benutzt den "Regler Total Aus" (links oben in der Badge-Reihe")
+Dieser Schalter blockiert lediglich die Weitergabe der Steuerbefehle an den Wechselrichter. Alle anderen Aktivitäten bleiben aktiv.
 
-Versetzt Euren Hub in den Basismodus, kein Energiemodus ist aktiv und der Hub ist voll aufgedreht!!!
+Nutzt den Debugmodus (im Node Red, siehe Hilfsflows) und schaut Euch die Werte an
+
+Bevor Ihr den Schalter "Regler Total Aus" wieder aktiviert.....
+* Versetzt den Solarflow-Hub in den Basismodus, bedeutet kein Energiemodus, kein CT-Modus, kein IAM ist aktiv.
+* Definiert eine Ausgangsleistung im Hub für den Start (muss ja nicht gleich volle Pulle sein)
+
 
 
