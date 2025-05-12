@@ -165,12 +165,15 @@ Alle relevanten Variablen sind als Flow-Variablen angelegt und können zur Laufz
 
 * Benutzt den **"Regler Total Aus"** (links oben in der Badge-Reihe"). Dieser Schalter blockiert lediglich die Weitergabe der Steuerbefehle an den Wechselrichter. Alle anderen Aktivitäten bleiben aktiv.
 * Aktiviert den Debugknoten in der Wechselrichterroutine (7), in der Debugspalte werden die Signale, die an den WR gehen ausgegeben
+
 ![image](https://github.com/user-attachments/assets/fa9341bf-f3af-4a84-9f7e-fedae6d38343)
 
 * Schaut in der Reglerroutine (2) auf den Shelly-3EM-Power-Node. Werden dort alle 5 Sekunden die Powerwerte des Shelly angezeigt?
+
 ![image](https://github.com/user-attachments/assets/dedbb021-2710-4bce-a565-922ca5eccd3d)
 
 * Sind alle Variablen nachvollziehbar gesetzt? (Kontextdaten)
+
 ![image](https://github.com/user-attachments/assets/46f3ef20-fb05-45d7-bbda-beaf03fdf785)
 
 
