@@ -161,6 +161,23 @@ Alle relevanten Variablen sind als Flow-Variablen angelegt und können zur Laufz
 ![image](https://github.com/user-attachments/assets/0746b50e-59a6-46a5-9bea-256c54f2a460)
 
 
+### TESTEN
 
+* Benutzt den **"Regler Total Aus"** (links oben in der Badge-Reihe"). Dieser Schalter blockiert lediglich die Weitergabe der Steuerbefehle an den Wechselrichter. Alle anderen Aktivitäten bleiben aktiv.
+* Aktiviert den Debugknoten in der Wechselrichterroutine (7), in der Debugspalte werden die Signale, die an den WR gehen ausgegeben
+![image](https://github.com/user-attachments/assets/fa9341bf-f3af-4a84-9f7e-fedae6d38343)
+
+* Schaut in der Reglerroutine (2) auf den Shelly-3EM-Power-Node. Werden dort alle 5 Sekunden die Powerwerte des Shelly angezeigt?
+![image](https://github.com/user-attachments/assets/dedbb021-2710-4bce-a565-922ca5eccd3d)
+
+* Sind alle Variablen nachvollziehbar gesetzt? (Kontextdaten)
+![image](https://github.com/user-attachments/assets/46f3ef20-fb05-45d7-bbda-beaf03fdf785)
+
+
+Bevor Ihr den Schalter "Regler Total Aus" wieder aktiviert, also die Regelung in Betrieb nehmt....
+* Versetzt den Solarflow-Hub in den Basismodus, bedeutet keinen Energiemodus, kein CT-Modus, kein IAM ist aktiv.
+* Definiert eine Ausgangsleistung im Hub für den Start von 200W  (etwas mehr als Ihr gerade braucht)
+
+**und Los Gehts!**
 
 
