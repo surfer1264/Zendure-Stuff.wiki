@@ -224,11 +224,10 @@ im HACS als Paket zum Download
 ### TESTEN
 Zum Testen und Werte beobachten: 
 * Benutzt den **"Regler Total Aus"** (links oben in der Badge-Reihe"). Dieser Schalter blockiert lediglich die Weitergabe der Steuerbefehle an den Wechselrichter. Alle anderen Aktivitäten bleiben aktiv.
-* Aktiviert den Bebobachtet den Reglerknoten 
 
-Nutzt den Debugmodus (im Node Red, siehe Hilfsflows) und schaut Euch die Werte an
+Nutzt den Debugmodus (im Node Red, siehe Hilfsflows) und schaut Euch die Werte an.
 
-Bevor Ihr den Schalter "Regler Total Aus" wieder aktiviert.....
+Bevor Ihr den Schalter "Regler Total Aus" wieder aktiviert, also die Regelung in Betrieb nehmt....
 * Versetzt den Solarflow-Hub in den Basismodus, bedeutet kein Energiemodus, kein CT-Modus, kein IAM ist aktiv.
 * Definiert eine Ausgangsleistung im Hub für den Start (muss ja nicht gleich volle Pulle sein)
 
