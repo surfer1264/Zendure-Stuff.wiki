@@ -222,8 +222,9 @@ im HACS als Paket zum Download
 **VIEL SPASS**
 
 ### TESTEN
-Zum Testen und Werte beobachten: Benutzt den "Regler Total Aus" (links oben in der Badge-Reihe")
-Dieser Schalter blockiert lediglich die Weitergabe der Steuerbefehle an den Wechselrichter. Alle anderen Aktivitäten bleiben aktiv.
+Zum Testen und Werte beobachten: 
+* Benutzt den **"Regler Total Aus"** (links oben in der Badge-Reihe"). Dieser Schalter blockiert lediglich die Weitergabe der Steuerbefehle an den Wechselrichter. Alle anderen Aktivitäten bleiben aktiv.
+* Aktiviert den Bebobachtet den Reglerknoten 
 
 Nutzt den Debugmodus (im Node Red, siehe Hilfsflows) und schaut Euch die Werte an
 
