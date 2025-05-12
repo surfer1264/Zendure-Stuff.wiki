@@ -151,7 +151,7 @@ Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort s
 
 Diese Routinen sind nicht eingebunden zur Laufzeit. Exemplarisch zeige ich hier, wie man 3 Phasen des Shelly 3-EM ausliest und zu einer "TotalPower" verarbeitet.
 
-Hier ist auch eine Testroutine für Euren Wechselrichter (Sensornamen anpassen, nicht vergessen). Damit könnt Ihr schauen/üben, wie Euer WR angesprochen wird.
+Hier ist auch eine Testroutine für Euren Wechselrichter (Sensornamen anpassen, nicht vergessen). Damit könnt Ihr schauen/üben, wie Euer WR angesprochen wird. Ausgelegt ist die Routine aktuell auf einen HMS800-2T.
 
 ![image](https://github.com/user-attachments/assets/eecf82ca-b4b5-498d-8343-0f17296e55e0)
 
