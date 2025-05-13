@@ -12,7 +12,7 @@ Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail fun
 * Es gibt auch WRs, die relativ angesteuert werden (Prozentzahl). Weitere Hinweise siehe auch unten unter **(7) Wechselrichter**
 * Wer drei Phasen seines Smartmeters auslesen will, muss ebenfalls eine leichte Anpassung vornehmen. Vorarbeit siehe Flow **(8) Testflow**
 
-####Meine Konfiguration
+#### Meine Konfiguration
 ![Untitled - Frame 1](https://github.com/user-attachments/assets/86186663-a916-47dc-a15c-f10851a61e68)
 
 
