@@ -45,6 +45,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 |flexibler Terminmodus|Terminmodus mit festen Einspeisewerten, beliebig viele Termine|Terminmodus mit definierten Einspeisegrenzen, unterhalb der Grenzen wird auf Sollwert ausgeregelt, aktuell nur 3 Termine (leicht ausbaubar), **zusätzlicher Vorteil**: auch im aktiven Termin kann die Einspeisgrenze verändert werden!|
 
 **Meine Konfiguration**
+![Untitled - Frame 1](https://github.com/user-attachments/assets/24b4d339-4a45-4a5d-a13f-2119b3ec9b42)
 
 * Wechselrichter APSystem EZ1: Dieser Wechselrichter verfügt über 
   * eine lokale API, ist also lokal an den HA angebunden
