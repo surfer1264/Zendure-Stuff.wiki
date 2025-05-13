@@ -28,7 +28,7 @@ Falls Ihr das nicht habt/machen wollt...deaktiviert diesen Teil der Initialisier
 ### (2) Reglerfunktion
 
 Erstens: Hier ist der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** zu überprüfen und die Entität auszutauschen.
-**Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Das Entfernen dieser Node ist daher  unschädlich.
+**Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Das Entfernen dieser Node ist daher  unschädlich. ( Der Shelly 1 PlusPM ist bei mir hinter dem WR installiert, wenn ihr keinen habt, fliegt der Knoten raus)
 
 Zweitens: Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten).
 
