@@ -88,9 +88,9 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 <img width="1153" alt="image" src="https://github.com/user-attachments/assets/5e940f2a-6533-4280-815a-d08ae2467b84" />
 
-
-* Der Regelalgorithmus kann aktiviert/deaktiviert werden. Ist der Regler deaktiviert gilt die Einspeisegrenze als fixer Wert (quasi Akkuprio).
-* Der Regelausgang kann nach oben begrenzt werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt.
+* Die gesamte Home Assistent Implementieurung kann aktiviert/deaktiviert werden. (Hier wird lediglich die Ansteuerung an den WR deaktiviert, Die Zendure Prozesse können wieder übernehmen)
+* Der Regelalgorithmus selbst kann aktiviert/deaktiviert werden. Ist der Regelalgorithmus deaktiviert gilt die Einspeisegrenze als fixer Wert (quasi Akkuprio).
+* Der Regelausgang kann nach oben begrenzt (Einspeisegrenze) werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt.
 * Sollwert, definiert den anzustrebenden Sollwert
   * +20W, strebt eine Nulleinspeisung an, keine Einspeisung ins Netz!
   * 0W !
@@ -99,10 +99,11 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 * Der Terminmodus bietet drei Uhrzeiten, zu denen die Einspeisebegrenzung täglich angepasst wird. Das Regelverhalten bleibt erhalten:
   * Unterhalb der Grenze wird auf den Sollwert geregelt, nach oben wird entsprechend begrenzt.
   * **Goodie:** Die Einspeisegrenze kann "on the fly" angepasst werden, es ist kein neuer Termin nötig, daher reichen die drei Schaltzeiten auch völlig ( meiner Meinung nach )
-* Der Wechselrichter kann deaktiviert werden (absolute Akkupriorisierung)
+* Der Wechselrichter selbst kann deaktiviert werden (absolute Akkupriorisierung), Der Wechselrichter wird softwareseitig ausgeschaltet!
+
 * Im Header zeigt das Dashboard 
-  * einen zentralen AUS-Schalter ( a) für Testzwecke, b) wenn die Zendure-App die Kontrolle übernehmen soll), dieser zentrale Schalter blockiert nur den Ausgang zum Wechselrichter und daher gut zum Testen geeignet.
-  * einen Schalter IgnoreBypass (noch ohne Funktion)
+  * einen zentralen AUS-Schalter, wie oben bereits erwähnt ( a) für Testzwecke, b) wenn die Zendure-App die Kontrolle übernehmen soll), dieser zentrale Schalter blockiert nur den Ausgang zum Wechselrichter und ist daher gut zum Testen geeignet.
+  * einen Schalter IgnoreBypass **(noch ohne Funktion)**
   * den Status des Bypass (1:AN; 0:Aus) 
   * den Status des Hub (0:Standby; 1:Laden; 2:Entladen)
   * einen Zähler für die Zahl der Regeleingriffe (24h, von 08:00 bis 08:00) 
@@ -112,9 +113,9 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 ![image](https://github.com/user-attachments/assets/25725216-f1de-42a7-ba0c-fd5de821ae21)
 
-* Diverse Analoganzeiger geben den Zustand wieder: den Istwert (Regelgröße vom Smartmeter), den Einspeisewert der Solaranlage (bei mir Shelly Plus1PM), den Lade-/Entladewert des Akkusystems, und den Ladezustand des Akkusystems.
-* In der aktuellen Implementierung wird der Regelalgorithmus deaktiviert, wenn der Zendure-Hub in den Bypass springt. Der Wechselrichter wird komplett geöffnet. Der Regelalgorithmus wird wieder aktiviert, wenn der Hub den Bypass verlässt. 
-* **[WorkInProgress]** In der aktuellen Implementierung habe ich einen IgnoreBypass-Schalter eingeführt, der dafür sorgen soll, dass der Regler weiter arbeitet und nur den Bedarf der Wohnung reguliert. **Vorteil:** Der Hub geht in den Bypass und trennt die Akkus von der Ladespannung. Über den Wechselrichter wird trotzdem nur der Bedarf des Haushalts bedient. (Achtung: der Schalter für IgnoreBypass ist im Bild oben nicht enthalten und kann als weiteres Badge hinzugefügt werden.)
+* In der aktuellen Implementierung wird der Regelalgorithmus deaktiviert, wenn der Zendure-Hub in den Bypass (meint hier: die Akkus auf 100% gehen)  springt. **Der Wechselrichter wird komplett geöffnet.** Der Regelalgorithmus wird wieder aktiviert, wenn der Hub den Bypass verlässt.
+  * konkret bedeutet das: der Zendure Hub geht in den Bypass, weil Akku voll, der HA-Regler erkennt: Akku voll, der HA Regler öffnet den WR vollständig und deaktiviert den Regelalgorithmus 
+* Aktuell kann der Bypass ebenfalls begrenzt werden durch einen entsprechenden Schieberegler.
 
 
 # Installation
