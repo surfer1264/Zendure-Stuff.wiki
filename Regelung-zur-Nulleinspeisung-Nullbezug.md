@@ -50,8 +50,8 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 * Wechselrichter APSystem EZ1: Dieser Wechselrichter verfügt über 
   * eine lokale API, ist also lokal an den HA angebunden
   * eine [HomeAssistent-Integration](https://www.home-assistant.io/integrations/apsystems/), die über den HA-Store geladen werden kann
-* Shelly 3EM, als Smartmeter, [Shelly-Produkte](https://www.home-assistant.io/integrations/shelly/) sind gut in HomeAssistent integriert. Der Shelly 3EM (ohne PRO) kann auch lokal über HTTP-Requests ausgelesen werden, ohne ihn von der Cloud zu trennen.
-* Zendure Hub SF1200: [Zendure-Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-%C3%9Cberwachung-mit-HA-und-NodeRed) (ist nicht unbedingt erforderlich für den Regler)
+* Shelly 3EM, als Smartmeter, [Shelly-Produkte](https://www.home-assistant.io/integrations/shelly/) sind gut in HomeAssistent integriert. Der Shelly 3EM kann auch lokal über HTTP-Requests ausgelesen werden, ohne ihn von der Cloud zu trennen.
+* Zendure Hub SF1200: [Zendure-Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-%C3%9Cberwachung-mit-HA-und-NodeRed) (ist nicht unbedingt erforderlich für den Regler, ich nutze allerdings den SoC-Level)
 
 **FAQ / Fragen**
 
@@ -73,7 +73,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 **Frage**: Erfolgt die Regelung über das Internet?
 
-**Antwort**: Nein, die Regelung erfolgt lokal. Der Smartmeter wird lokal ausgelesen, der Wechselrichter wird lokal angesteuert.
+**Antwort**: Nein, die Regelung erfolgt lokal. Der Smartmeter wird lokal über HA ausgelesen, der Wechselrichter wird lokal angesteuert.
 
 **Frage**: Wird eine Zendure API genutzt?
 
