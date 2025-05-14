@@ -151,6 +151,7 @@ Nennt sie bitte auch genau so, **dann lässt sich das Dashboard fast 1:1 überne
 |Regler2|input_datetime.regler2|Zeitpunkt Eingabe, nur Uhrzeit|
 |Regler3|input_datetime.regler3|Zeitpunkt Eingabe, nur Uhrzeit|
 |IgnoreBypass|input_boolean.ignorebypass|Boolsche Eingabe, Schalter; Soll der Bypass des Hubs ignoriert werden?|
+|Regler Bypass|input_number.regler_bypass|Einspeisebegrenzung, Zahlenwert-Eingabe, min:0, max:800, Schrittweite 25|
 
 
 ### Verwendete (notwendige) Sensoren
