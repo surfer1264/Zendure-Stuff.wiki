@@ -106,8 +106,8 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
   * den Status des Bypass (1:AN; 0:Aus) 
   * den Status des Hub (0:Standby; 1:Laden; 2:Entladen)
   * einen Zähler für die Zahl der Regeleingriffe (24h, von 08:00 bis 08:00) 
-  * die aktuelle Einspeisegrenze (max. Regelausgang)
-  * den aktiven Termin an (Date1, Date2, Date3)
+  * die aktuell gesetzte Einspeisegrenze (max. Regelausgang, als Kontrollwert)
+  * den aktiven Termin an (Date1, Date2, Date3, als Kontrollwert)
   * den Gesamtstatus der Akkus (electriclevel)
 
 ![image](https://github.com/user-attachments/assets/25725216-f1de-42a7-ba0c-fd5de821ae21)
