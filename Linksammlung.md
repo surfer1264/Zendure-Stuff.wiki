@@ -14,8 +14,9 @@
 [SolarFlow in Home Assistant einbinden](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant)
 
 
-### HA/HACS Integration 2025
+### HA/HACS Integration 2025 (FireSon)
 [HA Integration Zendure Power Manager](https://github.com/FireSon/Zendure-HA )
+[How To Install](https://techgarage.blog/zendure-home-assistant-so-bringst-du-hyper-2000-co-sauber-ins-smart-home/)
 
 
 ### Tools & Integrationen (R. Brandstaedter)
