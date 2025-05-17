@@ -16,6 +16,7 @@
 
 ### HA/HACS Integration 2025 (FireSon)
 [HA Integration Zendure Power Manager](https://github.com/FireSon/Zendure-HA )
+
 [How To Install](https://techgarage.blog/zendure-home-assistant-so-bringst-du-hyper-2000-co-sauber-ins-smart-home/)
 
 
