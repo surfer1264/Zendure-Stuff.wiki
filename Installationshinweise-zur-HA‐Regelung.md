@@ -129,7 +129,7 @@ Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows
 ### (7) Wechselrichter
 Hier müsst Ihr die **konkreten WR-Sensoren und Aktionen auswählen/verändern**, die zu Eurem Wechselrichter passen.
 
-Je nach Auswahl des WRTyp in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet in der  Function-Node "Umwandeln" und über den Swizch-Node einer enstprechenden Aktion zugeordnet  
+Je nach Auswahl des WRTyp in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet in der  Function-Node "Umwandeln" und über den Switch-Node einer entsprechenden Aktion zugeordnet  
 
 * 1: absolute Einspeisung: z.B. APSystemEZ1 (number.solar_maximale_leistung (absolute Ansteuerung in W)
 * 2: relative Einspeisung: z.B. Hoymiles HMS (number.dtu_leistungsbegrenzung, relative Ansteuerung in %; 0% geschlossen, 100% offen)
