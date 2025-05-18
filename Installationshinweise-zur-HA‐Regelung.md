@@ -127,27 +127,16 @@ Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows
 
 
 ### (7) Wechselrichter
-Hier müsst Ihr die **konkreten WR-Sensoren und Aktionen auswählen/verändern**, die zu Eurem Wechselrichter passen. (Info: Die aktuelle Routine setzt auf eine **absolute Ansteuerung** des WR.) Beispiele sind:
+Hier müsst Ihr die **konkreten WR-Sensoren und Aktionen auswählen/verändern**, die zu Eurem Wechselrichter passen.
 
-* z.B: Hoymiles HMS8002T: number.dtu_leistungsbegrenzung (relative Ansteuerung in %; 0% geschlossen, 100% offen)
-* z.B: APSystemEZ1: number.solar_maximale_leistung (absolute Ansteuerung in W)
+Je nach Auswahl des WRTyp in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet in der  Function-Node "Umwandeln" und über den Swizch-Node einer enstprechenden Aktion zugeordnet  
 
-Falls Ihr eine **relative Ansteuerung** Eures Wechselrichters braucht (in Prozent, z.B. Hoymiles), dann müsst Ihr zwei Codezeilen von ihren Kommentar-Tags in der function node "Umwandeln" befreien in der Routine (7.1):
+* 1: absolute Einspeisung: z.B. APSystemEZ1 (number.solar_maximale_leistung (absolute Ansteuerung in W)
+* 2: relative Einspeisung: z.B. Hoymiles HMS (number.dtu_leistungsbegrenzung, relative Ansteuerung in %; 0% geschlossen, 100% offen)
+* 3: absolute Einspeisung: Zendure (FireSon)-Integration (number.xxxxxxx_output_limit des Hubs)
 
-![image](https://github.com/user-attachments/assets/3c2f52b3-bc24-4a50-9d8e-9c2b8ceb3bdb)
 
-An die Routine in (7.1) wird immer eine Payload in ähnlicher Form übergeben `msg.payload = {einspeisewert: wert3};`. Dies ist immer ein absoluter Wert in Watt. Wenn da ein Prozentwert rauskommen soll, dann muss die function-Node so aussehen:
-```
-let wrmax = flow.get("WRLeistung"); //WR-Max Leistung holen
-let regelwert = msg.payload.einspeisewert; //den Reglerwert lesen (in Watt)
-regelwert = (regelwert / wrmax * 100); // den Reglerwert umrechnen in %
-msg.payload = { einspeisewert: regelwert }; //die payload neu befüllen
-return msg;
-```
-
-Aus 400W Einspeisegrenze (hier Übergabe des wert3) wird so ein Regelwert von 400W/800W*100 = 50% (wenn wrmax = 800)
-
-Falls Ihr einen Hoymiles nutzt (relative Ansteuerung), dann ist im obigen gezeigten Flow "Setze Hoymiles WR" zu aktivieren und "Setze WR EZ1 Output" zu deaktivieren.
+![image](https://github.com/user-attachments/assets/8cd6ff8f-bb9d-468f-9dc5-077a0ff43ed1)
 
 Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort seht Ihr welche Daten an den Regler weitergegeben werden.
 
