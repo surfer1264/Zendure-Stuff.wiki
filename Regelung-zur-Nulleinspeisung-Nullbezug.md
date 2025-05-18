@@ -133,9 +133,9 @@ Diese Hilfssensoren müssen angelegt werden.
 
 HA => Einstellungen => Geräte und Dienste => Helfer
 * entweder manuell über die UI
-* oder durch Eintrag der Helfer-Definitonen in der `configuration.yaml`. Kopiert Euch die Definitionen aus dieser [Datei](https://github.com/surfer1264/Zendure-Stuff/blob/main/helfer.yaml). **Achtung:** `Regler Zähler` müsst Ihr trotzdem manuell anlegen
+* oder durch Eintrag der Helfer-Definitonen in der `configuration.yaml`. Kopiert Euch die Definitionen aus dieser [Datei](https://github.com/surfer1264/Zendure-Stuff/blob/main/helfer.yaml).
 
-Nennt sie bitte auch genau so, **dann lässt sich das Dashboard fast 1:1 übernehmen.**
+Nennt die Entitäten bitte auch genau so, **dann lässt sich das Dashboard fast 1:1 übernehmen.**
 
 |Sensorname|Entität|Sensortyp|
 |---|---|---|
@@ -145,7 +145,7 @@ Nennt sie bitte auch genau so, **dann lässt sich das Dashboard fast 1:1 überne
 |Regler Hysterese|input_number.regler_hysterese|Zahlenwert-Eingabe, min:5, max: 35, Schrittweite 5|
 |Regler maximale Einspeisung|input_number.regler_maximale_einspeisung|Zahlenwert-Eingabe, min:0, max: 800, Schrittweite 10|
 |Regler Sollwert|input_number.regler_sollwert|Zahlenwert-Eingabe, min:-20, max:20, Schrittweite 5|
-|Regler Zähler, zählt Regleraktivitäten|counter.regler_zahler|Zählervariable (nur Info), wird in den Node-Red Flows erzeugt|
+|Regler Inkrement, zählt Regleraktivitäten|input_number.regler_inkrement|Zählervariable (nur Info), wird in den Node-Red Flows erzeugt|
 |Regler Terminmodus|input_boolean.regler_terminmodus|Boolsche Eingabe, Schalter, Terminmodus aktivieren/deaktivieren|
 |Regler Timer Auswahl, (aktiver Termin)|input_text.regler_timer_auswahl|Hier wird der jeweils aktive Terminmodus zwischengespeichert Date1, Date2, Date3|
 |Regler Wert1 Termin1|input_number.regler_wert1_termin1|Einspeisebegrenzung, Zahlenwert-Eingabe, min:0, max:800, Schrittweite 10|
