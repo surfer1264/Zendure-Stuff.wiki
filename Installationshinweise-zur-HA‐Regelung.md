@@ -25,13 +25,13 @@ Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselricht
 Wechselrichtertyp `WRTyp` festlegen:
 * 1: absolute Einspeisung: z.B. APSystemEZ1
 * 2: relative Einspeisung: z.B. Hoymiles HMS8002T (ohne "W")
-* 3: absolute Einspeisung: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : outputlimit des Hubs ansprechen (Experimentell)
-* 4: absolute Einspeisung: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : Manuelle Leistungsregelung (Experimentell)
+* 3: absolute Einspeisung: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `outputlimit` des Hubs direkt ansprechen (Experimentell)
+* 4: absolute Einspeisung: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Manuelle Leistungsregelung` (Experimentell)
 
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
 ### (1.2) Initialisierung Termindaten
-Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man die **Zendure-Integration**.
+Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man die [Zendure-Integration](https://github.com/z-master42/solarflow).
 Falls Ihr das nicht habt/machen wollt...deaktiviert diesen Teil der Initialisierung.
 
 <img width="807" alt="image" src="https://github.com/user-attachments/assets/a98bb6d5-d640-40e8-a4c0-24ddff6e01d9" />
