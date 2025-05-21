@@ -140,7 +140,7 @@ Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal e
 
 Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort seht Ihr welche Daten an den Regler weitergegeben werden.
 
-**Dringende Empfehlung:** Baut Euch einen kleinen Testflow, nehmt einen function-Node, initialisiert dort einen Einspeisewert und übergebt diesen an Euren WR. Es ist wahrscheinlich, dass diverse WR's divers angesprochen werden. Das solltet Ihr vorher rausbekommen. Diese Erfahrungen dann mappen.
+**Dringende Empfehlung:** Baut Euch einen kleinen Testflow, nehmt einen function-Node, initialisiert dort einen Einspeisewert und übergebt diesen an Euren WR. Es ist wahrscheinlich, dass diverse WR's divers angesprochen werden. Das solltet Ihr vorher rausbekommen. Diese Erfahrungen dann mappen. Beispiele für Testflows findet Ihr unter (8).
 
 (7.2) reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus / Ein.
 
@@ -150,9 +150,9 @@ Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort s
 
 Diese Routinen sind nicht eingebunden zur Laufzeit. Exemplarisch zeige ich hier, wie man 3 Phasen des Shelly 3-EM ausliest und zu einer "TotalPower" verarbeitet.
 
-Hier ist auch eine Testroutine für Euren Wechselrichter (Sensornamen anpassen, nicht vergessen). Damit könnt Ihr schauen/üben, wie Euer WR angesprochen wird. Ausgelegt ist die Routine aktuell auf einen HMS800-2T.
+Hier sind auch zwei Testroutine angelegt für Euren Wechselrichter (Sensornamen anpassen, nicht vergessen). Damit könnt Ihr schauen/üben, wie Euer WR angesprochen wird. Ausgelegt ist die Routine aktuell auf einen HMS800-2T und einen APSystem EZ1.
 
-![image](https://github.com/user-attachments/assets/eecf82ca-b4b5-498d-8343-0f17296e55e0)
+![image](https://github.com/user-attachments/assets/fe3554b4-c641-4da1-a5b2-b2527ea6e6c8)
 
 
 
