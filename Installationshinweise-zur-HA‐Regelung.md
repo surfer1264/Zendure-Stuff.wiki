@@ -24,8 +24,9 @@ Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselricht
 
 Wechselrichtertyp `WRTyp` festlegen:
 * 1: absolute Einspeisung: z.B. APSystemEZ1
-* 2: relative Einspeisung: z.B. Hoymiles HMS
-* 3: absolute Einspeisung: Zendure (FireSon)-Integration : outputlimit des Hubs ansprechen
+* 2: relative Einspeisung: z.B. Hoymiles HMS8002T (ohne "W")
+* 3: absolute Einspeisung: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : outputlimit des Hubs ansprechen (Experimentell)
+* 4: absolute Einspeisung: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : Manuelle Leistungsregelung (Experimentell)
 
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
@@ -129,11 +130,12 @@ Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows
 ### (7) Wechselrichter
 Hier müsst Ihr die **konkreten WR-Sensoren und Aktionen auswählen/verändern**, die zu Eurem Wechselrichter passen.
 
-Je nach Auswahl des WRTyp in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet in der  Function-Node "Umwandeln" und über den Switch-Node einer entsprechenden Aktion zugeordnet  
+Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet in der Function-Node `Umwandeln` und über den Switch-Node einer entsprechenden Aktion zugeordnet:
 
-* 1: absolute Einspeisung: z.B. APSystemEZ1 (number.solar_maximale_leistung (absolute Ansteuerung in W)
-* 2: relative Einspeisung: z.B. Hoymiles HMS (number.dtu_leistungsbegrenzung, relative Ansteuerung in %; 0% geschlossen, 100% offen)
-* 3: absolute Einspeisung: Zendure (FireSon)-Integration (number.xxxxxxx_output_limit des Hubs)
+* 1: absolute Einspeisung: z.B. APSystemEZ1
+* 2: relative Einspeisung: z.B. Hoymiles HMS8002T (ohne "W")
+* 3: absolute Einspeisung: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : outputlimit des Hubs ansprechen (Experimentell)
+* 4: absolute Einspeisung: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : Manuelle Leistungsregelung (Experimentell)
 
 
 ![image](https://github.com/user-attachments/assets/8cd6ff8f-bb9d-468f-9dc5-077a0ff43ed1)
