@@ -39,16 +39,16 @@ Falls Ihr das nicht habt/machen wollt...deaktiviert diesen Teil der Initialisier
 
 ### (2) Reglerfunktion
 
-Erstens: Hier ist der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** zu überprüfen und die Entität auszutauschen.
+**Erstens**: Hier ist der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** zu überprüfen und die Entität auszutauschen.
 **Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Das Entfernen dieser Node ist daher  unschädlich. ( Der Shelly 1 PlusPM ist bei mir hinter dem WR installiert, wenn ihr keinen habt, fliegt der Knoten raus)
 
-Zweitens: Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten).
+**Zweitens**: Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten).
 
 Falls Ihr drei Phasen betrachten wollt, ist an dieser Stelle die 3-Phasenabfrage einzubauen (siehe Beispiel-Flow unter (8)). (Würde ich erst später machen, wenn mal alles läuft)
 
 ![image](https://github.com/user-attachments/assets/a1224e20-196f-4cf0-92bb-82b435900e59)
 
-Drittens: Im Inject-Knoten dieser Routine könnt Ihr die **Taktung des Reglers** anpassen (mein Standard: 5 Sekunden). (Erst später damit spielen!!!)
+**Drittens**: Im Inject-Knoten dieser Routine könnt Ihr die **Taktung des Reglers** anpassen (mein Standard: 5 Sekunden). (Erst später damit spielen!!!)
 
 **Info: **In der Reglerroutine wird die Flowvariable `bypass `abgefragt. Es findet **keine Reglerfunktion** statt, wenn die Flowvariable `bypass `den Wert 1 liefert. Dies bedeutet ein Zendure-Bypass wird durchgeschliffen. (Der Bypass wird erkannt, wenn die Akkus bei 100% stehen)
 
