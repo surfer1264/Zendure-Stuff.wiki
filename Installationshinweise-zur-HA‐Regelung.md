@@ -88,9 +88,9 @@ Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert. Drei Sc
 
 ### (3.6) Spezial: Verfügbarkeit der Shellys melden
 
-Der Ausfall (oder Neustarts) der (beiden) Shellys wird gemeldet und die Debugnachrichten werden in eine Datei (debug-log.txt) geschrieben. 
+Der Ausfall (oder Neustarts) der (beiden) Shelly-Devices wird gemeldet und die Debugnachrichten werden in eine Datei (debug-log.txt) geschrieben. 
 
-(Diese Routine kann auch deaktiviert werden, sie ist für die Regelfunktion selbst nicht nötig. Wenn Ihr sie benutzt, passt die Device.tracker an. (bei mir aus der FritzBox-Tool Integration.)
+(Diese Routine kann auch deaktiviert werden, sie ist für die Regelfunktion selbst nicht nötig. Wenn Ihr sie benutzt, passt die `device.tracker` an. (bei mir aus der FritzBox-Tool Integration.)
 
 ![image](https://github.com/user-attachments/assets/0f2f7400-edf0-43ab-b6e1-804e4f6b3ddb)
 
@@ -112,8 +112,6 @@ Ihr seht in der Kopfzeile den aktiven Terminbereich/Regler (hier Date2). Es kann
 Gründe sind in der Regel: Zum Zeitpunkt der Umschaltung war der HA nicht aktiv (Update, Deploy des Node-Red-Codes, deaktivierte Flows, etc.)
 
 Mit dem regulären Erreichen des nächsten Termins wird der Zustand jedoch korrigiert. Falls Ihr das sofort korrigieren wollt, Klickt auf den Badge in der Kopfzeile und ändert den Wert z.B. von "Date3" auf "Date2" entsprechend des Zeitfensters.
-
-
 
 ### (6) Hilfe
 Zwei **Hilfsflows**
@@ -143,7 +141,6 @@ Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal e
 Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort seht Ihr welche Daten an den Regler weitergegeben werden.
 
 **Dringende Empfehlung:** Baut Euch einen kleinen Testflow, nehmt einen function-Node, initialisiert dort einen Einspeisewert und übergebt diesen an Euren WR. Es ist wahrscheinlich, dass diverse WR's divers angesprochen werden. Das solltet Ihr vorher rausbekommen. Diese Erfahrungen dann mappen.
-
 
 (7.2) reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus / Ein.
 
