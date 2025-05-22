@@ -6,7 +6,8 @@ Wann kann OutputHomePower NULL werden?
 * wenn der Hub im Standby ist oder nur den Akku lädt (also `packstate` in [0,1]) 
 
 und
-* wenn die `Differenz` aus `solar_input_power` und `output_pack_power` (Akku laden) kleiner ist als der geringste Einspeisewert des Hubs. Beim SF1200 sind das so um die 20W, die ich da sehe.
+* wenn die `Differenz` aus `solar_input_power` und `output_pack_power` (Akku laden) kleiner ist als der geringste Einspeisewert des Hubs. Beim SF1200 sind das so um die 20W, die ich da sehe. ( gut tastbar, wenn man den Wechselrichter ausschaltet, dann geht  
+`solar_input_power` komplett über in `output_pack_power`, die Differenz damit gegen Null.)
 
 dann
 * kann es keine **Output Home Power** geben, also NULL.
