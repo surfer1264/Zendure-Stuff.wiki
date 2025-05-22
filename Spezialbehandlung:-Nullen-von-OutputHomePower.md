@@ -3,10 +3,10 @@
 Im Vergleich zu den beiden Akkusensoren lässt sich hier nicht ganz easy anhand von `pack state` der Null-Zustand ableiten, denn auch im Standby produzieren die Panels weiter und schieben im Zweifel Energie ins Haus.
 
 Wann kann OutputHomePower NULL werden?
-* wenn der Hub im Standby ist oder nur den Akku lädt (also `packstate` in [0,1]) 
+* Bedingung 1: wenn der Hub im Standby ist oder nur den Akku lädt (also `packstate` in [0,1]) 
 
 und
-* wenn die `Differenz` aus `solar_input_power` und `output_pack_power` (Akku laden) kleiner ist als der geringste Einspeisewert des Hubs. Beim SF1200 sind das so um die 20W, die ich da sehe. ( gut tastbar, wenn man den Wechselrichter ausschaltet, dann geht  
+* Bedingung 2: wenn die `Differenz` aus `solar_input_power` und `output_pack_power` (Akku laden) kleiner ist als der geringste Einspeisewert des Hubs. Beim SF1200 sind das so um die 20W, die ich da sehe. ( gut tastbar, wenn man den Wechselrichter ausschaltet, dann geht  
 `solar_input_power` komplett über in `output_pack_power`, die Differenz damit gegen Null.)
 
 dann
@@ -62,7 +62,7 @@ einen Template-Sensor `Solarflow Surplus Power` bauen, der nur die `Differenz` a
       {{ solar_input - output_pack }}
 ```
 
-Hier wird nur die Differenz zwischen `solar_input_power` und `output_pack_power` gebildet.
+Hier wird nur die Differenz zwischen `solar_input_power` und `output_pack_power` gebildet. (Bedingung 2)
 
 
 **Zweitens:**
