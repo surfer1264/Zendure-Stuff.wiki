@@ -18,7 +18,8 @@ Die folgende Beschreibung richtet sich an Kenner und Nutzer vom HomeAssistent. E
 - Ihr könnt das Debugging nutzen,
 - ein SmartMeter ist verfügbar im HA,
 - ein Wechselrichter ist verfügbar im HA
-- idealerweise habt Ihr auch die Entitiäten der [Zendure-Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-%C3%9Cberwachung-mit-HA-und-NodeRed) verfügbar. Sie sind hilfreich, aber für die Regelung selbst nicht notwendig!
+- idealerweise habt Ihr auch die Entitiäten der [Zendure-Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-%C3%9Cberwachung-mit-HA-und-NodeRed) verfügbar. Sie sind hilfreich, aber für die Regelung selbst nicht unbedingt notwendig! Empfehle ich aber dringend.
+- neuerdings gibt es eine Alternative, die ich sehr empfehlen kann: [Zendure-HA](https://github.com/FireSon/Zendure-HA), liefert alle Entitäten und mit dem Zendure Manager auch eine Smarte Leistungssteuerung.
 
 Dies ist Voraussetzung für die Einrichtung.
 Dennoch versuche ich die Schritte der Einrichtung sehr detailliert wieder zu geben. Grundverständnis von NodeRed-Konzepten ist vorausgesetzt.
