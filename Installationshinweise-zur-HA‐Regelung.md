@@ -86,9 +86,6 @@ Gleichzeitig werden hier die Flowvariablen erneut initialisiert, um das korrekte
 ![image](https://github.com/user-attachments/assets/3d377a5e-0cb2-4992-91ae-879f2b1c7188)
 
 
-### (3.5) Spezial: Terminmodus an/aus
-Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert. Drei Schaltzeitpunkte können definiert werden mit den jeweiligen Einspeisegrenzen. 
-
 ### (3.6) Spezial: Verfügbarkeit der Shellys melden
 
 Der Ausfall (oder Neustarts) der (beiden) Shelly-Devices wird gemeldet und die Debugnachrichten werden in eine Datei (debug-log.txt) geschrieben. 
@@ -103,7 +100,7 @@ Der Ausfall (oder Neustarts) der (beiden) Shelly-Devices wird gemeldet und die D
 ### (4) Reaktion auf Änderungen im Dashboard
 Daten aus dem Dashboard werden gelesen. Diese Routine stellt sicher, dass Änderungen an den Parametern sofort erfolgen, “on the fly”.
 
-### (5) Terminmodus
+### (5.1) (5.2) Terminmodus
 Diese Routine kümmert sich um das Handling der Einspeisegrenzen, wenn der Terminservice aktiv ist. Stichwort Terminüberwachung. (läuft einmal pro Minute)
 Die Einspeisegrenzen können damit auch "on the fly" verändert werden. (das ist ein großer Vorteil ggü. dem Zendure Terminmodus)
 
@@ -115,6 +112,9 @@ Ihr seht in der Kopfzeile den aktiven Terminbereich/Regler (hier Date2). Es kann
 Gründe sind in der Regel: Zum Zeitpunkt der Umschaltung war der HA nicht aktiv (Update, Deploy des Node-Red-Codes, deaktivierte Flows, etc.)
 
 Mit dem regulären Erreichen des nächsten Termins wird der Zustand jedoch korrigiert. Falls Ihr das sofort korrigieren wollt, Klickt auf den Badge in der Kopfzeile und ändert den Wert z.B. von "Date3" auf "Date2" entsprechend des Zeitfensters.
+
+### (5.3) Spezial: Terminmodus an/aus
+Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert. Drei Schaltzeitpunkte können definiert werden mit den jeweiligen Einspeisegrenzen. 
 
 ### (6) Hilfe
 Zwei **Hilfsflows**
@@ -147,7 +147,9 @@ Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort s
 
 (7.2) reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus / Ein.
 
-![image](https://github.com/user-attachments/assets/994b084f-dbe7-4266-92a9-da9895fc48ee)
+JE nachdem welchen WR ihr habt, müsst Ihr die Nodes entsprechend aktivieren oder deaktivieren. Im Bild ist der EZ1 aktiv.
+
+![image](https://github.com/user-attachments/assets/8d86e718-ff2e-4853-9c4d-d152f6413ac5)
 
 ### (8) Testroutinen
 
