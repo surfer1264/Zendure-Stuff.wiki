@@ -133,13 +133,12 @@ Hier müsst Ihr die **konkreten WR-Sensoren und Aktionen auswählen/verändern**
 
 Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet in der Function-Node `Umwandeln` und über den Switch-Node einer entsprechenden Aktion zugeordnet:
 
-* 1: absolute Einspeisung: z.B. APSystemEZ1
+* 1: absolute Einspeisung: z.B. APSystemEZ1 (Default)
 * 2: relative Einspeisung: z.B. Hoymiles HMS8002T (ohne "W")
-* 3: absolute Einspeisung: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : outputlimit des Hubs ansprechen (Experimentell)
-* 4: absolute Einspeisung: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : Manuelle Leistungsregelung (Experimentell)
+* 3: absolute Einspeisung: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `outputlimit` des Hubs direkt ansprechen 
+* 4: absolute Einspeisung: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Manuelle Leistungsregelung`
 
-
-![image](https://github.com/user-attachments/assets/8cd6ff8f-bb9d-468f-9dc5-077a0ff43ed1)
+![image](https://github.com/user-attachments/assets/c9a64da5-fafe-4a57-a1c2-9b69905e5e00)
 
 Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort seht Ihr welche Daten an den Regler weitergegeben werden.
 
