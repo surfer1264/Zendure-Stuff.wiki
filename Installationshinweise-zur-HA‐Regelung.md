@@ -40,7 +40,6 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
 
-
 ### (2) Reglerfunktion
 
 **Erstens**: Hier ist der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** zu überprüfen und die Entität auszutauschen.
@@ -50,7 +49,7 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 
 Falls Ihr drei Phasen betrachten wollt, ist an dieser Stelle die 3-Phasenabfrage einzubauen (siehe Beispiel-Flow unter (8)). (Würde ich erst später machen, wenn mal alles läuft)
 
-![image](https://github.com/user-attachments/assets/a1224e20-196f-4cf0-92bb-82b435900e59)
+![image](https://github.com/user-attachments/assets/9ea9e934-7853-4569-95db-83ea20d74b4c)
 
 **Drittens**: Im Inject-Knoten dieser Routine könnt Ihr die **Taktung des Reglers** anpassen (mein Standard: 5 Sekunden). (Erst später damit spielen!!!)
 
