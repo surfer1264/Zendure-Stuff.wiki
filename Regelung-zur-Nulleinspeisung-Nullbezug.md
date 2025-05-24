@@ -32,7 +32,7 @@ Ich stelle bereit
 * [Den Node Red Code](https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung)
 * [eine vertiefende Einrichtungsdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA%E2%80%90Regelung)
 
-Ansonsten gilt: Selbst ist der Mann oder die Frau 😀
+**Ansonsten gilt: Selbst ist der Mann oder die Frau 😀**
 
 # Funktion des Reglers
 Die Implementierung ist im Kern
