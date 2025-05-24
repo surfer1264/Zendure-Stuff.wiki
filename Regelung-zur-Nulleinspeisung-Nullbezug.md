@@ -26,6 +26,14 @@ Dennoch versuche ich die Schritte der Einrichtung sehr detailliert wieder zu geb
 
 **Wichtig!**: Es gibt bei den Wechselrichtern die Diskussion rund um die Haltbarkeit der EEPROMs, wenn man im Sekundentakt Steuerungsbefehle an den WR schickt. Die Anzahl der Schreibvorgänge ist je nach Implementierung der Zugriffe durch die Hersteller ggf. begrenzt. Die Hersteller handhaben das unterschiedlich. Ich will hier nur auf das Thema aufmerksam machen. Ich habe keinen Marktüberblick.
 
+Ich stelle bereit
+* Code zum Anlegen der Helfervariablen
+* Code zum Einrichten eines Dashboards
+* Den Node Red Code
+* eine vertiefende Einrichtungsdokumentation
+
+Ansonsten gilt: Selbst ist der Mann oder die Frau 😀
+
 # Funktion des Reglers
 Die Implementierung ist im Kern
 - eine intelligente Regelung mit frei wählbarem Sollwert (und Hysterese) mit
