@@ -27,10 +27,10 @@ Dennoch versuche ich die Schritte der Einrichtung sehr detailliert wieder zu geb
 **Wichtig!**: Es gibt bei den Wechselrichtern die Diskussion rund um die Haltbarkeit der EEPROMs, wenn man im Sekundentakt Steuerungsbefehle an den WR schickt. Die Anzahl der Schreibvorgänge ist je nach Implementierung der Zugriffe durch die Hersteller ggf. begrenzt. Die Hersteller handhaben das unterschiedlich. Ich will hier nur auf das Thema aufmerksam machen. Ich habe keinen Marktüberblick.
 
 Ich stelle bereit
-* Code zum Anlegen der Helfervariablen
-* Code zum Einrichten eines Dashboards
-* Den Node Red Code
-* eine vertiefende Einrichtungsdokumentation
+* [Code zum Anlegen der Helfervariablen](https://github.com/surfer1264/Zendure-Stuff/blob/main/helfer.yaml)
+* [Code zum Einrichten eines Dashboards](https://github.com/surfer1264/Zendure-Stuff/blob/main/dashboard_regelung)
+* [Den Node Red Code](https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung)
+* [eine vertiefende Einrichtungsdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA%E2%80%90Regelung)
 
 Ansonsten gilt: Selbst ist der Mann oder die Frau 😀
 
