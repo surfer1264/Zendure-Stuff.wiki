@@ -176,7 +176,7 @@ Wenn Ihr HA schon eine Weile benutzt, dann sind diese Sensoren (unter anderem Na
 
 Nicht alle Wechselrichter-Hersteller bieten eine Integration für den HomeAssistent an und ihr müsst prüfen, ob es die Möglichkeit gibt die Ausgangsleistung steuern zu können. Hier hilft Euch nur Google und die HomeAssistent Community.
 
-**Achtung**: Sowohl im Dashboard-Code, als auch im Node-Red-FLow-Code, sind die Sensornamen entsprechend Eurer Namensgebung anzupassen (Das geht ganz gut mit Suchen/Ersetzen)
+Ich nutze aktuell folgende Sensoren: **Achtung**: Sowohl im Dashboard-Code, als auch im Node-Red-FLow-Code, sind die Sensornamen entsprechend Eurer Namensgebung anzupassen (Das geht ganz gut mit Suchen/Ersetzen)
 
 |Gerät|Entität|Nutzen|Pflicht|Alternative|
 |---|---|---|---|---|
