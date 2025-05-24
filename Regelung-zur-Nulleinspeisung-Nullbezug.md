@@ -128,7 +128,9 @@ Habt Ihr einen Sensor verfügbar, der Euch Euren Hausverbrauch zur Verfügung st
 
 Habt Ihr eine Möglichkeit, Euren Wechselrichterausgang mit HA-Mitteln zu beeinflussen? (z.B: WR APSystem EZ1)
 
-Wenn Ihr beides mit JA beantwortet, dann weitermachen.
+Habt Ihr eine Zendure - Integration am Start für Euren Hub  [Zendure-Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-%C3%9Cberwachung-mit-HA-und-NodeRed) oder [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) (dringend empfohlen)
+
+Wenn Ihr alles mit JA beantwortet, dann weitermachen.
 
 ### Hilfs-Sensoren anlegen
 Diese Hilfssensoren müssen angelegt werden.
