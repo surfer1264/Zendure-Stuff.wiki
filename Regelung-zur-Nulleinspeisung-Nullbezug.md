@@ -145,7 +145,7 @@ Diese Hilfssensoren müssen angelegt werden.
 
 HA => Einstellungen => Geräte und Dienste => Helfer
 * entweder manuell über die UI
-* oder durch Eintrag der Helfer-Definitonen in der `configuration.yaml`. Kopiert Euch die Definitionen aus dieser [Datei](https://github.com/surfer1264/Zendure-Stuff/blob/main/helfer.yaml).
+* oder durch Eintrag/Übernahme der Helfer-Definitionen in der `configuration.yaml`. **Kopiert Euch die Definitionen aus dieser [Datei]**(https://github.com/surfer1264/Zendure-Stuff/blob/main/helfer.yaml).
 
 Nennt die Entitäten bitte auch genau so, **dann lässt sich das Dashboard fast 1:1 übernehmen.**
 
