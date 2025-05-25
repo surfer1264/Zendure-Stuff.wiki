@@ -256,5 +256,5 @@ Bevor Ihr den Schalter "Regler Total Aus" wieder aktiviert, also die Regelung in
 **und Los Gehts!**
 
 ### Schamtische Darstellung
-![image](https://github.com/surfer1264/Zendure-Stuff/blob/main/Schema%20HARegelung.jpg)
+![Schema HA Regelung](https://github.com/surfer1264/Zendure-Stuff/blob/main/Schema%20HARegelung.jpg)
 
