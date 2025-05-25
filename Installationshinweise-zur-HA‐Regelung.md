@@ -58,6 +58,10 @@ Die Reglerroutine setzt den Ausgang des WR auf NULL, wenn Zendure-Sensor `electr
 
 **Reglerroutine:** Die Routine beinhaltet aktuell zwei Reglermodule. (ein P-Regler und ein PI-Regler Modul). Testet das für Euch aus (Wichtig sind die Parametrisierungen kp und ki, die das Verhalten des Reglers beeinflussen)
 
+* Wenn der Regler träge reagiert → Ki erhöhen.
+* Wenn der Regler schwingt oder übersteuert → Ki reduzieren oder Kp reduzieren.
+
+
 ### (3.1) Spezial: Bypass
 Gelöscht
 
