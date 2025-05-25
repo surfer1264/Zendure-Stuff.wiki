@@ -255,4 +255,6 @@ Bevor Ihr den Schalter "Regler Total Aus" wieder aktiviert, also die Regelung in
 
 **und Los Gehts!**
 
+### Schamtische Darstellung
+![image](https://github.com/user-attachments/assets/380f973b-d7cb-4abf-b1d0-2aea4fd64bfa)
 
