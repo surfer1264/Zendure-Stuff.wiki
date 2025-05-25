@@ -189,7 +189,7 @@ Ich nutze aktuell folgende Sensoren: **Achtung**: Sowohl im Dashboard-Code, als 
 
 |Gerät|Entität|Nutzen|Pflicht|Alternative|
 |---|---|---|---|---|
-|Shelly3EM lokal, Bezug|IP-Adresse des Shelly für HTTP-Request|Verbrauch des Haushaltes, Bezug|Entweder|Der Shelly3EM (ohne Pro) kann lokal abgefragt werden mit `http://<IP-ADRESSE>/emeter/0`, 0 steht für Phase1 Der SHelly3EM Pro kann lokal abgefragt werden mit `http://<IP-ADRESSE>/rpc/EM.GetStatus?id=0`|
+|Shelly3EM lokal, Bezug|IP-Adresse des Shelly für HTTP-Request|Verbrauch des Haushaltes, Bezug|Entweder|Der Shelly3EM (ohne Pro) kann lokal abgefragt werden mit `http://<IP-ADRESSE>/emeter/0`, der Shelly3EM Pro kann lokal abgefragt werden mit `http://<IP-ADRESSE>/rpc/EM.GetStatus?id=0`, 0 steht jeweils für Phase1|
 |Shelly3EM, HA-Sensor, Bezug|sensor.wohnung_channel_a_power|Verbrauch des Haushaltes, Bezug|Oder|Ecotracker oder andere Geräte, die sich in HomeAssistent integrieren können|
 |Wechselrichter: APSystem EZ1|number.solar_maximale_leistung|Sterung des WR-Ausgangs|Ja|jeder WR, dessen Ausgangssignal sich über eine HA-Integration steuern lässt|
 
