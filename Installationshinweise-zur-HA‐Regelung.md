@@ -10,7 +10,6 @@ Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail fun
 **Achtung**: 
 * Ich nutze einen WR, der "absolut" angesteuert wird (mit Wattzahlen). Die Flows sind 1:1 verwendbar.
 * Es gibt auch WRs, die relativ angesteuert werden (Prozentzahl). Weitere Hinweise siehe auch unten unter **(7) Wechselrichter**
-* Wer drei Phasen seines Smartmeters auslesen will, muss ebenfalls eine leichte Anpassung vornehmen. Vorarbeit siehe Flow **(8) Testflow**
 
 #### Meine Konfiguration
 ![Untitled - Frame 1](https://github.com/user-attachments/assets/86186663-a916-47dc-a15c-f10851a61e68)
@@ -49,7 +48,7 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 
 Falls Ihr drei Phasen betrachten wollt, ist an dieser Stelle die 3-Phasenabfrage einzubauen (siehe Beispiel-Flow unter (8)). (Würde ich erst später machen, wenn mal alles läuft)
 
-![image](https://github.com/user-attachments/assets/9ea9e934-7853-4569-95db-83ea20d74b4c)
+![image](https://github.com/user-attachments/assets/21bcad39-204c-4921-8809-985f3439dbf9)
 
 **Drittens**: Im Inject-Knoten dieser Routine könnt Ihr die **Taktung des Reglers** anpassen (mein Standard: 5 Sekunden). (Erst später damit spielen!!!)
 
@@ -59,6 +58,7 @@ Falls Ihr drei Phasen betrachten wollt, ist an dieser Stelle die 3-Phasenabfrage
 Der Hub fährt die Panelleistung runter, um lastfrei das Bypass-Releais zu schalten. 
 Die Reglerroutine setzt den Ausgang des WR auf NULL, wenn Zendure-Sensor `electriclevel `100% meldet. Dies soll sicherstellen, dass der Wechselrichter nicht auf einen Schlag eine hohe Leistung abfordert. Damit die Bypass-Energie der Panels dann jedoch durchgelassen wird, wird in der Reglerroutine in 50W Schritten der Wechselrichter geöffnet. (bei 600W = 12 Schritte; bei einem Takt von 5 Sekunden in 60 Sekunden.
 
+**Reglerroutine:** Die Routine beinhaltet aktuell zwei Reglermodule. (ein P-Regler und ein PI-Regler Modul). Testet das für Euch aus (Wichtig sind die Parametrisierungen kp und ki, die das Verhalten des Reglers beeinflussen)
 
 ### (3.1) Spezial: Bypass
 Gelöscht
@@ -152,12 +152,9 @@ JE nachdem welchen WR ihr habt, müsst Ihr die Nodes entsprechend aktivieren ode
 
 ### (8) Testroutinen
 
-Diese Routinen sind nicht eingebunden zur Laufzeit. Exemplarisch zeige ich hier, wie man 3 Phasen des Shelly 3-EM ausliest und zu einer "TotalPower" verarbeitet.
-
 Hier sind auch zwei Testroutine angelegt für Euren Wechselrichter (Sensornamen anpassen, nicht vergessen). Damit könnt Ihr schauen/üben, wie Euer WR angesprochen wird. Ausgelegt ist die Routine aktuell auf einen HMS800-2T und einen APSystem EZ1.
 
 ![image](https://github.com/user-attachments/assets/fe3554b4-c641-4da1-a5b2-b2527ea6e6c8)
-
 
 
 ### Hilfestellungen zur Laufzeit
