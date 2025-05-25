@@ -260,3 +260,4 @@ am Besten in einem neuen Tab öffnen (Rechte Maustaste)
 
 ![Schema HA Regelung](https://github.com/surfer1264/Zendure-Stuff/blob/main/Schema%20HARegelung.jpg)
 
+[RAW](https://raw.githubusercontent.com/surfer1264/Zendure-Stuff/main/Schema%20HARegelung.jpg)
