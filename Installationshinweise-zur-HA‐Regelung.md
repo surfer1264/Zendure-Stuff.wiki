@@ -44,9 +44,7 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 **Erstens**: Hier ist der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** zu überprüfen und die Entität auszutauschen.
 **Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Das Entfernen dieser Node ist daher  unschädlich. ( Der Shelly 1 PlusPM ist bei mir hinter dem WR installiert, wenn ihr keinen habt, fliegt der Knoten raus)
 
-**Zweitens**: Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten).
-
-Falls Ihr drei Phasen betrachten wollt, ist an dieser Stelle die 3-Phasenabfrage einzubauen (siehe Beispiel-Flow unter (8)). (Würde ich erst später machen, wenn mal alles läuft)
+**Zweitens**: Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten). Hier muss jeweils der korrekte Sensor hinterlegt werden (entweder der von der zu überwachenden Phase oder der `act_total_power-Wert`, falls Ihr drei Phasen betrachten wollt.
 
 ![image](https://github.com/user-attachments/assets/21bcad39-204c-4921-8809-985f3439dbf9)
 
