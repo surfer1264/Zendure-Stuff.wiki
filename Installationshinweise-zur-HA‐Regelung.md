@@ -61,7 +61,8 @@ Die Reglerroutine setzt den Ausgang des WR auf NULL, wenn Zendure-Sensor `electr
 * eine PI-Regler 
 * ein PID-Regler
 
-Testet das für Euch aus (Wichtig sind die Parametrisierungen kp und ki, die das Verhalten des Reglers beeinflussen)
+Testet das für Euch aus (Wichtig sind die Parametrisierungen `kp` und `ki`, `kd` die das Verhalten des Reglers beeinflussen):
+
 zum P-Regler:
 * Wenn der Regler schwingt oder übersteuert → Kp reduzieren.
 
