@@ -56,10 +56,22 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 Der Hub fährt die Panelleistung runter, um lastfrei das Bypass-Releais zu schalten. 
 Die Reglerroutine setzt den Ausgang des WR auf NULL, wenn Zendure-Sensor `electriclevel `100% meldet. Dies soll sicherstellen, dass der Wechselrichter nicht auf einen Schlag eine hohe Leistung abfordert. Damit die Bypass-Energie der Panels dann jedoch durchgelassen wird, wird in der Reglerroutine in 50W Schritten der Wechselrichter geöffnet. (bei 600W = 12 Schritte; bei einem Takt von 5 Sekunden in 60 Sekunden.
 
-**Reglerroutine:** Die Routine beinhaltet aktuell zwei Reglermodule. (ein P-Regler und ein PI-Regler Modul). Testet das für Euch aus (Wichtig sind die Parametrisierungen kp und ki, die das Verhalten des Reglers beeinflussen)
+**Reglerroutine:** Die Routine beinhaltet aktuell drei Reglermodule. 
+* einen P-Regler 
+* eine PI-Regler 
+* ein PID-Regler
 
+Testet das für Euch aus (Wichtig sind die Parametrisierungen kp und ki, die das Verhalten des Reglers beeinflussen)
+zum P-Regler:
+* Wenn der Regler schwingt oder übersteuert → Kp reduzieren.
+
+zum PI-Regler:
 * Wenn der Regler träge reagiert → Ki erhöhen.
 * Wenn der Regler schwingt oder übersteuert → Ki reduzieren oder Kp reduzieren.
+
+zum PID-Regler:
+* Wenn der Regler überreagiert (Zappeln, Schwingen): Kd reduzieren; D_Filter kleiner machen (z. B. 0.1)
+* Wenn der Regler zu langsam ist: Kp oder Kd erhöhen
 
 
 ### (3.1) Spezial: Bypass
