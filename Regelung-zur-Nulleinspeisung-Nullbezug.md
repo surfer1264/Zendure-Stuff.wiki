@@ -151,6 +151,7 @@ Nennt die Entitäten bitte auch genau so, **dann lässt sich das Dashboard fast 
 
 |Sensorname|Entität|Sensortyp|
 |---|---|---|
+|Regler Init|input_button.regler_init|Taste, Dient der Re-Initialisierung der Reglerparameter von der Oberfläche/Dashboard aus|
 |Regler Total Aus|input_boolean.regler_aus|Boolsche Eingabe, Schalter, Deaktivierung der Implementierung!|
 |Regel-Algorithmus aktiv|input_boolean.regler_aktiv|Boolsche Eingabe, Schalter, Hier wird nur die Reglerfunktion selbst deaktiviert, die verbleibenden HA-Energiemodi bleiben aktiv|
 |Regler WR Aus|input_boolean.regler_wr_aus|Boolsche Eingabe, Schalter, Wechselrichter EIN/AUS|
