@@ -22,8 +22,7 @@ Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselricht
 
 
 ### (1.2) Initialisierung Termindaten
-Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man die [Zendure-Integration](https://github.com/z-master42/solarflow).
-Falls Ihr das nicht habt/machen wollt...deaktiviert diesen Teil der Initialisierung.
+Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man eine Zendure-Integration. 
 
 <img width="807" alt="image" src="https://github.com/user-attachments/assets/a98bb6d5-d640-40e8-a4c0-24ddff6e01d9" />
 
