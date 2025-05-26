@@ -79,9 +79,6 @@ zum PID-Regler:
 * Wenn der Regler zu langsam ist: Kp oder Kd erhöhen
 
 
-### (3.1) Spezial: Bypass
-Gelöscht
-
 ### (3.2) Spezial: Regelalgorithmus aktiv/deaktiv
 Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen Fixeinspeisung und Regelung.
 Hier ist der **Einspeisesensorname (bei mir ein Shelly 1PlusPM)** zu überprüfen und ggf. zu ersetzen.
