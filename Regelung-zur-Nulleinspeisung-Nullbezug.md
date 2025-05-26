@@ -114,16 +114,19 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 * Der Wechselrichter selbst kann deaktiviert werden (absolute Akkupriorisierung), Der Wechselrichter wird softwareseitig ausgeschaltet!
 
 * Im Header zeigt das Dashboard 
-  * einen zentralen AUS-Schalter, wie oben bereits erwähnt ( a) für Testzwecke, b) wenn die Zendure-App die Kontrolle übernehmen soll), dieser zentrale Schalter blockiert nur den Ausgang zum Wechselrichter und ist daher gut zum Testen geeignet.
-  * einen Schalter IgnoreBypass **(noch ohne Funktion)**
-  * den Status des Bypass (1:AN; 0:Aus) 
+  * einen Schalter für die Auswahl des Ausgangs (EZ1, HMS, Z-HA-Integration)
+  * einen zentralen AUS-Schalter, wie oben bereits erwähnt ( a) für Testzwecke, b) wenn die Zendure-App die Kontrolle übernehmen soll), dieser zentrale Schalter blockiert den Ausgang zum Wechselrichter und ist daher gut zum Testen geeignet.
+  * den Status des Bypass (1:AN; 0:Aus) (Entität der Z-HA-Integration)
   * den Status des Hub (0:Standby; 1:Laden; 2:Entladen)
-  * einen Zähler für die Zahl der Regeleingriffe (24h, von 08:00 bis 08:00) 
+  * einen Zähler für die Anzahl der Regeleingriffe (24h, von 08:00 bis 08:00) 
   * die aktuell gesetzte Einspeisegrenze (max. Regelausgang, als Kontrollwert)
+  * Das Ausgangslimit des Solarflow-Hubs (Entität der Z-HA-Integration)
   * den aktiven Termin an (Date1, Date2, Date3, als Kontrollwert)
   * den Gesamtstatus der Akkus (electriclevel)
+  * eine Initialisierungstaste (zu manuellen Initalisierung aller internen Regelparameter)
 
-![image](https://github.com/user-attachments/assets/25725216-f1de-42a7-ba0c-fd5de821ae21)
+![image](https://github.com/user-attachments/assets/1300c1c2-965f-4a9e-ad0a-1a9d005471d5)
+
 
 * In der aktuellen Implementierung wird der Regelalgorithmus deaktiviert, wenn der Zendure-Hub in den Bypass (meint hier: die Akkus auf 100% gehen)  springt. **Der Wechselrichter wird komplett geöffnet.** Der Regelalgorithmus wird wieder aktiviert, wenn der Hub den Bypass verlässt.
   * konkret bedeutet das: der Zendure Hub geht in den Bypass, weil Akku voll, der HA-Regler erkennt: Akku voll, der HA Regler öffnet den WR vollständig und deaktiviert den Regelalgorithmus 
