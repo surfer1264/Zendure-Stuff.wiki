@@ -127,13 +127,9 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 ![image](https://github.com/user-attachments/assets/1300c1c2-965f-4a9e-ad0a-1a9d005471d5)
 
+Die vorliegende Implementierung unterstützt **verschiedene Aktoren zur Leistungsregelung**.
 
-* In der aktuellen Implementierung wird der Regelalgorithmus deaktiviert, wenn der Zendure-Hub in den Bypass (meint hier: die Akkus auf 100% gehen)  springt. **Der Wechselrichter wird komplett geöffnet.** Der Regelalgorithmus wird wieder aktiviert, wenn der Hub den Bypass verlässt.
-  * konkret bedeutet das: der Zendure Hub geht in den Bypass, weil Akku voll, der HA-Regler erkennt: Akku voll, der HA Regler öffnet den WR vollständig und deaktiviert den Regelalgorithmus 
-* Aktuell kann der Bypass ebenfalls begrenzt werden durch einen entsprechenden Schieberegler.
-
-
-Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsregelung.
+Folgende Ansteuerungen stehen zur Auswahl:
 
 * 1: absolute Einspeisung: EZ1: z.B. APSystemEZ1 (Default)
 * 2: relative Einspeisung: HMS:  z.B. Hoymiles HMS8002T (ohne "W")
@@ -141,9 +137,13 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 * 4: absolute Einspeisung: MAN: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Manuelle Leistungsregelung`
 * 5: SMT: Aktivierung der [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Smarte Leistungsregelung`, damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert 
 
-Der Ausgang lässt sich im Dashboard auswählen:
+Der Ausgang lässt sich im Dashboard auswählen!
 
 ![image](https://github.com/user-attachments/assets/2acc12c2-8ee5-427e-bf5e-75d5dbceeb2f)
+
+* In der aktuellen Implementierung wird der Regelalgorithmus deaktiviert, wenn der Zendure-Hub in den Bypass (meint hier: die Akkus auf 100% gehen)  springt. **Der Wechselrichter wird komplett geöffnet.** Der Regelalgorithmus wird wieder aktiviert, wenn der Hub den Bypass verlässt.
+  * konkret bedeutet das: der Zendure Hub geht in den Bypass, weil Akku voll, der HA-Regler erkennt: Akku voll, der HA Regler öffnet den WR vollständig und deaktiviert den Regelalgorithmus 
+* Aktuell kann der Bypass ebenfalls begrenzt werden durch einen entsprechenden Schieberegler (dies gilt nur für die Ansteuerungen EZ!, HMS, OUT, da nur hier der Regel-Algorithmus die volle Kontrolle über den jeweiligen Ausgang hat.)
 
 
 # Installation
