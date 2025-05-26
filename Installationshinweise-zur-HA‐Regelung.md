@@ -113,12 +113,11 @@ Der Ausfall (oder Neustarts) der (beiden) Shelly-Devices wird gemeldet und die D
 ![image](https://github.com/user-attachments/assets/846df304-b59a-4b3d-aa34-b4a42c06881d)
 
 
-### (4) Reaktion auf Änderungen im Dashboard
-Daten aus dem Dashboard werden gelesen. Diese Routine stellt sicher, dass Änderungen an den Parametern sofort erfolgen, “on the fly”.
+### (4.1) (4.2) Reaktion auf Änderungen im Dashboard
+Diese Routinen reagieren auf Veränderungen am Dashboard. Diese Routine stellt sicher, dass alle Änderungen an den Parametern sofort erfolgen, “on the fly”.
 
 ### (5.1) (5.2) Terminmodus
 Diese Routine kümmert sich um das Handling der Einspeisegrenzen, wenn der Terminservice aktiv ist. Stichwort Terminüberwachung. (läuft einmal pro Minute)
-Die Einspeisegrenzen können damit auch "on the fly" verändert werden. (das ist ein großer Vorteil ggü. dem Zendure Terminmodus)
 
 **Hinweis:**
 
@@ -130,12 +129,12 @@ Gründe sind in der Regel: Zum Zeitpunkt der Umschaltung war der HA nicht aktiv 
 Mit dem regulären Erreichen des nächsten Termins wird der Zustand jedoch korrigiert. Falls Ihr das sofort korrigieren wollt, Klickt auf den Badge in der Kopfzeile und ändert den Wert z.B. von "Date3" auf "Date2" entsprechend des Zeitfensters.
 
 ### (5.3) Spezial: Terminmodus an/aus
-Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert. Drei Schaltzeitpunkte können definiert werden mit den jeweiligen Einspeisegrenzen. 
+Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert. 
 
 ### (6) Hilfe
 Zwei **Hilfsflows**
 
-Debug einschalten/ausschalten. Es werden diverse Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben. Hilft zur Laufzeit zu verstehen, welche Daten aktualisiert werden.
+**Debug einschalten/ausschalten**. Es werden diverse Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben. Hilft zur Laufzeit zu verstehen, welche Daten aktualisiert werden.
 
 Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows) ab, listet sie in der Debug-Spalte auf und schreibt einen Eintrag ins Fehlerlog (debug-log.txt) zur späteren Auswertung.
 
@@ -160,9 +159,11 @@ Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort s
 
 **Dringende Empfehlung:** Baut Euch einen kleinen Testflow, nehmt einen function-Node, initialisiert dort einen Einspeisewert und übergebt diesen an Euren WR. Es ist wahrscheinlich, dass diverse WR's divers angesprochen werden. Das solltet Ihr vorher rausbekommen. Diese Erfahrungen dann mappen. Beispiele für Testflows findet Ihr unter (8).
 
-(7.2) reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus / Ein.
+### (7.2) Wechselrichter AN/AUS
 
-JE nachdem welchen WR ihr habt, müsst Ihr die Nodes entsprechend aktivieren oder deaktivieren. Im Bild ist der EZ1 aktiv.
+...reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus oder Ein.
+
+Je nachdem welchen WR ihr habt, müsst Ihr die Nodes entsprechend aktivieren oder deaktivieren. Im Bild ist der EZ1 aktiv.
 
 ![image](https://github.com/user-attachments/assets/8d86e718-ff2e-4853-9c4d-d152f6413ac5)
 
