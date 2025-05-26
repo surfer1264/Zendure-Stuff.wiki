@@ -157,7 +157,7 @@ Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal e
 
 Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort seht Ihr welche Daten an den Regler weitergegeben werden.
 
-**Dringende Empfehlung:** Baut Euch einen kleinen Testflow, nehmt einen function-Node, initialisiert dort einen Einspeisewert und übergebt diesen an Euren WR. Es ist wahrscheinlich, dass diverse WR's divers angesprochen werden. Das solltet Ihr vorher rausbekommen. Diese Erfahrungen dann mappen. Beispiele für Testflows findet Ihr unter (8).
+**Dringende Empfehlung:** Baut Euch einen kleinen [Testflow](https://github.com/surfer1264/Zendure-Stuff/blob/main/Testflow_WR_Shelly), nehmt einen function-Node, initialisiert dort einen Einspeisewert und übergebt diesen an Euren WR. Es ist wahrscheinlich, dass diverse WR's divers angesprochen werden. Das solltet Ihr vorher rausbekommen. Diese Erfahrungen dann mappen. Beispiele für Testflows findet Ihr unter (8).
 
 ### (7.2) Wechselrichter AN/AUS
 
