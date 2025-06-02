@@ -75,13 +75,13 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 **Antwort**: JA, das errechnete Korrektursignal kann in der Reglerfunktion auf zwei oder mehr WR aufgeteilt werden. Zwei Zeilen Code, einfach.
 
-**Frage**: Aktuell wird nur Phase A des Shelly 3EM gelesen. Kann das ausgebaut werden?
+**Frage**: Können alle Phasen überwacht werden?
 
-**Antwort**: JA, der Einspeisewert kann natürlich saldiert werden in der Reglerfunktion durch Abfragen der drei Eingänge.
+**Antwort**: Im Prinzip Ja, das hängt von Eurem Smartmeter ab. Der Shelly 3EM(Pro) liefert für jede Phase einen Sensor, aber auch einen Sensor für `Total`. Im Zweifel baut man sich die Saldierung in einer function-Node selber nach durch Abfragen der drei Eingänge.
 
 **Frage**: Wie oft fragt der Regler den Istwert ab?
 
-**Antwort**: Konfigurierbar ab 1 Sekunde (im Flow) aufwärts, Ich arbeite mit einem 4 bzw. 5 Sekunden-Takt. (Genau genug!) Kürzere Zyklen machen kaum einen Unterschied. Beispiel: die verzögerte Regelung auf eine Anforderung von 600W macht pro Sekunde einen “Verlust” oder “Gewinn” von 0,16 Wh aus. Auch wenn das 100 mal am Tag passiert, dann sind das 16 Wh am Tag. Selbst wenn der HA das alles schnell kann, die Umschaltträgheit von Hub und WR liegen über einer Sekunde.
+**Antwort**: Konfigurierbar ab 1 Sekunde (im Flow) aufwärts, Ich arbeite mit 5 Sekunden-Takt. (Genau genug!) Kürzere Zyklen machen kaum einen Unterschied. Beispiel: die verzögerte Regelung auf eine Anforderung von 600W macht pro Sekunde einen “Verlust” oder “Gewinn” von 0,16 Wh aus. Auch wenn das 100 mal am Tag passiert, dann sind das 16 Wh am Tag. Selbst wenn der HA das alles schnell kann, die Umschaltträgheit von Hub und WR liegen über einer Sekunde.
 
 **Frage**: Wird der Zendure Hub von der Cloud entkoppelt?
 
