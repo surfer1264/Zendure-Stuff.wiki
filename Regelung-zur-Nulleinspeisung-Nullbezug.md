@@ -127,7 +127,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
   * Das Ausgangslimit des Solarflow-Hubs (Entität der Z-HA-Integration)
   * den aktiven Termin an (Date1, Date2, Date3, als Kontrollwert)
   * den Gesamtstatus der Akkus (electriclevel)
-  * eine Initialisierungstaste (zu manuellen Initalisierung aller internen Regelparameter)
+  * eine Initialisierungstaste (zur manuellen Initalisierung aller internen Regelparameter)
 
 ![image](https://github.com/user-attachments/assets/1300c1c2-965f-4a9e-ad0a-1a9d005471d5)
 
