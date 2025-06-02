@@ -46,21 +46,21 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 ### (2) Reglerfunktion
 
 **Erstens**: Hier ist der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** zu überprüfen und die Entität auszutauschen.
-**Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Das Entfernen dieser Node ist daher  unschädlich. ( Der Shelly 1 PlusPM ist bei mir hinter dem WR installiert, wenn ihr keinen habt, fliegt der Knoten raus)
+**Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Das Entfernen dieser Node ist daher  unschädlich. ( Der Shelly1PlusPM ist bei mir hinter dem WR installiert, wenn ihr keinen habt, fliegt der Knoten raus)
 
-**Zweitens**: Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten). Hier muss jeweils der korrekte Sensor hinterlegt werden (entweder der von der zu überwachenden Phase oder der `act_total_power-Wert`, falls Ihr drei Phasen betrachten wollt.
+**Zweitens**: Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten). Hier muss jeweils der korrekte Sensor hinterlegt werden (entweder der von der zu überwachenden Phase oder der `act_total_power-Wert`, falls Ihr drei Phasen betrachten wollt. Je nach Auswahl muss in der Reglerfunktion auch die Übergabe der msg.payload an die WR-Funktion noch angepasst werden.
 
-![image](https://github.com/user-attachments/assets/21bcad39-204c-4921-8809-985f3439dbf9)
+![image](https://github.com/user-attachments/assets/51050282-693a-42b1-a841-42858d86d4ec)
 
 **Drittens**: Im Inject-Knoten dieser Routine könnt Ihr die **Taktung des Reglers** anpassen (mein Standard: 5 Sekunden). (Erst später damit spielen!!!)
 
-**Bypass-Info**: In der Reglerroutine wird die Flowvariable `bypass `abgefragt. Es findet **keine Reglerfunktion** statt, wenn die Flowvariable `bypass `den Wert 1 liefert. Dies bedeutet ein Zendure-Bypass wird durchgeschliffen. (Der Bypass wird erkannt, wenn die Akkus bei 100% stehen)
+**Viertens: Bypass-Info**: In der Reglerroutine wird die Flowvariable `bypass `abgefragt. Es findet **keine Reglerfunktion** statt, wenn die Flowvariable `bypass `den Wert 1 liefert. Dies bedeutet ein Zendure-Bypass wird durchgeschliffen. (Der Bypass wird erkannt, wenn die Akkus bei 100% stehen)
 
 Die Routine bildet für den Fall: "Bypass ist aktiv im Solarflow" etwas das Verhalten des Hubs (hier SF1200) nach.
 Der Hub fährt die Panelleistung runter, um lastfrei das Bypass-Releais zu schalten. 
 Die Reglerroutine setzt den Ausgang des WR auf NULL, wenn Zendure-Sensor `electriclevel `100% meldet. Dies soll sicherstellen, dass der Wechselrichter nicht auf einen Schlag eine hohe Leistung abfordert. Damit die Bypass-Energie der Panels dann jedoch durchgelassen wird, wird in der Reglerroutine in 50W Schritten der Wechselrichter geöffnet. (bei 600W = 12 Schritte; bei einem Takt von 5 Sekunden in 60 Sekunden.
 
-**Reglerroutine:** Die Routine beinhaltet aktuell drei Reglermodule. **Ein Modul davon ist zu aktivieren.**
+**Fünftens: Reglerroutine:** Die Routine beinhaltet aktuell drei Reglermodule. **Ein Modul davon ist zu aktivieren.**
 * einen P-Regler 
 * eine PI-Regler 
 * ein PID-Regler
@@ -78,6 +78,7 @@ zum PID-Regler:
 * Wenn der Regler überreagiert (Zappeln, Schwingen): Kd reduzieren; D_Filter kleiner machen (z. B. 0.1)
 * Wenn der Regler zu langsam ist: Kp oder Kd erhöhen
 
+**Sechstens: Debug** Es gibt einen Pfad (der muss von Euch noch aktiviert werden) für das Wegschreiben von Debuginformationen (Aktiviert wird er FLow über eine Hilfsroutine zur Laufzeit (siehe (6)). Im Rahmen der Reglertaktung werden alle relevanten FLow-variablen weggeschrieben. Damit das nicht Ausversehen passiert, ist der Einstiegsknoten deaktiviert.
 
 ### (3.2) Spezial: Regelalgorithmus aktiv/deaktiv
 Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen Fixeinspeisung und Regelung.
