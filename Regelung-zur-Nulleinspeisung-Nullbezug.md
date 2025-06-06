@@ -65,27 +65,27 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 * Wechselrichter APSystem EZ1: Dieser Wechselrichter verfügt über 
   * eine lokale API, ist also lokal an den HA angebunden
   * eine [HomeAssistent-Integration](https://www.home-assistant.io/integrations/apsystems/), die über den HA-Store geladen werden kann
-* Shelly 3EM, als Smartmeter, [Shelly-Produkte](https://www.home-assistant.io/integrations/shelly/) sind gut in HomeAssistent integriert. Der Shelly 3EM kann auch lokal über HTTP-Requests ausgelesen werden, ohne ihn von der Cloud zu trennen.
+* Shelly 3EM Pro, als Smartmeter, [Shelly-Produkte](https://www.home-assistant.io/integrations/shelly/) sind gut in HomeAssistent integriert. Der Shelly 3EM (Pro) kann auch lokal über HTTP-Requests ausgelesen werden, ohne ihn von der Cloud zu trennen.
 * Zendure Hub SF1200: [Zendure-Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-%C3%9Cberwachung-mit-HA-und-NodeRed) oder [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) (dringend empfohlen, ist nicht unbedingt erforderlich für den Regler, ich nutze allerdings den SoC-Level)
-* ein Shelly Plus1PM dient als Enspeisenetzpunkt für das BkW
+* ein Shelly Plus1PM dient als Einspeisepunkt für das BKW.
 
 **FAQ / Fragen**
 
 **Frage**: Kann die Implementierung auf mehrere Wechselrichter aufgeteilt werden?
 
-**Antwort**: JA, das errechnete Korrektursignal kann in der Reglerfunktion auf zwei oder mehr WR aufgeteilt werden. Zwei Zeilen Code, einfach.
+**Antwort**: JA, das errechnete Korrektursignal kann in der Reglerfunktion auf zwei oder mehr WR aufgeteilt werden. Zwei Zeilen Code, einfach. Müsst Ihr halt machen :-)
 
 **Frage**: Können alle Phasen überwacht werden?
 
-**Antwort**: Im Prinzip Ja, das hängt von Eurem Smartmeter ab. Der Shelly 3EM(Pro) liefert für jede Phase einen Sensor, aber auch einen Sensor für `Total`. Im Zweifel baut man sich die Saldierung in einer function-Node selber nach durch Abfragen der drei Eingänge.
+**Antwort**: Im Prinzip Ja, das hängt von Eurem Smartmeter ab. Der Shelly 3EM(Pro) liefert für jede Phase einen Sensor, aber auch einen Sensor für `Total`. Im Zweifel baut man sich die Saldierung in einer `function-Node` selber nach durch Abfragen der drei Eingänge.
 
 **Frage**: Wie oft fragt der Regler den Istwert ab?
 
-**Antwort**: Konfigurierbar ab 1 Sekunde (im Flow) aufwärts, Ich arbeite mit 5 Sekunden-Takt. (Genau genug!) Kürzere Zyklen machen kaum einen Unterschied. Beispiel: die verzögerte Regelung auf eine Anforderung von 600W macht pro Sekunde einen “Verlust” oder “Gewinn” von 0,16 Wh aus. Auch wenn das 100 mal am Tag passiert, dann sind das 16 Wh am Tag. Selbst wenn der HA das alles schnell kann, die Umschaltträgheit von Hub und WR liegen über einer Sekunde.
+**Antwort**: Konfigurierbar ab 1 Sekunde (im Flow) aufwärts, Ich arbeite mit 5 Sekunden-Takt. (Genau genug!) Kürzere Zyklen machen kaum einen Unterschied. Beispiel: die verzögerte Regelung auf eine Anforderung von 600W macht pro Sekunde einen “Verlust” oder “Gewinn” von 0,16 Wh aus. Auch wenn das 1000 mal am Tag passiert, dann sind das 160 Wh am Tag. Selbst wenn der HA das alles schnell kann, die Umschaltträgheit von Hub und WR liegen über einer Sekunde.
 
 **Frage**: Wird der Zendure Hub von der Cloud entkoppelt?
 
-**Antwort**: Nein, der Zugang über die App bleibt erhalten
+**Antwort**: Nein, mein Projekt setzt das weder voraus, noch greift es in die Zendure-Logik ein.
 
 **Frage**: Erfolgt die Regelung über das Internet?
 
@@ -97,7 +97,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 **Frage**: Können andere Smartmeter und Wechselrichter genutzt werden?
 
-**Antwort**: Ja, wenn es eine relevante HA Integration gibt. Die zur Verfügung gestellten Flows sind dann ggf. anzupassen.
+**Antwort**: Ja, wenn es eine relevante HA Integration für die WR gibt. Die zur Verfügung gestellten Routinen/Sensoren sind dann ggf. anzupassen.
 
 # Benutzung/Funktion
 
