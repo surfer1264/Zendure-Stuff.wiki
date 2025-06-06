@@ -150,7 +150,7 @@ Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows
 
 
 ### (7) Wechselrichter
-Hier müsst Ihr die **konkreten WR-Sensoren und Aktionen auswählen/verändern**, die zu Eurem Wechselrichter passen.
+Falls Ihr einen APSystem EZ1 oder HMS8002T habt, müsst Ihr nix ändern, ansonsten müsst Ihr hier die **konkreten WR-Sensoren und Aktionen auswählen/verändern**, die zu Eurem Wechselrichter passen.
 
 Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet in der Function-Node `Umwandeln` und über den Switch-Node einer entsprechenden Aktion zugeordnet:
 
