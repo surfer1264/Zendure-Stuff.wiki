@@ -65,12 +65,12 @@ Die Routine bildet für den Fall: "Bypass ist aktiv im Solarflow" etwas das Verh
 Der Hub fährt die Panelleistung runter, um lastfrei das Bypass-Releais zu schalten. 
 Die Reglerroutine setzt den Ausgang des WR auf NULL, wenn Zendure-Sensor `electriclevel `100% meldet. Dies soll sicherstellen, dass der Wechselrichter nicht auf einen Schlag eine hohe Leistung abfordert. Damit die Bypass-Energie der Panels dann jedoch durchgelassen wird, wird in der Reglerroutine in 50W Schritten der Wechselrichter geöffnet. (bei 600W = 12 Schritte; bei einem Takt von 5 Sekunden in 60 Sekunden.
 
-**Fünftens: Reglerroutine:** Die Routine beinhaltet aktuell drei Reglermodule.
+**Fünftens: Reglerroutine:** Die Routine beinhaltet aktuell drei Reglermodule. 
 * einen P-Regler 
 * eine PI-Regler 
 * ein PID-Regler
 
-Testet das für Euch aus (Wichtig sind die Parametrisierungen `kp` und `ki`, `kd` die das Verhalten des Reglers beeinflussen):
+Ich nutze nur den P-Regler. Die beiden anderen Modelle sind experimentell. Testet das für Euch aus (Wichtig sind die Parametrisierungen `kp` und `ki`, `kd` die das Verhalten des Reglers beeinflussen).
 
 zum P-Regler:
 * Wenn der Regler schwingt oder übersteuert → Kp reduzieren.
