@@ -197,9 +197,10 @@ Nennt die Entitäten bitte auch genau so, **dann lässt sich das Dashboard fast 
 
 Folgende Sensoren sind nötig und ggf. schon vorhanden: 
 
-- einen Shelly 3EM oder anderen Smartmeter, der das Verbrauchssignal im HA zur Verfügung stellt. Ich nutze den Shelly 3EM: `sensor.wohnung_channel_a_power` Dieser Sensor bildet den realen Bezug des Haushalts ab.
-  - Alternativ kann der Shelly 3EM im Übrigen auch lokal abgefragt werden (ohne ihn aus der Cloud zu nehmen): `http://<IP-Adresse>/emeter/0 `
-- einen Wechselrichter, dessen Ausgangssignal man mit HA beeinflussen kann. Ich nutze einen APSystem EZ1-WR: `number.solar_maximale_leistung`
+- einen Shelly 3EM oder anderen Smartmeter, der das Verbrauchssignal im HA zur Verfügung stellt. Ich nutze den Shelly 3EM Pro aktuell: `sensor.shellypro3em_power_actual_total` Dieser Sensor bildet den realen Bezug des Haushalts ab (alle drei Phasen).
+  - Alternativ kann der Shelly 3EM Pro lokal abgefragt werden mit: `http://<IP-Adresse>/rpc/EM.GetStatus?id=0`
+  - Alternativ kann auch der Shelly 3EM lokal abgefragt werden mit: `http://<IP-Adresse>/emeter/0 `
+- einen Wechselrichter, dessen Ausgangssignal man mit HA beeinflussen kann. Ich nutze einen APSystem EZ1-WR: Sensor: `number.solar_maximale_leistung`
 
 Diese beiden Sensoren sind auch essentiell für das Funktionieren des Reglers und müssen ggf. von Euch durch adäquate Sensoren ersetzt werden.
 Wenn Ihr HA schon eine Weile benutzt, dann sind diese Sensoren (unter anderem Namen) bereits Teil Eurer Konfiguration.
