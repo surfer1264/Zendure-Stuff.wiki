@@ -55,7 +55,7 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 
 **Zweitens**: Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten). Hier muss jeweils der korrekte Sensor hinterlegt werden (entweder der von der zu überwachenden Phase oder der `act_total_power-Wert`, falls Ihr drei Phasen betrachten wollt. Je nach Auswahl muss in der Reglerfunktion auch die Übergabe der msg.payload an die WR-Funktion noch angepasst werden.
 
-![image](https://github.com/user-attachments/assets/51050282-693a-42b1-a841-42858d86d4ec)
+![image](https://github.com/user-attachments/assets/e2640488-9018-437b-a0b6-f1fca770cd8d)
 
 **Drittens**: Im Inject-Knoten dieser Routine könnt Ihr die **Taktung des Reglers** anpassen (mein Standard: 5 Sekunden). (Erst später damit spielen!!!)
 
@@ -65,7 +65,7 @@ Die Routine bildet für den Fall: "Bypass ist aktiv im Solarflow" etwas das Verh
 Der Hub fährt die Panelleistung runter, um lastfrei das Bypass-Releais zu schalten. 
 Die Reglerroutine setzt den Ausgang des WR auf NULL, wenn Zendure-Sensor `electriclevel `100% meldet. Dies soll sicherstellen, dass der Wechselrichter nicht auf einen Schlag eine hohe Leistung abfordert. Damit die Bypass-Energie der Panels dann jedoch durchgelassen wird, wird in der Reglerroutine in 50W Schritten der Wechselrichter geöffnet. (bei 600W = 12 Schritte; bei einem Takt von 5 Sekunden in 60 Sekunden.
 
-**Fünftens: Reglerroutine:** Die Routine beinhaltet aktuell drei Reglermodule. **Ein Modul davon ist zu aktivieren.**
+**Fünftens: Reglerroutine:** Die Routine beinhaltet aktuell drei Reglermodule.
 * einen P-Regler 
 * eine PI-Regler 
 * ein PID-Regler
