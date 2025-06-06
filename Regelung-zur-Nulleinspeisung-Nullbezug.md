@@ -104,7 +104,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 <img width="1153" alt="image" src="https://github.com/user-attachments/assets/5e940f2a-6533-4280-815a-d08ae2467b84" />
 
 * Die gesamte Home Assistent Implementieurung kann aktiviert/deaktiviert werden. (Hier wird lediglich die Ansteuerung an den WR deaktiviert, Die Zendure Prozesse können wieder übernehmen), **die vorliegende Implementierung ist wirkungslos**
-* Der **Regelalgorithmus** selbst kann aktiviert/deaktiviert werden. Ist der **Regelalgorithmus** deaktiviert gilt die **Einspeisegrenze als fixer Wert** (quasi Akkuprio).
+* Der **Regelalgorithmus** selbst kann aktiviert/deaktiviert werden. Ist der **Regelalgorithmus** deaktiviert, gilt die **Einspeisegrenze als fixer Wert** (quasi Akkuprio).
 * Der Regelausgang kann nach oben begrenzt (**Einspeisegrenze**) werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt.
   * Beispiel Einspeisegrenze 270W. Es werden nie mehr als 270W vom Hub in das Hausnetz abgegeben. Werden aber nur 85W gebraucht, dann werden exakt nur diese bereit gestellt. Die Grenze wirkt wie eine Akkupriorität. Alle PV Leistungen oberhalb der 270W gehen in den Akku.
 * Sollwert, definiert den anzustrebenden Sollwert
