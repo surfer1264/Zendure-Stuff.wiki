@@ -25,7 +25,6 @@ Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolut
 ![image](https://github.com/user-attachments/assets/27ba1770-deac-4efd-aea6-65584197370e)
 
 
-
 ### (1.2) Initialisierung Termindaten
 Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man eine Zendure-Integration. 
 
@@ -44,6 +43,7 @@ Der Ausgang lässt sich im Dashboard auswählen:
 
 ![image](https://github.com/user-attachments/assets/2acc12c2-8ee5-427e-bf5e-75d5dbceeb2f)
 
+Wie oben erwähnt, ich habe mit Hoymiles und APSystem experimentiert, insofern existieren hier beide Auswahlen. Wenn Ihr also z.B. einen EZ1 betreibt, ergibt die Auswahl von "HOY" hier keinen Sinn.
 
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
