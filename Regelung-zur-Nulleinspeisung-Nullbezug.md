@@ -189,7 +189,8 @@ Nennt die Entitäten bitte auch genau so, **dann lässt sich das Dashboard fast 
 |Regler3|input_datetime.regler3|Zeitpunkt Eingabe, nur Uhrzeit|
 |IgnoreBypass|input_boolean.ignorebypass|Boolsche Eingabe, Schalter; Soll der Bypass des Hubs ignoriert werden?|
 |Regler Bypass|input_number.regler_bypass|Einspeisebegrenzung, Zahlenwert-Eingabe, min:0, max:800, Schrittweite 25|
-|Regler Ausgang|input_select.regler_ausgang|Auswahl möglicher Aktoren für die Regelung|
+|Regler Ausgang|input_select.regler_ausgang|Auswahl möglicher Aktoren für die Regelung, EZ1, HMS, OUT, MAN, SMT|
+|Regler Typ|input_select.regler_typ|Reglertyp: P, PI, PID auswählbar|
 
 
 ### Verwendete (notwendige) Sensoren
