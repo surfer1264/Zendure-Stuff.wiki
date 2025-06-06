@@ -20,7 +20,7 @@ Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselricht
 
 ![image](https://github.com/user-attachments/assets/ad4da1e5-1f4e-423c-9085-a75401ffcd3f)
 
-Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolute Ansteuerung experimentiert habe, sind beide Wege auch im Code enthalten. Setzt den Parameter entsprechend Eures Wechselrichters bitte hier richtig. 
+Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolute Ansteuerung) experimentiert habe, sind beide Wege auch im Code enthalten. Setzt den Parameter entsprechend Eures Wechselrichters bitte hier richtig. 
 
 ![image](https://github.com/user-attachments/assets/27ba1770-deac-4efd-aea6-65584197370e)
 
