@@ -169,9 +169,10 @@ Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort s
 
 ...reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus oder Ein.
 
-Je nachdem welchen WR ihr habt, müsst Ihr die Nodes entsprechend aktivieren oder deaktivieren. Im Bild ist der EZ1 aktiv.
+Falls Ihr einen APSystem EZ1 oder HMS8002T habt, müsst Ihr nix ändern, ansonsten die passenden Sensornamen eintragen. Fertig.
+In der Initialisierung (Siehe 1.1) müsst Ihr den richtigen `WRHersteller `hinterlegen, damit hier der richtige Pfad zur Laufzeit benutzt wird.
 
-![image](https://github.com/user-attachments/assets/8d86e718-ff2e-4853-9c4d-d152f6413ac5)
+![image](https://github.com/user-attachments/assets/25f78c34-491c-4ca5-98e1-c7d2ade87311)
 
 ### (8) Testroutinen
 
