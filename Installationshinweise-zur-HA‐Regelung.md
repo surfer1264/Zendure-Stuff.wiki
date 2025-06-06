@@ -38,7 +38,7 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 * 2: relative Einspeisung: HMS:  z.B. Hoymiles HMS8002T (ohne "W")
 * 3: absolute Einspeisung: OUT: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `outputlimit` des Hubs direkt ansprechen 
 * 4: absolute Einspeisung: MAN: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Manuelle Leistungsregelung`
-* 5: SMT: Aktivierung der [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Smarte Leistungsregelung`, damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert 
+* 5: SMT: Aktivierung der [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Smarte Leistungsregelung`, damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert. In diesem Fall dient das Dashboard nur noch als Monitoring, egal was ihr auf dem Dashboard einstellt.
 
 Der Ausgang lässt sich im Dashboard auswählen:
 
