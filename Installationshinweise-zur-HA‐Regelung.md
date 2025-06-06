@@ -8,8 +8,8 @@ Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail fun
 ![image](https://github.com/user-attachments/assets/3ab5add4-3d34-432f-bbab-9555e311c39c)
 
 **Achtung**: 
-* Ich nutze einen WR, der "absolut" angesteuert wird (mit Wattzahlen). Die Flows sind 1:1 verwendbar.
-* Es gibt auch WRs, die relativ angesteuert werden (Prozentzahl). Weitere Hinweise siehe auch unten unter **(7) Wechselrichter**
+* Ich nutze einen WR (APSystemEZ1), der "absolut" angesteuert wird (mit Wattzahlen). Die Flows sind 1:1 verwendbar.
+* Es gibt auch WRs, die relativ angesteuert werden (Hoymiles, Prozentzahl). Weitere Hinweise siehe auch unten unter **(7) Wechselrichter**
 
 #### Meine Konfiguration
 ![Untitled - Frame 1](https://github.com/user-attachments/assets/86186663-a916-47dc-a15c-f10851a61e68)
