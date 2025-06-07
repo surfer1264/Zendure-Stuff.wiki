@@ -159,16 +159,16 @@ Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows
 ### (7) Wechselrichter
 
 **Achtung:**
-Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet und der jeweils gültige Sensor ermittelt (in der Function-Node `Umwandeln`). Die Seonsornamen habt ihr in (1.3) hoffentlich korrekt abgebildet. Wer einen EZ1 oder HMS8002T nutzt, muss vermutlich nichts anpassen.
+Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet und der jeweils gültige Sensor ermittelt (in der Function-Node `Umwandeln`). Die Sensornamen habt ihr in (1.3) hoffentlich korrekt abgebildet. Wer einen EZ1 oder HMS8002T nutzt, muss vermutlich nichts anpassen.
 
-* 1: absolute Einspeisung Typ1 : z.B. APSystemEZ1 (Default)
+* 1: absolute Einspeisung Typ1 : z.B. APSystemEZ1
 * 2: relative Einspeisung TYp2 : z.B. Hoymiles HMS8002T (ohne "W")
 * 3: absolute Einspeisung Typ3 : [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `outputlimit` des Hubs direkt ansprechen 
 * 4: absolute Einspeisung Typ4 : [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Manuelle Leistungsregelung`
 
 ![image](https://github.com/user-attachments/assets/db527b98-8271-41d8-af3c-bcf3acfbdb00)
 
-Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort seht Ihr welche Daten an den Regler weitergegeben werden (siehe folgendes Bild)
+Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort seht Ihr welche Daten an den Ausgang weitergegeben werden (siehe folgendes Bild)
 
 ![image](https://github.com/user-attachments/assets/fb95ebeb-694c-40a6-832b-2785a203689d)
 
@@ -179,7 +179,7 @@ Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort s
 
 ...reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus oder Ein.
 
-Falls Ihr einen APSystem EZ1 oder HMS8002T habt, müsst Ihr nix ändern, ansonsten die passenden Sensornamen eintragen. Fertig.
+Falls Ihr einen APSystem EZ1 oder HMS8002T habt, müsst Ihr nix ändern, ansonsten die passenden Sensornamen für die Aktionen Ein/Aus eintragen. Fertig.
 In der Initialisierung (Siehe 1.1) müsst Ihr den richtigen `WRHersteller `hinterlegen, damit hier der richtige Pfad zur Laufzeit benutzt wird.
 
 ![image](https://github.com/user-attachments/assets/25f78c34-491c-4ca5-98e1-c7d2ade87311)
