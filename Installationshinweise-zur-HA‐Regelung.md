@@ -157,18 +157,21 @@ Die zweite Routine fängt alle außergewöhnlichen Fehler zur Reglung (des Flows
 
 
 ### (7) Wechselrichter
-Falls Ihr einen APSystem EZ1 oder HMS8002T habt, müsst Ihr nix ändern, ansonsten müsst Ihr hier die **konkreten WR-Sensoren und Aktionen auswählen/verändern**, die zu Eurem Wechselrichter passen.
 
-Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet in der Function-Node `Umwandeln` und über den Switch-Node einer entsprechenden Aktion zugeordnet:
+**Achtung:**
+Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet und der jeweils gültige Sensor ermittelt (in der Function-Node `Umwandeln`). Die Seonsornamen habt ihr in (1.3) hoffentlich korrekt abgebildet. Wer einen EZ1 oder HMS8002T nutzt, muss vermutlich nichts anpassen.
 
-* 1: absolute Einspeisung: z.B. APSystemEZ1 (Default)
-* 2: relative Einspeisung: z.B. Hoymiles HMS8002T (ohne "W")
-* 3: absolute Einspeisung: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `outputlimit` des Hubs direkt ansprechen 
-* 4: absolute Einspeisung: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Manuelle Leistungsregelung`
+* 1: absolute Einspeisung Typ1 : z.B. APSystemEZ1 (Default)
+* 2: relative Einspeisung TYp2 : z.B. Hoymiles HMS8002T (ohne "W")
+* 3: absolute Einspeisung Typ3 : [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `outputlimit` des Hubs direkt ansprechen 
+* 4: absolute Einspeisung Typ4 : [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Manuelle Leistungsregelung`
 
-![image](https://github.com/user-attachments/assets/c9a64da5-fafe-4a57-a1c2-9b69905e5e00)
+![image](https://github.com/user-attachments/assets/db527b98-8271-41d8-af3c-bcf3acfbdb00)
 
-Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort seht Ihr welche Daten an den Regler weitergegeben werden.
+Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort seht Ihr welche Daten an den Regler weitergegeben werden (siehe folgendes Bild)
+
+![image](https://github.com/user-attachments/assets/fb95ebeb-694c-40a6-832b-2785a203689d)
+
 
 **Dringende Empfehlung:** Baut Euch einen kleinen [Testflow](https://github.com/surfer1264/Zendure-Stuff/blob/main/Testflow_WR_Shelly), nehmt einen function-Node, initialisiert dort einen Einspeisewert und übergebt diesen an Euren WR. Es ist wahrscheinlich, dass diverse WR's divers angesprochen werden. Das solltet Ihr vorher rausbekommen. Diese Erfahrungen dann mappen. Beispiele für Testflows findet Ihr unter (8).
 
