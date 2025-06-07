@@ -39,6 +39,13 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 * 4: absolute Einspeisung: MAN: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Manuelle Leistungsregelung`
 * 5: SMT: Aktivierung der [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Smarte Leistungsregelung`, damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert. In diesem Fall dient das Dashboard nur noch als Monitoring, egal was ihr auf dem Dashboard einstellt.
 
+Konfiguriert die Sensornamen hier korrekt, diese Sensornamen werden automatisch in (7) übergeben.
+
+![image](https://github.com/user-attachments/assets/8d6fe20e-575a-4bde-96d9-426e3d7e920f)
+
+![image](https://github.com/user-attachments/assets/3c8cc565-c0d1-4b2e-9d3f-4eb317691ce7)
+
+
 Der Ausgang lässt sich im Dashboard auswählen:
 
 ![image](https://github.com/user-attachments/assets/2acc12c2-8ee5-427e-bf5e-75d5dbceeb2f)
