@@ -147,7 +147,7 @@ Der Ausgang lässt sich im Dashboard auswählen!
 
 * In der aktuellen Implementierung wird der Regelalgorithmus deaktiviert, wenn der Zendure-Hub in den Bypass (meint hier: die Akkus auf 100% gehen)  springt. **Der Wechselrichter wird komplett geöffnet.** Der Regelalgorithmus wird wieder aktiviert, wenn der Hub den Bypass verlässt.
   * konkret bedeutet das: der Zendure Hub geht in den Bypass, weil Akku voll, der HA-Regler erkennt: Akku voll, der HA Regler öffnet den WR vollständig und deaktiviert den Regelalgorithmus 
-* Aktuell kann der Bypass ebenfalls begrenzt werden durch einen entsprechenden Schieberegler (dies gilt nur für die Ansteuerungen EZ!, HMS, OUT, da nur hier der Regel-Algorithmus die volle Kontrolle über den jeweiligen Ausgang hat.)
+* Aktuell kann der Bypass ebenfalls begrenzt werden durch einen entsprechenden Schieberegler (dies gilt nur für die Ansteuerungen EZ1, HMS, OUT, da nur hier der Regel-Algorithmus die volle Kontrolle über den jeweiligen Ausgang hat.)
 
 
 # Installation
