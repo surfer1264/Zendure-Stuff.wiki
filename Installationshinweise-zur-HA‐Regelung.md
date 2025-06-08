@@ -95,9 +95,8 @@ zum PID-Regler:
 
 ### (3.2) Spezial: Regelalgorithmus aktiv/deaktiv
 Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen Fixeinspeisung und Regelung.
-Hier wird wieder der **Einspeisesensorname (bei mir ein Shelly 1PlusPM)** vorher überprüft (Konfiguration des Sensornamen in (1.3).
 
-![image](https://github.com/user-attachments/assets/6bc7a133-bce1-4906-99fb-2e8e9505b9c8)
+![image](https://github.com/user-attachments/assets/67fecb83-b059-475c-9dde-e69ca559d610)
 
 ### (3.3) Spezial: Ausfall Smartmeter
 Wenn der Smartmeter ausfällt (kann ja mal vorkommen), dann wird der WR gedrosselt auf 80W, um ein undefiniertes Verhalten zu verhindern (Hub läuft weiter und lädt Akku). Dieser Flow nutzt einen **Device-Tracker-Sensor** aus der  FRITZ!Box-Tool-Integration (über den HA-Store nachladbar). Mein Device Tracker Sensor für den Shelly 3EM heißt bspw.: `device_tracker.shellyem3_349454718efc`
