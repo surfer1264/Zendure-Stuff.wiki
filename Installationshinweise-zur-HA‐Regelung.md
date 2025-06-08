@@ -186,9 +186,9 @@ In der Initialisierung (Siehe 1.1) müsst Ihr den richtigen `WRHersteller `hinte
 
 ### (8) Testroutinen
 
-Hier sind auch zwei Testroutine angelegt für Euren Wechselrichter (Sensornamen anpassen, nicht vergessen). Damit könnt Ihr schauen/üben, wie Euer WR angesprochen wird. Ausgelegt ist die Routine aktuell auf einen HMS800-2T und einen APSystem EZ1.
+Hier sind Testroutine angelegt für Euren Wechselrichter (Sensornamen anpassen, nicht vergessen). Damit könnt Ihr schauen/üben, wie Euer WR angesprochen wird. Ausgelegt ist die Routine aktuell auf einen HMS800-2T und einen APSystem EZ1.
 
-![image](https://github.com/user-attachments/assets/fe3554b4-c641-4da1-a5b2-b2527ea6e6c8)
+![image](https://github.com/user-attachments/assets/f0c2c90e-aafb-42d3-a4d8-a1b6d9f0ae7e)
 
 
 ### Hilfestellungen zur Laufzeit
