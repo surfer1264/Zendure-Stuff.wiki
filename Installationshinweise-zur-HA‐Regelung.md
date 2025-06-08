@@ -57,12 +57,13 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 
 ### (2) Reglerfunktion
 
-**Erstens**: Hier ist der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** zu überprüfen und die Entität auszutauschen.
-**Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Das Entfernen dieser Node ist daher  unschädlich. ( Der Shelly1PlusPM ist bei mir hinter dem WR installiert, wenn ihr keinen habt, fliegt der Knoten raus)
+**Erstens**: Hier wird der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** abgefragt (Sensorname konfiguriert oben in (1.3) )
+**Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Wenn Ihr keinen Shelly hinterm WR habt, dann müsst Ihr den Flow hier umbauen.
 
 **Zweitens**: Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten). Hier muss jeweils der korrekte Sensor hinterlegt werden (entweder der von der zu überwachenden Phase oder der `act_total_power-Wert`, falls Ihr drei Phasen betrachten wollt. Je nach Auswahl muss in der Reglerfunktion auch die Übergabe der msg.payload an die WR-Funktion noch angepasst werden.
 
-![image](https://github.com/user-attachments/assets/e2640488-9018-437b-a0b6-f1fca770cd8d)
+![image](https://github.com/user-attachments/assets/7885b18d-916b-48c5-bae1-f2966bf4b435)
+
 
 **Drittens**: Im Inject-Knoten dieser Routine könnt Ihr die **Taktung des Reglers** anpassen (mein Standard: 5 Sekunden). (Erst später damit spielen!!!)
 
@@ -94,9 +95,9 @@ zum PID-Regler:
 
 ### (3.2) Spezial: Regelalgorithmus aktiv/deaktiv
 Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen Fixeinspeisung und Regelung.
-Hier ist der **Einspeisesensorname (bei mir ein Shelly 1PlusPM)** zu überprüfen und ggf. zu ersetzen.
+Hier wird wieder der **Einspeisesensorname (bei mir ein Shelly 1PlusPM)** vorher überprüft (Konfiguration des Sensornamen in (1.3).
 
-![image](https://github.com/user-attachments/assets/2ccd678c-67a6-42a5-bf91-f8d98c4ea88a)
+![image](https://github.com/user-attachments/assets/6bc7a133-bce1-4906-99fb-2e8e9505b9c8)
 
 ### (3.3) Spezial: Ausfall Smartmeter
 Wenn der Smartmeter ausfällt (kann ja mal vorkommen), dann wird der WR gedrosselt auf 80W, um ein undefiniertes Verhalten zu verhindern (Hub läuft weiter und lädt Akku). Dieser Flow nutzt einen **Device-Tracker-Sensor** aus der  FRITZ!Box-Tool-Integration (über den HA-Store nachladbar). Mein Device Tracker Sensor für den Shelly 3EM heißt bspw.: `device_tracker.shellyem3_349454718efc`
