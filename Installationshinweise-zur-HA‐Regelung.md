@@ -93,10 +93,10 @@ zum PID-Regler:
 * Wenn der Regler überreagiert (Zappeln, Schwingen): Kd reduzieren; D_Filter kleiner machen (z. B. 0.1)
 * Wenn der Regler zu langsam ist: Kp oder Kd erhöhen
 
-**Sechstens: Debug** Es gibt einen Pfad (der muss von Euch noch aktiviert werden) für das Wegschreiben von Debuginformationen (Aktiviert wird der Teil über eine Hilfsroutine zur Laufzeit (siehe (6)). Im Rahmen der Reglertaktung werden alle relevanten Flow-Variablen weggeschrieben. Damit das nicht Ausversehen passiert, ist der Einstiegsknoten deaktiviert.
+**Sechstens: Debug** Es gibt einen Pfad für das Wegschreiben von Debuginformationen (Aktiviert wird der Teil über eine Hilfsroutine zur Laufzeit (siehe (6)). Im Rahmen der Reglertaktung werden alle relevanten Flow-Variablen weggeschrieben. 
 
 ### (3.2) Spezial: Regelalgorithmus aktiv/deaktiv
-Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen Fixeinspeisung und Regelung.
+Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen **Fixeinspeisung** und **Regelung**.
 
 ![image](https://github.com/user-attachments/assets/67fecb83-b059-475c-9dde-e69ca559d610)
 
