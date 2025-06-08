@@ -17,7 +17,12 @@ Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselricht
 
 ![image](https://github.com/user-attachments/assets/ad4da1e5-1f4e-423c-9085-a75401ffcd3f)
 
-Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolute Ansteuerung) experimentiert habe, sind beide Wege auch im Code enthalten. Setzt den Parameter entsprechend Eures Wechselrichters `WRHersteller` bitte hier richtig. Setzt auch hier den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der App eingestellt).
+Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolute Ansteuerung) experimentiert habe, sind beide Wege auch im Code enthalten. Setzt den Parameter entsprechend Eures Wechselrichters `WRHersteller` bitte hier richtig. Namensgebung der Parameter ist aktuell ggf. etwas missverständlich:
+
+- `EZ1` steht dabei für absolute Ansteuerung (in Watt)
+- `HOY` steht dabei für relative Ansteuerung (in %)
+
+Setzt auch hier den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der App eingestellt).
 
 ![image](https://github.com/user-attachments/assets/8a18fed1-2d40-46e0-8a47-4f6e3e4ae4fa)
 
