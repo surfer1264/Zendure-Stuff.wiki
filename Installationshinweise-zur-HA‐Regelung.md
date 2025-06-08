@@ -64,7 +64,7 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 
 **Zweitens**: Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten). Hier muss jeweils der korrekte Sensor hinterlegt werden (entweder der von der zu überwachenden Phase oder der `act_total_power-Wert`, falls Ihr drei Phasen betrachten wollt. Je nach Auswahl muss in der Reglerfunktion auch die Übergabe der msg.payload an die WR-Funktion noch angepasst werden.
 
-![image](https://github.com/user-attachments/assets/7885b18d-916b-48c5-bae1-f2966bf4b435)
+![image](https://github.com/user-attachments/assets/116844f9-2c83-4ff5-a9d0-9f879bb6c73c)
 
 
 **Drittens**: Im Inject-Knoten dieser Routine könnt Ihr die **Taktung des Reglers** anpassen (mein Standard: 5 Sekunden). (Erst später damit spielen!!!)
