@@ -97,7 +97,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 **Frage**: Können andere Smartmeter und Wechselrichter genutzt werden?
 
-**Antwort**: Ja, wenn es eine relevante HA Integration für die WR gibt. Die zur Verfügung gestellten Routinen/Sensoren sind dann ggf. anzupassen.
+**Antwort**: Ja, wenn es eine relevante HA Integration für die WR gibt. Die zur Verfügung gestellten Routinen/Sensoren sind dann ggf. anzupassen. Mittlerweile ist APSystemEZ1 und HMS8002T direkt integriert (Sensornamen konfigurieren und im Dashboard auswählbar)
 
 # Benutzung/Funktion
 
