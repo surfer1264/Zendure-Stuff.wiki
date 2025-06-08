@@ -20,9 +20,9 @@ Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselricht
 
 ![image](https://github.com/user-attachments/assets/ad4da1e5-1f4e-423c-9085-a75401ffcd3f)
 
-Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolute Ansteuerung) experimentiert habe, sind beide Wege auch im Code enthalten. Setzt den Parameter entsprechend Eures Wechselrichters bitte hier richtig. 
+Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolute Ansteuerung) experimentiert habe, sind beide Wege auch im Code enthalten. Setzt den Parameter entsprechend Eures Wechselrichters `WRHersteller` bitte hier richtig. Setzt auch hier den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der App eingestellt).
 
-![image](https://github.com/user-attachments/assets/27ba1770-deac-4efd-aea6-65584197370e)
+![image](https://github.com/user-attachments/assets/8a18fed1-2d40-46e0-8a47-4f6e3e4ae4fa)
 
 
 ### (1.2) Initialisierung Termindaten
@@ -43,14 +43,14 @@ Konfiguriert die Sensornamen hier korrekt, diese Sensornamen werden automatisch 
 
 ![image](https://github.com/user-attachments/assets/8d6fe20e-575a-4bde-96d9-426e3d7e920f)
 
-![image](https://github.com/user-attachments/assets/3c8cc565-c0d1-4b2e-9d3f-4eb317691ce7)
+![image](https://github.com/user-attachments/assets/7821fc5e-6ad5-43c3-a62b-3c2c1d65079d)
 
 
 Der Ausgang lässt sich im Dashboard auswählen:
 
 ![image](https://github.com/user-attachments/assets/2acc12c2-8ee5-427e-bf5e-75d5dbceeb2f)
 
-Wie oben erwähnt, ich habe mit Hoymiles und APSystem experimentiert, insofern existieren hier beide Auswahlen. Wenn Ihr also z.B. einen EZ1 betreibt, ergibt die Auswahl von "HOY" hier keinen Sinn.
+Wie oben erwähnt, ich habe mit Hoymiles und APSystem experimentiert, insofern existieren hier beide Auswahlen. Wenn Ihr also z.B. einen `EZ1` betreibt, ergibt die Auswahl von `HMS` im Dashboard keinen Sinn.
 
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
