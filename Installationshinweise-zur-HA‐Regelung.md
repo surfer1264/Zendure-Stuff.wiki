@@ -169,7 +169,7 @@ Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal e
 
 ![image](https://github.com/user-attachments/assets/db527b98-8271-41d8-af3c-bcf3acfbdb00)
 
-Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort seht Ihr welche Daten an den Ausgang weitergegeben werden (siehe folgendes Bild)
+Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort seht Ihr welche Daten an den Ausgang weitergegeben werden (siehe folgendes Bild) und ob der korrekte Ausgang gewählt ist.
 
 ![image](https://github.com/user-attachments/assets/fb95ebeb-694c-40a6-832b-2785a203689d)
 
