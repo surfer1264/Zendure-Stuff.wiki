@@ -208,13 +208,13 @@ Wenn Ihr HA schon eine Weile benutzt, dann sind diese Sensoren (unter anderem Na
 
 Nicht alle Wechselrichter-Hersteller bieten eine Integration für den HomeAssistent an und ihr müsst prüfen, ob es die Möglichkeit gibt die Ausgangsleistung steuern zu können. Hier hilft Euch nur Google und die HomeAssistent Community.
 
-Ich nutze aktuell folgende Sensoren: **Achtung**: Sowohl im Dashboard-Code, als auch im Node-Red-FLow-Code, sind die Sensornamen entsprechend Eurer Namensgebung anzupassen (Das geht ganz gut mit Suchen/Ersetzen)
-
-|Gerät|Entität|Nutzen|Pflicht|Alternative|
-|---|---|---|---|---|
-|Shelly3EM lokal, Bezug|IP-Adresse des Shelly für HTTP-Request|Verbrauch des Haushaltes, Bezug|Entweder|Der Shelly3EM (ohne Pro) kann lokal abgefragt werden mit `http://<IP-ADRESSE>/emeter/0`, der Shelly3EM Pro kann lokal abgefragt werden mit `http://<IP-ADRESSE>/rpc/EM.GetStatus?id=0`|
-|Shelly3EM, HA-Sensor, Bezug|sensor.wohnung_channel_a_power|Verbrauch des Haushaltes, Bezug|Oder|Ecotracker oder andere Geräte, die sich in HomeAssistent integrieren können|
-|Wechselrichter: APSystem EZ1|number.solar_maximale_leistung|Sterung des WR-Ausgangs|Ja|jeder WR, dessen Ausgangssignal sich über eine HA-Integration steuern lässt|
+|Art|mein Sensorname|Euer adäquater Sensorname|
+|---|---|---|
+|Eispeisesensor hinterm WR|sensor.solarhub_power||
+|WR-Sensor für absolute Einspeisung|number.solar_maximale_leistung||
+|WR Sensor für relative Enspeisung|number.dtu_leistungsbegrenzung||
+|Sensor Outputlimit des Hubs (FireSon)|number.solarherwegh_output_limit||
+|Sensor Manuelle Leistungssteuerung (FirSon)|number.zendure_manager_manual_power||
 
 ### Verwendete (hilfreiche) Sensoren
 
