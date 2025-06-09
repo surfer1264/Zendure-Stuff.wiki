@@ -208,13 +208,15 @@ Wenn Ihr HA schon eine Weile benutzt, dann sind diese Sensoren (unter anderem Na
 
 Nicht alle Wechselrichter-Hersteller bieten eine Integration für den HomeAssistent an und ihr müsst prüfen, ob es die Möglichkeit gibt die Ausgangsleistung steuern zu können. Hier hilft Euch nur Google und die HomeAssistent Community.
 
-|Art|mein Sensorname|Euer adäquater Sensorname|
-|---|---|---|
-|Eispeisesensor hinterm WR|sensor.solarhub_power||
-|WR-Sensor für absolute Einspeisung|number.solar_maximale_leistung||
-|WR Sensor für relative Enspeisung|number.dtu_leistungsbegrenzung||
-|Sensor Outputlimit des Hubs (FireSon)|number.solarherwegh_output_limit||
-|Sensor Manuelle Leistungssteuerung (FirSon)|number.zendure_manager_manual_power||
+Sucht schon mal Eure Sensornamen aus dem HA raus, gemäß folgender Liste....das braucht ihr noch zur Konfiguration.
+
+|Art|mein Sensorname|Euer adäquater Sensorname|Bemerkung|
+|---|---|---|---|
+|Einspeisesensor hinterm WR|sensor.solarhub_power|||
+|WR-Sensor für absolute Einspeisung|number.solar_maximale_leistung||mein APSystemEZ1|
+|WR Sensor für relative Enspeisung|number.dtu_leistungsbegrenzung||mein HMS8002T|
+|Sensor Outputlimit des Hubs (FireSon)|number.solarherwegh_output_limit||schaut in der Zendure Integration nach|
+|Sensor Manuelle Leistungssteuerung (FirSon)|number.zendure_manager_manual_power||schaut in der Zendure Integration nach|
 
 ### Verwendete (hilfreiche) Sensoren
 
