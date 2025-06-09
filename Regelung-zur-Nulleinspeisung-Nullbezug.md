@@ -212,10 +212,10 @@ Sucht schon mal Eure Sensornamen aus dem HA raus, gemäß folgender Liste....das
 
 |Art|mein Sensorname|Euer adäquater Sensorname|Bemerkung|
 |---|---|---|---|
-|Einspeisesensor hinterm WR|sensor.solarhub_power|||
+|Einspeisesensor hinterm WR|sensor.solarhub_power||mein ShellyPlus1PM|
 |WR-Sensor für absolute Einspeisung|number.solar_maximale_leistung||mein APSystemEZ1|
 |WR Sensor für relative Enspeisung|number.dtu_leistungsbegrenzung||mein HMS8002T|
-|Sensor Outputlimit des Hubs (FireSon)|number.solarherwegh_output_limit||schaut in der Zendure Integration nach|
+|Sensor Outputlimit des Hubs (FireSon)|number.solar_output_limit||schaut in der Zendure Integration nach|
 |Sensor Manuelle Leistungssteuerung (FirSon)|number.zendure_manager_manual_power||schaut in der Zendure Integration nach|
 
 ### Verwendete (hilfreiche) Sensoren
