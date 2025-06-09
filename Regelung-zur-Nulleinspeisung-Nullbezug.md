@@ -234,7 +234,7 @@ Für die Bypass-Erkennung nutze ich aktuell `electriclevel ` in den Node-Red-Flo
 
 
 ## Installation
-1. Helfervariablen anlegen (wie oben angegeben), Achtet auf die Namensgebung, bitte exakt (könnt Ihr später ändern).
+1. [Helfervariablen anlegen](https://github.com/surfer1264/Zendure-Stuff/blob/main/helfer.yaml) (wie oben angegeben)
 2. Verwendete (notwendige) Sensoren prüfen, Namen der Sensoren aufschreiben
 3. Verwendete (hilfreiche) Sensoren prüfen, Anlegen, Namen der Sensoren aufschreiben
 4. Dashboard einrichten (nach Vorgabe), Sensornamen, wenn nötig, ändern.
