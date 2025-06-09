@@ -157,7 +157,7 @@ Habt Ihr einen Sensor verfügbar, der Euch Euren Hausverbrauch zur Verfügung st
 
 Habt Ihr eine Möglichkeit, Euren Wechselrichterausgang mit HA-Mitteln zu beeinflussen? (z.B: WR APSystem EZ1)
 
-Habt Ihr eine Zendure - Integration am Start für Euren Hub  [Zendure-Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-%C3%9Cberwachung-mit-HA-und-NodeRed) oder [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) (dringend empfohlen)
+Habt Ihr eine Zendure-Integration am Start für Euren Hub:  [Zendure-zMaster42-Integration](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant#einrichtung-von-mqtt-in-home-assistant) oder [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) (Ich empfehle letztere)?
 
 Wenn Ihr alles mit JA beantwortet, dann weitermachen.
 
