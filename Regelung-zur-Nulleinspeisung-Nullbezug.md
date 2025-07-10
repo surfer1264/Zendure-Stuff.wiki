@@ -176,6 +176,7 @@ Nennt die Entitäten bitte auch genau so, **dann lässt sich das Dashboard fast 
 |Regler WR Aus|input_boolean.regler_wr_aus|Boolsche Eingabe, Schalter, Wechselrichter EIN/AUS|
 |Regler Hysterese|input_number.regler_hysterese|Zahlenwert-Eingabe, min:5, max: 35, Schrittweite 5|
 |Regler maximale Einspeisung|input_number.regler_maximale_einspeisung|Zahlenwert-Eingabe, min:0, max: 800, Schrittweite 10|
+|Regler minimale Einspeisung|input_number.regler_minimale_einspeisung|Zahlenwert-Eingabe, min:0, max: 800, Schrittweite 10|
 |Regler Sollwert|input_number.regler_sollwert|Zahlenwert-Eingabe, min:-20, max:20, Schrittweite 5|
 |Regler Inkrement, zählt Regleraktivitäten|input_number.regler_inkrement|Zählervariable (nur Info), wird in den Node-Red Flows erzeugt|
 |Regler Terminmodus|input_boolean.regler_terminmodus|Boolsche Eingabe, Schalter, Terminmodus aktivieren/deaktivieren|
