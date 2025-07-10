@@ -24,7 +24,7 @@ Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolut
 
 Setzt auch hier den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der App eingestellt).
 
-![image](https://github.com/user-attachments/assets/8a18fed1-2d40-46e0-8a47-4f6e3e4ae4fa)
+<img width="817" height="146" alt="image" src="https://github.com/user-attachments/assets/fb27f8c1-841f-47f4-97ca-f4fd7fecdf69" />
 
 
 ### (1.2) Initialisierung Termindaten
