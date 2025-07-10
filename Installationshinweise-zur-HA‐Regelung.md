@@ -50,7 +50,7 @@ Konfiguriert die Sensornamen hier korrekt, diese Sensornamen werden automatisch 
 
 Der Ausgang lässt sich im Dashboard auswählen:
 
-![image](https://github.com/user-attachments/assets/2acc12c2-8ee5-427e-bf5e-75d5dbceeb2f)
+<img width="997" height="73" alt="image" src="https://github.com/user-attachments/assets/69f7c420-302f-4cd2-89b7-2a9f2a284f02" />
 
 Wie oben erwähnt, ich habe mit Hoymiles und APSystem experimentiert, insofern existieren hier beide Auswahlen. Wenn Ihr also z.B. einen `EZ1` betreibt, ergibt die Auswahl von `HMS` im Dashboard keinen Sinn.
 
