@@ -246,14 +246,14 @@ Für die Bypass-Erkennung nutze ich aktuell `electriclevel ` in den Node-Red-Flo
 [Dashboard laden und einfügen](https://github.com/surfer1264/Zendure-Stuff/blob/main/dashboard_regelung)
 Den Code könnt Ihr über die Edit-Ansicht im HA (siehe Bild) einfügen. Legt dafür bitte ein nagelneues Dashboard an.
 
-Bevor Ihr den Code in Euer Dashboard einfügt, ersetzt ggf. `sensor.wohnung_channel_a_power` mit Eurem Verbrauchssensor, sowie `sensor.solarhub_power`, `sensor.solarflow_electric_level`, `sensor.batterie_out_in` mit den passenden Sensornamen. (Suchen/Ersetzen im Quellcode geht super)
+Ersetzt ggf. `sensor.wohnung_channel_a_power` mit Eurem Verbrauchssensor, sowie `sensor.solarhub_power`, `sensor.solarflow_electric_level`, `sensor.batterie_out_in` mit den passenden Sensornamen. (Suchen/Ersetzen im Quellcode geht super)
 
 ![image](https://github.com/user-attachments/assets/30c09930-66fe-49de-8436-e1bf3cc63105)
 
 
 Ich benutze übrigens das 
 
-**iOS Themes - Dark Mode and Light Mode -**
+**iOS Themes - Dark Mode and Light Mode -** als Background 
 
 im HACS als Paket zum Download
 
