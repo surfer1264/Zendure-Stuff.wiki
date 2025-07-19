@@ -224,8 +224,8 @@ Sucht schon mal Eure Sensornamen aus dem HA raus, gemäß folgender Liste....das
 |Einspeisesensor hinterm WR|sensor.solarhub_power||mein ShellyPlus1PM|
 |WR-Sensor für absolute Einspeisung|number.solar_maximale_leistung||mein APSystemEZ1|
 |WR Sensor für relative Enspeisung|number.dtu_leistungsbegrenzung||mein HMS8002T|
-|Sensor Outputlimit des Hubs (FireSon)|number.solar_output_limit||schaut in der Zendure Integration nach|
-|Sensor Manuelle Leistungssteuerung (FirSon)|number.zendure_manager_manual_power||schaut in der Zendure Integration nach|
+|Sensor Outputlimit des Hubs (**FireSon**)|number.solar_output_limit||schaut in der Zendure Integration nach|
+|Sensor Manuelle Leistungssteuerung (**FireSon**)|number.zendure_manager_manual_power||schaut in der Zendure Integration nach|
 
 ### Verwendete (hilfreiche) Sensoren
 
@@ -239,8 +239,7 @@ Für die Bypass-Erkennung nutze ich aktuell `electriclevel ` in den Node-Red-Flo
 |Status des Hub|sensor.solarflow_pack_state|Zeigt den Hubstatus an|Nein|Ja|Ist Teil der Zendure Integration|
 |Ladezustand des Akkusystems|sensor.solarflow_electric_level|SoC|Ja|Ja|Ist Teil der Zendure Integration|
 |Laden/Entladen|sensor.batterie_out_in|Meldet einen positiven oder negativen Powerwert|Nein|Ja|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren), Hierfür braucht man die Zendure Integration|
-|zwei Device Tracker|Device Tracker der Fritz!Box-Tool-Integration|hilfreich zur Überwachung der Shelly-Geräte, aber nicht notwendig für die Regelung selbst|Ja|Nein||
-
+|diverse Device Tracker|Device Tracker der Fritz!Box-Tool-Integration|hilfreich zur Überwachung der Shelly-Geräte, aber nicht notwendig für die Regelung selbst|Ja|Nein||
 
 ## Installation
 1. [Helfervariablen anlegen](https://github.com/surfer1264/Zendure-Stuff/blob/main/helfer.yaml) (wie oben angegeben)
