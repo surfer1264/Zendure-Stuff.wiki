@@ -148,6 +148,19 @@ Der Ausgang lässt sich im Dashboard auswählen!
   * konkret bedeutet das: der Zendure Hub geht in den Bypass, weil Akku voll, der HA-Regler erkennt: Akku voll, der HA Regler öffnet den WR vollständig und deaktiviert den Regelalgorithmus 
 * Aktuell kann der Bypass ebenfalls begrenzt werden durch einen entsprechenden Schieberegler (dies gilt nur für die Ansteuerungen EZ1, HMS, OUT, da nur hier der Regel-Algorithmus die volle Kontrolle über den jeweiligen Ausgang hat.)
 
+## Wirkung der Regelparameter
+
+Die Reglung berücksichtigt 
+
+* die Grenzen des Wechselrichters (konfiguriert einmalig im Code)
+* die eingestellten Einspeisegrenzen (Min, Max)
+
+Das Regelsignal pendelt damit zwischen den Einspeisgrenzen. Jede Anforderung innerhalb der Grenzen wird exakt ausgeregelt. Anforderungen oberhalb und unterhalb der Grenzen werden exakt begrenzt durch den eingestellten Wert. Zu den (drei) eingestellten Uhrzeiten kann die obere Einspeisebegrenzung automatisch angepasst werden (quasi eine Art Terminservice und terminierte Akkupriorisierung)
+
+<img width="1573" height="987" alt="image" src="https://github.com/user-attachments/assets/e319686c-2d5b-430b-a60b-fc090fa808d8" />
+
+
+
 
 # Installation
 ## Vorbereitung
