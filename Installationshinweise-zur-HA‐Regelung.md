@@ -1,7 +1,7 @@
 ### Disclaimer
 Die Flowroutinen sind nummeriert. Meine Erklärungen beziehen sich auf diese Nummern.
 
-Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail funktioniert, das müsst ihr ggf. selbst erschließen. Die Doku sollte jedoch für den Grundeinstieg hilfreich sein.
+Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail funktioniert, das müsst ihr ggf. selbst erschließen. Die Doku sollte jedoch für den Grundeinstieg hilfreich sein. Achtet auf die ❗, dort habt Ihr ggf. Handlungsbedarf und müsst Eure Konfiguration anpassen.
 
 **In den Nodes sind die Sensornamen in jedem Fall zu überprüfen. Die Stellen sind kenntlich gemacht mit dem Commentar-Node:**
 
@@ -27,12 +27,12 @@ Setzt auch hier den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in d
 <img width="817" height="146" alt="image" src="https://github.com/user-attachments/assets/fb27f8c1-841f-47f4-97ca-f4fd7fecdf69" />
 
 
-### (1.2) Initialisierung Termindaten
+### (1.2) Initialisierung Termindaten ❗
 Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man eine Zendure-Integration. ❗
 
 <img width="807" alt="image" src="https://github.com/user-attachments/assets/a98bb6d5-d640-40e8-a4c0-24ddff6e01d9" />
 
-### (1.3) Initialisierung Ausgang
+### (1.3) Initialisierung Ausgang ❗
 Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsregelung.
 
 * 1: absolute Einspeisung: EZ1: z.B. APSystemEZ1 (Typ1)
@@ -58,7 +58,7 @@ Wie oben erwähnt, ich habe mit Hoymiles und APSystem experimentiert, insofern e
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
 
-### (2) Reglerfunktion
+### (2) Reglerfunktion ❗
 
 **Erstens**: ❗ Hier wird der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** abgefragt (Sensorname konfiguriert oben in (1.3) )
 **Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Wenn Ihr keinen Shelly hinterm WR habt, dann müsst Ihr den Flow hier umbauen.
@@ -171,12 +171,11 @@ Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort s
 
 **Dringende Empfehlung:** Baut Euch einen kleinen [Testflow](https://github.com/surfer1264/Zendure-Stuff/blob/main/Testflow_WR_Shelly), nehmt einen function-Node, initialisiert dort einen Einspeisewert und übergebt diesen an Euren WR. Es ist wahrscheinlich, dass diverse WR's divers angesprochen werden. Das solltet Ihr vorher rausbekommen. Diese Erfahrungen dann mappen. Beispiele für Testflows findet Ihr unter (8).
 
-### (7.2) Wechselrichter AN/AUS
+### (7.2) Wechselrichter AN/AUS ❗
 
 ...reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus oder Ein.
 
-❗
-Falls Ihr einen APSystem EZ1 oder HMS8002T habt, müsst Ihr nix ändern, ansonsten die passenden Sensornamen für die Aktionen Ein/Aus eintragen. Fertig.
+❗ Falls Ihr einen APSystem EZ1 oder HMS8002T habt, müsst Ihr nix ändern, ansonsten die passenden Sensornamen für die Aktionen Ein/Aus eintragen. Fertig.
 In der Initialisierung (Siehe 1.1) müsst Ihr den richtigen `WRHersteller `hinterlegen, damit hier der richtige Pfad zur Laufzeit benutzt wird.
 
 ![image](https://github.com/user-attachments/assets/25f78c34-491c-4ca5-98e1-c7d2ade87311)
