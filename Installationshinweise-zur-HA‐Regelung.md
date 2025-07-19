@@ -63,7 +63,7 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 ### (2) Reglerfunktion ❗
 
 **Erstens**: ❗ Hier wird der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** abgefragt (Sensorname konfiguriert oben in (1.3) )
-**Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Wenn Ihr keinen Shelly hinterm WR habt, dann müsst Ihr den Flow hier umbauen.
+**Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Wenn Ihr keinen Shelly hinterm WR habt, dann müsst Ihr den Flow hier umbauen (bzw. die beiden umrandeten Knoten überbrücken oder löschen)
 
 **Zweitens**: ❗Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten). Hier muss jeweils der korrekte Sensor hinterlegt werden (entweder der von der zu überwachenden Phase oder der `act_total_power-Wert`, falls Ihr drei Phasen betrachten wollt. Nutzt Ihr den http request (empfohlen) braucht Ihr die IP-Adresse Eures Smartmeters.
 
