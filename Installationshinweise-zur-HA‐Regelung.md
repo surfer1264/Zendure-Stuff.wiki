@@ -22,7 +22,9 @@ Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolut
 - `ABS` steht dabei für absolute Ansteuerung (in Watt) (z.B.: APSystem EZ1)
 - `REL` steht dabei für relative Ansteuerung (in %) (z.B.: HMS8002T)
 
-Setzt auch hier den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der App eingestellt).
+Der Parameter stellt sicher, dass das Ausgangssignal für den Wechselrichter entweder als Wattzahl oder als Prozentzahl übergeben wird.
+
+Setzt auch hier den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der Zendure-App eingestellt).
 
 <img width="817" height="146" alt="image" src="https://github.com/user-attachments/assets/fb27f8c1-841f-47f4-97ca-f4fd7fecdf69" />
 
