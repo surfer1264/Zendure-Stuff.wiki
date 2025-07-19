@@ -12,8 +12,8 @@ Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail fun
 ![Untitled - Frame 1](https://github.com/user-attachments/assets/86186663-a916-47dc-a15c-f10851a61e68)
 
 
-### (1.1) Initialisierung
-Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselrichter-Parameter WRmax und WRmin**. Bitte hier korrekt setzen (keine Mondwerte). (!)
+### (1.1) Initialisierung ❗
+Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselrichter-Parameter WRmax und WRmin**. Bitte hier korrekt setzen (keine Mondwerte). ❗ 
 
 ![image](https://github.com/user-attachments/assets/ad4da1e5-1f4e-423c-9085-a75401ffcd3f)
 
@@ -28,7 +28,7 @@ Setzt auch hier den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in d
 
 
 ### (1.2) Initialisierung Termindaten
-Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man eine Zendure-Integration. 
+Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man eine Zendure-Integration. ❗
 
 <img width="807" alt="image" src="https://github.com/user-attachments/assets/a98bb6d5-d640-40e8-a4c0-24ddff6e01d9" />
 
@@ -41,7 +41,7 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 * 4: absolute Einspeisung: MAN: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Manuelle Leistungsregelung` (Typ4)
 * 5: SMT: Aktivierung der [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Smarte Leistungsregelung`, damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert. In diesem Fall dient das Dashboard nur noch als Monitoring, egal was ihr auf dem Dashboard einstellt.
 
-Konfiguriert die Sensornamen hier korrekt, diese Sensornamen werden automatisch in (7) übergeben. 
+Konfiguriert die Sensornamen hier korrekt, diese Sensornamen werden automatisch in (7) übergeben. ❗
 Habt ihr nur einen Typ1, dann lasst Typ2, Typ3 und Typ4 leer. Nutzt ihr nur die Fireson Integration braucht ihr nur Typ3 und Typ4, usw. usf. Im Dashboard dürft ihr dann auch nur die jeweils gültige Option benutzen. 
 
 ![image](https://github.com/user-attachments/assets/8d6fe20e-575a-4bde-96d9-426e3d7e920f)
@@ -60,10 +60,10 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 
 ### (2) Reglerfunktion
 
-**Erstens**: Hier wird der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** abgefragt (Sensorname konfiguriert oben in (1.3) )
+**Erstens**: ❗ Hier wird der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** abgefragt (Sensorname konfiguriert oben in (1.3) )
 **Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Wenn Ihr keinen Shelly hinterm WR habt, dann müsst Ihr den Flow hier umbauen.
 
-**Zweitens**: Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten). Hier muss jeweils der korrekte Sensor hinterlegt werden (entweder der von der zu überwachenden Phase oder der `act_total_power-Wert`, falls Ihr drei Phasen betrachten wollt. Nutzt Ihr den http request (empfohlen) braucht Ihr die IP-Adresse Eures Smartmeters.
+**Zweitens**: ❗Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten). Hier muss jeweils der korrekte Sensor hinterlegt werden (entweder der von der zu überwachenden Phase oder der `act_total_power-Wert`, falls Ihr drei Phasen betrachten wollt. Nutzt Ihr den http request (empfohlen) braucht Ihr die IP-Adresse Eures Smartmeters.
 
 ![image](https://github.com/user-attachments/assets/116844f9-2c83-4ff5-a9d0-9f879bb6c73c)
 
@@ -76,7 +76,7 @@ Die Routine bildet für den Fall: "Bypass ist aktiv im Solarflow" etwas das Verh
 Der Hub fährt die Panelleistung runter, um lastfrei das Bypass-Releais zu schalten. 
 Die Reglerroutine setzt den Ausgang des WR auf NULL, wenn Zendure-Sensor `electriclevel `100% meldet. Dies soll sicherstellen, dass der Wechselrichter nicht auf einen Schlag eine hohe Leistung abfordert. Damit die Bypass-Energie der Panels dann jedoch durchgelassen wird, wird in der Reglerroutine in 50W Schritten der Wechselrichter geöffnet. (bei 600W = 12 Schritte; bei einem Takt von 5 Sekunden in 60 Sekunden.
 
-**Fünftens: Reglerroutine:** Die Routine beinhaltet aktuell drei Reglermodule. 
+**Fünftens: Reglerroutine, Info:** Die Routine beinhaltet aktuell drei Reglermodule. 
 * einen P-Regler 
 * eine PI-Regler (experimentell)
 * ein PID-Regler (experimentell)
@@ -175,6 +175,7 @@ Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort s
 
 ...reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus oder Ein.
 
+❗
 Falls Ihr einen APSystem EZ1 oder HMS8002T habt, müsst Ihr nix ändern, ansonsten die passenden Sensornamen für die Aktionen Ein/Aus eintragen. Fertig.
 In der Initialisierung (Siehe 1.1) müsst Ihr den richtigen `WRHersteller `hinterlegen, damit hier der richtige Pfad zur Laufzeit benutzt wird.
 
