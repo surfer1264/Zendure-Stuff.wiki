@@ -13,7 +13,7 @@ Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail fun
 
 
 ### (1.1) Initialisierung
-Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselrichter-Parameter WRmax und WRmin**. Bitte hier korrekt setzen (keine Mondwerte). 
+Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselrichter-Parameter WRmax und WRmin**. Bitte hier korrekt setzen (keine Mondwerte). (!)
 
 ![image](https://github.com/user-attachments/assets/ad4da1e5-1f4e-423c-9085-a75401ffcd3f)
 
