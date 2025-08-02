@@ -131,7 +131,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 ![image](https://github.com/user-attachments/assets/1300c1c2-965f-4a9e-ad0a-1a9d005471d5)
 
-Die vorliegende Implementierung unterstützt **verschiedene Aktoren zur Leistungsregelung**.
+Die vorliegende Implementierung unterstützt **verschiedene Aktoren zur Leistungsregelung**. ( die man nicht alle braucht, ich war es nur leid fünf Versionen des Projektes anzulegen, sondern habe für eigene Testzwecke die Implementierung so flexibel gestaltet.) 
 
 Folgende Ansteuerungen stehen zur Auswahl:
 
