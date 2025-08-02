@@ -52,7 +52,7 @@ Das ganze wird über EINE Oberfläche im HA gesteuert. Die ganze Regelung **läu
 |---|---|---|
 Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 |frei wählbarer Sollwert für Regelung|Nein|Ja, -20W..+20W|
-|Nulleinspeisung|entspricht SmartCT, bleibt allerdings immmer 20..30W unter dem Nullwert|Ja, durch Einstellung des Sollwertes auf 0..bis +25W|
+|Nulleinspeisung|entspricht SmartCT, bleibt allerdings immmer 20..30W unter dem Nullwert|Ja, durch Einstellung des Sollwertes auf 0..bis +20W|
 |Regelung auf Null|Nein|Ja mit Hysterese|
 |Nullbezug|Nein|Ja, durch Einstellung des Sollwertes auf -20W..bis 0W, für alle Anforderungen unterhalb der WR-Leistung|
 |Hysterese einstellbar|Nein|Ja, 5...35W, Hiermit entsteht **ein Regelbereich**|
