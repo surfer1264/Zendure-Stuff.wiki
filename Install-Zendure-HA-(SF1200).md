@@ -33,6 +33,15 @@
 **Die Akkus fehlen**
 
 # Restart HA
+# WARTEN
+Das Hinzufügen der Akkus kann dauern .........
+# ggf. Restart HA
+# WARTEN
+kann schon mal ein paar Minuten dauern
+Kaffee trinken
+# WARTEN
+# Ergebnis
+<img width="1379" height="698" alt="image" src="https://github.com/user-attachments/assets/9727435a-f15f-4ba4-beee-6d10cd28b718" />
 
 
 
