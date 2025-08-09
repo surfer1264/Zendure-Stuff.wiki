@@ -11,7 +11,7 @@
 |Batterie Eingangsleistung| 58 W|sensor.[HUBNAME]_output_pack_power|Output power to battery pack (charging)|
 |Batterieanzahl| 2|sensor.[HUBNAME]_pack_num|Number of battery packs|
 |blueOta| 1|sensor.[HUBNAME]_blue_ota||
-|Bypass| Aus|binary_sensor.[HUBNAME]_pass|0: Aus, 1: Ein|
+|Bypass| Aus|binary_sensor.[HUBNAME]_pass|"0": "Aus", "1": "An", "2": "Automatisch An"|
 |Connection Status| Verbunden|sensor.[HUBNAME]_connection_status|"0": "Unbekannt", "1": "Verbunden", "2": "HEMS", "3": "Keine Sicherungsgruppe"|
 |gridPower| 0|sensor.[HUBNAME]_grid_power|not used|
 |Hardware Version| not provided|sensor.[HUBNAME]_masterhaer_version|not used|
