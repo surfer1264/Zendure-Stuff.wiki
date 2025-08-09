@@ -1,5 +1,7 @@
 [HUBNAME]: ist die Bezeichung Eures Hubs in der HA-Integration
 
+## Read Only
+
 |Entitität|Beispiel Wert|Entity Name|Beschreibung|
 |---|---|---|---|
 |Akku entladen|0,09 kWh|sensor.[HUBNAME]_aggr_discharge_total|
@@ -16,7 +18,7 @@
 |Hauptschalter| Ein|binary_sensor.[HUBNAME]_master_switch|
 |Heizung| Aus|binary_sensor.[HUBNAME]_heat_state|0: Aus, 1: Ein|
 |hemsState| Aus|binary_sensor.[HUBNAME]_hems_state|
-|Hub-Status| Output stoppen und ausschalten|sensor.[HUBNAME]_hub_state|
+|Hub-Status| Output stoppen und ausschalten|sensor.[HUBNAME]_hub_state|Verhalten des Hubs, wenn Entladegrenze erreicht; 1: Output stoppen und Abschalten; 0:  Output stoppen und in Standby gehen|
 |HubStatus| Laden|sensor.[HUBNAME]_pack_state|1:Laden, 2:Entladen, 0:Ruhezustand|
 |Hyper Energy Programm| Kein|sensor.[HUBNAME]_auto_model|
 |inputMode| 0|sensor.[HUBNAME]_input_mode|
