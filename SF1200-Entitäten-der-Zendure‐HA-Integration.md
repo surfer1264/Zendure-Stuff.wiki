@@ -8,11 +8,11 @@
 |Batterie Ausgangsleistung| 0 W|sensor.[HUBNAME]_pack_input_power|Battery pack input power (discharging)|
 |Batterie Eingangsleistung| 58 W|sensor.[HUBNAME]_output_pack_power|Output power to battery pack (charging)|
 |Batterieanzahl| 2|sensor.[HUBNAME]_pack_num|Number of battery packs|
-|blueOta| 1|sensor.[HUBNAME]_blue_ota|
+|blueOta| 1|sensor.[HUBNAME]_blue_ota||
 |Bypass| Aus|binary_sensor.[HUBNAME]_pass|0: Aus, 1: Ein|
-|Connection Status| Verbunden|sensor.[HUBNAME]_connection_status|
-|gridPower| 0|sensor.[HUBNAME]_grid_power|nicht benutzt|
-|Hardware Version| not provided|sensor.[HUBNAME]_masterhaer_version|
+|Connection Status| Verbunden|sensor.[HUBNAME]_connection_status||
+|gridPower| 0|sensor.[HUBNAME]_grid_power|not used|
+|Hardware Version| not provided|sensor.[HUBNAME]_masterhaer_version|not used|
 |Hauptschalter| Ein|binary_sensor.[HUBNAME]_master_switch|
 |Heizung| Aus|binary_sensor.[HUBNAME]_heat_state|0: Aus, 1: Ein|
 |hemsState| Aus|binary_sensor.[HUBNAME]_hems_state|
