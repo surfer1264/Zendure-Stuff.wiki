@@ -16,6 +16,7 @@
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/b7ecaaa8-5229-4b39-b033-ba95f6b81bc4" />
 
 # Zendure HA Integration Hinzufügen
+* Einstellungen => Geräte & Dienste
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/9fa60fce-4483-4689-acf0-925505ffb3f3" />
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/7082cde8-3ab7-44e3-8b00-8eb751aa7a50" />
 
