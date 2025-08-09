@@ -24,6 +24,18 @@
 * P1 Sensor hinzufügen: z.B: Shelley 3EMPro: sensor.shellypro3em_power_actual_total
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/a41ad98b-f043-401c-bd1c-b8bbeaae2f00" />
 
+* einem Raum hinzufügen 
+<img height="300" alt="image" src="https://github.com/user-attachments/assets/1afff0b6-663f-48d2-a467-e8688639a9dd" />
+
+* Ergebnis
+<img height="300" alt="image" src="https://github.com/user-attachments/assets/1ed0b93e-bf27-43aa-9927-1bd95bd86be1" />
+
+**Die Akkus fehlen**
+
+# Restart HA
+
+
+
 
 
 
