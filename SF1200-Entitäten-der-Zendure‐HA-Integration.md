@@ -4,8 +4,8 @@
 
 |Friendly Name|Beispiel Wert|Entity Name|Beschreibung|
 |---|---|---|---|
-|Akku entladen|0,09 kWh|sensor.[HUBNAME]_aggr_discharge_total|
-|Akku geladen| 0,02 kWh|sensor.[HUBNAME]_aggr_charge_total|
+|Akku entladen|0,09 kWh|sensor.[HUBNAME]_aggr_discharge_total|Tagesmenge|
+|Akku geladen| 0,02 kWh|sensor.[HUBNAME]_aggr_charge_total|Tagesmenge|
 |Batterie| 23 %|sensor.[HUBNAME]_electric_level|Average battery pack charge level|
 |Batterie Ausgangsleistung| 0 W|sensor.[HUBNAME]_pack_input_power|Battery pack input power (discharging)|
 |Batterie Eingangsleistung| 58 W|sensor.[HUBNAME]_output_pack_power|Output power to battery pack (charging)|
@@ -32,7 +32,7 @@
 |SOC Status| Unbekannt|sensor.[HUBNAME]_soc_status|not used|
 |socLimit| Unbekannt|sensor.[HUBNAME]_soc_limit|not used|
 |Solar| 128 W|sensor.[HUBNAME]_solar_input_power|Total solar input power|
-|Solar-Energie erzeugt| 0,07 kWh|sensor.[HUBNAME]_aggr_solar_total||
+|Solar-Energie erzeugt| 0,07 kWh|sensor.[HUBNAME]_aggr_solar_total|Tagesmenge|
 |solarPower1| 23 W|sensor.[HUBNAME]_solar_power1|Solar line 1 input power|
 |solarPower1Cycle| 23|sensor.[HUBNAME]_solar_power1_cycle|?|
 |solarPower2| 105 W|sensor.[HUBNAME]_solar_power2|Solar line 2 input power|
