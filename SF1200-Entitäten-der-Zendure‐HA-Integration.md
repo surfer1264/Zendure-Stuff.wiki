@@ -15,25 +15,25 @@
 |Heizung| Aus|binary_sensor.solarherwegh_heat_state|
 |hemsState| Aus|binary_sensor.solarherwegh_hems_state|
 |Hub-Status| Output stoppen und ausschalten|sensor.solarherwegh_hub_state|
-|HubStatus Laden|sensor.solarherwegh_pack_state|
+|HubStatus| Laden|sensor.solarherwegh_pack_state|
 |Hyper Energy Programm| Kein|sensor.solarherwegh_auto_model|
 |inputMode| 0|sensor.solarherwegh_input_mode|
 |inverseMaxPower| 700 W|sensor.solarherwegh_inverse_max_power|
 |Master Firmware| v2.0.48|sensor.solarherwegh_master_soft_version|
 |Online| Aus|binary_sensor.solarherwegh_wifi_state|
 |outputHomePower| 9 W|sensor.solarherwegh_output_home_power|
-|pvBrand| 3|||
-|smartMode| 0|||
-|smartPower| 0|||
-|SOC Status| Unbekannt|||
-|socLimit| Unbekannt|||
-|Solar| 128 W|||
-|Solar-Energie erzeugt| 0,07 kWh|||
-|solarPower1| 23 W|||
-|solarPower1Cycle| 23|||
-|solarPower2| 105 W|||
-|solarPower2Cycle| 103|||
-|switchCount| 5|||
-|Verbleibende Entladezeit| 999 Std.|||
-|Verbleibende Ladezeit| 999 Std.|||
-|Verfügbare Energie| 0,6 kWh|||
+|pvBrand| 3|sensor.solarherwegh_pv_brand||
+|smartMode| 0|sensor.solarherwegh_smart_mode||
+|smartPower| 0|sensor.solarherwegh_smart_power||
+|SOC Status| Unbekannt|sensor.solarherwegh_soc_status||
+|socLimit| Unbekannt|sensor.solarherwegh_soc_status||
+|Solar| 128 W|sensor.solarherwegh_solar_input_power||
+|Solar-Energie erzeugt| 0,07 kWh|sensor.solarherwegh_aggr_solar_total||
+|solarPower1| 23 W|sensor.solarherwegh_solar_power1||
+|solarPower1Cycle| 23|sensor.solarherwegh_solar_power1_cycle||
+|solarPower2| 105 W|sensor.solarherwegh_solar_power2||
+|solarPower2Cycle| 103|sensor.solarherwegh_solar_power2_cycle||
+|switchCount| 5|sensor.solarherwegh_switch_count||
+|Verbleibende Entladezeit| 999 Std.|sensor.solarherwegh_remain_out_time||
+|Verbleibende Ladezeit| 999 Std.|sensor.solarherwegh_remain_input_time||
+|Verfügbare Energie| 0,6 kWh|sensor.solarherwegh_available_kwh||
