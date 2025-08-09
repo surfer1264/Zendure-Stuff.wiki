@@ -1,4 +1,6 @@
 # Entferne alte Installation
+* Einstellungen => Geräte & Dienste
+
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/76885cf9-6aef-4165-a565-c5ca46407e6d" />
 
 -----
