@@ -1,8 +1,8 @@
-[HUBNAME]: ist die Bezeichung Eures Hubs in der HA-Integration
+[HUBNAME]: is the name of your HUB1200 in the Zendure-HA integration
 
 ## Read Only
 
-|Friendly Name|Beispiel Wert|Entity Name|Beschreibung|
+|Friendly Name|Example Value|Entity Name|Description|
 |---|---|---|---|
 |Akku entladen|0,09 kWh|sensor.[HUBNAME]_aggr_discharge_total|daily amount discharging energy|
 |Akku geladen| 0,02 kWh|sensor.[HUBNAME]_aggr_charge_total|daily amount charging energy|
