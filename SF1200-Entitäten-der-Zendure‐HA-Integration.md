@@ -21,14 +21,14 @@
 |Hyper Energy Programm| Kein|sensor.[HUBNAME]_auto_model|
 |inputMode| 0|sensor.[HUBNAME]_input_mode|
 |inverseMaxPower| 700 W|sensor.[HUBNAME]_inverse_max_power|Maximum output power limit|
-|Master Firmware| v2.0.48|sensor.[HUBNAME]_master_soft_version|
+|Master Firmware| v2.0.48|sensor.[HUBNAME]_master_soft_version|Master Firmware Hub1200
 |Online| Aus|binary_sensor.[HUBNAME]_wifi_state|
 |outputHomePower| 9 W|sensor.[HUBNAME]_output_home_power|Output power to home electricity|
 |pvBrand| 3|sensor.[HUBNAME]_pv_brand||
 |smartMode| 0|sensor.[HUBNAME]_smart_mode||
 |smartPower| 0|sensor.[HUBNAME]_smart_power||
-|SOC Status| Unbekannt|sensor.[HUBNAME]_soc_status||
-|socLimit| Unbekannt|sensor.[HUBNAME]_soc_limit||
+|SOC Status| Unbekannt|sensor.[HUBNAME]_soc_status|not used|
+|socLimit| Unbekannt|sensor.[HUBNAME]_soc_limit|not used|
 |Solar| 128 W|sensor.[HUBNAME]_solar_input_power|Total solar input power|
 |Solar-Energie erzeugt| 0,07 kWh|sensor.[HUBNAME]_aggr_solar_total||
 |solarPower1| 23 W|sensor.[HUBNAME]_solar_power1|Solar line 1 input power|
