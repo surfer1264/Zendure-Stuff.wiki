@@ -38,6 +38,8 @@
 * Zendure Token eingeben (zu finden in der Zendure App unter Profil)
 * P1 Sensor hinzufügen: z.B: Shelley 3EMPro: sensor.shellypro3em_power_actual_total
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/a41ad98b-f043-401c-bd1c-b8bbeaae2f00" />
+<img height="300" alt="image" src="https://github.com/user-attachments/assets/8e8e0779-43cf-4a49-87bf-48ca50101609" />
+
 
 -----
 
