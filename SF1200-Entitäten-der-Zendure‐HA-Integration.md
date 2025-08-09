@@ -17,10 +17,10 @@
 |Hardware Version| not provided|sensor.[HUBNAME]_masterhaer_version|not used|
 |Hauptschalter| Ein|binary_sensor.[HUBNAME]_master_switch|
 |Heizung| Aus|binary_sensor.[HUBNAME]_heat_state|0: Aus, 1: Ein|
-|hemsState| Aus|binary_sensor.[HUBNAME]_hems_state|
+|hemsState| Aus|binary_sensor.[HUBNAME]_hems_state|not used|
 |Hub-Status| Output stoppen und ausschalten|sensor.[HUBNAME]_hub_state|Verhalten des Hubs, wenn Entladegrenze erreicht; 1: Output stoppen und Abschalten; 0:  Output stoppen und in Standby gehen|
 |HubStatus| Laden|sensor.[HUBNAME]_pack_state|1:Laden, 2:Entladen, 0:Ruhezustand|
-|Hyper Energy Programm| Kein|sensor.[HUBNAME]_auto_model|
+|Hyper Energy Programm| Kein|sensor.[HUBNAME]_auto_model|not used|
 |inputMode| 0|sensor.[HUBNAME]_input_mode|
 |inverseMaxPower| 700 W|sensor.[HUBNAME]_inverse_max_power|Maximum output power limit|
 |Master Firmware| v2.0.48|sensor.[HUBNAME]_master_soft_version|Master Firmware Hub1200
