@@ -26,9 +26,9 @@
 |Master Firmware| v2.0.48|sensor.[HUBNAME]_master_soft_version|Master Firmware Hub1200
 |Online| Aus|binary_sensor.[HUBNAME]_wifi_state|1: Ein, 0:Aus|
 |outputHomePower| 9 W|sensor.[HUBNAME]_output_home_power|Output power to home electricity|
-|pvBrand| 3|sensor.[HUBNAME]_pv_brand||
-|smartMode| 0|sensor.[HUBNAME]_smart_mode||
-|smartPower| 0|sensor.[HUBNAME]_smart_power||
+|pvBrand| 3|sensor.[HUBNAME]_pv_brand|?|
+|smartMode| 0|sensor.[HUBNAME]_smart_mode|?|
+|smartPower| 0|sensor.[HUBNAME]_smart_power|?|
 |SOC Status| Unbekannt|sensor.[HUBNAME]_soc_status|not used|
 |socLimit| Unbekannt|sensor.[HUBNAME]_soc_limit|not used|
 |Solar| 128 W|sensor.[HUBNAME]_solar_input_power|Total solar input power|
