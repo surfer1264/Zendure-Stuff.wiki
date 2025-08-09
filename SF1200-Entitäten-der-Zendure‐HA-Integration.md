@@ -20,22 +20,22 @@
 |HubStatus| Laden|sensor.[HUBNAME]_pack_state|1:Laden, 2:Entladen, 0:Ruhezustand|
 |Hyper Energy Programm| Kein|sensor.[HUBNAME]_auto_model|
 |inputMode| 0|sensor.[HUBNAME]_input_mode|
-|inverseMaxPower| 700 W|sensor.[HUBNAME]_inverse_max_power|
+|inverseMaxPower| 700 W|sensor.[HUBNAME]_inverse_max_power|Maximum output power limit|
 |Master Firmware| v2.0.48|sensor.[HUBNAME]_master_soft_version|
 |Online| Aus|binary_sensor.[HUBNAME]_wifi_state|
-|outputHomePower| 9 W|sensor.[HUBNAME]_output_home_power|
+|outputHomePower| 9 W|sensor.[HUBNAME]_output_home_power|Output power to home electricity|
 |pvBrand| 3|sensor.[HUBNAME]_pv_brand||
 |smartMode| 0|sensor.[HUBNAME]_smart_mode||
 |smartPower| 0|sensor.[HUBNAME]_smart_power||
 |SOC Status| Unbekannt|sensor.[HUBNAME]_soc_status||
-|socLimit| Unbekannt|sensor.[HUBNAME]_soc_status||
+|socLimit| Unbekannt|sensor.[HUBNAME]_soc_limit||
 |Solar| 128 W|sensor.[HUBNAME]_solar_input_power|Total solar input power|
 |Solar-Energie erzeugt| 0,07 kWh|sensor.[HUBNAME]_aggr_solar_total||
 |solarPower1| 23 W|sensor.[HUBNAME]_solar_power1|Solar line 1 input power|
-|solarPower1Cycle| 23|sensor.[HUBNAME]_solar_power1_cycle||
+|solarPower1Cycle| 23|sensor.[HUBNAME]_solar_power1_cycle|?|
 |solarPower2| 105 W|sensor.[HUBNAME]_solar_power2|Solar line 2 input power|
-|solarPower2Cycle| 103|sensor.[HUBNAME]_solar_power2_cycle||
-|switchCount| 5|sensor.[HUBNAME]_switch_count||
+|solarPower2Cycle| 103|sensor.[HUBNAME]_solar_power2_cycle|?|
+|switchCount| 5|sensor.[HUBNAME]_switch_count|?|
 |Verbleibende Entladezeit| 999 Std.|sensor.[HUBNAME]_remain_out_time|Remaining discharge time (unit: minutes)|
 |Verbleibende Ladezeit| 999 Std.|sensor.[HUBNAME]_remain_input_time|Remaining charge time (unit: minutes)|
-|Verfügbare Energie| 0,6 kWh|sensor.[HUBNAME]_available_kwh||
+|Verfügbare Energie| 0,6 kWh|sensor.[HUBNAME]_available_kwh|available capacity of battery|
