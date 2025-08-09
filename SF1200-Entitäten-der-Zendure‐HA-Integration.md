@@ -2,7 +2,7 @@
 
 ## Read Only
 
-|Entitität|Beispiel Wert|Entity Name|Beschreibung|
+|Friendly Name|Beispiel Wert|Entity Name|Beschreibung|
 |---|---|---|---|
 |Akku entladen|0,09 kWh|sensor.[HUBNAME]_aggr_discharge_total|
 |Akku geladen| 0,02 kWh|sensor.[HUBNAME]_aggr_charge_total|
