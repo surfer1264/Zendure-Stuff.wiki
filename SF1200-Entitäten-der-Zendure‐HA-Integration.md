@@ -20,7 +20,7 @@
 |hemsState| Aus|binary_sensor.[HUBNAME]_hems_state|not used|
 |Hub-Status| Output stoppen und ausschalten|sensor.[HUBNAME]_hub_state|Verhalten des Hubs, wenn Entladegrenze erreicht; 1: Output stoppen und Abschalten; 0:  Output stoppen und in Standby gehen|
 |HubStatus| Laden|sensor.[HUBNAME]_pack_state|1:Laden, 2:Entladen, 0:Ruhezustand|
-|Hyper Energy Programm| Kein|sensor.[HUBNAME]_auto_model|not used|
+|Hyper Energy Programm| Kein|sensor.[HUBNAME]_auto_model|not used; "0": "Kein", "6": "Batterieprioritätsmodus", "7": "Zeitliche Leistungsregelung", "8": "Smart Leistungsregelung", "9": "Smart CT Leistungsregelung", "10": "Strompreis"|
 |inputMode| 0|sensor.[HUBNAME]_input_mode|
 |inverseMaxPower| 700 W|sensor.[HUBNAME]_inverse_max_power|Maximum output power limit|
 |Master Firmware| v2.0.48|sensor.[HUBNAME]_master_soft_version|Master Firmware Hub1200
