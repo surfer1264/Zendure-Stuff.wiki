@@ -37,7 +37,7 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |HubStatus| Laden|pack_state|1:Laden (Charge), 2:Entladen (Discharge), 0:Ruhezustand (Standby) |
 |inputMode| 0|input_mode|?|
 |Master Firmware| v2.0.48|master_soft_version|Master Firmware Hub1200|
-|Netzeingangsleistung| 0| grid_power |?|
+|Netzeingangsleistung| 0 W| grid_power |?|
 |Online| Aus|wifi_state|1: Ein/On, 0:Aus/Off|
 |smartMode| 0|smart_mode|?|
 |smartPower| 0|smart_power|?|
