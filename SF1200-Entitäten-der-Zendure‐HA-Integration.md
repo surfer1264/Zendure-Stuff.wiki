@@ -26,7 +26,7 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |Batterie Ausgangsleistung| 0 W|pack_input_power|Battery pack input power (discharging)|
 |Batterie Eingangsleistung| 58 W|output_pack_power|Output power to battery pack (charging)|
 |Batterieladezustand| 23 %|electric_level|Average battery pack charge level|
-|blueOta| 1|blue_ota||
+|blueOta| 1|blue_ota|?|
 |Bypass| Aus|pass|"0": "Aus", "1": "An", "2": "Automatisch An"|
 |Energieplan | keiner| auto_model|"0": "Keiner", "6": "Akkuprioritätsmodus", "7": "Terminmodus", "8": "Intelligenter Abgleichmodus", "9": "Smart-CT-Modus", "10": "Strompreis"|
 |Hardware Version| not provided|masterhaer_version|not used|
