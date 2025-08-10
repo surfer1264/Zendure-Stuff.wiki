@@ -11,11 +11,17 @@
 -----
 
 # Suche das neue Paket Zendure HA Integration im HACS Store
+* Navigate to HACS -> Integrations -> "+ Explore & Download Repos".
+* Search for "Zendure".
+
 <img  height="300" alt="image" src="https://github.com/user-attachments/assets/e9628e3b-5cab-43e9-aaf6-5f79ce21a98f" />
 
 -----
 
 # Lade das neue Paket Zendure HA Integration aus dem HACS Store
+* Click on the result and select "Download this Repository with HACS".
+* Refresh your browser (due to a known HA bug that may not update the integration list immediately).
+
 <img  height="300" alt="image" src="https://github.com/user-attachments/assets/26d6bbae-f0f5-40f1-9e88-b73c5a155db6" />
 
 -----
