@@ -1,5 +1,20 @@
 [HUBNAME]: is the name of your HUB1200 in the Zendure-HA integration
 
+## Akkus provides
+
+|Attribute | Data Type | Description|
+|-- | -- | -- |
+socLevel | int | Battery charge level
+soh | int | State of Health
+state | int | 0: Standby, 1: Charging, 2: Discharging
+power | int | Battery pack power (charge/discharge)
+maxTemp | int | Maximum battery temperature (maxTemp) is stored as one-tenth of the Kelvin temperature. The conversion formula to Celsius (°C) is: float maxTemp_Celsius = (maxTemp - 2731) / 10.0; // Unit: °C
+totalVol | int | Total voltage
+maxVol | int | Maximum cell voltage, stored in units of 0.01V. The conversion formula to actual voltage: maxVol / 100.0 (Unit: V)
+minVol | int | Minimum cell voltage, stored in units of 0.01V. The conversion formula to actual voltage: minVol / 100.0 (Unit: V)
+softVersion | int | Software version BMS
+
+
 ## Read Only
 
 |Friendly Name (German)|Example Value|Entity Name|Description|
