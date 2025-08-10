@@ -66,16 +66,12 @@
 
 -----
 
-# Restart HA
-
------
-
 # WARTEN
 Das Hinzufügen der Akkus kann dauern .........
 
 -----
 
-# ggf. Restart HA
+# ggf. mal Restart HA
 
 -----
 
