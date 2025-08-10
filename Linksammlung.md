@@ -3,6 +3,7 @@
 
 [Zendure Operating System v1.0.0](https://github.com/Zendure/developer-device-data-report)
 
+[Zend SDK](https://github.com/Zendure/zenSDK)
 
 ### Grundlegende Einbindung unter Verwendung der Zendure Schnittstelle in HomeAssistent (automatische Erkennung der  Sensoren)
 
