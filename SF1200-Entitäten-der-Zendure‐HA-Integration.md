@@ -2,17 +2,17 @@
 
 ## Battery Pack Data Properties provided by SF1200
 
-|Attribute | Data Type | Description|
-|-- | -- | -- |
-socLevel | int | Battery charge level
-soh | int | State of Health
-state | int | 0: Standby, 1: Charging, 2: Discharging
-power | int | Battery pack power (charge/discharge)
-maxTemp | int | Maximum battery temperature (maxTemp) is stored as one-tenth of the Kelvin temperature. The conversion formula to Celsius (°C) is: float maxTemp_Celsius = (maxTemp - 2731) / 10.0; // Unit: °C
-totalVol | int | Total voltage
-maxVol | int | Maximum cell voltage, stored in units of 0.01V. The conversion formula to actual voltage: maxVol / 100.0 (Unit: V)
-minVol | int | Minimum cell voltage, stored in units of 0.01V. The conversion formula to actual voltage: minVol / 100.0 (Unit: V)
-softVersion | int | Software version BMS
+|Attribute | Example Value | Data Type | Description|
+|-- | -- | -- | -- |
+socLevel | 19% | int | Battery charge level
+soh | 99,6% |int | State of Health
+state | Laden  | int | 0: Standby, 1: Charging, 2: Discharging
+power | 34W | int | Battery pack power (charge/discharge)
+maxTemp | 21,0 C | int | Maximum battery temperature (maxTemp) is stored as one-tenth of the Kelvin temperature. The conversion formula to Celsius (°C) is: float maxTemp_Celsius = (maxTemp - 2731) / 10.0; // Unit: °C
+totalVol | 49V | int | Total voltage
+maxVol | 3,25V | int | Maximum cell voltage, stored in units of 0.01V. The conversion formula to actual voltage: maxVol / 100.0 (Unit: V)
+minVol | 3,24V | int | Minimum cell voltage, stored in units of 0.01V. The conversion formula to actual voltage: minVol / 100.0 (Unit: V)
+softVersion | v2.0.31 | int | Software version BMS
 
 
 ## Read Only
