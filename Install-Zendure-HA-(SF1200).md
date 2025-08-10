@@ -55,6 +55,8 @@
 
 **Die Akkus fehlen**
 
+**Ein paar Entitäten fehlen auch noch** 
+
 -----
 
 # Restart HA
