@@ -42,7 +42,7 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |smartMode| 0|smart_mode|?|
 |smartPower| 0|smart_power|?|
 |SOC Status| 0|soc_status|0: No, 1: Calibrating, should be 0 in SF1200, there is no calibration mode|
-|socLimit| Unbekannt|soc_limit|0: Normal state, 1: Charge limit reached, 2: Discharge limit reached|
+|socLimit| 0|soc_limit|0: Normal state, 1: Charge limit reached, 2: Discharge limit reached|
 |Solar| 128 W|solar_input_power|Total solar input power|
 |Solar-Energie erzeugt| 0,07 kWh|aggr_solar_total|daily amount solar energy|
 |solarPower1| 23 W|solar_power1|Solar line 1 input power|
