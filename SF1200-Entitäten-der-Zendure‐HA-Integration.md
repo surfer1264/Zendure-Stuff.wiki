@@ -7,7 +7,7 @@ Friendly name (German) |Attribute | Example Value | Data Type | Description|
 Ladezustand | socLevel | 19% | int | Battery charge level
 Gesundheitszustand | soh | 99,6% |int | State of Health
 Status |state | Laden  | int | 0: Standby, 1: Charging, 2: Discharging
-Leistung | power | 34W | int | Battery pack power (charge/discharge)
+Leistung | power | 34W | int | Battery pack power (charge/discharge direction depends on state)
 Höchste Zelltemperatur | maxTemp | 21,0 C | int | Maximum battery temperature (maxTemp) is stored as one-tenth of the Kelvin temperature. The conversion formula to Celsius (°C) is: float maxTemp_Celsius = (maxTemp - 2731) / 10.0; // Unit: °C
 Gesamtspannung | totalVol | 49V | int | Total voltage
 Höchste Zellspannung | maxVol | 3,25V | int | Maximum cell voltage, stored in units of 0.01V. The conversion formula to actual voltage: maxVol / 100.0 (Unit: V)
