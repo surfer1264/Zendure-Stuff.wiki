@@ -30,16 +30,14 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |Hardware Version| not provided|masterhaer_version|not used|
 |Hauptschalter| Ein|master_switch|
 |Heizung| Aus|heat_state|0: Aus, 1: Ein|
-|hemsState| Aus|hems_state|?, SF1200 is Not Supported by hems |
+|HEMS-Status| Aus|hems_state|?, SF1200 is Not Supported by hems |
 |Hub-Status| Output stoppen und ausschalten|hub_state|Verhalten des Hubs, wenn Entladegrenze erreicht; 1: Output stoppen und Abschalten; 0:  Output stoppen und in Standby gehen|
 |HubStatus| Laden|pack_state|1:Laden, 2:Entladen, 0:Ruhezustand|
-|Hyper Energy Programm| Kein|auto_model|"0": "Kein", "6": "Batterieprioritätsmodus", "7": "Zeitliche Leistungsregelung", "8": "Smart Leistungsregelung", "9": "Smart CT Leistungsregelung", "10": "Strompreis", **sollte für SF1200 immer "0" sein**|
 |inputMode| 0|input_mode|
-|inverseMaxPower| 700 W|inverse_max_power|Maximum output power limit|
 |Master Firmware| v2.0.48|master_soft_version|Master Firmware Hub1200
+|Netzeingangsleistung| 0| grid_power ||
 |Online| Aus|wifi_state|1: Ein, 0:Aus|
 |outputHomePower| 9 W|output_home_power|Output power to home electricity|
-|pvBrand| 3|pv_brand|"1": "Hoymiles", "2": "Enphase", "3": "APsystems", "4": "Anker", "5": "Deye", "6": "BossWerk", "7": "TSun", "8": "Sonstige"|
 |smartMode| 0|smart_mode|?|
 |smartPower| 0|smart_power|?|
 |SOC Status| 0|soc_status|0: No, 1: Calibrating, should be 0 in SF1200|
@@ -54,6 +52,8 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |Verbleibende Entladezeit| 999 Std.|remain_out_time|Remaining discharge time (unit: minutes)|
 |Verbleibende Ladezeit| 999 Std.|remain_input_time|Remaining charge time (unit: minutes)|
 |Verfügbare Energie| 0,6 kWh|available_kwh|available capacity of battery|
+|Wechselrichtereingang| 700 W|inverse_max_power|Maximum output power limit|
+|Wechselrichtermarke| 3|pv_brand|"1": "Hoymiles", "2": "Enphase", "3": "APsystems", "4": "Anker", "5": "Deye", "6": "BossWerk", "7": "TSun", "8": "Sonstige"|
 
 # Device Data Properties - Read/Write
 
