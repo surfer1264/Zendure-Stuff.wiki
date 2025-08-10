@@ -28,7 +28,7 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |Batterieladezustand| 23 %|electric_level|Average battery pack charge level|
 |blueOta| 1|blue_ota||
 |Bypass| Aus|pass|"0": "Aus", "1": "An", "2": "Automatisch An"|
-|Energieplan | keiner| auto_model||
+|Energieplan | keiner| auto_model|"0": "Keiner", "6": "Akkuprioritätsmodus", "7": "Terminmodus", "8": "Intelligenter Abgleichmodus", "9": "Smart-CT-Modus", "10": "Strompreis"|
 |Hardware Version| not provided|masterhaer_version|not used|
 |Hauptschalter| Ein|master_switch|
 |Heizung| Aus|heat_state|0: Aus, 1: Ein|
