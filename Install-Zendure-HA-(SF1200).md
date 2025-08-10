@@ -1,16 +1,18 @@
-# Entferne alte Installation unbedingt
+**Entferne alte Installation unbedingt**
 * Einstellungen => Geräte & Dienste
 
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/76885cf9-6aef-4165-a565-c5ca46407e6d" />
 
 -----
 
-# Entferne altes Installationspaket aus HACS
+**Entferne altes Installationspaket aus HACS**
+
 <img  height="300" alt="image" src="https://github.com/user-attachments/assets/ff72f821-fba2-4c70-b646-2ffa479523db" />
 
 -----
 
-# Suche das neue Paket Zendure HA Integration im HACS Store
+**Suche das neue Paket Zendure HA Integration im HACS Store**
+
 * Navigate to HACS -> Integrations -> "+ Explore & Download Repos".
 * Search for "Zendure".
 
@@ -18,7 +20,8 @@
 
 -----
 
-# Lade das neue Paket Zendure HA Integration aus dem HACS Store
+**Lade das neue Paket Zendure HA Integration aus dem HACS Store**
+
 * Click on the result and select "Download this Repository with HACS".
 * Refresh your browser (due to a known HA bug that may not update the integration list immediately).
 
@@ -30,19 +33,22 @@
 
 -----
 
-# Restart HA
+**Restart HA**
+
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/b7ecaaa8-5229-4b39-b033-ba95f6b81bc4" />
 
 -----
 
-# Zendure HA Integration Hinzufügen
+**Zendure HA Integration Hinzufügen**
+
 * Einstellungen => Geräte & Dienste
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/9fa60fce-4483-4689-acf0-925505ffb3f3" />
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/7082cde8-3ab7-44e3-8b00-8eb751aa7a50" />
 
 -----
 
-# Konfigurieren
+**Konfigurieren**
+
 * Zendure Token eingeben (zu finden in der Zendure App unter Profil)
 * **ACHTUNG:** Es sollte der Token des "Ersten" Accounts (Konto-Anmeldung) sein
 * P1 Sensor hinzufügen: z.B: Shelley 3EMPro: sensor.shellypro3em_power_actual_total
@@ -52,12 +58,14 @@
 
 -----
 
-* einem Raum hinzufügen 
+**Einem Raum hinzufügen**
+
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/1afff0b6-663f-48d2-a467-e8688639a9dd" />
 
 -----
 
-* Ergebnis
+**Ergebnis**
+
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/1ed0b93e-bf27-43aa-9927-1bd95bd86be1" />
 
 **Die Akkus fehlen**
@@ -66,26 +74,29 @@
 
 -----
 
-# WARTEN
+**WARTEN**
+
 Das Hinzufügen der Akkus kann dauern .........
 
 -----
 
-# ggf. mal Restart HA
+**ggf. mal Restart HA**
 
 -----
 
-# WARTEN
+**WARTEN**
+
 kann schon mal ein paar Minuten dauern
 Kaffee trinken
 
 -----
 
-# WARTEN
+**WARTEN**
 
 -----
 
-# Ergebnis
+**Ergebnis**
+
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/9727435a-f15f-4ba4-beee-6d10cd28b718" />
 
 -----
