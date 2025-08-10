@@ -109,6 +109,8 @@ Unbedingt eine Sicherungsgruppe auswählen, da sonst keine Steuerungsmechanismen
 
 [Erweiterte Doku](https://github.com/Zendure/Zendure-HA/wiki/Fuse-Group)
 
+-----
+
 **Fertig**
 
 
