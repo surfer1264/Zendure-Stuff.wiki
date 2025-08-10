@@ -1,6 +1,4 @@
-[HUBNAME]: is the name of your HUB1200 in the Zendure-HA integration
-
-## Battery Pack Data Properties provided by SF1200
+## Battery Pack Data Properties provided by SF1200 Integration
 
 Friendly name (German) |Attribute | Example Value | Data Type | Description|
 |-- |-- | -- | -- | -- |
@@ -15,7 +13,7 @@ Niedrigste Zellspannung | minVol | 3,24V | int | Minimum cell voltage, stored in
 BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 
 
-## Read Only
+## Read Only attributes provided by integration
 
 |Friendly Name (German)|Example Value|Attribute|Description|
 |---|---|---|---|
