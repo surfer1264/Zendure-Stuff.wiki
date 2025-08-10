@@ -19,13 +19,13 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |---|---|---|---|
 |Akku entladen|0,09 kWh|aggr_discharge_total|daily amount discharging energy|
 |Akku geladen| 0,02 kWh|aggr_charge_total|daily amount charging energy|
-|Batterieladezustand| 23 %|electric_level|Average battery pack charge level|
+|Ausgangsleistung| 9 W|output_home_power|Output power to home electricity|
+|Batterieanzahl| 2|pack_num|Number of battery packs|
 |Batterie Ausgangsleistung| 0 W|pack_input_power|Battery pack input power (discharging)|
 |Batterie Eingangsleistung| 58 W|output_pack_power|Output power to battery pack (charging)|
-|Batterieanzahl| 2|pack_num|Number of battery packs|
+|Batterieladezustand| 23 %|electric_level|Average battery pack charge level|
 |blueOta| 1|blue_ota||
 |Bypass| Aus|pass|"0": "Aus", "1": "An", "2": "Automatisch An"|
-|Connection Status| Verbunden|connection_status|"0": "Unbekannt", "1": "Verbunden", "2": "HEMS", "3": "Keine Sicherungsgruppe"|
 |Energieplan | keiner| auto_model||
 |Hardware Version| not provided|masterhaer_version|not used|
 |Hauptschalter| Ein|master_switch|
@@ -37,7 +37,6 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |Master Firmware| v2.0.48|master_soft_version|Master Firmware Hub1200
 |Netzeingangsleistung| 0| grid_power ||
 |Online| Aus|wifi_state|1: Ein, 0:Aus|
-|outputHomePower| 9 W|output_home_power|Output power to home electricity|
 |smartMode| 0|smart_mode|?|
 |smartPower| 0|smart_power|?|
 |SOC Status| 0|soc_status|0: No, 1: Calibrating, should be 0 in SF1200|
@@ -49,6 +48,7 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |solarPower2| 105 W|solar_power2|Solar line 2 input power|
 |solarPower2Cycle| 103|solar_power2_cycle|?|
 |switchCount| 5|switch_count|?|
+|Verbindungsstatus| Verbunden|connection_status|"0": "Unbekannt", "1": "Verbunden", "2": "HEMS", "3": "Keine Sicherungsgruppe"|
 |Verbleibende Entladezeit| 999 Std.|remain_out_time|Remaining discharge time (unit: minutes)|
 |Verbleibende Ladezeit| 999 Std.|remain_input_time|Remaining charge time (unit: minutes)|
 |Verfügbare Energie| 0,6 kWh|available_kwh|available capacity of battery|
