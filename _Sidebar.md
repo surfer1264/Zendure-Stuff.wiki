@@ -18,7 +18,7 @@
 
 * [Zendure-HA installieren](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA-(SF1200))
 
-  * [Entitäten des SF1200 der Zendure HA Integration] (https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entitäten-der-Zendure‐HA-Integration)
+  * [Entitäten des SF1200 der Zendure HA Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entitäten-der-Zendure‐HA-Integration)
 
 * [Quellen rund um Zendure und HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
 
