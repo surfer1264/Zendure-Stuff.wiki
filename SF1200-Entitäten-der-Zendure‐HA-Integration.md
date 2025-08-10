@@ -17,7 +17,7 @@
 |Hardware Version| not provided|sensor.[HUBNAME]_masterhaer_version|not used|
 |Hauptschalter| Ein|binary_sensor.[HUBNAME]_master_switch|
 |Heizung| Aus|binary_sensor.[HUBNAME]_heat_state|0: Aus, 1: Ein|
-|hemsState| Aus|binary_sensor.[HUBNAME]_hems_state|not used|
+|hemsState| Aus|binary_sensor.[HUBNAME]_hems_state|?|
 |Hub-Status| Output stoppen und ausschalten|sensor.[HUBNAME]_hub_state|Verhalten des Hubs, wenn Entladegrenze erreicht; 1: Output stoppen und Abschalten; 0:  Output stoppen und in Standby gehen|
 |HubStatus| Laden|sensor.[HUBNAME]_pack_state|1:Laden, 2:Entladen, 0:Ruhezustand|
 |Hyper Energy Programm| Kein|sensor.[HUBNAME]_auto_model|**not used**; "0": "Kein", "6": "Batterieprioritätsmodus", "7": "Zeitliche Leistungsregelung", "8": "Smart Leistungsregelung", "9": "Smart CT Leistungsregelung", "10": "Strompreis"|
