@@ -7,6 +7,7 @@
 -----
 
 **Entferne altes Installationspaket aus HACS**
+* damit werden die alten Installationsdateien entfernt
 
 <img  height="300" alt="image" src="https://github.com/user-attachments/assets/ff72f821-fba2-4c70-b646-2ffa479523db" />
 
