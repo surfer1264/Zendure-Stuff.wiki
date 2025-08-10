@@ -34,17 +34,17 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |Heizung| Aus|heat_state|0: Aus, 1: Ein|
 |HEMS-Status| Aus|hems_state|?, SF1200 is Not Supported by hems |
 |Hub-Status| Output stoppen und ausschalten|hub_state|What happens if lower loading limit is reached; 1: Output stoppen und Abschalten (Stop and switch off; 0:  Output stoppen und in Standby gehen (Stop and Standby|
-|HubStatus| Laden|pack_state|1:Laden (Charge), 2:Entladen (Discharge), 0:Ruhezustand /Standby) |
+|HubStatus| Laden|pack_state|1:Laden (Charge), 2:Entladen (Discharge), 0:Ruhezustand (Standby) |
 |inputMode| 0|input_mode|?|
 |Master Firmware| v2.0.48|master_soft_version|Master Firmware Hub1200|
 |Netzeingangsleistung| 0| grid_power |?|
-|Online| Aus|wifi_state|1: Ein, 0:Aus|
+|Online| Aus|wifi_state|1: Ein/On, 0:Aus/Off|
 |smartMode| 0|smart_mode|?|
 |smartPower| 0|smart_power|?|
-|SOC Status| 0|soc_status|0: No, 1: Calibrating, should be 0 in SF1200|
+|SOC Status| 0|soc_status|0: No, 1: Calibrating, should be 0 in SF1200, there is no calibration mode|
 |socLimit| Unbekannt|soc_limit|0: Normal state, 1: Charge limit reached, 2: Discharge limit reached|
 |Solar| 128 W|solar_input_power|Total solar input power|
-|Solar-Energie erzeugt| 0,07 kWh|aggr_solar_total|daily amount Solar energy|
+|Solar-Energie erzeugt| 0,07 kWh|aggr_solar_total|daily amount solar energy|
 |solarPower1| 23 W|solar_power1|Solar line 1 input power|
 |solarPower1Cycle| 23|solar_power1_cycle|?|
 |solarPower2| 105 W|solar_power2|Solar line 2 input power|
