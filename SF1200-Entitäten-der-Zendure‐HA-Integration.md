@@ -56,3 +56,21 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |Verbleibende Entladezeit| 999 Std.|sensor.[HUBNAME]_remain_out_time|Remaining discharge time (unit: minutes)|
 |Verbleibende Ladezeit| 999 Std.|sensor.[HUBNAME]_remain_input_time|Remaining charge time (unit: minutes)|
 |Verfügbare Energie| 0,6 kWh|sensor.[HUBNAME]_available_kwh|available capacity of battery|
+
+# Device Data Properties - Read/Write
+
+|Friendly Name (German)|Example Value|Attribut|Description|
+|---|---|---|---|
+|AC-Betriebsmodus | AC-Ausgangsmodus |ac_mode| AC-Ausgangsmodus / AC Eingangsmodus (SF1200 only AC-Ausgang is releant)|
+|Ausgangslimit |660 | output_limit | Maximum Output of Hub
+Bestätigungston | on |buzzer_switch | buzzer activated On/off
+Bypass-Modus | Automatisch | pass_mode | Automatisch, Immer An, Immer Aus |
+Bypass-Modus zurücksetzen | Aus | auto_recover | ? |
+Eingangslimit | 0 | input_limit | ? |
+Geräte-Sicherungsgruppe | Sicherungsgruppe max. 800 W | fuse_group |
+Reset Verbindung | | mqtt_reset |?|
+SoC Maximum | 100 | soc_set | 
+SoC Minimum | 16 | min_soc |
+Verbindungsart |Cloud | connection |Cloud / Lokal|
+
+
