@@ -1,6 +1,6 @@
 [HUBNAME]: is the name of your HUB1200 in the Zendure-HA integration
 
-## Akkus provides
+## Battery Pack Data Properties provided by SF1200
 
 |Attribute | Data Type | Description|
 |-- | -- | -- |
