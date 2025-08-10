@@ -13,7 +13,7 @@
 |blueOta| 1|sensor.[HUBNAME]_blue_ota||
 |Bypass| Aus|binary_sensor.[HUBNAME]_pass|"0": "Aus", "1": "An", "2": "Automatisch An"|
 |Connection Status| Verbunden|sensor.[HUBNAME]_connection_status|"0": "Unbekannt", "1": "Verbunden", "2": "HEMS", "3": "Keine Sicherungsgruppe"|
-|gridPower| 0|sensor.[HUBNAME]_grid_power|not used|
+|gridPower| 0|sensor.[HUBNAME]_grid_power|?|
 |Hardware Version| not provided|sensor.[HUBNAME]_masterhaer_version|not used|
 |Hauptschalter| Ein|binary_sensor.[HUBNAME]_master_switch|
 |Heizung| Aus|binary_sensor.[HUBNAME]_heat_state|0: Aus, 1: Ein|
