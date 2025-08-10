@@ -19,8 +19,8 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 
 |Friendly Name (German)|Example Value|Attribute|Description|
 |---|---|---|---|
-|Akku entladen|0,09 kWh|aggr_discharge_total|daily amount discharging energy|
-|Akku geladen| 0,02 kWh|aggr_charge_total|daily amount charging energy|
+|Akku entladen|0,09 kWh|aggr_discharge_total|daily amount discharged energy|
+|Akku geladen| 0,02 kWh|aggr_charge_total|daily amount charged energy|
 |Ausgangsleistung| 9 W|output_home_power|Output power to home electricity|
 |Batterieanzahl| 2|pack_num|Number of battery packs|
 |Batterie Ausgangsleistung| 0 W|pack_input_power|Battery pack input power (discharging)|
