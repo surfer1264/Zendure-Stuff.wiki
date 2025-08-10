@@ -44,14 +44,14 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |SOC Status| 0|soc_status|0: No, 1: Calibrating, should be 0 in SF1200, there is no calibration mode|
 |socLimit| 0|soc_limit|0: Normal state, 1: Charge limit reached, 2: Discharge limit reached|
 |Solar| 128 W|solar_input_power|Total solar input power|
-|Solar-Energie erzeugt| 0,07 kWh|aggr_solar_total|daily amount solar energy|
+|Solar-Energie erzeugt| 0,07 kWh|aggr_solar_total|daily amount of produced solar energy|
 |solarPower1| 23 W|solar_power1|Solar line 1 input power|
 |solarPower2| 105 W|solar_power2|Solar line 2 input power|
 |switchCount| 5|switch_count|?|
 |Verbindungsstatus| Verbunden|connection_status|"0": "Unbekannt", "1": "Verbunden", "2": "HEMS", "3": "Keine Sicherungsgruppe"|
 |Verbleibende Entladezeit| 999 Std.|remain_out_time|Remaining discharge time (unit: minutes)|
 |Verbleibende Ladezeit| 999 Std.|remain_input_time|Remaining charge time (unit: minutes)|
-|Verfügbare Energie| 0,6 kWh|available_kwh|available capacity of battery|
+|Verfügbare Energie| 0,6 kWh|available_kwh|available capacity of batterie-stack|
 |Wechselrichtereingang| 700 W|inverse_max_power|Maximum output power limit|
 |Wechselrichtermarke| 3|pv_brand|"1": "Hoymiles", "2": "Enphase", "3": "APsystems", "4": "Anker", "5": "Deye", "6": "BossWerk", "7": "TSun", "8": "Sonstige"|
 
