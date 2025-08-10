@@ -13,7 +13,7 @@ Niedrigste Zellspannung | minVol | 3,24V | int | Minimum cell voltage, stored in
 BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 
 
-## Read Only attributes provided by integration
+## Read Only attributes provided by SF1200 integration
 
 |Friendly Name (German)|Example Value|Attribute|Description|
 |---|---|---|---|
