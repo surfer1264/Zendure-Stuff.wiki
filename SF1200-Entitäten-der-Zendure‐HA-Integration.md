@@ -46,9 +46,7 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |Solar| 128 W|solar_input_power|Total solar input power|
 |Solar-Energie erzeugt| 0,07 kWh|aggr_solar_total|daily amount solar energy|
 |solarPower1| 23 W|solar_power1|Solar line 1 input power|
-|solarPower1Cycle| 23|solar_power1_cycle|?|
 |solarPower2| 105 W|solar_power2|Solar line 2 input power|
-|solarPower2Cycle| 103|solar_power2_cycle|?|
 |switchCount| 5|switch_count|?|
 |Verbindungsstatus| Verbunden|connection_status|"0": "Unbekannt", "1": "Verbunden", "2": "HEMS", "3": "Keine Sicherungsgruppe"|
 |Verbleibende Entladezeit| 999 Std.|remain_out_time|Remaining discharge time (unit: minutes)|
