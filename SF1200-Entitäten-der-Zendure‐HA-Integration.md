@@ -17,45 +17,45 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 
 ## Read Only
 
-|Friendly Name (German)|Example Value|Entity Name|Description|
+|Friendly Name (German)|Example Value|Attribute|Description|
 |---|---|---|---|
-|Akku entladen|0,09 kWh|sensor.[HUBNAME]_aggr_discharge_total|daily amount discharging energy|
-|Akku geladen| 0,02 kWh|sensor.[HUBNAME]_aggr_charge_total|daily amount charging energy|
-|Batterie| 23 %|sensor.[HUBNAME]_electric_level|Average battery pack charge level|
-|Batterie Ausgangsleistung| 0 W|sensor.[HUBNAME]_pack_input_power|Battery pack input power (discharging)|
-|Batterie Eingangsleistung| 58 W|sensor.[HUBNAME]_output_pack_power|Output power to battery pack (charging)|
-|Batterieanzahl| 2|sensor.[HUBNAME]_pack_num|Number of battery packs|
-|blueOta| 1|sensor.[HUBNAME]_blue_ota||
-|Bypass| Aus|binary_sensor.[HUBNAME]_pass|"0": "Aus", "1": "An", "2": "Automatisch An"|
-|Connection Status| Verbunden|sensor.[HUBNAME]_connection_status|"0": "Unbekannt", "1": "Verbunden", "2": "HEMS", "3": "Keine Sicherungsgruppe"|
-|gridPower| 0|sensor.[HUBNAME]_grid_power|?|
-|Hardware Version| not provided|sensor.[HUBNAME]_masterhaer_version|not used|
-|Hauptschalter| Ein|binary_sensor.[HUBNAME]_master_switch|
-|Heizung| Aus|binary_sensor.[HUBNAME]_heat_state|0: Aus, 1: Ein|
-|hemsState| Aus|binary_sensor.[HUBNAME]_hems_state|?, SF1200 is Not Supported by hems |
-|Hub-Status| Output stoppen und ausschalten|sensor.[HUBNAME]_hub_state|Verhalten des Hubs, wenn Entladegrenze erreicht; 1: Output stoppen und Abschalten; 0:  Output stoppen und in Standby gehen|
-|HubStatus| Laden|sensor.[HUBNAME]_pack_state|1:Laden, 2:Entladen, 0:Ruhezustand|
-|Hyper Energy Programm| Kein|sensor.[HUBNAME]_auto_model|"0": "Kein", "6": "Batterieprioritätsmodus", "7": "Zeitliche Leistungsregelung", "8": "Smart Leistungsregelung", "9": "Smart CT Leistungsregelung", "10": "Strompreis", **sollte für SF1200 immer "0" sein**|
-|inputMode| 0|sensor.[HUBNAME]_input_mode|
-|inverseMaxPower| 700 W|sensor.[HUBNAME]_inverse_max_power|Maximum output power limit|
-|Master Firmware| v2.0.48|sensor.[HUBNAME]_master_soft_version|Master Firmware Hub1200
-|Online| Aus|binary_sensor.[HUBNAME]_wifi_state|1: Ein, 0:Aus|
-|outputHomePower| 9 W|sensor.[HUBNAME]_output_home_power|Output power to home electricity|
-|pvBrand| 3|sensor.[HUBNAME]_pv_brand|"1": "Hoymiles", "2": "Enphase", "3": "APsystems", "4": "Anker", "5": "Deye", "6": "BossWerk", "7": "TSun", "8": "Sonstige"|
-|smartMode| 0|sensor.[HUBNAME]_smart_mode|?|
-|smartPower| 0|sensor.[HUBNAME]_smart_power|?|
-|SOC Status| 0|sensor.[HUBNAME]_soc_status|0: No, 1: Calibrating, should be 0 in SF1200|
-|socLimit| Unbekannt|sensor.[HUBNAME]_soc_limit|0: Normal state, 1: Charge limit reached, 2: Discharge limit reached|
-|Solar| 128 W|sensor.[HUBNAME]_solar_input_power|Total solar input power|
-|Solar-Energie erzeugt| 0,07 kWh|sensor.[HUBNAME]_aggr_solar_total|daily amount Solar energy|
-|solarPower1| 23 W|sensor.[HUBNAME]_solar_power1|Solar line 1 input power|
-|solarPower1Cycle| 23|sensor.[HUBNAME]_solar_power1_cycle|?|
-|solarPower2| 105 W|sensor.[HUBNAME]_solar_power2|Solar line 2 input power|
-|solarPower2Cycle| 103|sensor.[HUBNAME]_solar_power2_cycle|?|
-|switchCount| 5|sensor.[HUBNAME]_switch_count|?|
-|Verbleibende Entladezeit| 999 Std.|sensor.[HUBNAME]_remain_out_time|Remaining discharge time (unit: minutes)|
-|Verbleibende Ladezeit| 999 Std.|sensor.[HUBNAME]_remain_input_time|Remaining charge time (unit: minutes)|
-|Verfügbare Energie| 0,6 kWh|sensor.[HUBNAME]_available_kwh|available capacity of battery|
+|Akku entladen|0,09 kWh|aggr_discharge_total|daily amount discharging energy|
+|Akku geladen| 0,02 kWh|aggr_charge_total|daily amount charging energy|
+|Batterie| 23 %|electric_level|Average battery pack charge level|
+|Batterie Ausgangsleistung| 0 W|pack_input_power|Battery pack input power (discharging)|
+|Batterie Eingangsleistung| 58 W|output_pack_power|Output power to battery pack (charging)|
+|Batterieanzahl| 2|pack_num|Number of battery packs|
+|blueOta| 1|blue_ota||
+|Bypass| Aus|pass|"0": "Aus", "1": "An", "2": "Automatisch An"|
+|Connection Status| Verbunden|connection_status|"0": "Unbekannt", "1": "Verbunden", "2": "HEMS", "3": "Keine Sicherungsgruppe"|
+|gridPower| 0|grid_power|?|
+|Hardware Version| not provided|masterhaer_version|not used|
+|Hauptschalter| Ein|master_switch|
+|Heizung| Aus|heat_state|0: Aus, 1: Ein|
+|hemsState| Aus|hems_state|?, SF1200 is Not Supported by hems |
+|Hub-Status| Output stoppen und ausschalten|hub_state|Verhalten des Hubs, wenn Entladegrenze erreicht; 1: Output stoppen und Abschalten; 0:  Output stoppen und in Standby gehen|
+|HubStatus| Laden|pack_state|1:Laden, 2:Entladen, 0:Ruhezustand|
+|Hyper Energy Programm| Kein|auto_model|"0": "Kein", "6": "Batterieprioritätsmodus", "7": "Zeitliche Leistungsregelung", "8": "Smart Leistungsregelung", "9": "Smart CT Leistungsregelung", "10": "Strompreis", **sollte für SF1200 immer "0" sein**|
+|inputMode| 0|input_mode|
+|inverseMaxPower| 700 W|inverse_max_power|Maximum output power limit|
+|Master Firmware| v2.0.48|master_soft_version|Master Firmware Hub1200
+|Online| Aus|wifi_state|1: Ein, 0:Aus|
+|outputHomePower| 9 W|output_home_power|Output power to home electricity|
+|pvBrand| 3|pv_brand|"1": "Hoymiles", "2": "Enphase", "3": "APsystems", "4": "Anker", "5": "Deye", "6": "BossWerk", "7": "TSun", "8": "Sonstige"|
+|smartMode| 0|smart_mode|?|
+|smartPower| 0|smart_power|?|
+|SOC Status| 0|soc_status|0: No, 1: Calibrating, should be 0 in SF1200|
+|socLimit| Unbekannt|soc_limit|0: Normal state, 1: Charge limit reached, 2: Discharge limit reached|
+|Solar| 128 W|solar_input_power|Total solar input power|
+|Solar-Energie erzeugt| 0,07 kWh|aggr_solar_total|daily amount Solar energy|
+|solarPower1| 23 W|solar_power1|Solar line 1 input power|
+|solarPower1Cycle| 23|solar_power1_cycle|?|
+|solarPower2| 105 W|solar_power2|Solar line 2 input power|
+|solarPower2Cycle| 103|solar_power2_cycle|?|
+|switchCount| 5|switch_count|?|
+|Verbleibende Entladezeit| 999 Std.|remain_out_time|Remaining discharge time (unit: minutes)|
+|Verbleibende Ladezeit| 999 Std.|remain_input_time|Remaining charge time (unit: minutes)|
+|Verfügbare Energie| 0,6 kWh|available_kwh|available capacity of battery|
 
 # Device Data Properties - Read/Write
 
