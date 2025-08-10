@@ -29,8 +29,8 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |blueOta| 1|blue_ota|?|
 |Bypass| Aus|pass|"0": "Aus", "1": "An", "2": "Automatisch An"|
 |Energieplan | keiner| auto_model|"0": "Keiner", "6": "Akkuprioritätsmodus", "7": "Terminmodus", "8": "Intelligenter Abgleichmodus", "9": "Smart-CT-Modus", "10": "Strompreis"|
-|Hardware Version| not provided|masterhaer_version|not used|
-|Hauptschalter| Ein|master_switch|
+|Hardware Version| not provided|masterhaer_version|?|
+|Hauptschalter| Ein|master_switch|?|
 |Heizung| Aus|heat_state|0: Aus, 1: Ein|
 |HEMS-Status| Aus|hems_state|?, SF1200 is Not Supported by hems |
 |Hub-Status| Output stoppen und ausschalten|hub_state|What happens if lower loading limit is reached; 1: Output stoppen und Abschalten (Stop and switch off; 0:  Output stoppen und in Standby gehen (Stop and Standby|
