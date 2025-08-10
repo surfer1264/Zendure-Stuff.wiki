@@ -19,14 +19,14 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |---|---|---|---|
 |Akku entladen|0,09 kWh|aggr_discharge_total|daily amount discharging energy|
 |Akku geladen| 0,02 kWh|aggr_charge_total|daily amount charging energy|
-|Batterie| 23 %|electric_level|Average battery pack charge level|
+|Batterieladezustand| 23 %|electric_level|Average battery pack charge level|
 |Batterie Ausgangsleistung| 0 W|pack_input_power|Battery pack input power (discharging)|
 |Batterie Eingangsleistung| 58 W|output_pack_power|Output power to battery pack (charging)|
 |Batterieanzahl| 2|pack_num|Number of battery packs|
 |blueOta| 1|blue_ota||
 |Bypass| Aus|pass|"0": "Aus", "1": "An", "2": "Automatisch An"|
 |Connection Status| Verbunden|connection_status|"0": "Unbekannt", "1": "Verbunden", "2": "HEMS", "3": "Keine Sicherungsgruppe"|
-|gridPower| 0|grid_power|?|
+|Energieplan | keiner| auto_model||
 |Hardware Version| not provided|masterhaer_version|not used|
 |Hauptschalter| Ein|master_switch|
 |Heizung| Aus|heat_state|0: Aus, 1: Ein|
