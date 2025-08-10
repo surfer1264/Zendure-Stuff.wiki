@@ -33,10 +33,10 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |Hauptschalter| Ein|master_switch|
 |Heizung| Aus|heat_state|0: Aus, 1: Ein|
 |HEMS-Status| Aus|hems_state|?, SF1200 is Not Supported by hems |
-|Hub-Status| Output stoppen und ausschalten|hub_state|Verhalten des Hubs, wenn Entladegrenze erreicht; 1: Output stoppen und Abschalten; 0:  Output stoppen und in Standby gehen|
-|HubStatus| Laden|pack_state|1:Laden, 2:Entladen, 0:Ruhezustand|
-|inputMode| 0|input_mode|
-|Master Firmware| v2.0.48|master_soft_version|Master Firmware Hub1200
+|Hub-Status| Output stoppen und ausschalten|hub_state|What happens if lower loading limit is reached; 1: Output stoppen und Abschalten (Stop and switch off; 0:  Output stoppen und in Standby gehen (Stop and Standby|
+|HubStatus| Laden|pack_state|1:Laden (Charge), 2:Entladen (Discharge), 0:Ruhezustand /Standby) |
+|inputMode| 0|input_mode|?|
+|Master Firmware| v2.0.48|master_soft_version|Master Firmware Hub1200|
 |Netzeingangsleistung| 0| grid_power ||
 |Online| Aus|wifi_state|1: Ein, 0:Aus|
 |smartMode| 0|smart_mode|?|
