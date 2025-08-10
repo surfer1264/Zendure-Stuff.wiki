@@ -1,3 +1,5 @@
+# SF1200
+
 ## Battery Pack Data Properties provided by SF1200 Integration
 
 Friendly name (German) |Attribute | Example Value | Data Type | Description|
