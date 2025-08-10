@@ -30,7 +30,7 @@
 |smartMode| 0|sensor.[HUBNAME]_smart_mode|?|
 |smartPower| 0|sensor.[HUBNAME]_smart_power|?|
 |SOC Status| Unbekannt|sensor.[HUBNAME]_soc_status|not used, 0: No, 1: Calibrating, should be 0 in SF1200|
-|socLimit| Unbekannt|sensor.[HUBNAME]_soc_limit|not used|
+|socLimit| Unbekannt|sensor.[HUBNAME]_soc_limit|0: Normal state, 1: Charge limit reached, 2: Discharge limit reached|
 |Solar| 128 W|sensor.[HUBNAME]_solar_input_power|Total solar input power|
 |Solar-Energie erzeugt| 0,07 kWh|sensor.[HUBNAME]_aggr_solar_total|daily amount Solar energy|
 |solarPower1| 23 W|sensor.[HUBNAME]_solar_power1|Solar line 1 input power|
