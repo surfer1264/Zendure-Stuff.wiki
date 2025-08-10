@@ -26,7 +26,7 @@
 |Master Firmware| v2.0.48|sensor.[HUBNAME]_master_soft_version|Master Firmware Hub1200
 |Online| Aus|binary_sensor.[HUBNAME]_wifi_state|1: Ein, 0:Aus|
 |outputHomePower| 9 W|sensor.[HUBNAME]_output_home_power|Output power to home electricity|
-|pvBrand| 3|sensor.[HUBNAME]_pv_brand|"pv_brand": { "1": "Hoymiles", "2": "Enphase", "3": "APsystems", "4": "Anker", "5": "Deye", "6": "BossWerk", "7": "TSun", "8": "Sonstige"|
+|pvBrand| 3|sensor.[HUBNAME]_pv_brand|"1": "Hoymiles", "2": "Enphase", "3": "APsystems", "4": "Anker", "5": "Deye", "6": "BossWerk", "7": "TSun", "8": "Sonstige"|
 |smartMode| 0|sensor.[HUBNAME]_smart_mode|?|
 |smartPower| 0|sensor.[HUBNAME]_smart_power|?|
 |SOC Status| 0|sensor.[HUBNAME]_soc_status|0: No, 1: Calibrating, should be 0 in SF1200|
