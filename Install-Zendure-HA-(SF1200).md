@@ -126,7 +126,7 @@ Unbedingt eine Sicherungsgruppe auswählen, da sonst keine Steuerungsmechanismen
 
 **Troubleshouting**
 
-Bei manchen User werden nach der Installation die Geräte ausgegraut dargestellt
+Bei manchen User werden nach der Installation die Geräte ausgegraut dargestellt (mit einer Konfigurationsfehlermeldung)
 
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/6db09332-edcc-44af-b245-35a3a976dbcd" />
 
