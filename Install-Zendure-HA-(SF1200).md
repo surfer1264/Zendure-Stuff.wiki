@@ -130,7 +130,7 @@ Bei manchen User werden nach der Installation die Geräte ausgegraut dargestellt
 
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/6db09332-edcc-44af-b245-35a3a976dbcd" />
 
-Hier hilft ein Deaktivieren und Aktivieren der Integration im HA (ggf. Restart des HA danach)
+Hier hilft ein **Deaktivieren** und **Aktivieren** der Integration im HA (ggf. Restart des HA danach)
 
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/648932b6-980e-41cc-9907-3ce2ef1e8f0c" />
 
