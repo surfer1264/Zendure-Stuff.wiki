@@ -110,11 +110,11 @@ Kaffee trinken
 
 **Dont forget to add**
 
-Unbedingt eine Sicherungsgruppe auswählen, da sonst keine Steuerungsmechanismen funktionieren (wenn man diese nutzen möchte)
+Unbedingt **eine Sicherungsgruppe** auswählen, da sonst keine Steuerungsmechanismen funktionieren (wenn man diese nutzen möchte)
 
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/b8998e93-772e-4614-9827-3f3c41a8bc5d" />
 
-[Erweiterte Doku](https://github.com/Zendure/Zendure-HA/wiki/Fuse-Group)
+[Erweiterte Doku zu Sicherungsgruppen](https://github.com/Zendure/Zendure-HA/wiki/Fuse-Group)
 
 [Attribute und Entitäten](https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendure%E2%80%90HA-Integration)
 
