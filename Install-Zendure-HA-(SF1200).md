@@ -116,6 +116,7 @@ Unbedingt eine Sicherungsgruppe auswählen, da sonst keine Steuerungsmechanismen
 
 [Erweiterte Doku](https://github.com/Zendure/Zendure-HA/wiki/Fuse-Group)
 
+[Attribute und Entitäten](https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entit%C3%A4ten-der-Zendure%E2%80%90HA-Integration)
 -----
 
 **Fertig**
