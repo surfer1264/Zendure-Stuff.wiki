@@ -65,7 +65,7 @@ Bestätigungston | on |buzzer_switch | buzzer activated On/off
 Bypass-Modus | Automatisch | pass_mode | Automatisch, Immer An, Immer Aus |
 Bypass-Modus zurücksetzen | Aus | auto_recover | AN/on, Aus/off: after switching off Bypass (pass_mode), this switch defines if the "automatic" Bypass mode should be reactivated next day |
 Eingangslimit | 0 | input_limit | ? |
-Geräte-Sicherungsgruppe | Sicherungsgruppe max. 800 W | fuse_group | "unused": "Nicht verwendet, Gerät hat keine Sicherungsgruppe",           "owncircuit": "Gerät hat einen eigenen Stromkreis oder eine eigene Phase", "group800": "Sicherungsgruppe max. 800 W", "group1200": "Sicherungsgruppe max. 1200 W", "group2000": "Sicherungsgruppe max. 2000 W", "group2400": "Sicherungsgruppe max. 2400 W", "group3600": "Sicherungsgruppe max. 3600 W" |
+Geräte-Sicherungsgruppe | Sicherungsgruppe max. 800 W | fuse_group | "unused": "Nicht verwendet, Gerät hat keine Sicherungsgruppe",           "owncircuit": "Gerät hat einen eigenen Stromkreis oder eine eigene Phase", "group800": "Sicherungsgruppe max. 800 W", "group1200": "Sicherungsgruppe max. 1200 W", "group2000": "Sicherungsgruppe max. 2000 W", "group2400": "Sicherungsgruppe max. 2400 W", "group3600": "Sicherungsgruppe max. 3600 W", a fuse group selection is **necessary**, if you would like to use the smart control function  |
 |Reset Verbindung | | mqtt_reset |?|
 SoC Maximum | 100 | soc_set | Upper loading limit |
 SoC Minimum | 16 | min_soc | Lower loading limit |
