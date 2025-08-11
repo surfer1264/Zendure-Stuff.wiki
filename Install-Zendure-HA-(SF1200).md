@@ -122,7 +122,9 @@ Unbedingt eine Sicherungsgruppe auswählen, da sonst keine Steuerungsmechanismen
 
 **Fertig**
 
-* Troubleshouting
+---- 
+
+** Troubleshouting
 
 Bei manchen User werden nach der Installation die Geräte ausgegraut dargestellt
 
