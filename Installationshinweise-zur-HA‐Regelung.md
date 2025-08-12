@@ -26,6 +26,8 @@ Der Parameter stellt sicher, dass das Ausgangssignal für den Wechselrichter ent
 
 Setzt auch hier den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der Zendure-App eingestellt).
 
+Alle Werte sind wichtig und werden für die Initialisierung benutzt, Die definieren die absoluten Grenzen für den Regel-Algorithmus!!
+
 <img width="817" height="146" alt="image" src="https://github.com/user-attachments/assets/fb27f8c1-841f-47f4-97ca-f4fd7fecdf69" />
 
 
