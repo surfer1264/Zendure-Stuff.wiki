@@ -28,6 +28,8 @@ Setzt auch hier den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in d
 
 Alle Werte sind wichtig und werden für die Initialisierung benutzt, Die definieren die absoluten Grenzen für den Regel-Algorithmus!!
 
+Beispiel: WRLeistung = 650W bedeutet, dass der Algorithmus nie über 650W regeln wird, auch wenn der WR praktisch 800W ermöglicht.
+
 <img width="817" height="146" alt="image" src="https://github.com/user-attachments/assets/fb27f8c1-841f-47f4-97ca-f4fd7fecdf69" />
 
 
