@@ -17,9 +17,10 @@ Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselricht
 
 ![image](https://github.com/user-attachments/assets/ad4da1e5-1f4e-423c-9085-a75401ffcd3f)
 
-Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolute Ansteuerung) experimentiert habe, sind beide Wege auch im Code enthalten. Setzt den Parameter entsprechend Eures Wechselrichters `WRHersteller` bitte hier richtig.
+Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolute Ansteuerung) experimentiert habe, sind beide Wege auch im Code enthalten. 
+❗Setzt den Parameter entsprechend Eures Wechselrichters `WRHersteller` bitte hier richtig.
 
-- `ABS` steht dabei für absolute Ansteuerung (in Watt) (z.B.: APSystem EZ1)
+- `ABS` steht dabei für absolute Ansteuerung (in Watt) (z.B.: APSystemEZ1)
 - `REL` steht dabei für relative Ansteuerung (in %) (z.B.: HMS8002T)
 
 Der Parameter stellt sicher, dass das Ausgangssignal für den Wechselrichter entweder als Wattzahl oder als Prozentzahl übergeben wird.
