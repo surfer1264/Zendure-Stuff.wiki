@@ -205,7 +205,6 @@ Alle relevanten Variablen sind als Flow-Variablen angelegt und können zur Laufz
 
 ### TESTEN
 
-* Benutzt den **"Regler Total Aus"** (links oben in der Badge-Reihe"). Dieser Schalter blockiert lediglich die Weitergabe der Steuerbefehle an den Wechselrichter. Alle anderen Aktivitäten bleiben aktiv.
 * Aktiviert den Debugknoten in der Wechselrichterroutine (7), in der Debugspalte werden die Signale, die an den WR gehen ausgegeben
 
 ![image](https://github.com/user-attachments/assets/fa9341bf-f3af-4a84-9f7e-fedae6d38343)
@@ -219,9 +218,9 @@ Alle relevanten Variablen sind als Flow-Variablen angelegt und können zur Laufz
 ![image](https://github.com/user-attachments/assets/46f3ef20-fb05-45d7-bbda-beaf03fdf785)
 
 
-Bevor Ihr den Schalter "Regler Total Aus" wieder aktiviert, also die Regelung in Betrieb nehmt....
+Bevor Ihr die Regelung in Betrieb nehmt....
 * Versetzt den Solarflow-Hub in den Basismodus, bedeutet keinen Energiemodus, kein CT-Modus, kein IAM ist aktiv.
-* Definiert eine Ausgangsleistung im Hub für den Start von 200W  (etwas mehr als Ihr gerade braucht)
+
 
 **und Los Gehts!**
 
