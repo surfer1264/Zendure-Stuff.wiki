@@ -183,7 +183,7 @@ Nennt die Entitäten bitte auch genau so, **dann lässt sich das Dashboard fast 
 |Regler Total Aus|input_boolean.regler_aus|Boolsche Eingabe, Schalter, Deaktivierung der Implementierung!|
 |Regel-Algorithmus aktiv|input_boolean.regler_aktiv|Boolsche Eingabe, Schalter, Hier wird nur die Reglerfunktion selbst deaktiviert, die verbleibenden HA-Energiemodi bleiben aktiv|
 |Regler WR Aus|input_boolean.regler_wr_aus|Boolsche Eingabe, Schalter, Wechselrichter EIN/AUS|
-|Regler kp|input_number.regler_kp|Zahlenwert Eingabe, mon:0,8, max:1, Schrittweite 0,1|
+|Regler kp|input_number.regler_kp|Zahlenwert Eingabe, min:0,8, max:1, Schrittweite 0,1|
 |Regler Hysterese|input_number.regler_hysterese|Zahlenwert-Eingabe, min:5, max: 35, Schrittweite 5|
 |Regler maximale Einspeisung|input_number.regler_maximale_einspeisung|Zahlenwert-Eingabe, min:0, max: 800, Schrittweite 10|
 |Regler minimale Einspeisung|input_number.regler_minimale_einspeisung|Zahlenwert-Eingabe, min:0, max: 800, Schrittweite 10|
