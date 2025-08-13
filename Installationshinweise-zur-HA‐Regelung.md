@@ -127,9 +127,12 @@ Nach dem Wiederanmelden des Shelly werden die gesamten Flowvariablen erneut init
 ### (3.4) Spezial: Counter zurücksetzen
 Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
 
-Gleichzeitig werden hier die Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers täglich sicherzustellen
+Gleichzeitig werden hier die Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers täglich sicherzustellen.
 
-![image](https://github.com/user-attachments/assets/3d377a5e-0cb2-4992-91ae-879f2b1c7188)
+Es können Initialwerte für die Maximale Einspeisung und den Sollwert vorgegeben werden.
+
+<img width="946" height="211" alt="image" src="https://github.com/user-attachments/assets/1b1990f2-86e5-4bb6-b332-d4128e96cc0e" />
+
 
 
 ### (3.6) Spezial: Verfügbarkeit der Shellys melden
