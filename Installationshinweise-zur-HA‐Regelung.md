@@ -62,9 +62,13 @@ Der Ausgang lässt sich im Dashboard auswählen:
 
 <img width="997" height="73" alt="image" src="https://github.com/user-attachments/assets/69f7c420-302f-4cd2-89b7-2a9f2a284f02" />
 
-Wie oben erwähnt, ich habe mit Hoymiles und APSystem experimentiert, insofern existieren hier beide Auswahlen. Wenn Ihr also z.B. einen `EZ1` betreibt, ergibt die Auswahl von `HMS` im Dashboard keinen Sinn. Entfernt die jeweils nicht benutzte Option am Besten aus der Helfervariable `Regler_Ausgang`
+Wie oben erwähnt, ich habe mit Hoymiles und APSystem experimentiert, insofern existieren hier beide Auswahlen. Wenn Ihr also z.B. einen `EZ1` betreibt, ergibt die Auswahl von `HMS` im Dashboard keinen Sinn. **Entfernt die jeweils nicht benutzte Option am Besten aus der Helfervariable `Regler_Ausgang`**
 
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
+
+❗Je Regler-Ausgang kann hier in der Function-Node der Verstärkungsfaktor (kP) gesetzt werden, der Einfluss auf die Geschwindigkeit des Regler nimmt (nur beim Hochregeln). Standard ist kp=1 (das Deltasignal am Smartmeter wird 1:1 an den Ausgang weitergegeben.
+
+
 
 
 ### (2) Reglerfunktion ❗
@@ -94,6 +98,7 @@ Ich nutze nur den P-Regler. Die beiden anderen Modelle sind experimentell. Teste
 
 zum P-Regler:
 * Wenn der Regler schwingt oder übersteuert → Kp reduzieren.
+❗Achtung: der Wert für kP wird in der Function Node in 1.3 als Flowvariable gesetzt (je Ausgang)
 
 zum PI-Regler:
 * Wenn der Regler träge reagiert → Ki erhöhen.
