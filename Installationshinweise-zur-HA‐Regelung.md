@@ -68,7 +68,7 @@ Wie oben erwähnt, ich habe mit Hoymiles und APSystem experimentiert, insofern e
 
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
-❗Je Regler-Ausgang kann hier in der Function-Node der Verstärkungsfaktor (kP) gesetzt werden, der Einfluss auf die Geschwindigkeit des Regler nimmt (nur beim Hochregeln). Standard ist kp=1 (das Deltasignal am Smartmeter wird 1:1 an den Ausgang weitergegeben.
+❗Je Regler-Ausgang kann hier in der Function-Node der Verstärkungsfaktor (`reglerkP`) gesetzt werden, der Einfluss auf die Geschwindigkeit des Regler nimmt (nur beim Hochregeln). Standard ist kp=1 (das Deltasignal am Smartmeter wird 1:1 an den Ausgang weitergegeben.
 
 
 
