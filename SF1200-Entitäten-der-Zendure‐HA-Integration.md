@@ -21,18 +21,18 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |---|---|---|---|
 |Akku entladen|0,09 kWh|aggr_discharge_total|daily amount discharged energy|
 |Akku geladen| 0,02 kWh|aggr_charge_total|daily amount charged energy|
-|Ausgangsleistung| 9 W|output_home_power|Output power to home electricity|
-|Batterieanzahl| 2|pack_num|Number of battery packs|
-|Batterie Ausgangsleistung| 0 W|pack_input_power|Battery pack input power (discharging)|
-|Batterie Eingangsleistung| 58 W|output_pack_power|Output power to battery pack (charging)|
-|Batterieladezustand| 23 %|electric_level|Average battery pack charge level|
+|Ausgangsleistung| 9 W|output_home_power|output power to home electricity|
+|Batterieanzahl| 2|pack_num|number of battery packs|
+|Batterie Ausgangsleistung| 0 W|pack_input_power|battery pack input power (discharging)|
+|Batterie Eingangsleistung| 58 W|output_pack_power|output power to battery pack (charging)|
+|Batterieladezustand| 23 %|electric_level|average battery pack charge level|
 |blueOta| 1|blue_ota|?|
 |Bypass| Aus|pass|"0": "Aus", "1": "An", "2": "Automatisch An"|
 |Energieplan | keiner| auto_model|"0": "Keiner", "6": "Akkuprioritätsmodus", "7": "Terminmodus", "8": "Intelligenter Abgleichmodus", "9": "Smart-CT-Modus", "10": "Strompreis"|
 |Hardware Version| not provided|masterhaer_version|?|
 |Hauptschalter| Ein|master_switch|?|
 |Heizung| Aus|heat_state|0: Aus, 1: Ein|
-|HEMS-Status| Aus|hems_state|?, SF1200 is Not Supported by hems |
+|HEMS-Status| Aus|hems_state|?, SF1200 is not supported by HEMS |
 |Hub-Status| Output stoppen und ausschalten|hub_state|What happens if lower loading limit is reached; 1: Output stoppen und Abschalten (Stop and switch off; 0:  Output stoppen und in Standby gehen (Stop and Standby|
 |HubStatus| Laden|pack_state|1:Laden (Charge), 2:Entladen (Discharge), 0:Ruhezustand (Standby) |
 |inputMode| 0|input_mode|?|
@@ -42,17 +42,17 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |smartMode| 0|smart_mode|?|
 |smartPower| 0|smart_power|?|
 |SOC Status| 0|soc_status|0: No, 1: Calibrating, should be 0 in SF1200, there is no calibration mode|
-|socLimit| 0|soc_limit|0: Normal state, 1: Charge limit reached, 2: Discharge limit reached|
-|Solar| 128 W|solar_input_power|Total solar input power|
+|socLimit| 0|soc_limit|0: Normal state, 1: Charge limit reached, 2: Discharge limit reached; always 0 in SF1200|
+|Solar| 128 W|solar_input_power|total solar input power|
 |Solar-Energie erzeugt| 0,07 kWh|aggr_solar_total|daily amount of produced solar energy|
-|solarPower1| 23 W|solar_power1|Solar line 1 input power|
-|solarPower2| 105 W|solar_power2|Solar line 2 input power|
+|solarPower1| 23 W|solar_power1|solar line 1 input power|
+|solarPower2| 105 W|solar_power2|solar line 2 input power|
 |switchCount| 5|switch_count| a sensor which detects a change between chargin, discharging and idle. |
 |Verbindungsstatus| Verbunden|connection_status|"0": "Unbekannt", "1": "Verbunden", "2": "HEMS", "3": "Keine Sicherungsgruppe"|
 |Verbleibende Entladezeit| 999 Std.|remain_out_time|Remaining discharge time (unit: minutes)|
 |Verbleibende Ladezeit| 999 Std.|remain_input_time|Remaining charge time (unit: minutes)|
 |Verfügbare Energie| 0,6 kWh|available_kwh|available capacity of batterie-stack|
-|Wechselrichtereingang| 700 W|inverse_max_power|Maximum output power limit|
+|Wechselrichtereingang| 700 W|inverse_max_power|maximum output power limit|
 |Wechselrichtermarke| 3|pv_brand|"1": "Hoymiles", "2": "Enphase", "3": "APsystems", "4": "Anker", "5": "Deye", "6": "BossWerk", "7": "TSun", "8": "Sonstige"|
 
 # Device Data Properties - Read/Write
