@@ -49,8 +49,8 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |solarPower2| 105 W|solar_power2|solar line 2 input power|
 |switchCount| 5|switch_count| a sensor which detects a change between chargin, discharging and idle. |
 |Verbindungsstatus| Verbunden|connection_status|"0": "Unbekannt", "1": "Verbunden", "2": "HEMS", "3": "Keine Sicherungsgruppe"|
-|Verbleibende Entladezeit| 999 Std.|remain_out_time|Remaining discharge time (unit: minutes)|
-|Verbleibende Ladezeit| 999 Std.|remain_input_time|Remaining charge time (unit: minutes)|
+|Verbleibende Entladezeit| 999 Std.|remain_out_time|remaining discharge time (unit: minutes)|
+|Verbleibende Ladezeit| 999 Std.|remain_input_time|remaining charge time (unit: minutes)|
 |Verfügbare Energie| 0,6 kWh|available_kwh|available capacity of batterie-stack|
 |Wechselrichtereingang| 700 W|inverse_max_power|maximum output power limit|
 |Wechselrichtermarke| 3|pv_brand|"1": "Hoymiles", "2": "Enphase", "3": "APsystems", "4": "Anker", "5": "Deye", "6": "BossWerk", "7": "TSun", "8": "Sonstige"|
@@ -60,15 +60,15 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |Friendly Name (German)|Example Value|Attribut|Description|
 |---|---|---|---|
 |AC-Betriebsmodus | AC-Ausgangsmodus |ac_mode| AC-Ausgangsmodus / AC Eingangsmodus (SF1200 only AC-Ausgang is releant)|
-|Ausgangslimit |660 | output_limit | Maximum Output of Hub
+|Ausgangslimit |660 | output_limit | maximum output of Hub
 Bestätigungston | on |buzzer_switch | buzzer activated On/off
 Bypass-Modus | Automatisch | pass_mode | Automatisch, Immer An, Immer Aus |
 Bypass-Modus zurücksetzen | Aus | auto_recover | AN/on, Aus/off: after switching off Bypass (pass_mode), this switch defines if the "automatic" Bypass mode should be reactivated next day |
 Eingangslimit | 0 | input_limit | ? |
 Geräte-Sicherungsgruppe | Sicherungsgruppe max. 800 W | fuse_group | "unused": "Nicht verwendet, Gerät hat keine Sicherungsgruppe",           "owncircuit": "Gerät hat einen eigenen Stromkreis oder eine eigene Phase", "group800": "Sicherungsgruppe max. 800 W", "group1200": "Sicherungsgruppe max. 1200 W", "group2000": "Sicherungsgruppe max. 2000 W", "group2400": "Sicherungsgruppe max. 2400 W", "group3600": "Sicherungsgruppe max. 3600 W", a fuse group selection is **necessary**, if you would like to use the smart control function  |
 |Reset Verbindung | | mqtt_reset |?|
-SoC Maximum | 100 | soc_set | Upper loading limit |
-SoC Minimum | 16 | min_soc | Lower loading limit |
+SoC Maximum | 100 | soc_set | upper loading  limit |
+SoC Minimum | 16 | min_soc | lower loading limit |
 Verbindungsart |Cloud | connection |Cloud / Lokal|
 
 
