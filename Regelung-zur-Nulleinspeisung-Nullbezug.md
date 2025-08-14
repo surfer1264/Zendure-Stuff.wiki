@@ -137,8 +137,8 @@ Folgende Ansteuerungen stehen zur Auswahl:
 
 * absolute Einspeisung: **EZ1**: z.B. APSystemEZ1 
 * relative Einspeisung: **HMS**:  z.B. Hoymiles HMS8002T (ohne "W")
-* absolute Einspeisung: **MAN**: [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Manuelle Leistungsregelung`
-* **SMT**: Aktivierung der [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Smarte Leistungsregelung`, damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert 
+* absolute Einspeisung: **MAN**: [Zendure (FireSon)-Integration](https://github.com/zendure/Zendure-HA) : `Manuelle Leistungsregelung`
+* **SMT**: Aktivierung der [Zendure (FireSon)-Integration](https://github.com/zendure/Zendure-HA) : `Smarte Leistungsregelung`, damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert 
 
 Der Ausgang lässt sich im Dashboard auswählen!
 
