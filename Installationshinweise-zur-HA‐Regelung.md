@@ -33,6 +33,8 @@ Alle Werte sind wichtig und werden für die Initialisierung benutzt, sie definie
 
 <img width="817" height="146" alt="image" src="https://github.com/user-attachments/assets/fb27f8c1-841f-47f4-97ca-f4fd7fecdf69" />
 
+❗**ACHTUNG, ACHTUNG: **achtet auf die Richtigkeit der Sensornamen, das obige Bild gibt MEINE Sensordaten wieder. Es ist super Wahrscheinlich, dass die Sensornamen bei Euch andere Namen tragem!
+
 
 ### (1.2) Initialisierung Termindaten ❗
 Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man eine Zendure-Integration. ❗
