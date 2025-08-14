@@ -59,6 +59,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 |Geschwindigkeit|Hub1200/Hub2000 sehr langsam, 200W pro Minute|sofort, die Hubs bestimmen auch hier das Zeitverhalten, kleine Änderungen sofort , große Änderungen dauern auch mehrere Sekunden, je nach Taktung|
 |Überschusspriorisierung|Akkuprioritätsmodus, allerdings nur mit festem Einspeisewert (100W)|Ja, **Einspeisegrenze beliebig wählbar**, der Regler arbeitet unterhalb dieser Grenze weiter auf den Sollwert|
 |flexibler Terminmodus|Terminmodus mit festen Einspeisewerten, beliebig viele Termine|zu drei Tageszeiten kann die Einspeisebegrenzung angepasst werden, unterhalb der Grenzen wird auf Sollwert ausgeregelt, **zusätzlicher Vorteil**: auch im aktiven Termin kann die Einspeisgrenze dynamisch verändert werden!|
+|Bypass||Ich arbeite mit Bypass automatisch im Hub, der Bypass wird durchgeleitet wenn Akku 100%, die Energiemenge kann aber eingeschränkt werden|
 
 **Meine Konfiguration**
 ![Untitled - Frame 1](https://github.com/user-attachments/assets/24b4d339-4a45-4a5d-a13f-2119b3ec9b42)
