@@ -52,7 +52,7 @@ Hinweis: Option 3 ist eher experimentell und wird an der Oberfläche nicht angeb
 
 ❗**ACHTUNG, ACHTUNG:** achtet auf die Richtigkeit der Sensornamen, das obige Bild gibt MEINE Sensordaten wieder. Es ist super wahrscheinlich, dass die Sensornamen bei Euch andere Namen tragen! Diese Sensornamen werden in (7) übergeben. ❗
 
-Habt ihr nur einen Typ1, dann lasst Typ2, Typ3 und Typ4 leer. Nutzt ihr nur die Fireson Integration braucht ihr nur Typ3 und Typ4, usw. usf. Im Dashboard dürft ihr dann auch nur die jeweils gültige Option benutzen. 
+Habt ihr nur einen Typ1, dann lasst Typ2, Typ3 und Typ4 leer. Nutzt ihr nur die Z-HA-Integration braucht ihr nur Typ3 und Typ4, usw. usf. Im Dashboard dürft ihr dann auch nur die jeweils gültige Option benutzen. 
 
 ![image](https://github.com/user-attachments/assets/8d6fe20e-575a-4bde-96d9-426e3d7e920f)
 
@@ -177,8 +177,8 @@ Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal e
 
 * 1: absolute Einspeisung Typ1 : z.B. APSystemEZ1
 * 2: relative Einspeisung TYp2 : z.B. Hoymiles HMS8002T (ohne "W")
-* 3: absolute Einspeisung Typ3 : [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `outputlimit` des Hubs direkt ansprechen 
-* 4: absolute Einspeisung Typ4 : [Zendure (FireSon)-Integration](https://github.com/FireSon/Zendure-HA) : `Manuelle Leistungsregelung`
+* 3: absolute Einspeisung Typ3 : Zendure-HA-Integration: `outputlimit` des Hubs direkt ansprechen 
+* 4: absolute Einspeisung Typ4 : Zendure-HA-Integration: `Manuelle Leistungsregelung`
 
 ![image](https://github.com/user-attachments/assets/db527b98-8271-41d8-af3c-bcf3acfbdb00)
 
