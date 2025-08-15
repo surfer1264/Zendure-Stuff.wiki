@@ -33,8 +33,6 @@ Alle Werte sind wichtig und werden für die Initialisierung benutzt, sie definie
 
 <img width="817" height="146" alt="image" src="https://github.com/user-attachments/assets/fb27f8c1-841f-47f4-97ca-f4fd7fecdf69" />
 
-❗**ACHTUNG, ACHTUNG:** achtet auf die Richtigkeit der Sensornamen, das obige Bild gibt MEINE Sensordaten wieder. Es ist super wahrscheinlich, dass die Sensornamen bei Euch andere Namen tragen!
-
 
 ### (1.2) Initialisierung Termindaten ❗
 Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man eine Zendure-Integration. ❗
@@ -52,7 +50,8 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 
 Hinweis: Option 3 ist eher experimentell und wird an der Oberfläche nicht angeboten!
 
-Konfiguriert die Sensornamen hier korrekt (also die mit der der jeweilige Ausgang des Aktors angesprochen wird), diese Sensornamen werden automatisch in (7) übergeben. ❗
+❗**ACHTUNG, ACHTUNG:** achtet auf die Richtigkeit der Sensornamen, das obige Bild gibt MEINE Sensordaten wieder. Es ist super wahrscheinlich, dass die Sensornamen bei Euch andere Namen tragen! Diese Sensornamen werden in (7) übergeben. ❗
+
 Habt ihr nur einen Typ1, dann lasst Typ2, Typ3 und Typ4 leer. Nutzt ihr nur die Fireson Integration braucht ihr nur Typ3 und Typ4, usw. usf. Im Dashboard dürft ihr dann auch nur die jeweils gültige Option benutzen. 
 
 ![image](https://github.com/user-attachments/assets/8d6fe20e-575a-4bde-96d9-426e3d7e920f)
