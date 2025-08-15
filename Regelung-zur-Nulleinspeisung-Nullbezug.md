@@ -68,7 +68,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
   * eine lokale API, ist also lokal an den HA angebunden
   * eine [HomeAssistent-Integration](https://www.home-assistant.io/integrations/apsystems/), die über den HA-Store geladen werden kann
 * Shelly 3EM Pro, als Smartmeter, [Shelly-Produkte](https://www.home-assistant.io/integrations/shelly/) sind gut in HomeAssistent integriert. Der Shelly 3EM (Pro) kann auch lokal über HTTP-Requests ausgelesen werden, ohne ihn von der Cloud zu trennen.
-* Zendure Hub SF1200: [Zendure-zMaster42-Integration](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant#einrichtung-von-mqtt-in-home-assistant) oder [Zendure (FireSon)-Integration](https://github.com/Zendure/Zendure-HA) (**dringend empfohlen**, ist nicht unbedingt erforderlich für den Regler, ich nutze allerdings den SoC-Level)
+* Zendure Hub SF1200: [Zendure-zMaster42-Integration](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant#einrichtung-von-mqtt-in-home-assistant) oder [Zendure-HA-Integration](https://github.com/Zendure/Zendure-HA) (**dringend empfohlen**, ist nicht unbedingt erforderlich für den Regler, ich nutze allerdings den SoC-Level)
 * ein Shelly Plus1PM dient als Einspeisepunkt für das BKW.
 
 **FAQ / Fragen**
@@ -138,8 +138,8 @@ Folgende Ansteuerungen stehen zur Auswahl:
 
 * absolute Einspeisung: **EZ1**: z.B. APSystemEZ1 
 * relative Einspeisung: **HMS**:  z.B. Hoymiles HMS8002T (ohne "W")
-* absolute Einspeisung: **MAN**: [Zendure (FireSon)-Integration](https://github.com/zendure/Zendure-HA) : `Manuelle Leistungsregelung`
-* **SMT**: Aktivierung der [Zendure (FireSon)-Integration](https://github.com/zendure/Zendure-HA) : `Smarte Leistungsregelung`, damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert 
+* absolute Einspeisung: **MAN**: [Zendure-HA-Integration](https://github.com/zendure/Zendure-HA) : `Manuelle Leistungsregelung`
+* **SMT**: Aktivierung der [Zendure-HA-Integration](https://github.com/zendure/Zendure-HA) : `Smarte Leistungsregelung`, damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert 
 
 Der Ausgang lässt sich im Dashboard auswählen!
 
@@ -165,7 +165,7 @@ Habt Ihr einen Sensor verfügbar, der Euch Euren Hausverbrauch zur Verfügung st
 
 Habt Ihr eine Möglichkeit, Euren Wechselrichterausgang mit HA-Mitteln zu beeinflussen? (z.B: WR APSystem EZ1)
 
-Habt Ihr eine Zendure-Integration am Start für Euren Hub:  [Zendure-zMaster42-Integration](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant#einrichtung-von-mqtt-in-home-assistant) oder [Zendure (FireSon)-Integration](https://github.com/zendure/Zendure-HA) (Ich empfehle letztere)?
+Habt Ihr eine Zendure-Integration am Start für Euren Hub:  [Zendure-zMaster42-Integration](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant#einrichtung-von-mqtt-in-home-assistant) oder [Zendure-HA-Integration](https://github.com/zendure/Zendure-HA) (Ich empfehle letztere)?
 
 Wenn Ihr alles mit JA beantwortet, dann weitermachen.
 
@@ -224,8 +224,8 @@ Sucht schon mal Eure Sensornamen aus dem HA raus, gemäß folgender Liste....das
 |Einspeisesensor hinterm WR|sensor.solarhub_power||mein ShellyPlus1PM|
 |WR-Sensor für absolute Einspeisung|number.solar_maximale_leistung||mein APSystemEZ1|
 |WR Sensor für relative Enspeisung|number.dtu_leistungsbegrenzung||mein HMS8002T|
-|Sensor Outputlimit des Hubs (**FireSon**)|number.solar_output_limit||schaut in der Zendure Integration nach|
-|Sensor Manuelle Leistungssteuerung (**FireSon**)|number.zendure_manager_manual_power||schaut in der Zendure Integration nach|
+|Sensor Outputlimit des Hubs (**Z-HA**)|number.solar_output_limit||schaut in der Zendure Integration nach|
+|Sensor Manuelle Leistungssteuerung (**Z-HA**)|number.zendure_manager_manual_power||schaut in der Zendure Integration nach|
 
 ### Verwendete (hilfreiche) Sensoren
 
