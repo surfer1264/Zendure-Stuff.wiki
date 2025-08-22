@@ -13,7 +13,7 @@ Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail fun
 
 
 ### (1.1) Initialisierung ❗
-Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselrichter-Parameter WRmax und WRmin**. Bitte hier korrekt setzen (keine Mondwerte). ❗ 
+Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselrichter-Parameter WRmax und WRmin**. Bitte hier korrekt setzen (keine Mondwerte). ❗ Es gibt auch WR, dessen Startwert größer 0 ist und eine 0 auch nicht als Wert akzeptieren (z.B: APSystemEZ1: WRMin=35W)!
 
 ![image](https://github.com/user-attachments/assets/ad4da1e5-1f4e-423c-9085-a75401ffcd3f)
 
