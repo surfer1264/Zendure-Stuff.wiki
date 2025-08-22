@@ -44,3 +44,7 @@
 ### ioBroker meets HomeAssistent
 
 [ioBroker Adapter zum Steuern und Auslesen des Solarflow Gerätes in Home Assistant nutzen](https://github.com/nograx/ioBroker.zendure-solarflow/wiki/ioBroker-Adapter-zum-Steuern-und-Auslesen-des-Solarflow-Ger%C3%A4tes-in-Home-Assistant-nutzen)
+
+## Shelly
+
+[Installation Shelly 3 EM](https://www.shelly.com/de/blogs/documentation/shelly-pro-3em)
