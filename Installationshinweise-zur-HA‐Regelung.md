@@ -68,11 +68,6 @@ Wie oben erwähnt, ich habe mit Hoymiles und APSystem experimentiert, insofern e
 
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
-❗Je Regler-Ausgang kann hier in der Function-Node der Verstärkungsfaktor (`reglerkP`) gesetzt werden, der Einfluss auf die Geschwindigkeit des Regler nimmt (nur beim Hochregeln). Standard ist kp=1 (das Deltasignal am Smartmeter wird 1:1 an den Ausgang weitergegeben.
-
-
-
-
 ### (2) Reglerfunktion ❗
 
 **Erstens**: ❗ Hier wird der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** abgefragt (Sensorname konfiguriert oben in (1.3) )
@@ -100,13 +95,14 @@ Ich nutze nur den P-Regler. Die beiden anderen Modelle sind experimentell. Teste
 
 zum P-Regler:
 * Wenn der Regler schwingt oder übersteuert → Kp reduzieren.
-❗Achtung: der Wert für kP wird in der Function Node in 1.3 als Flowvariable gesetzt (je Ausgang)
 
-zum PI-Regler:
+❗Je Regler-Ausgang kann in Routine 1.3 in der Function-Node der Verstärkungsfaktor (`reglerkP`) gesetzt werden, der Einfluss auf die Geschwindigkeit des Regler nimmt (nur beim Hochregeln). Standard ist kp=1 (das Deltasignal am Smartmeter wird 1:1 an den Ausgang weitergegeben).
+
+zum PI-Regler (experimentell):
 * Wenn der Regler träge reagiert → Ki erhöhen.
 * Wenn der Regler schwingt oder übersteuert → Ki reduzieren oder Kp reduzieren.
 
-zum PID-Regler:
+zum PID-Regler (experimentell):
 * Wenn der Regler überreagiert (Zappeln, Schwingen): Kd reduzieren; D_Filter kleiner machen (z. B. 0.1)
 * Wenn der Regler zu langsam ist: Kp oder Kd erhöhen
 
