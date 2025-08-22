@@ -13,11 +13,11 @@ Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail fun
 
 
 ### (1.1) Initialisierung ❗
-Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselrichter-Parameter WRmax und WRmin**. Bitte hier korrekt setzen (keine Mondwerte). ❗ Es gibt auch WR, dessen Startwert größer 0 ist und eine 0 auch nicht als Wert akzeptieren (z.B: APSystemEZ1: WRMin=35W)!
+(1) Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselrichter-Parameter WRmax und WRmin**. Bitte hier korrekt setzen (keine Mondwerte). ❗ Es gibt auch WR, dessen Startwert größer 0 ist und eine 0 auch nicht als Wert akzeptieren (z.B: APSystemEZ1: WRMin=35W)!
 
 ![image](https://github.com/user-attachments/assets/ad4da1e5-1f4e-423c-9085-a75401ffcd3f)
 
-Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolute Ansteuerung) experimentiert habe, sind beide Wege auch im Code enthalten. 
+(2) Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolute Ansteuerung) experimentiert habe, sind beide Wege auch im Code enthalten. 
 ❗Setzt den Parameter entsprechend Eures Wechselrichters `WRHersteller` bitte hier richtig.
 
 - `ABS` steht dabei für absolute Ansteuerung (in Watt) (z.B.: APSystemEZ1)
@@ -25,7 +25,7 @@ Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolut
 
 Der Parameter stellt sicher, dass das Ausgangssignal für den Wechselrichter entweder als Wattzahl oder als Prozentzahl übergeben wird.
 
-Setzt auch hier den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der Zendure-App eingestellt).
+(3) Setzt auch den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der Zendure-App eingestellt).
 
 Alle Werte sind wichtig und werden für die Initialisierung benutzt, sie definieren die absoluten Grenzen für den Regel-Algorithmus!!
 
