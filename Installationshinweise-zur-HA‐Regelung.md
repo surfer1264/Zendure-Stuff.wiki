@@ -50,7 +50,8 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 
 Hinweis: Option 3 ist eher experimentell und wird an der Oberfläche nicht angeboten!
 
-Habt ihr nur einen Typ1, dann lasst Typ2, Typ3 und Typ4 leer. Nutzt ihr nur die Z-HA-Integration braucht ihr nur Typ3 und Typ4, usw. usf. Im Dashboard dürft ihr dann auch nur die jeweils gültige Option benutzen. 
+Habt ihr z.B. nur einen Typ1 (und nutzt die anderen Typen nicht, dann überschreibt die Sensornamen mit Eurem Typ1-Sensornamen. 
+Nutzt ihr nur die Z-HA-Integration (wovon ich ausgehe) braucht ihr nur Typ3 und Typ4, usw. usf. Im Dashboard dürft ihr dann auch nur die jeweils gültige Option benutzen. 
 
 ![image](https://github.com/user-attachments/assets/8d6fe20e-575a-4bde-96d9-426e3d7e920f)
 
