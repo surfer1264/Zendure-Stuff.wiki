@@ -114,7 +114,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
   * 0W !
   * -20W, strebt einen Nullbezug an (kein Bezug aus dem Netz, für alle Anforderungen unterhalb der WR-Leistung)!
   * zusammen mit einer **Hysterese** wird ein Regelbereich definiert. Beispiel: Eine 10W-Hysterese bei Sollwert von 5W definiert einen Regelbereich von -5W bis +15W. Der Regelalgorithmus bringt den Istwert in diesen Regelbereich. 
-* Der Terminmodus bietet drei Uhrzeiten, zu denen die Einspeisebegrenzung täglich angepasst wird. Das Regelverhalten bleibt erhalten:
+* Ein **Terminmodus** bietet drei Uhrzeiten, zu denen die Einspeisebegrenzung täglich angepasst wird. Das Regelverhalten bleibt erhalten:
   * Unterhalb der Grenze wird auf den Sollwert geregelt, nach oben wird entsprechend begrenzt.
   * **Goodie:** Die Einspeisegrenze kann "on the fly" angepasst werden, es ist kein neuer Termin nötig, daher reichen die drei Schaltzeiten auch völlig ( meiner Meinung nach )
 * Der Wechselrichter selbst kann deaktiviert werden (absolute Akkupriorisierung), Der Wechselrichter wird softwareseitig ausgeschaltet!
