@@ -11,7 +11,7 @@ Zunächst bauen wir uns hier ein geeignetes Monitoring auf:
  - SF1200 (konfiguriert auf Region Global)
  - AB2000/AB1000S
  - WR: APSystem EZ1
- - Shelly 3EM
+ - Shelly 3EM Pro
  - HomeAssistent-HW: [Home Assistent Green](https://www.home-assistant.io/green/)
 
 ## Voraussetzungen
