@@ -26,7 +26,7 @@ Also man braucht (**für meine Konfiguration**)
  - Studio Code Server (ein HA Add-on) (optional) ist eine gute Empfehlung zum Editieren von Konfigurationsdateien
  - Eine Wechserichter-Integration. Die WR von Hoymiles und APSystem lassen sich integrieren. Hierfür gibt es eine HA- oder HACS-Integrationen.
 
-Schaut euch zuerst den neuen Weg an. 
+Im Folgenden: Schaut euch zuerst den neuen Weg an. 
 
 ### Alter Weg
 
@@ -59,7 +59,7 @@ Nicht vergessen!! eine Zeile in die `configuration.yaml` im Home Assistent zu se
 
 ### Neuer Weg
 
-Seit kurzem gibt es eine offizielle Home Assistent Integration [HA Integration Zendure Power Manager](https://github.com/Zendure/Zendure-HA).
+Seit kurzem (Juni 2025) gibt es eine offizielle Home Assistent Integration [HA Integration Zendure Power Manager](https://github.com/Zendure/Zendure-HA).
 
 Diese wird als Paket aus dem HACS geladen und vereinfacht die [Einrichtung](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA) sehr. 
 
