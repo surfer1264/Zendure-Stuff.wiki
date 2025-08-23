@@ -18,7 +18,7 @@ Die folgende Beschreibung richtet sich an Kenner und Nutzer vom HomeAssistent. E
 - Ihr könnt das Debugging nutzen,
 - ein SmartMeter ist verfügbar im HA,
 - ein Wechselrichter ist verfügbar im HA
-- unbedingt zu empfehlen und einzusetzen: [Zendure-HA](https://github.com/zendure/Zendure-HA), liefert alle Entitäten der Solarflows und Zendure-Akkus und mit dem Zendure Manager auch eine Smarte Leistungssteuerung.
+- [Zendure-HA](https://github.com/zendure/Zendure-HA), liefert alle Entitäten der Solarflows und Zendure-Akkus und mit dem Zendure Manager auch eine Smarte Leistungssteuerung.
 
 **Dies ist Voraussetzung für die Einrichtung.**
 Dennoch versuche ich die Schritte der Einrichtung sehr detailliert wieder zu geben. Grundverständnis von NodeRed-Konzepten ist vorausgesetzt.
