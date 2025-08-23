@@ -54,7 +54,7 @@ Nicht vergessen!! eine Zeile in die `configuration.yaml` im Home Assistent zu se
 
 ### Neuer Weg
 
-Seit kurzem gibt es eine offizielle Home Assistent Integration (Zendure-HA).
+Seit kurzem gibt es eine offizielle Home Assistent Integration [HA Integration Zendure Power Manager](https://github.com/Zendure/Zendure-HA).
 
 Diese wird als Paket aus dem HACS geladen und vereinfacht die Einrichtung sehr.
 
