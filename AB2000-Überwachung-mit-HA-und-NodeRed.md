@@ -16,6 +16,8 @@ Zunächst bauen wir uns hier ein geeignetes Monitoring auf:
 
 ## Voraussetzungen
 
+Schaut euch zuerst den neuen Weg an. 
+
 ### Alter Weg
 
 Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklich verständlich beschrieben sind:
