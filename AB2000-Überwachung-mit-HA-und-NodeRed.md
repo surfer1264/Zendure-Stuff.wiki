@@ -15,6 +15,9 @@ Zunächst bauen wir uns hier ein geeignetes Monitoring auf:
  - HomeAssistent-HW: [Home Assistent Green](https://www.home-assistant.io/green/)
 
 ## Voraussetzungen
+
+### Alter Weg
+
 Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklich verständlich beschrieben sind:
 
 Die Basis und tiefe Details für die Zendure Anbindung findet Ihr hier bei [z-master42](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant). Das war u.a. mein Startpunkt.
@@ -48,6 +51,15 @@ Also man braucht (**für meine Konfiguration**)
 Nicht vergessen!! eine Zeile in die `configuration.yaml` im Home Assistent zu setzen:
 
 `mqtt: !include mqtt.yaml`
+
+### Neuer Weg
+
+Seit kurzem gibt es eine offizielle Home Assistent Integration (Zendure-HA).
+
+Diese wird als Paket aus dem HACS geladen und vereinfacht die Einrichtung sehr.
+
+
+
 
 ## Dashboard
 Wenn Ihr nun alles richtig gemacht habt könnt Ihr Euch ein Dashboard im HA bauen, das so aussehen könnte:
