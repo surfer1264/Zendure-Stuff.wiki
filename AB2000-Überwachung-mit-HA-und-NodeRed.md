@@ -16,13 +16,7 @@ Zunächst bauen wir uns hier ein geeignetes Monitoring auf:
 
 ## Voraussetzungen
 
-Schaut euch zuerst den neuen Weg an. 
-
-### Alter Weg
-
-Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklich verständlich beschrieben sind:
-
-Die Basis und tiefe Details für die Zendure Anbindung findet Ihr hier bei [z-master42](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant). Das war u.a. mein Startpunkt.
+### Basics
 
 Also man braucht (**für meine Konfiguration**)
 
@@ -31,7 +25,16 @@ Also man braucht (**für meine Konfiguration**)
  - Mosqitto-Broker (ein HA Add-on)
  - Studio Code Server (ein HA Add-on) (optional) ist eine gute Empfehlung zum Editieren von Konfigurationsdateien
  - Eine Wechserichter-Integration. Die WR von Hoymiles und APSystem lassen sich integrieren. Hierfür gibt es eine HA- oder HACS-Integrationen.
- - eine [Zendure Integration](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/). Hier ist beschrieben:
+
+Schaut euch zuerst den neuen Weg an. 
+
+### Alter Weg
+
+Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklich verständlich beschrieben sind:
+
+Die Basis und tiefe Details für die Zendure Anbindung findet Ihr hier bei [z-master42](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant). Das war u.a. mein Startpunkt.
+
+ - Step by Step:
       - **Schritt1:** wie man sich den Zugang zu den MQTT-Daten organisiert (appKey/deviceID). 
       - **Schritt2:** den Mosquitto Client einrichtet
       - Hier nur die wesentlichen API-Calls für **Schritt1**.
