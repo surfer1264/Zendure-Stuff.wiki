@@ -1,3 +1,5 @@
+Autor: [ZenUser10Ldv6SB](https://forum.zendure.com/u/f7e50a091fedb1f53a7cca42923a3247)
+
 
 
 	// ========== Anfang AkkuVolt =======
