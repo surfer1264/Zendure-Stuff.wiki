@@ -48,3 +48,5 @@
 ## Shelly
 
 [Installation Shelly 3 EM](https://www.shelly.com/de/blogs/documentation/shelly-pro-3em)
+
+[Diverse Anleitungen](https://smartblu.at/pages/anleitungen?view=no-usf)
