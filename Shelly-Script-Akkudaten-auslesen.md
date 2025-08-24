@@ -32,7 +32,7 @@
 	}
 
 	// ---------- MQTT Listener ----------
-	MQTT.subscribe("L12M1wmp/#", function (topic, msg) {
+	MQTT.subscribe("MyAppKey/#", function (topic, msg) {
 		let data = JSON.parse(msg);
 
 		// --- PACKDATEN verarbeiten ---
