@@ -2,7 +2,6 @@
 
 	// ========== Anfang AkkuVolt =======
 	// AkkuVolt105
-        // Autor [ZenUser10LDv6SB](https://forum.zendure.com/u/f7e50a091fedb1f53a7cca42923a3247)
 	print("VORSICHT! DIESES SCRIPT SCHAUT NUR ZU, WENN DU DEINEN AKKU KAPUTT MACHST!");
 
 	// INITIALISIERUNG
