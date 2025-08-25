@@ -1,5 +1,4 @@
-Super, danke für den Script-Auszug 👍
-Ich dokumentiere dir das Schritt für Schritt, sodass klar ist, was genau passiert und wie du es ggf. für Komma statt Punkt anpassen kannst.
+
 
 ⸻
 
@@ -50,9 +49,6 @@ MODUS SN: SOC% minV .. maxV maxT°
 
 LOAD 123456: 85% 3,45V .. 4,15V 28°
 
-
-
-(aktuell Punkt als Dezimaltrennzeichen → hier kannst du die Umwandlung machen)
 
 ⸻
 
@@ -173,5 +169,3 @@ LOAD 123456: 85% 3,45V .. 4,15V 28,3°
 
 
 ⸻
-
-👉 Soll ich dir das Script gleich in einer bereinigten Version mit deutschem Zahlenformat umbauen, sodass du es direkt in Node-RED übernehmen kannst?
