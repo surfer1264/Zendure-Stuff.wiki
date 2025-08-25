@@ -13,11 +13,11 @@ Es sammelt Daten zu jedem Akku in einer globalen Struktur (packs) und gibt diese
 
 2. Initialisierung
 
-let Zen = 0;      // Gesamt-Ladezustand (State of Charge, SoC) unbekannt
-let bat = 9;      // Akku-Arbeitsmodus unbekannt
-let modus = "OPEN "; // Textdarstellung des Akku-Modus
+- let Zen = 0;      // Gesamt-Ladezustand (State of Charge, SoC) unbekannt
+- let bat = 9;      // Akku-Arbeitsmodus unbekannt
+- let modus = "OPEN "; // Textdarstellung des Akku-Modus
 
-let packs = {};   // Globale Datenstruktur, Key = Seriennummer (sn) des Akkus
+- let packs = {};   // Globale Datenstruktur, Key = Seriennummer (sn) des Akkus
 
 	•	Zen: Gesamt-Ladezustand aller Packs (wird aus data.electricLevel gefüllt).
 	•	bat: aktueller Akku-Arbeitsmodus (Standby, Laden, Entladen).
