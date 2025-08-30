@@ -47,7 +47,7 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |Solar-Energie erzeugt| 0,07 kWh|aggr_solar_total|daily amount of produced solar energy|
 |solarPower1| 23 W|solar_power1|solar line 1 input power|
 |solarPower2| 105 W|solar_power2|solar line 2 input power|
-|switchCount| 5|switch_count| a sensor which detects a change between chargin, discharging and idle. |
+|switchCount| 5|switch_count| a sensor which detects a change between charging, discharging and idle. |
 |Verbindungsstatus| Verbunden|connection_status|"0": "Unbekannt", "1": "Verbunden", "2": "HEMS", "3": "Keine Sicherungsgruppe"|
 |Verbleibende Entladezeit| 999 Std.|remain_out_time|remaining discharge time (unit: minutes)|
 |Verbleibende Ladezeit| 999 Std.|remain_input_time|remaining charge time (unit: minutes)|
