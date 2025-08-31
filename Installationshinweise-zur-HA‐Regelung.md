@@ -120,7 +120,10 @@ Wenn der Smartmeter ausfällt (kann ja mal vorkommen), dann wird der WR gedrosse
 
 Nach dem Wiederanmelden des Shelly werden die gesamten Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers sicherzustellen.
 
-![image](https://github.com/user-attachments/assets/01e36b03-1cb3-48cd-b85f-163db14123e9)
+Gleiches gilt für den Solarflow. Die Z-HA Integration stellt einen Verbindungsstatus bereit. Geht der Hub offline (WLAN-Status), wird der Regelalgorithmus deaktiviert. Geht der Hub wieder Online wird der Regelalgorithmus wieder aktiviert.
+
+
+<img width="922" height="232" alt="image" src="https://github.com/user-attachments/assets/99dbbc21-a60a-470b-999d-37f1123562ae" />
 
 ### (3.4) Spezial: Counter zurücksetzen
 Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
