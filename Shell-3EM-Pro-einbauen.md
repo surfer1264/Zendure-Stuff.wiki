@@ -14,7 +14,7 @@ Man spricht von Dreiphasen-Wechselstrom, von Drehstrom oder von Starkstrom. Die 
 
 ### Einbauskizze im 3-Phasensystem
 
-**Wirkungsweise: **
+**Wirkungsweise:**
 
 Ausgeliefert wird der Shelly mit drei Stromzangen (Magnetringe). Sie umschließen den Leiter und messen den Stromfluss im Leiter (Prinzip der elektromagnetischen Induktion)
 
