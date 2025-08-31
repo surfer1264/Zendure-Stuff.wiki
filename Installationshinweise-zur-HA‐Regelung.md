@@ -73,9 +73,9 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 Die Entladegrenzen werden im Sommer häufig anders eingestellt als im Winter
 ❗ In dieser Routine (Function-Node) können die monatsspezifische Entladegrenzen konfiguriert werden. 
 Jeden Morgen nach Sonnenaufgang wird diese Entladegrenze (erneut) gesetzt. 
-❗ Das Setzen der Entladegrenze setzt die Z-HA-Integration voraus. Der Sensorname im Action-Node für das SoC Minimum muss von Euch angepasst werden.
+❗ Das Setzen der Entladegrenze setzt die Z-HA-Integration voraus. Der Sensorname der Entladegrenze muss in (1.3.) richtig gesetzt werden.
 
-<img width="918" height="155" alt="image" src="https://github.com/user-attachments/assets/2c11cc96-a0d0-4953-a094-c913b4130eaf" />
+<img width="916" height="149" alt="image" src="https://github.com/user-attachments/assets/a43720ea-9646-4f82-aa03-0e86aa7dcc3d" />
 
 ### (2) Reglerfunktion ❗
 
