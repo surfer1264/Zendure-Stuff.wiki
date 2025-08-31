@@ -50,3 +50,7 @@
 [Installation Shelly 3 EM](https://www.shelly.com/de/blogs/documentation/shelly-pro-3em)
 
 [Diverse Anleitungen](https://smartblu.at/pages/anleitungen?view=no-usf)
+
+## Akkutechnologien
+
+[Akkutechnologien](https://www.lion-care.com/ueberblick-ueber-wichtige-akku-typen-und-technologien)
