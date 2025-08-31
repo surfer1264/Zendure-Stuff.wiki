@@ -33,7 +33,7 @@ Daher ist das folgende Schaubild bei der Installation unbedingt einzuhalten. Die
 
 <img width="457" height="573" alt="shelly_3Phase" src="https://github.com/user-attachments/assets/dcb11809-6a8e-484d-9629-e10b9ea43293" />
 
-Die Korrektheizt der Phasenfolge kann man sich in der Shelly App ebenfalls anzeigen lassen:
+Die Korrektheit der Phasenfolge kann man sich in der Shelly App ebenfalls anzeigen lassen:
 
 <img width="402" height="317" alt="image" src="https://github.com/user-attachments/assets/c19c71eb-4af4-42e4-869e-cea2a9ed17bf" />
 
@@ -50,18 +50,16 @@ Das folgende Bild zeigt den Shelly3EMPro in einen Setup, in dem 3 verschiedene S
 
 ### Fehler Nummer 2
 
-Es ist von Bedeutng wie die Stromzangen um die Leiter gelegt werden.
+Es ist von Bedeutung wie die Stromzangen um die Leiter gelegt werden.
 
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/bac0e4c9-2e91-42c1-8c2f-55275cdf217c" />
 
 * Strombezug ist Positiv
 * Stomabgabe ist Negativ
 
-In der Shelly App kann man für die Shelly3EMPro die Stromrichtung mittlerweile konfigurieren:
+Damit die Shelly-App nachher auch Verbrauch und Stromerzeugung korrekt anzeigt, müssen die Klemmen in der korrekten Richtung angebracht werden. Der Pfeil auf den Klemmen muss in Richtung Hausverteilung zeigen. In der Shelly App kann man für die Shelly3EMPro die Stromrichtung mittlerweile konfigurieren:
 
 <img width="450" height="497" alt="image" src="https://github.com/user-attachments/assets/09d3e297-4b40-4c3a-a2a8-e6f149d953ae" />
-
-
 
 
 ### Quelle
