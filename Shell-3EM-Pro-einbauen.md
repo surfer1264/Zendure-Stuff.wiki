@@ -64,7 +64,7 @@ Damit die Shelly-App nachher auch Verbrauch und Stromerzeugung korrekt anzeigt, 
 
 ### Quelle
 
-[Ein gute Quelle](https://www.elefacts.de/test-installation_des_shelly_pro_3em_fuer_pv_ueberschussladen_mit_evcc)
+[Eine gute Detail-Quelle](https://www.elefacts.de/test-installation_des_shelly_pro_3em_fuer_pv_ueberschussladen_mit_evcc)
 
 ## Achtung
 
