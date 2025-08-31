@@ -33,6 +33,11 @@ Daher ist das folgende Schaubild bei der Installation unbedingt einzuhalten. Die
 
 <img width="457" height="573" alt="shelly_3Phase" src="https://github.com/user-attachments/assets/dcb11809-6a8e-484d-9629-e10b9ea43293" />
 
+Die Korrektheizt der Phasenfolge kann man sich in der Shelly App ebenfalls anzeigen lassen:
+
+<img width="402" height="317" alt="image" src="https://github.com/user-attachments/assets/c19c71eb-4af4-42e4-869e-cea2a9ed17bf" />
+
+
 
 ### Einbauskizze im 1-Phasensystem
 
@@ -49,8 +54,8 @@ Es ist von Bedeutng wie die Stromzangen um die Leiter gelegt werden.
 
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/bac0e4c9-2e91-42c1-8c2f-55275cdf217c" />
 
-Strombezug ist Positiv
-Stomabgabe ist Negativ
+* Strombezug ist Positiv
+* Stomabgabe ist Negativ
 
 In der Shelly App kann man für die Shelly3EMPro die Stromrichtung mittlerweile konfigurieren:
 
