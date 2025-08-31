@@ -51,6 +51,8 @@
 
 [Diverse Anleitungen](https://smartblu.at/pages/anleitungen?view=no-usf)
 
+Shelly3EMPro einbauen](https://www.elefacts.de/test-installation_des_shelly_pro_3em_fuer_pv_ueberschussladen_mit_evcc)
+
 ## Akkutechnologien
 
 [Akkutechnologien](https://www.lion-care.com/ueberblick-ueber-wichtige-akku-typen-und-technologien)
