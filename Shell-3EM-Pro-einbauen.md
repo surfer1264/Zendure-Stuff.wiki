@@ -14,9 +14,12 @@ Man spricht von Dreiphasen-Wechselstrom, von Drehstrom oder von Starkstrom. Die 
 
 ### Einbauskizze im 3-Phasensystem
 
-Wirkungsweise: 
+**Wirkungsweise: **
 
-Ausgeliefert wird der Shelly mit Stromzangen (Magnetringe). Sie umschließen den Leiter und messen den Stromfluss im Leiter (Prinzip der elektromagnetischen Induktion)
+Ausgeliefert wird der Shelly mit drei Stromzangen (Magnetringe). Sie umschließen den Leiter und messen den Stromfluss im Leiter (Prinzip der elektromagnetischen Induktion)
+
+<img height="500" alt="image" src="https://github.com/user-attachments/assets/525e37af-54f8-4e2f-bd76-a8e465e47c75" />
+
 
 Elektrische Leistung (P in W) = Spannung (U in V) x Strom (I in A)
 
