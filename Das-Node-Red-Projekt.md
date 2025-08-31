@@ -116,7 +116,7 @@ Dieser Flow wird automatisch aufgerufen, wenn sich _batterie_kritisch_ ändert
  - wird eine Nachricht in die Konsole geschrieben
 
 
-### 7. Überprüfung kritischer Werte
+### 7. Überprüfung kritischer Werte (deaktiviert)
 
 Ob dieser Flow (noch) sinnvoll ist, ist fraglich.
 Der Wert Wechselrichter AN/AUS scheint flüchtig zu sein (zumindest war er es mal).
