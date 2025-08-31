@@ -44,14 +44,17 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 
 * 1: absolute Einspeisung: EZ1: z.B. APSystemEZ1 (Typ1)
 * 2: relative Einspeisung: HMS:  z.B. Hoymiles HMS8002T (ohne "W") (Typ2)
-* 3: absolute Einspeisung: OUT: `outputlimit` des Hubs direkt ansprechen (Typ3)
+* 3: absolute Einspeisung: OUT: `outputlimit` des Hubs direkt ansprechen (Typ3) 
 * 4: absolute Einspeisung: MAN: `Manuelle Leistungsregelung` der Zendure-HA Integration (Typ4)
 * 5: SMT: Aktivierung der Zendure-HA Integration: `Smarte Leistungsregelung`, damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert. In diesem Fall dient das Dashboard nur noch als Monitoring, egal was ihr auf dem Dashboard einstellt.
 
 Hinweis: Option 3 ist eher experimentell und wird an der Oberfläche nicht angeboten!
 
-Habt ihr z.B. nur einen Typ1 (und nutzt die anderen Typen nicht, dann überschreibt die Sensornamen mit Eurem Typ1-Sensornamen. 
-Nutzt ihr nur die Z-HA-Integration (wovon ich ausgehe) braucht ihr nur Typ3 und Typ4, usw. usf. Im Dashboard dürft ihr dann auch nur die jeweils gültige Option benutzen. 
+Habt ihr z.B. nur einen Typ1 (und nutzt die anderen Typen nicht, dann überschreibt die Sensornamen Typ2 mit Eurem Typ1-Sensornamen. 
+Nutzt ihr nur die Z-HA-Integration braucht ihr nur Typ3 und Typ4, usw. usf. Im Dashboard dürft ihr dann auch nur die jeweils gültige Option benutzen. Idealerweise passt ihr die Helfervariable an, so dass sie nur die gültigen Optionen anbietet. Löscht die Optionen aus der Helfervariable, die Ihr nicht braucht.
+
+<img width="634" height="562" alt="image" src="https://github.com/user-attachments/assets/2bb24442-a0a3-459f-9ed7-5345f3f9128a" />
+
 
 ![image](https://github.com/user-attachments/assets/8d6fe20e-575a-4bde-96d9-426e3d7e920f)
 
