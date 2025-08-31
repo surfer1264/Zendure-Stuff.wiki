@@ -55,7 +55,7 @@ Nutzt ihr nur die Z-HA-Integration (wovon ich ausgehe) braucht ihr nur Typ3 und 
 
 ![image](https://github.com/user-attachments/assets/8d6fe20e-575a-4bde-96d9-426e3d7e920f)
 
-![image](https://github.com/user-attachments/assets/7821fc5e-6ad5-43c3-a62b-3c2c1d65079d)
+<img width="1055" height="228" alt="image" src="https://github.com/user-attachments/assets/6094219b-a865-45e0-ad82-8fcd91d482af" />
 
 ❗**ACHTUNG, ACHTUNG:** achtet auf die Richtigkeit der Sensornamen, das obige Bild gibt MEINE Sensordaten wieder. Es ist super wahrscheinlich, dass die Sensornamen bei Euch andere Namen tragen! Diese Sensornamen werden in (7) übergeben. ❗
 
