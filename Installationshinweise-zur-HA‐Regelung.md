@@ -116,14 +116,14 @@ Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. E
 ### (3.3) Spezial: Ausfall Smartmeter
 Wenn der Smartmeter ausfällt (kann ja mal vorkommen), dann wird der WR gedrosselt auf 80W, um ein undefiniertes Verhalten zu verhindern (Hub läuft weiter und lädt Akku). Dieser Flow nutzt einen **Device-Tracker-Sensor** aus der  FRITZ!Box-Tool-Integration (über den HA-Store nachladbar). Mein Device Tracker Sensor für den Shelly 3EM heißt bspw.: `device_tracker.shellyem3_349454718efc`
 
-(Diese Routine kann auch deaktiviert werden, sie ist für die Regelfunktion selbst nicht nötig. Habt ihr keine FRITZ!Box, gibt es auch immer andere Möglichkeiten, die Verfügbarkeit eines Gerätes abzufragen. ChatGPT wird Euch Vorschläge unterbreiten.)
-
 Nach dem Wiederanmelden des Shelly werden die gesamten Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers sicherzustellen.
 
-Gleiches gilt für den Solarflow. Die Z-HA Integration stellt einen Verbindungsstatus bereit. Geht der Hub offline (WLAN-Status), wird der Regelalgorithmus deaktiviert. Geht der Hub wieder Online wird der Regelalgorithmus wieder aktiviert.
+Gleiches gilt für den Solarflow. Geht der Hub offline (WLAN-Status, auch Device-Tracker-Sensor der Fritzbox.), wird der Regelalgorithmus deaktiviert. Geht der Hub wieder Online wird der Regelalgorithmus wieder aktiviert.
 
+<img width="919" height="233" alt="image" src="https://github.com/user-attachments/assets/c49a3004-8873-4c1f-9ffd-e157cdfddfec" />
 
-<img width="922" height="232" alt="image" src="https://github.com/user-attachments/assets/99dbbc21-a60a-470b-999d-37f1123562ae" />
+**Diese Routine kann auch deaktiviert werden**, sie ist für die Regelfunktion selbst nicht nötig. Habt ihr keine FRITZ!Box, gibt es auch immer andere Möglichkeiten, die Verfügbarkeit eines Gerätes abzufragen. ChatGPT wird Euch Vorschläge unterbreiten. Diese Routine macht das System nur robuster.
+
 
 ### (3.4) Spezial: Counter zurücksetzen
 Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
