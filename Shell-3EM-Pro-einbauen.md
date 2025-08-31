@@ -30,4 +30,4 @@ Wenn ich den Strom der Phase L1 mit der SPannung der Phase L2 multipliziere komm
 
 Daher ist das folgende Schaubild bei der Installation unbedingt einzuhalten.
 
-<img width="457" height="573" alt="image" src="https://github.com/user-attachments/assets/ddfdea5d-3b41-4523-9835-e24dafb8446e" />
+<img width="457" height="573" alt="shelly_3Phase" src="https://github.com/user-attachments/assets/1ffaf508-10bd-48fa-9b89-c2134dbd747f" />
