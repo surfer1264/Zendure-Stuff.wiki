@@ -68,6 +68,17 @@ Wie oben erwähnt, ich habe mit Hoymiles und APSystem experimentiert, insofern e
 
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
+### (1.4) Setzen der Entladegrenze der Akkus nach Monat
+
+<img width="910" height="154" alt="image" src="https://github.com/user-attachments/assets/eec565a6-942a-4a3e-97d0-4fd051e0ecfb" />
+
+Die Entladegrenzen werden im Sommer häufig anders eingestellt als im Winter
+❗ In dieser Routine (Function-Node) können die monatsspezifische Entladegrenzen konfiguriert werden. 
+Jeden Morgen nach Sonnenaufgang wird diese Entladegrenze (erneut) gesetzt. 
+❗ Das Setzen der Entladegrenze setzt die Z-HA-Integration voraus. Der Sensorname im Action-Node für das SoC Minimum muss von Euch angepasst werden.
+
+<img width="918" height="155" alt="image" src="https://github.com/user-attachments/assets/2c11cc96-a0d0-4953-a094-c913b4130eaf" />
+
 ### (2) Reglerfunktion ❗
 
 **Erstens**: ❗ Hier wird der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** abgefragt (Sensorname konfiguriert oben in (1.3) )
@@ -120,7 +131,7 @@ Nach dem Wiederanmelden des Shelly werden die gesamten Flowvariablen erneut init
 
 Gleiches gilt für den Solarflow. Geht der Hub offline (WLAN-Status, auch Device-Tracker-Sensor der Fritzbox.), wird der Regelalgorithmus deaktiviert. Geht der Hub wieder Online wird der Regelalgorithmus wieder aktiviert.
 
-<img width="919" height="233" alt="image" src="https://github.com/user-attachments/assets/c49a3004-8873-4c1f-9ffd-e157cdfddfec" />
+<img width="910" height="226" alt="image" src="https://github.com/user-attachments/assets/e5e2a84e-d823-48d9-a54d-061a3a68dda4" />
 
 **Diese Routine kann auch deaktiviert werden**, sie ist für die Regelfunktion selbst nicht nötig. Habt ihr keine FRITZ!Box, gibt es auch immer andere Möglichkeiten, die Verfügbarkeit eines Gerätes abzufragen. ChatGPT wird Euch Vorschläge unterbreiten. Diese Routine macht das System nur robuster.
 
@@ -133,7 +144,6 @@ Gleichzeitig werden hier die Flowvariablen erneut initialisiert, um das korrekte
 ❗Es können Initialwerte für die Maximale Einspeisung und den Sollwert hier vorgegeben werden. Diese werden jeden Morgen neu gesetzt.
 
 <img width="946" height="211" alt="image" src="https://github.com/user-attachments/assets/1b1990f2-86e5-4bb6-b332-d4128e96cc0e" />
-
 
 
 ### (3.6) Spezial: Verfügbarkeit der Shellys melden
