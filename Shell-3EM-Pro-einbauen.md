@@ -6,9 +6,9 @@ Arbeiten an Elektrik und somit Euren Hausanschlusskästen ist von Fachpersonal d
 
 Beim Einbau des Shelly3EM Pro (Smartmeter) werden nicht selten Fehler gemacht. Die führen dazu, dass die gemessenen Leistungen (W), insbesondere die gemessene Arbeit (Wh) nicht korrekt ist.
 
-Insbesondere trifft das zu, wenn der Shelly 3EMPro in einem 3-Phasennetz eingesetzt wird. Viel Hausanschlüsse verfügen über einen 3-phasigen Anschluß.
+Insbesondere trifft das zu, wenn der Shelly 3EMPro in einem 3-Phasennetz eingesetzt wird. Viele Hausanschlüsse verfügen über einen 3-phasigen Anschluß.
 
-Man spricht von Dreiphasen-Wechselstrom, von Drehstrom oder von Starkstrom. Die einzelnen Leiter werden als L1, L2 und L3 bezeichnet (früher R, S und T). Die durchschnittliche Spannung (sog. Effektivwert) zwischen einer Phase und dem Neutralleiter beträgt 230 Volt, zwischen zwei beliebigen Phasen 400 Volt.
+Man spricht von Dreiphasen-Wechselstrom, von Drehstrom. Die einzelnen Leiter werden als L1, L2 und L3 bezeichnet (früher R, S und T). Die durchschnittliche Spannung (sog. Effektivwert) zwischen einer Phase und dem Neutralleiter beträgt 230 Volt, zwischen zwei beliebigen Phasen 400 Volt.
 
 <img width="447" height="297" alt="image" src="https://github.com/user-attachments/assets/8856cff2-08d3-4997-842d-ba87c440f1a0" />
 
