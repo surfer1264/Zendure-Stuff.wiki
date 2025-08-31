@@ -70,8 +70,6 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 
 ### (1.4) Setzen der Entladegrenze der Akkus nach Monat
 
-<img width="910" height="154" alt="image" src="https://github.com/user-attachments/assets/eec565a6-942a-4a3e-97d0-4fd051e0ecfb" />
-
 Die Entladegrenzen werden im Sommer häufig anders eingestellt als im Winter
 ❗ In dieser Routine (Function-Node) können die monatsspezifische Entladegrenzen konfiguriert werden. 
 Jeden Morgen nach Sonnenaufgang wird diese Entladegrenze (erneut) gesetzt. 
