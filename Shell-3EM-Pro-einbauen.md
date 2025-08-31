@@ -26,9 +26,16 @@ Ausgeliefert wird der Shelly mit drei Stromzangen (Magnetringe). Sie umschließe
 
 Damit je Phase der korrekte Leistungswert ermittelt wird, müssen Strom und Spannung der gleichen Phase verwendet werden. **Genau hier liegt der oft gemachte Fehler.**
 
-Wenn ich den Strom der Phase L1 mit der SPannung der Phase L2 multipliziere kommt "Quark" raus.
+Wenn ich den Strom der Phase L1 mit der Spannung der Phase L2 multipliziere kommt "Quark" raus.
 
-Daher ist das folgende Schaubild bei der Installation unbedingt einzuhalten.
+Daher ist das folgende Schaubild bei der Installation unbedingt einzuhalten. Die Farben sollen helfen.
+
 
 <img width="457" height="573" alt="shelly_3Phase" src="https://github.com/user-attachments/assets/dcb11809-6a8e-484d-9629-e10b9ea43293" />
+
+
+### Einbauskizze im 1-Phasensystem
+
+Soll der Shelly in einem Einphasen-System angeschlossen werden (Beispiel: häufig liegt in den Hausanschlußkästen einer Wohnung exakt nur eine Phase an), dann ist der Anschluss mit der Bezeichnung C / IC zu verwenden, da über LC der Shelly Smartmeter gleichzeitig mit Power versorgt wird.
+
 
