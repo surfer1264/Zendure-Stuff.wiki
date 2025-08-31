@@ -42,3 +42,11 @@ Soll der Shelly in einem Einphasen-System angeschlossen werden (Beispiel: häufi
 Das folgende Bild zeigt den Shelly3EMPro in einen Setup, in dem 3 verschiedene Stromkreise (der gleichen Phase) überwacht werden.
 
 <img width="458" height="629" alt="shelly_1Phase" src="https://github.com/user-attachments/assets/bf45b364-c622-4f62-bf77-b9cf3eb6ece3" />
+
+### Quelle
+
+[Ein gute Quelle](https://www.elefacts.de/test-installation_des_shelly_pro_3em_fuer_pv_ueberschussladen_mit_evcc)
+
+## Achtung
+
+Arbeiten an Elektrik und somit Euren Hausanschlusskästen ist von Fachpersonal durchzuführen.
