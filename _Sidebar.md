@@ -24,7 +24,7 @@
 
   * [Entitäten des SF1200 der Zendure HA Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200-Entitäten-der-Zendure‐HA-Integration)
 
-* [Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shell-3EM-Pro-einbauen)
+* [Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-3EM-Pro-einbauen)
 
 * [Quellen rund um Zendure und HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
 
