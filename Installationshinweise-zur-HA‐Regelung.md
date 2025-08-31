@@ -54,7 +54,8 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 
 
 Habt ihr z.B. nur einen Typ1 (und nutzt die anderen Typen nicht, dann überschreibt die Sensornamen Typ2 mit Eurem Typ1-Sensornamen. 
-Nutzt ihr nur die Z-HA-Integration braucht ihr nur Typ3 und Typ4, usw. usf. Im Dashboard dürft ihr dann auch nur die jeweils gültige Option benutzen. Idealerweise passt ihr die Helfervariable an, so dass sie nur die gültigen Optionen anbietet. Löscht die Optionen aus der Helfervariable, die Ihr nicht braucht. Wie oben erwähnt, ich habe mit Hoymiles und APSystem experimentiert, insofern existieren hier beide Auswahlen. Wenn Ihr also z.B. einen `EZ1` betreibt, ergibt die Auswahl von `HMS` im Dashboard keinen Sinn. ❗**Entfernt die jeweils nicht benutzte Option am Besten aus der Helfervariable `Regler_Ausgang` Damit verhindert ihr ausversehen eine falsche Ausgabeoption zu wählen**
+Nutzt ihr nur die Z-HA-Integration braucht ihr nur Typ3 und Typ4, usw. usf. Im Dashboard dürft ihr dann auch nur die jeweils gültige Option benutzen. Idealerweise passt ihr die Helfervariable an, so dass sie nur die gültigen Optionen anbietet. Löscht die Optionen aus der Helfervariable, die Ihr nicht braucht. Wie oben erwähnt, ich habe mit Hoymiles und APSystem experimentiert, insofern existieren hier beide Auswahlen. Wenn Ihr also z.B. einen `EZ1` betreibt, ergibt die Auswahl von `HMS` im Dashboard keinen Sinn. 
+
 
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/2bb24442-a0a3-459f-9ed7-5345f3f9128a" />
 
