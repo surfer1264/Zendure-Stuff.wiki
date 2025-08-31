@@ -39,3 +39,4 @@ Daher ist das folgende Schaubild bei der Installation unbedingt einzuhalten. Die
 Soll der Shelly in einem Einphasen-System angeschlossen werden (Beispiel: häufig liegt in den Hausanschlußkästen einer Wohnung exakt nur eine Phase an), dann ist der Anschluss mit der Bezeichnung C / IC zu verwenden, da über LC der Shelly Smartmeter gleichzeitig mit Power versorgt wird.
 
 
+<img width="458" height="629" alt="shelly_1Phase" src="https://github.com/user-attachments/assets/bf45b364-c622-4f62-bf77-b9cf3eb6ece3" />
