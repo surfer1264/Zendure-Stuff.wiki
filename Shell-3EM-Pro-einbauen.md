@@ -43,6 +43,22 @@ Das folgende Bild zeigt den Shelly3EMPro in einen Setup, in dem 3 verschiedene S
 
 <img width="458" height="629" alt="shelly_1Phase" src="https://github.com/user-attachments/assets/bf45b364-c622-4f62-bf77-b9cf3eb6ece3" />
 
+### Fehler Nummer 2
+
+Es ist von Bedeutng wie die Stromzangen um die Leiter gelegt werden.
+
+<img height="300" alt="image" src="https://github.com/user-attachments/assets/bac0e4c9-2e91-42c1-8c2f-55275cdf217c" />
+
+Strombezug ist Positiv
+Stomabgabe ist Negativ
+
+In der Shelly App kann man für die Shelly3EMPro die Stromrichtung mittlerweile konfigurieren:
+
+<img width="450" height="497" alt="image" src="https://github.com/user-attachments/assets/09d3e297-4b40-4c3a-a2a8-e6f149d953ae" />
+
+
+
+
 ### Quelle
 
 [Ein gute Quelle](https://www.elefacts.de/test-installation_des_shelly_pro_3em_fuer_pv_ueberschussladen_mit_evcc)
