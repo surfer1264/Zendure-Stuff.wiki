@@ -50,15 +50,15 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 
 Hinweis: Option 3 ist eher experimentell und wird an der Oberfläche nicht angeboten!
 
-Habt ihr z.B. nur einen Typ1 (und nutzt die anderen Typen nicht, dann überschreibt die Sensornamen Typ2 mit Eurem Typ1-Sensornamen. 
-Nutzt ihr nur die Z-HA-Integration braucht ihr nur Typ3 und Typ4, usw. usf. Im Dashboard dürft ihr dann auch nur die jeweils gültige Option benutzen. Idealerweise passt ihr die Helfervariable an, so dass sie nur die gültigen Optionen anbietet. Löscht die Optionen aus der Helfervariable, die Ihr nicht braucht.
-
-<img width="634" height="562" alt="image" src="https://github.com/user-attachments/assets/2bb24442-a0a3-459f-9ed7-5345f3f9128a" />
-
-
 ![image](https://github.com/user-attachments/assets/8d6fe20e-575a-4bde-96d9-426e3d7e920f)
 
 <img width="1040" height="212" alt="image" src="https://github.com/user-attachments/assets/2e52ccb3-fdae-4c81-a05c-364c99fcb1bc" />
+
+Habt ihr z.B. nur einen Typ1 (und nutzt die anderen Typen nicht, dann überschreibt die Sensornamen Typ2 mit Eurem Typ1-Sensornamen. 
+Nutzt ihr nur die Z-HA-Integration braucht ihr nur Typ3 und Typ4, usw. usf. Im Dashboard dürft ihr dann auch nur die jeweils gültige Option benutzen. Idealerweise passt ihr die Helfervariable an, so dass sie nur die gültigen Optionen anbietet. Löscht die Optionen aus der Helfervariable, die Ihr nicht braucht.
+
+<img height="300" alt="image" src="https://github.com/user-attachments/assets/2bb24442-a0a3-459f-9ed7-5345f3f9128a" />
+
 
 ❗**ACHTUNG, ACHTUNG:** achtet auf die Richtigkeit der Sensornamen, das obige Bild gibt MEINE Sensordaten wieder. Es ist super wahrscheinlich, dass die Sensornamen bei Euch andere Namen tragen! Diese Sensornamen werden in (7) übergeben. ❗
 
