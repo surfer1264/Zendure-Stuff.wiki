@@ -40,7 +40,7 @@ Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür
 <img width="807" alt="image" src="https://github.com/user-attachments/assets/a98bb6d5-d640-40e8-a4c0-24ddff6e01d9" />
 
 ### (1.3) Initialisierung Ausgang ❗
-Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsregelung.
+Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsregelung. Diese werden hier namentlich konfiguriert:
 
 * 1: absolute Einspeisung: EZ1: z.B. APSystemEZ1 (Typ1)
 * 2: relative Einspeisung: HMS:  z.B. Hoymiles HMS8002T (ohne "W") (Typ2)
@@ -48,26 +48,20 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 * 4: absolute Einspeisung: MAN: `Manuelle Leistungsregelung` der Zendure-HA Integration (Typ4)
 * 5: SMT: Aktivierung der Zendure-HA Integration: `Smarte Leistungsregelung`, damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert. In diesem Fall dient das Dashboard nur noch als Monitoring, egal was ihr auf dem Dashboard einstellt.
 
-Hinweis: Option 3 ist eher experimentell und wird an der Oberfläche nicht angeboten!
-
 ![image](https://github.com/user-attachments/assets/8d6fe20e-575a-4bde-96d9-426e3d7e920f)
 
 <img width="1040" height="212" alt="image" src="https://github.com/user-attachments/assets/2e52ccb3-fdae-4c81-a05c-364c99fcb1bc" />
 
+
 Habt ihr z.B. nur einen Typ1 (und nutzt die anderen Typen nicht, dann überschreibt die Sensornamen Typ2 mit Eurem Typ1-Sensornamen. 
-Nutzt ihr nur die Z-HA-Integration braucht ihr nur Typ3 und Typ4, usw. usf. Im Dashboard dürft ihr dann auch nur die jeweils gültige Option benutzen. Idealerweise passt ihr die Helfervariable an, so dass sie nur die gültigen Optionen anbietet. Löscht die Optionen aus der Helfervariable, die Ihr nicht braucht.
+Nutzt ihr nur die Z-HA-Integration braucht ihr nur Typ3 und Typ4, usw. usf. Im Dashboard dürft ihr dann auch nur die jeweils gültige Option benutzen. Idealerweise passt ihr die Helfervariable an, so dass sie nur die gültigen Optionen anbietet. Löscht die Optionen aus der Helfervariable, die Ihr nicht braucht. Wie oben erwähnt, ich habe mit Hoymiles und APSystem experimentiert, insofern existieren hier beide Auswahlen. Wenn Ihr also z.B. einen `EZ1` betreibt, ergibt die Auswahl von `HMS` im Dashboard keinen Sinn. ❗**Entfernt die jeweils nicht benutzte Option am Besten aus der Helfervariable `Regler_Ausgang` Damit verhindert ihr ausversehen eine falsche Ausgabeoption zu wählen**
 
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/2bb24442-a0a3-459f-9ed7-5345f3f9128a" />
 
 
-❗**ACHTUNG, ACHTUNG:** achtet auf die Richtigkeit der Sensornamen, das obige Bild gibt MEINE Sensordaten wieder. Es ist super wahrscheinlich, dass die Sensornamen bei Euch andere Namen tragen! Diese Sensornamen werden in (7) übergeben. ❗
-
-
-Der Ausgang lässt sich im Dashboard auswählen:
+Der Ausgang lässt sich dann im Dashboard entsprechend auswählen:
 
 <img width="997" height="73" alt="image" src="https://github.com/user-attachments/assets/69f7c420-302f-4cd2-89b7-2a9f2a284f02" />
-
-Wie oben erwähnt, ich habe mit Hoymiles und APSystem experimentiert, insofern existieren hier beide Auswahlen. Wenn Ihr also z.B. einen `EZ1` betreibt, ergibt die Auswahl von `HMS` im Dashboard keinen Sinn. ❗**Entfernt die jeweils nicht benutzte Option am Besten aus der Helfervariable `Regler_Ausgang` Damit verhindert ihr ausversehen eine falsche Ausgabeoption zu wählen**
 
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
