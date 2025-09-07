@@ -46,7 +46,7 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 * 2: relative Einspeisung: HMS:  z.B. Hoymiles HMS8002T (ohne "W") (Typ2)
 * 3: nicht mehr angeboten
 * 4: absolute Einspeisung: MAN: `Manuelle Leistungsregelung` der Zendure-HA Integration (Typ4)
-* 5: SMT: Aktivierung der Zendure-HA Integration: `Smarte Leistungsregelung`, damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert. In diesem Fall dient das Dashboard nur noch als Monitoring, egal was ihr auf dem Dashboard einstellt.
+* 5: SMT: Aktivierung der Zendure-HA Integration: `Smarte Leistungsregelung` (Typ5), damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert. In diesem Fall dient das Dashboard nur noch als Monitoring, egal was ihr auf dem Dashboard einstellt.
 
 ![image](https://github.com/user-attachments/assets/8d6fe20e-575a-4bde-96d9-426e3d7e920f)
 
