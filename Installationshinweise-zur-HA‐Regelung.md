@@ -137,7 +137,7 @@ zum PID-Regler (experimentell):
 
 **Sechstens: Debug** Es gibt einen Pfad für das Wegschreiben von Debuginformationen (Aktiviert wird der Teil über eine Hilfsroutine zur Laufzeit (siehe (6)). Im Rahmen der Reglertaktung werden alle relevanten Flow-Variablen weggeschrieben. 
 
-### (3.2) Spezial: Wechdel zwischen Regelalgorithmus und Fixeinspeisung
+### (3.2) Spezial: Wechsel zwischen Regelalgorithmus und Fixeinspeisung
 Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen **Fixeinspeisung** und **Regelung**.
 
 ![image](https://github.com/user-attachments/assets/67fecb83-b059-475c-9dde-e69ca559d610)
