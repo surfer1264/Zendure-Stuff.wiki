@@ -201,10 +201,9 @@ Die zweite Routine fängt alle außergewöhnlichen Fehler zur Regelung (des Flow
 **Achtung:**
 Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet und der jeweils gültige Sensor ermittelt (in der Function-Node `Umwandeln`). Die Sensornamen habt ihr in (1.3) hoffentlich korrekt abgebildet. Wer einen EZ1 oder HMS8002T nutzt, muss vermutlich nichts anpassen.
 
-* 1: absolute Einspeisung Typ1 : z.B. APSystemEZ1
-* 2: relative Einspeisung TYp2 : z.B. Hoymiles HMS8002T (ohne "W")
-* 3: absolute Einspeisung Typ3 : Zendure-HA-Integration: `outputlimit` des Hubs direkt ansprechen 
-* 4: absolute Einspeisung Typ4 : Zendure-HA-Integration: `Manuelle Leistungsregelung`
+* absolute Einspeisung Typ1 : z.B. APSystemEZ1
+* relative Einspeisung TYp2 : z.B. Hoymiles HMS8002T (ohne "W")
+* absolute Einspeisung Typ4 : Zendure-HA-Integration: `Manuelle Leistungsregelung`
 
 ![image](https://github.com/user-attachments/assets/db527b98-8271-41d8-af3c-bcf3acfbdb00)
 
