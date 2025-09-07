@@ -50,7 +50,7 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 
 ![image](https://github.com/user-attachments/assets/8d6fe20e-575a-4bde-96d9-426e3d7e920f)
 
-<img width="1040" height="212" alt="image" src="https://github.com/user-attachments/assets/2e52ccb3-fdae-4c81-a05c-364c99fcb1bc" />
+<img width="1034" height="236" alt="image" src="https://github.com/user-attachments/assets/88e887a2-35dc-4e1e-97d5-542f5ea28831" />
 
 
 Für wen ist welcher Modus geeignet?
@@ -59,7 +59,7 @@ Für wen ist welcher Modus geeignet?
 |---|---|
 |SF1200 / SF2000 / Wechselrichter absolut angesteuert | Modus 1 (EZ1) und 4 (MAN) und 5 (SMT)|
 |SF1200 / SF2000 / Wechselrichter relativ angesteuert | Modus 2 (HMS) und 4 (MAN) und 5 (SMT)|
-|Hyper, SF800, SF800 Pro, Hubs mit integriertem WR | 4 (MAN) und 5 (SMT)|
+|Hyper, SF800, SF800 Pro, Hubs mit integriertem WR | Modus 4 (MAN) und 5 (SMT)|
 
 Passt insbesondere die folgende Helfer-Variable an `Regler_Ausgang`, in dem ihr die ungültigen Modis entfernt
 
