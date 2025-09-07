@@ -68,7 +68,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
   * eine lokale API, ist also lokal an den HA angebunden
   * eine [HomeAssistent-Integration](https://www.home-assistant.io/integrations/apsystems/), die über den HA-Store geladen werden kann
 * Shelly 3EM Pro, als Smartmeter, [Shelly-Produkte](https://www.home-assistant.io/integrations/shelly/) sind gut in HomeAssistent integriert. Der Shelly 3EM (Pro) kann auch lokal über HTTP-Requests ausgelesen werden, ohne ihn von der Cloud zu trennen.
-* Zendure Hub SF1200: [Zendure-zMaster42-Integration](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant#einrichtung-von-mqtt-in-home-assistant) oder [Zendure-HA-Integration](https://github.com/Zendure/Zendure-HA) (**dringend empfohlen**, ist nicht unbedingt erforderlich für den Regler, ich nutze allerdings den SoC-Level)
+* Zendure Hub SF1200: [Zendure-zMaster42-Integration](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant#einrichtung-von-mqtt-in-home-assistant) oder [Zendure-HA-Integration](https://github.com/Zendure/Zendure-HA) (**letztere dringend empfohlen**)
 * ein Shelly Plus1PM dient als Einspeisepunkt für das BKW.
 
 **FAQ / Fragen**
@@ -100,6 +100,11 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 **Frage**: Können andere Smartmeter und Wechselrichter genutzt werden?
 
 **Antwort**: Ja, wenn es eine relevante HA Integration für die WR gibt. Die zur Verfügung gestellten Routinen/Sensoren sind dann ggf. anzupassen. Mittlerweile ist APSystemEZ1 und HMS8002T direkt integriert (Sensornamen konfigurieren und im Dashboard auswählbar)
+
+**Frage**: Kann ich das System auch für Hubs mit integriertem Wechselrichter einsetzen? 
+
+**Antwort**: Ja, die Z-HA Integration liefert all erforderlichen Sensoren. Mein Regelsystem kann in die sogenannte "Manuelle Leistungssteuerung" der Z-HA-Integration andocken. Die manuelle Leistungssteuerung fungiert als "WEchselrichter"-Input/-aktor.
+
 
 # Benutzung/Funktion
 
