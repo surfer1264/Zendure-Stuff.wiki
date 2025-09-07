@@ -57,8 +57,8 @@ Für wen ist welcher Modus geeignet?
 
 |Ihr habt folgendes Environment....| dann sind folgende Modis geeignet:|
 |---|---|
-|SF1200 / SF2000 / Wechselrichter absolut angesteuert | Modus 1 (EZ1) und 4 (MAN) und 5 (SMT)|
-|SF1200 / SF2000 / Wechselrichter relativ angesteuert | Modus 2 (HMS) und 4 (MAN) und 5 (SMT)|
+|SF1200 / SF2000 / separater Wechselrichter absolut angesteuert | Modus 1 (EZ1) und 4 (MAN) und 5 (SMT)|
+|SF1200 / SF2000 / separater Wechselrichter relativ angesteuert | Modus 2 (HMS) und 4 (MAN) und 5 (SMT)|
 |Hyper, SF800, SF800 Pro, Hubs mit integriertem WR | Modus 4 (MAN) und 5 (SMT)|
 
 Passt insbesondere die folgende Helfer-Variable an `Regler_Ausgang`, in dem ihr die ungültigen Modis entfernt
