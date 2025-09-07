@@ -93,7 +93,9 @@ Die Entladegrenzen werden im Sommer häufig anders eingestellt als im Winter
 Jeden Morgen nach Sonnenaufgang wird diese Entladegrenze (erneut) gesetzt. 
 ❗ Das Setzen der Entladegrenze setzt die Z-HA-Integration voraus. Der Sensorname der Entladegrenze muss in (1.3.) richtig gesetzt werden.
 
-<img width="916" height="149" alt="image" src="https://github.com/user-attachments/assets/a43720ea-9646-4f82-aa03-0e86aa7dcc3d" />
+In dieser Routine werden ebenfalls die Startwerte für Sollwert und Einspeisebegrenzung jeden Morgen neu gesetzt.
+
+<img width="1168" height="204" alt="image" src="https://github.com/user-attachments/assets/a9e73dc1-479e-4d90-acfa-a66cffd0d06d" />
 
 ### (2) Reglerfunktion ❗
 
