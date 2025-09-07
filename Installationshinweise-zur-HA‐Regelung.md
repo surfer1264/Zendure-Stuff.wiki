@@ -44,7 +44,7 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 
 * 1: absolute Einspeisung: EZ1: z.B. APSystemEZ1 (Typ1)
 * 2: relative Einspeisung: HMS:  z.B. Hoymiles HMS8002T (ohne "W") (Typ2)
-* 3: absolute Einspeisung: OUT: `outputlimit` des Hubs direkt ansprechen (Typ3) 
+* 3: nicht mehr angeboten
 * 4: absolute Einspeisung: MAN: `Manuelle Leistungsregelung` der Zendure-HA Integration (Typ4)
 * 5: SMT: Aktivierung der Zendure-HA Integration: `Smarte Leistungsregelung`, damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert. In diesem Fall dient das Dashboard nur noch als Monitoring, egal was ihr auf dem Dashboard einstellt.
 
@@ -53,8 +53,27 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 <img width="1040" height="212" alt="image" src="https://github.com/user-attachments/assets/2e52ccb3-fdae-4c81-a05c-364c99fcb1bc" />
 
 
-Habt ihr z.B. nur einen Typ1 (und nutzt die anderen Typen nicht, dann überschreibt die Sensornamen Typ2 mit Eurem Typ1-Sensornamen. 
-Nutzt ihr nur die Z-HA-Integration braucht ihr nur Typ3 und Typ4, usw. usf. Im Dashboard dürft ihr dann auch nur die jeweils gültige Option benutzen. Idealerweise passt ihr die Helfervariable an, so dass sie nur die gültigen Optionen anbietet. Löscht die Optionen aus der Helfervariable, die Ihr nicht braucht. Wie oben erwähnt, ich habe mit Hoymiles und APSystem experimentiert, insofern existieren hier beide Auswahlen. Wenn Ihr also z.B. einen `EZ1` betreibt, ergibt die Auswahl von `HMS` im Dashboard keinen Sinn. 
+Für wen ist welcher Modus geeignet?
+
+|Ihr habt folgendes Environment....| danns sind folgende Modis geeignet|
+|---|---|
+|SF1200 / SF2000 / Wechselrichter absolut angesteuert | Modus 1 und 4 und 5|
+|SF1200 / SF2000 / Wechselrichter relativ angesteuert | Modus 2 und 4 und 5|
+|Hyper, SF800, SF800 Pro, Hubs mit integriertem WR | 4 und 5|
+
+Passt insbesondere die Helfer-Variable an Regler_Ausgang
+
+`  input_select:
+    regler_ausgang:
+      name: Regler Ausgang
+      icon: mdi:format-list-bulleted
+      options:
+        - AUS
+        - EZ1
+        - HMS
+        - MAN
+        - SMT
+      initial: AUS`
 
 
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/2bb24442-a0a3-459f-9ed7-5345f3f9128a" />
