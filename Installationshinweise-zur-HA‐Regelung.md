@@ -55,15 +55,16 @@ Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsr
 
 Für wen ist welcher Modus geeignet?
 
-|Ihr habt folgendes Environment....| danns sind folgende Modis geeignet|
+|Ihr habt folgendes Environment....| dann sind folgende Modis geeignet:|
 |---|---|
-|SF1200 / SF2000 / Wechselrichter absolut angesteuert | Modus 1 und 4 und 5|
-|SF1200 / SF2000 / Wechselrichter relativ angesteuert | Modus 2 und 4 und 5|
-|Hyper, SF800, SF800 Pro, Hubs mit integriertem WR | 4 und 5|
+|SF1200 / SF2000 / Wechselrichter absolut angesteuert | Modus 1 (EZ1) und 4 (MAN) und 5 (SMT)|
+|SF1200 / SF2000 / Wechselrichter relativ angesteuert | Modus 2 (HMS) und 4 (MAN) und 5 (SMT)|
+|Hyper, SF800, SF800 Pro, Hubs mit integriertem WR | 4 (MAN) und 5 (SMT)|
 
-Passt insbesondere die Helfer-Variable an Regler_Ausgang
+Passt insbesondere die folgende Helfer-Variable an `Regler_Ausgang`, in dem ihr die ungültigen Modis entfernt
 
-`  input_select:
+```
+  input_select:
     regler_ausgang:
       name: Regler Ausgang
       icon: mdi:format-list-bulleted
@@ -73,8 +74,8 @@ Passt insbesondere die Helfer-Variable an Regler_Ausgang
         - HMS
         - MAN
         - SMT
-      initial: AUS`
-
+      initial: AUS
+```
 
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/2bb24442-a0a3-459f-9ed7-5345f3f9128a" />
 
