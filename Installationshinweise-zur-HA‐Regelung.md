@@ -159,9 +159,7 @@ Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08
 
 Gleichzeitig werden hier die Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers täglich sicherzustellen.
 
-❗Es können Initialwerte für die Maximale Einspeisung und den Sollwert hier vorgegeben werden. Diese werden jeden Morgen neu gesetzt.
-
-<img width="946" height="211" alt="image" src="https://github.com/user-attachments/assets/1b1990f2-86e5-4bb6-b332-d4128e96cc0e" />
+<img width="974" height="151" alt="image" src="https://github.com/user-attachments/assets/1917a353-e958-4bcf-b5df-a56546a4b16b" />
 
 
 ### (3.6) Spezial: Verfügbarkeit der Shellys melden
