@@ -11,7 +11,7 @@ Ich stelle hier mein Projekt vor, mit dem ich eine Überwachung realisiert habe 
 
 * [Zendure-HA installieren](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA-(SF1200))
 
-* [Quellen rund um Zendure und HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
+* [Quellen rund um das Thema und HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
 
 Meine Anlage:
 
