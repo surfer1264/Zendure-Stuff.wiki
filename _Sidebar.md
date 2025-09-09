@@ -1,4 +1,4 @@
-[Home](https://github.com/surfer1264/Zendure-Stuff/wiki)
+# [Home](https://github.com/surfer1264/Zendure-Stuff/wiki)
 
 * [Monitoring / Hub Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
 
