@@ -56,3 +56,6 @@
 ## Akkutechnologien
 
 [Akkutechnologien](https://www.lion-care.com/ueberblick-ueber-wichtige-akku-typen-und-technologien)
+
+### OpenDTUOnBattery
+[OpenDTU](https://github.com/hoylabs/OpenDTU-OnBattery/wiki)
