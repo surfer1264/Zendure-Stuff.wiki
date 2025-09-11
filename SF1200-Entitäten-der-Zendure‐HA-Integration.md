@@ -48,7 +48,7 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |solarPower1| 23 W|solar_power1|solar line 1 input power|
 |solarPower2| 105 W|solar_power2|solar line 2 input power|
 |switchCount| 5|switch_count| a sensor which detects a change between charging, discharging and idle. |
-|Verbindungsstatus| Verbunden|connection_status|"0": "Unbekannt", "1": "Verbunden", "2": "HEMS", "3": "Keine Sicherungsgruppe"|
+|Verbindungsstatus| Verbunden|connection_status|"connection_status": "0": "Unbekannt", "1": "Kalibrierung", "2": "HEMS", "3": "Keine Sicherungsgruppe", "10": "Verbunden (Cloud)", "11": "Verbunden (Local)", "12": "Verbunden (zenSDK)"|
 |Verbleibende Entladezeit| 999 Std.|remain_out_time|remaining discharge time (unit: minutes)|
 |Verbleibende Ladezeit| 999 Std.|remain_input_time|remaining charge time (unit: minutes)|
 |Verfügbare Energie| 0,6 kWh|available_kwh|available capacity of batterie-stack|
