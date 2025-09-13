@@ -2,8 +2,7 @@
 ![image](https://github.com/user-attachments/assets/d2eb6f8b-3f55-464b-98dd-d3b3cc12ae11)
 
 # Reglermodi
-- P
-
+- P - Regler (Verstärkung frei konfigurierbar)
 - Sollwert frei wählbar (mehr Nulleinspeisung oder mehr Nullbezug)
 - Hysterese frei wählbar (Regelbereich) 
 - maximale Einspeisegrenze dynamisch frei wählbar (quasi Akkupriomodus ordnet sich der Regelung unter)
