@@ -21,6 +21,9 @@ natürlich mit Zahlen-Daten-Fakten unterlegt!
 
 ![image](https://github.com/user-attachments/assets/d2eb6f8b-3f55-464b-98dd-d3b3cc12ae11)
 
+## Doku
+[Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelung-zur-Nulleinspeisung-Nullbezug)
+[Einrichtungs-Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
 
 # Reglermodi
 - P - Regler (Verstärkung frei konfigurierbar)
@@ -43,13 +46,5 @@ Smarte Leistungssteuerung der Z-HA-Integration auch onthefly aktivierbar (disabl
 Smartmeter (hier Shelly3EM Pro) wird lokal ausgelesen!
 
 
-# Zendure Hub
-muss im Basismodus laufen (ohne aktivierte Energiepläne), Outputlimit auf MAX (oder gewünschten Wert) setzen
 
-# Regelschema
 
-[Schema](https://raw.githubusercontent.com/surfer1264/Zendure-Stuff/main/Schema%20HARegelung.jpg)
-
-# Doku
-[Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelung-zur-Nulleinspeisung-Nullbezug)
-[Einrichtungs-Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
