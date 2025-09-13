@@ -19,6 +19,11 @@ natürlich mit Zahlen-Daten-Fakten unterlegt!
 
 **Antwort3**: Weil es Euch die Möglichkeit gibt in die Welt der Steuerung und Regelung selbst einzutauchen und exakt Eure Bedürfnisse zu bedienen.
 
+**Antwort4**: Weil man leicht und smart reinwachsen kann. Man startet mit dem Monitoring und später will man mehr
+
+<img width="1206" height="749" alt="image" src="https://github.com/user-attachments/assets/4b3ea7cb-81c7-48cc-b305-bb563b836109" />
+
+
 ## Meine  Konfiguration
 
 ![image](https://github.com/user-attachments/assets/d2eb6f8b-3f55-464b-98dd-d3b3cc12ae11)
