@@ -90,14 +90,21 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 
 (1)
 Die Entladegrenzen werden im Sommer häufig anders eingestellt als im Winter
-❗ In dieser Routine (Function-Node) können die monatsspezifische Entladegrenzen konfiguriert werden. 
-Jeden Morgen nach Sonnenaufgang wird diese Entladegrenze (erneut) gesetzt. 
-❗ Das Setzen der Entladegrenze setzt die Z-HA-Integration voraus. Der Sensorname der Entladegrenze muss in (1.3.) richtig gesetzt werden.
+❗ In dieser Routine (Function-Node) können monatsspezifische Werte konfiguriert werden für
 
-❗ In dieser Routine werden ebenfalls die Startwerte für Sollwert und die maximale sowie minimale Einspeisebegrenzung jeden Morgen neu gesetzt. Passt die Werte an Eure Bedürfnisse an.
+* Entladegrenze
+* Sollwert (eher Nulleinspeisung (positiv), eher Nullbezug (eher negativ), oder exakt "0".)
+* Maximale Einspeisegrenze (im Winter eher runter, im Sommer eher hoch)
+
+Jeden Morgen nach Sonnenaufgang werden diese Werte (erneut) gesetzt.
+
+Bedeutung: Die obigen Werte können tagsüber verändert werden und werden morgens nach Sonnenaufgang wieder auf die Defaultwerte zurückgesetzt.
+
 (2)
 Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
 
+(3)
+Auf Basis des Akkustandes wird der Sollwert gesetzt. (Mehr Nulleinspeisung bei leerem Akku, mehr Nullbezug bei vollem Akku). Feel free to update. Ihr könnt die Grenzwerte hier anpassen.,
 
 <img width="956" height="568" alt="image" src="https://github.com/user-attachments/assets/6089ba48-a953-4e53-be8b-a6773e29fa76" />
 
