@@ -11,7 +11,7 @@ Diese liefert alle nötigen Sensoren und Steuerungselemente. Man braucht keine *
 
 **Antwort2**: Weil es keine bessere Statistik gibt. Meine Favoriten-Darstellung ist:
 
-<img width="858" height="438" alt="image" src="https://github.com/user-attachments/assets/f9834c1d-50ce-42d4-81b3-2773bd36959b" />
+<img height="438" alt="image" src="https://github.com/user-attachments/assets/f9834c1d-50ce-42d4-81b3-2773bd36959b" />
 
 natürlich mit Zahlen-Daten-Fakten unterlegt!
 
@@ -21,7 +21,7 @@ natürlich mit Zahlen-Daten-Fakten unterlegt!
 
 **Antwort4**: Weil man leicht und smart reinwachsen kann. Man startet mit dem Monitoring und später will man mehr
 
-<img width="1206" height="749" alt="image" src="https://github.com/user-attachments/assets/4b3ea7cb-81c7-48cc-b305-bb563b836109" />
+<img height="438" alt="image" src="https://github.com/user-attachments/assets/4b3ea7cb-81c7-48cc-b305-bb563b836109" />
 
 
 ## Meine  Konfiguration
@@ -31,6 +31,7 @@ natürlich mit Zahlen-Daten-Fakten unterlegt!
 ## Doku
 
 [Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelung-zur-Nulleinspeisung-Nullbezug)
+
 [Einrichtungs-Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
 
 ## Reglermodi
@@ -50,3 +51,9 @@ oder Nutzung der Z-HA Integration
 - MAN (Regelung über die Manuelle Leistungssteuerung): geeignet für Hyper&Co
 
 Smarte Leistungssteuerung der Z-HA-Integration auch onthefly aktivierbar (disabled alle anderen Modi)
+
+# Start?
+
+[HA Green](https://www.home-assistant.io/green)
+
+oder [HA in Virtual Box](https://www.home-assistant.io/installation/alternative)
