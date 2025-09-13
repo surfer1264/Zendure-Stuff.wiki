@@ -17,7 +17,7 @@ natürlich mit Zahlen-Daten-Fakten unterlegt!
 
 # Meine Konfiguration
 
-Antwort3: Weil es Euch die Möglichkeit gibt in die Welt der Steuerung und Regelung selbst einzutauchen und exakt Eure Bedürfnise zu bedienen.
+**Antwort3**: Weil es Euch die Möglichkeit gibt in die Welt der Steuerung und Regelung selbst einzutauchen und exakt Eure Bedürfnisse zu bedienen.
 
 ![image](https://github.com/user-attachments/assets/d2eb6f8b-3f55-464b-98dd-d3b3cc12ae11)
 
