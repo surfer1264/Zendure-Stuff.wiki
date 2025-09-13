@@ -9,7 +9,7 @@
 - minimale Einspeisegrenze festlegbar
 
 # Reglerausgänge/-aktoren
-konfigurierbar für  User mit 
+konfigurierbar für  User mit HA tauglichen Wechselrichtern
 
 - EZ1 (Absolute Ansteuerung) (lokale Ansteuerung): geeignet für User mit APSystem EZ1
 - HMS (relative Ansteuerung) (lokale Ansteuerung): geeignet für User mit Hoymiles HMS/HM
