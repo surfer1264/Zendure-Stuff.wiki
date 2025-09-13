@@ -13,7 +13,7 @@ Diese liefert alle nötigen Sensoren und Steuerungselemente. Man braucht keine *
 
 <img width="858" height="438" alt="image" src="https://github.com/user-attachments/assets/f9834c1d-50ce-42d4-81b3-2773bd36959b" />
 
-natürlich mit Zahlen-Daten-Fakten !
+natürlich mit Zahlen-Daten-Fakten unterlegt!
 
 # Meine Konfiguration
 
