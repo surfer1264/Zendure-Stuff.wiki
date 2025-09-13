@@ -15,24 +15,27 @@ Diese liefert alle nötigen Sensoren und Steuerungselemente. Man braucht keine *
 
 natürlich mit Zahlen-Daten-Fakten unterlegt!
 
-# Meine Konfiguration
+# Flexibilität
 
 **Antwort3**: Weil es Euch die Möglichkeit gibt in die Welt der Steuerung und Regelung selbst einzutauchen und exakt Eure Bedürfnisse zu bedienen.
+
+## Meine  Konfiguration
 
 ![image](https://github.com/user-attachments/assets/d2eb6f8b-3f55-464b-98dd-d3b3cc12ae11)
 
 ## Doku
+
 [Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelung-zur-Nulleinspeisung-Nullbezug)
 [Einrichtungs-Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
 
-# Reglermodi
+## Reglermodi
 - P - Regler (Verstärkung frei konfigurierbar)
 - Sollwert frei wählbar (mehr Nulleinspeisung oder mehr Nullbezug)
 - Hysterese frei wählbar (Regelbereich) 
 - maximale Einspeisegrenze dynamisch frei wählbar (quasi Akkupriomodus ordnet sich der Regelung unter)
 - minimale Einspeisegrenze festlegbar
 
-# Reglerausgänge/-aktoren
+## Reglerausgänge/-aktoren
 konfigurierbar für  User mit HA tauglichen Wechselrichtern
 
 - EZ1 (Absolute Ansteuerung) (lokale Ansteuerung): geeignet für User mit APSystem EZ1
@@ -42,9 +45,3 @@ oder Nutzung der Z-HA Integration
 - MAN (Regelung über die Manuelle Leistungssteuerung): geeignet für Hyper&Co
 
 Smarte Leistungssteuerung der Z-HA-Integration auch onthefly aktivierbar (disabled alle anderen Modi)
-
-Smartmeter (hier Shelly3EM Pro) wird lokal ausgelesen!
-
-
-
-
