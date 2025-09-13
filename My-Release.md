@@ -21,8 +21,6 @@ Smarte Leistungssteuerung der Z-HA-Integration auch onthefly aktivierbar (disabl
 
 Smartmeter (hier Shelly3EM Pro) wird lokal ausgelesen!
 
-<img width="1175" height="724" alt="image" src="https://github.com/user-attachments/assets/dce0ce45-e983-4920-a28f-c25d7a5e42ef" />
-
 
 # Zendure Hub
 muss im Basismodus laufen (ohne aktivierte Energiepläne), Outputlimit auf MAX (oder gewünschten Wert) setzen
