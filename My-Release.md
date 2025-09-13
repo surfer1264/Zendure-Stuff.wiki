@@ -1,7 +1,7 @@
 Warum könnte Home Assistent interessant sein?
 
 # Grundlage
-Antwort1: Weil es ein gute Zendure Integrationm gibt
+**Antwort1**: Weil es ein gute Zendure Integration gibt
 
 [Z-HA Integration](https://github.com/Zendure/Zendure-HA)
 
@@ -9,7 +9,7 @@ Diese liefert alle nötigen Sensoren und Steuerungselemente. Man braucht keine *
 
 # Statistik
 
-Antwort2: Weil es keine bessere Statistik gibt. Meine Favoriten-Darstellung ist:
+**Antwort2**: Weil es keine bessere Statistik gibt. Meine Favoriten-Darstellung ist:
 
 <img width="858" height="438" alt="image" src="https://github.com/user-attachments/assets/f9834c1d-50ce-42d4-81b3-2773bd36959b" />
 
