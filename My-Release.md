@@ -1,17 +1,26 @@
+Warum könnte Home Assistent interessant sein?
+
 # Grundlage
+Antwort1: Weil es ein gute Zendure Integrationm gibt
+
 [Z-HA Integration](https://github.com/Zendure/Zendure-HA)
 
-liefert alle nötigen Sensoren und Steuerungselemente. Man braucht keine **Zendure-APP** mehr. Was für eine Erleichterung
+Diese liefert alle nötigen Sensoren und Steuerungselemente. Man braucht keine **Zendure-APP** mehr. Was für eine Erleichterung!
 
 # Statistik
+
+Antwort2: Weil es keine bessere Statistik gibt. Meine Favoriten-Darstellung ist:
+
 <img width="858" height="438" alt="image" src="https://github.com/user-attachments/assets/f9834c1d-50ce-42d4-81b3-2773bd36959b" />
 
-natürlich mit Zahlen-Daten-Fakten
-
-
+natürlich mit Zahlen-Daten-Fakten !
 
 # Meine Konfiguration
+
+Antwort3: Weil es Euch die Möglichkeit gibt in die Welt der Steuerung und Regelung selbst einzutauchen und exakt Eure Bedürfnise zu bedienen.
+
 ![image](https://github.com/user-attachments/assets/d2eb6f8b-3f55-464b-98dd-d3b3cc12ae11)
+
 
 # Reglermodi
 - P - Regler (Verstärkung frei konfigurierbar)
