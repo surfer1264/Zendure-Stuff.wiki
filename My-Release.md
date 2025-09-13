@@ -1,4 +1,4 @@
-Warum könnte Home Assistent interessant sein?
+**Warum könnte Home Assistent für mich interessant sein?**
 
 # Grundlage
 **Antwort1**: Weil es ein gute Zendure Integration gibt
