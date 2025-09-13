@@ -86,16 +86,21 @@ Der Ausgang lässt sich dann im Dashboard entsprechend auswählen:
 
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
-### (1.4) Setzen der Entladegrenze der Akkus nach Monat
+### (1.4)(1.5.)(1.6) morgentliche Initialisierung
 
+(1)
 Die Entladegrenzen werden im Sommer häufig anders eingestellt als im Winter
 ❗ In dieser Routine (Function-Node) können die monatsspezifische Entladegrenzen konfiguriert werden. 
 Jeden Morgen nach Sonnenaufgang wird diese Entladegrenze (erneut) gesetzt. 
 ❗ Das Setzen der Entladegrenze setzt die Z-HA-Integration voraus. Der Sensorname der Entladegrenze muss in (1.3.) richtig gesetzt werden.
 
 ❗ In dieser Routine werden ebenfalls die Startwerte für Sollwert und die maximale sowie minimale Einspeisebegrenzung jeden Morgen neu gesetzt. Passt die Werte an Eure Bedürfnisse an.
+(2)
+Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
 
-<img width="1168" height="204" alt="image" src="https://github.com/user-attachments/assets/a9e73dc1-479e-4d90-acfa-a66cffd0d06d" />
+
+<img width="956" height="568" alt="image" src="https://github.com/user-attachments/assets/6089ba48-a953-4e53-be8b-a6773e29fa76" />
+
 
 ### (2) Reglerfunktion ❗
 
@@ -152,14 +157,6 @@ Gleiches gilt für den Solarflow. Geht der Hub offline (WLAN-Status, auch Device
 <img width="910" height="226" alt="image" src="https://github.com/user-attachments/assets/e5e2a84e-d823-48d9-a54d-061a3a68dda4" />
 
 **Diese Routine kann auch deaktiviert werden**, sie ist für die Regelfunktion selbst nicht nötig. Habt ihr keine FRITZ!Box, gibt es auch immer andere Möglichkeiten, die Verfügbarkeit eines Gerätes abzufragen. ChatGPT wird Euch Vorschläge unterbreiten. Diese Routine macht das System nur robuster.
-
-
-### (3.4) Spezial: Counter zurücksetzen
-Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
-
-Gleichzeitig werden hier die Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers täglich sicherzustellen.
-
-<img width="974" height="151" alt="image" src="https://github.com/user-attachments/assets/1917a353-e958-4bcf-b5df-a56546a4b16b" />
 
 
 ### (3.6) Spezial: Verfügbarkeit der Shellys melden
