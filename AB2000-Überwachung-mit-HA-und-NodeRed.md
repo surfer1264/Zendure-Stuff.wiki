@@ -25,6 +25,7 @@ Also man braucht (**für meine Konfiguration**)
  - Mosqitto-Broker (ein HA Add-on)
  - Studio Code Server (ein HA Add-on) (optional) ist eine gute Empfehlung zum Editieren von Konfigurationsdateien
  - Eine Wechserichter-Integration. Die WR von Hoymiles und APSystem lassen sich integrieren. Hierfür gibt es eine HA- oder HACS-Integrationen.
+- und man braucht die Sensoren der Zendure Anlage, dafür gibt es zwei Wege:
 
 Im Folgenden: Schaut euch zuerst den neuen Weg an. 
 
@@ -34,7 +35,7 @@ Seit kurzem (Juni 2025) gibt es eine offizielle Home Assistent Integration [HA I
 
 Diese wird als Paket aus dem HACS geladen und vereinfacht die [Einrichtung](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA) sehr. 
 
-
+Mehr braucht man nicht.
 
 
 ### Alter Weg
