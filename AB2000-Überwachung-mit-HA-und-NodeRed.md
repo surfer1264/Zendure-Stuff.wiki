@@ -28,6 +28,15 @@ Also man braucht (**für meine Konfiguration**)
 
 Im Folgenden: Schaut euch zuerst den neuen Weg an. 
 
+### Neuer Weg
+
+Seit kurzem (Juni 2025) gibt es eine offizielle Home Assistent Integration [HA Integration Zendure Power Manager](https://github.com/Zendure/Zendure-HA).
+
+Diese wird als Paket aus dem HACS geladen und vereinfacht die [Einrichtung](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA) sehr. 
+
+
+
+
 ### Alter Weg
 
 Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklich verständlich beschrieben sind:
@@ -56,15 +65,6 @@ Die Basis und tiefe Details für die Zendure Anbindung findet Ihr hier bei [z-ma
 Nicht vergessen!! eine Zeile in die `configuration.yaml` im Home Assistent zu setzen:
 
 `mqtt: !include mqtt.yaml`
-
-### Neuer Weg
-
-Seit kurzem (Juni 2025) gibt es eine offizielle Home Assistent Integration [HA Integration Zendure Power Manager](https://github.com/Zendure/Zendure-HA).
-
-Diese wird als Paket aus dem HACS geladen und vereinfacht die [Einrichtung](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA) sehr. 
-
-
-
 
 ## Dashboard
 Wenn Ihr nun alles richtig gemacht habt könnt Ihr Euch ein Dashboard im HA bauen, das so aussehen könnte:
