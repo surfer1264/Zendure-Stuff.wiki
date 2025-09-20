@@ -47,6 +47,8 @@
 
 ## Shelly
 
+[Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-3EM-Pro-einbauen)
+
 [Installation Shelly 3 EM](https://www.shelly.com/de/blogs/documentation/shelly-pro-3em)
 
 [Diverse Anleitungen](https://smartblu.at/pages/anleitungen?view=no-usf)
