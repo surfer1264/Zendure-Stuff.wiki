@@ -178,7 +178,7 @@ Wenn Ihr alles mit JA beantwortet, dann weitermachen.
 Diese Hilfssensoren müssen angelegt werden.
 
 * **Kopiert Euch die Definitionen aus dieser Datei:** [Helfervariablen](https://github.com/surfer1264/Zendure-Stuff/blob/main/helfer.yaml) und übernehmt die Helfer-Definitionen in die `configuration.yaml`.
-* oder kopiert die `Helfer.yaml` als `helfer-zendure.yaml` in das packages Verzeichnis von HA und legt in der configuration.yaml folgenden Eintrag an.
+* oder kopiert die `helfer.yaml` als `helfer-zendure.yaml` in das `packages` Verzeichnis von HA und legt in der configuration.yaml folgenden Eintrag an.
 
 <img width="1412" alt="image" src="https://github.com/user-attachments/assets/dd289b6e-b3c2-49ae-8adb-6b2ce1ff2cf5" />
 
