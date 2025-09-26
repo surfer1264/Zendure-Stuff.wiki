@@ -180,7 +180,7 @@ Diese Hilfssensoren müssen angelegt werden.
 * **Kopiert Euch die Definitionen aus dieser Datei:** [Helfervariablen](https://github.com/surfer1264/Zendure-Stuff/blob/main/helfer.yaml) und übernehmt die Helfer-Definitionen in die `configuration.yaml`.
 * oder kopiert die `Helfer.yaml` als `helfer-zendure.yaml` in das package Verzeichnis von HA und legt in der configuration.yaml folgenden Eintrag an.
 
-<img width="1412" height="600" alt="image" src="https://github.com/user-attachments/assets/dd289b6e-b3c2-49ae-8adb-6b2ce1ff2cf5" />
+<img width="1412" alt="image" src="https://github.com/user-attachments/assets/dd289b6e-b3c2-49ae-8adb-6b2ce1ff2cf5" />
 
 * ihr könnt die Helfer nach den Vorgaben auch manuell anlegen (HA => Einstellungen => Geräte und Dienste => Helfer). Nennt die Entitäten bitte auch genau so, **dann lässt sich das Dashboard fast 1:1 übernehmen.**
 
@@ -197,7 +197,7 @@ Diese Hilfssensoren müssen angelegt werden.
 |Regler Inkrement, zählt Regleraktivitäten|input_number.regler_inkrement|Zählervariable (nur Info), wird in den Node-Red Flows erzeugt|
 |Regler Terminmodus|input_boolean.regler_terminmodus|Boolsche Eingabe, Schalter, Terminmodus aktivieren/deaktivieren|
 |Regler Timer Auswahl, (aktiver Termin)|input_text.regler_timer_auswahl|Hier wird der jeweils aktive Terminmodus zwischengespeichert Date1, Date2, Date3|
-|Regler Wert1 Termin1|input_number.regler_wert1_termin1|Einspeisebegrenzung, Zahlenwert-Eingabe, min:0, max:800, Schrittweite 10|
+|Regler Wert1 Termin1|input_number.regler_wert1_termin1|Einspeisebegrenzung, Zahlenwert-Eingabe, min:0, max:800, Schrittweite 10|(
 |Regler Wert2 Termin2|input_number.regler_wert2_termin2|Einspeisebegrenzung, Zahlenwert-Eingabe, min:0, max:800, Schrittweite 10|
 |Regler Wert3 Termin3|input_number.regler_wert3_termin3|Einspeisebegrenzung, Zahlenwert-Eingabe, min:0, max:800, Schrittweite 10|
 |Regler1|input_datetime.regler1|Zeitpunkt Eingabe, nur Uhrzeit|
