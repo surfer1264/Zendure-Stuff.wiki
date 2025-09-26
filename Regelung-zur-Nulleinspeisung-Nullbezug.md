@@ -161,7 +161,7 @@ Die Reglung berücksichtigt
 
 Das Regelsignal pendelt damit zwischen den Einspeisegrenzen. Jede Anforderung innerhalb der Grenzen wird exakt ausgeregelt. Anforderungen oberhalb und unterhalb der Grenzen werden exakt begrenzt durch den eingestellten Wert. Zu den (drei) eingestellten Uhrzeiten kann die obere Einspeisebegrenzung automatisch angepasst werden (quasi eine Art Terminservice und terminierte Akkupriorisierung). Die untere Einspeisegrenze kann nur manuell über das Dashboard angepasst werden.
 
-<img width="1573" height="587" alt="image" src="https://github.com/user-attachments/assets/e319686c-2d5b-430b-a60b-fc090fa808d8" />
+<img width="1573" alt="image" src="https://github.com/user-attachments/assets/e319686c-2d5b-430b-a60b-fc090fa808d8" />
 
 
 # Installation
