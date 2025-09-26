@@ -50,7 +50,7 @@ konfigurierbar für  User mit HA tauglichen Wechselrichtern
 oder Nutzung der Z-HA Integration
 - MAN (Regelung über die Manuelle Leistungssteuerung): geeignet für Hyper&Co
 
-Smarte Leistungssteuerung der Z-HA-Integration auch onthefly aktivierbar (disabled alle anderen Modi)
+- Smarte Leistungssteuerung der Z-HA-Integration auch on the fly aktivierbar (disabled alle anderen Modi)
 
 # Start?
 
