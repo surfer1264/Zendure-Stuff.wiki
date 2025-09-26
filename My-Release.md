@@ -30,20 +30,20 @@ Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt
 
 ![image](https://github.com/user-attachments/assets/d2eb6f8b-3f55-464b-98dd-d3b3cc12ae11)
 
-## Doku
+### Doku
 
 [Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelung-zur-Nulleinspeisung-Nullbezug)
 
 [Einrichtungs-Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
 
-## Reglermodi
+### Reglermodi
 - P - Regler (Verstärkung frei konfigurierbar)
 - Sollwert frei wählbar (mehr Nulleinspeisung oder mehr Nullbezug)
 - Hysterese frei wählbar (Regelbereich) 
 - maximale Einspeisegrenze dynamisch frei wählbar (quasi Akkupriomodus ordnet sich der Regelung unter)
 - minimale Einspeisegrenze festlegbar
 
-## Reglerausgänge/-aktoren
+### Reglerausgänge/-aktoren
 konfigurierbar für  User mit HA tauglichen Wechselrichtern
 
 - EZ1 (Absolute Ansteuerung) (lokale Ansteuerung): geeignet für User mit APSystem EZ1
