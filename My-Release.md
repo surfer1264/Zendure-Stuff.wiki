@@ -26,6 +26,8 @@ natürlich mit Zahlen-Daten-Fakten unterlegt!
 
 ## Meine  Konfiguration
 
+Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt, das ich auf meinem GitHub Account teile:
+
 ![image](https://github.com/user-attachments/assets/d2eb6f8b-3f55-464b-98dd-d3b3cc12ae11)
 
 ## Doku
