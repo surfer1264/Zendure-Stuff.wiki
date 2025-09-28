@@ -25,6 +25,9 @@ Folgende Sensoren sind in der yaml (für 2 Akkus) angelegt; hier nur der Name-Au
 Passt ggf. die Namensgebung nach Euren Bedürfnissen an.
 
 sensor:
+
+- name: "SN Batterie 1"
+- name: "SN Batterie 2"
 - name: "Batterie 1 Temp" (Akkutemperatur)
 - name: "Batterie 2 Temp" (Akkutemperatur)
 - name: "Batterie 1 socLevel" (Ladezustand Akku)
