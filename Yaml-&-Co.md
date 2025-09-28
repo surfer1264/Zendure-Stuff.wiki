@@ -66,15 +66,15 @@ group: !include groups.yaml
 mqtt: !include mqtt.yaml
 ```
 
-Hinweise für Hyper Nutzer
+**Hinweise für Hyper Nutzer**
 
 In meiner mqtt.yaml wird folgender Pfad benutzt zum Auslesen der Daten 
 
-state_topic: <appkey>/<deviceID>/state
+`state_topic: <appkey>/<deviceID>/state`
 
 Von Hyper-User gab es Hinweise, dass nur über folgenden Pfad die Akkudaten zu lesen sind:
 
-state_topic: "/appkey/<deviceID>/properties/report"
+`state_topic: "/appkey/<deviceID>/properties/report"`
 
 
 
