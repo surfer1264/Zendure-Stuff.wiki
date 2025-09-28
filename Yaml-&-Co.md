@@ -6,6 +6,12 @@ Ich experimentiere ständig mit den _`yamls`_. Diese benötigt man, um sich von 
 
 Die **folgende _yaml_ ist etwas angepasst**. Ich stellte fest, dass im System-Protokoll des HA Warnings und Errors auftauchten, die viel mit den yaml-Definitionen zu tun haben, am Ende (vielleicht) nicht schlimm. Ursprung sind [z-master42s](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant) wertvolle Vorarbeiten. [mqtt.yaml (für 2 Akkus)](https://github.com/surfer1264/Zendure-Stuff/blob/main/mqtt.yaml_2_Akkus).
 
+Ontop sind die Definitionen robuster gemacht.
+
+- vermeidet fehlerhafte 0-Werte,
+- unterstützt Statistik/History (state_class: measurement),
+- setzt Default Werte 
+
 
 Wenn Ihr die Files nutzt:
 * Erstellt eine Kopie.
