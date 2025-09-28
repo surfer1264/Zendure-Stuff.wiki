@@ -9,6 +9,7 @@ Die **folgende _yaml_ ist etwas angepasst**. Ich stellte fest, dass im System-Pr
 Ontop sind die Definitionen robuster gemacht.
 
 - vermeidet fehlerhafte 0-Werte,
+- setzt Werte nicht auf Null, wenn nicht geliefert, übernimmt vorhergehende Werte.
 - unterstützt Statistik/History (state_class: measurement),
 - setzt Default Werte 
 
