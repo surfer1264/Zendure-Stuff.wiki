@@ -74,10 +74,11 @@ In meiner mqtt.yaml wird folgender Pfad benutzt zum Auslesen der Daten
 
 `state_topic: <appkey>/<deviceID>/state`
 
-Von Hyper-User gab es Hinweise, dass nur über folgenden Pfad die Akkudaten zu lesen sind:
+Von einem Hyper-User gab es den Hinweis, dass nur über folgenden Pfad die Akkudaten zu lesen sind (explizit `minVol`, `maxVol`, `temp`, `soclevel`)
 
 `state_topic: "/appkey/<deviceID>/properties/report"`
 
+Ich selbst konnte das nicht verifizieren. 
 
 
 ***
