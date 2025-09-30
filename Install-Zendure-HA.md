@@ -104,6 +104,8 @@ Kaffee trinken
 
 **Ergebnis**
 
+Aha die Akkus sind nun auch angekommen.
+
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/9727435a-f15f-4ba4-beee-6d10cd28b718" />
 
 -----
