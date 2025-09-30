@@ -59,7 +59,7 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 
 |Friendly Name (German)|Example Value|Attribut|Description|
 |---|---|---|---|
-|AC-Betriebsmodus | AC-Ausgangsmodus |ac_mode| AC-Ausgangsmodus / AC Eingangsmodus (SF1200 only AC-Ausgang is releant)|
+|AC-Betriebsmodus | AC-Ausgangsmodus |ac_mode| AC-Ausgangsmodus / AC Eingangsmodus (SF1200 only AC-Ausgang is relevant)|
 |Ausgangslimit |660 | output_limit | maximum output of Hub
 Bestätigungston | on |buzzer_switch | buzzer activated On/off
 Bypass-Modus | Automatisch | pass_mode | Automatisch, Immer An, Immer Aus |
