@@ -35,7 +35,7 @@ konfigurierbar für User mit HA tauglichen Wechselrichtern und vorbereitet für
 - Hoymiles HMS/HM (relative Ansteuerung in Prozent) geeignet für SF1200/2000
 
 oder Nutzung der Z-HA Integration
-- Anbindung der **Manuellen Leistungssteuerung**: auch geeignet für Hubs ohne separaten WR wie Hyper&Co
+- Anbindung der **Manuellen Leistungssteuerung** als Reglerausgang: auch geeignet für Hubs ohne separaten WR wie Hyper&Co
 
 oder Nutzung der
 - **Smarten Leistungssteuerung** der Z-HA-Integration  (disabled alle meine Modi)
