@@ -16,7 +16,7 @@ Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt
 ### Reglermodi
 - effektiver (proportional) P- Regler (Verstärkung kp frei konfigurierbar)
 - Sollwert frei wählbar (mehr Nulleinspeisung oder mehr Nullbezug zw. -20W und +20W)
-- Hysterese frei wählbar (Regelbereich von 5W bis 35W) 
+- Hysterese frei wählbar (5W bis 35W) 
 - maximale Einspeisegrenze dynamisch frei wählbar (quasi Akkupriomodus ordnet sich der Regelung unter)
 - Einspeisegrenze zu drei Tageszeiten verschieden einstellbar (dynamische Akkupriorisierung)
 
