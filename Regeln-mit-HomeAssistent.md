@@ -4,8 +4,7 @@
 
 [Z-HA Integration](https://github.com/Zendure/Zendure-HA)
 
-Diese liefert alle nötigen Sensoren und Steuerungselemente. Man benötigt keine **Zendure-APP** mehr. Was für eine Erleichterung!
-
+Diese liefert alle nötigen Sensoren und Steuerungselemente. Man benötigt keine **Zendure-APP** mehr.
 
 ## Meine  Konfiguration
 
