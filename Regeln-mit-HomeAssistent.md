@@ -1,0 +1,54 @@
+**Regeln mit Home Assistent**
+
+# Grundlage
+
+[Z-HA Integration](https://github.com/Zendure/Zendure-HA)
+
+Diese liefert alle nötigen Sensoren und Steuerungselemente. Man benötigt keine **Zendure-APP** mehr. Was für eine Erleichterung!
+
+
+## Meine  Konfiguration
+
+Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt, das ich auf meinem GitHub-Account teile:
+
+![image](https://github.com/user-attachments/assets/d2eb6f8b-3f55-464b-98dd-d3b3cc12ae11)
+
+
+### Reglermodi
+- effektiver (proportional) P- Regler (Verstärkung kp frei konfigurierbar)
+- Sollwert frei wählbar (mehr Nulleinspeisung oder mehr Nullbezug zw. -20W und +20W)
+- Hysterese frei wählbar (Regelbereich von 5W bis 35W) 
+- maximale Einspeisegrenze dynamisch frei wählbar (quasi Akkupriomodus ordnet sich der Regelung unter)
+- Einspeisegrenze zu drei Tageszeiten verschieden einstellbar (dynamische Akkupriorisierung)
+
+## Konfigurierbar
+- alle Parameter im Dashboard "on-the-fly" änderbar.....wirken sofort 
+- Beispiel-Dahsboard wird ausgeliefert
+- jahreszeitliche Konfiguration (monatsgenau) einstellbar, jeden Morgen werden Sollwert, minimale Entladegrenze und Einspeisebegrenzung gemäß dieser Konfiguration eingestellt.
+- jeden Abend kann Sollwert gemäß Akkufüllstand angepasst werden.  
+
+### Reglerausgänge/-aktoren
+konfigurierbar für User mit HA tauglichen Wechselrichtern und vorbereitet für
+
+- APSystem EZ1 (absolute Ansteuerung in Watt) geeignet für SF1200/2000
+- Hoymiles HMS/HM (relative Ansteuerung in Prozent) geeignet für SF1200/2000
+
+oder Nutzung der Z-HA Integration
+- Anbindung der **Manuellen Leistungssteuerung**: geeignet für Hyper&Co
+
+oder Nutzung der
+- **Smarten Leistungssteuerung** der Z-HA-Integration  (disabled alle anderen Modi)
+
+Zwischen den Modis kann im Dashboard umgeschaltet werden.
+
+# Start?
+
+[HA Green](https://www.home-assistant.io/green)
+
+oder [HA in Virtual Box](https://www.home-assistant.io/installation/alternative)
+
+# Doku
+
+[Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelung-zur-Nulleinspeisung-Nullbezug)
+
+[Einrichtungs-Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
