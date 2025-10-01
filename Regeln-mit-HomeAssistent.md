@@ -25,7 +25,7 @@ Diese liefert alle nötigen Sensoren und Steuerungselemente. Man benötigt keine
 - jahreszeitliche Konfiguration (monatsgenau) einstellbar, jeden Morgen werden Sollwert, minimale Entladegrenze und Einspeisebegrenzung gemäß dieser Konfiguration eingestellt.
 - jeden Abend kann Sollwert gemäß Akkufüllstand angepasst werden.  
 
-<img width="2241" height="1472" alt="image" src="https://github.com/user-attachments/assets/18f6469d-04a1-48e7-9bef-47206ee6b969" />
+<img width="2000" alt="image" src="https://github.com/user-attachments/assets/18f6469d-04a1-48e7-9bef-47206ee6b969" />
 
 
 ### Reglerausgänge/-aktoren
