@@ -65,6 +65,6 @@ oder [HA in Virtual Box](https://www.home-assistant.io/installation/alternative)
 
 
 ## Aufwand
-- wer in HA UND NodeRed schon zu Hause ist....Stunden
+- Wer in HA UND NodeRed schon zu Hause ist....Stunden
 - Wer noch keine NodeRed Erfahrung hat....Tage (sollte erst mal mit ein paar einfachen NodeRed-Flows starten (Wechselrichter lesen/schreiben, Shelly lesen....Beispielfows sind Teil meiner CodeBase)
 - wer mit HA beginnt, sollte eine HA Lernkurve von 1..4 Wochen einplanen (je nach Zeit, die ihr habt) und dann mit der Integration beginnen. 
