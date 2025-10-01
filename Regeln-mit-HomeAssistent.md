@@ -20,7 +20,7 @@ Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt
 - maximale Einspeisegrenze dynamisch frei wählbar (quasi Akkupriomodus ordnet sich der Regelung unter)
 - Einspeisegrenze zu drei Tageszeiten verschieden einstellbar (dynamische Akkupriorisierung)
 
-## Konfigurierbar
+### Konfigurierbar
 - alle Parameter im Dashboard "on-the-fly" änderbar.....wirken sofort 
 - Beispiel-Dahsboard wird ausgeliefert
 - jahreszeitliche Konfiguration (monatsgenau) einstellbar, jeden Morgen werden Sollwert, minimale Entladegrenze und Einspeisebegrenzung gemäß dieser Konfiguration eingestellt.
