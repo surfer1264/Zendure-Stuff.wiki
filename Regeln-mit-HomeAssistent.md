@@ -16,13 +16,13 @@ Diese liefert alle nötigen Sensoren und Steuerungselemente. Man benötigt keine
 - effektiver (proportional) P- Regler (Verstärkung kp frei konfigurierbar)
 - Sollwert frei wählbar (mehr Nulleinspeisung oder mehr Nullbezug zw. -20W und +20W)
 - Hysterese (Regelbereich) frei wählbar (5W bis 35W) 
-- maximale Einspeisegrenze dynamisch frei wählbar (quasi Akkupriomodus UND Regelung IN Kooperation)
+- maximale Einspeisegrenze dynamisch frei wählbar (quasi Akkupriomodus UND Regelung in Kooperation)
 - Einspeisegrenze zu drei Tageszeiten verschieden einstellbar (dynamische Akkupriorisierung)
 
 ### Konfigurierbar
 - alle Parameter im Dashboard "on-the-fly" änderbar.....wirken sofort 
 - Beispiel-Dahsboard wird ausgeliefert
-- jahreszeitliche Konfiguration (monatsgenau) einstellbar, jeden Morgen werden Sollwert, minimale Entladegrenze und Einspeisebegrenzung gemäß dieser Konfiguration eingestellt.
+- jahreszeitliche Konfiguration (monatsgenau) einstellbar, jeden Morgen werden Sollwert, minimale Entladegrenze und Einspeisebegrenzung gemäß dieser Konfiguration (vor-)eingestellt.
 - jeden Abend kann Sollwert gemäß Akkufüllstand angepasst werden.  
 
 <img width="2000" alt="image" src="https://github.com/user-attachments/assets/18f6469d-04a1-48e7-9bef-47206ee6b969" />
@@ -38,7 +38,7 @@ oder Nutzung der Z-HA Integration
 - Anbindung der **Manuellen Leistungssteuerung**: auch geeignet für Hubs ohne separaten WR wie Hyper&Co
 
 oder Nutzung der
-- **Smarten Leistungssteuerung** der Z-HA-Integration  (disabled alle anderen Modi)
+- **Smarten Leistungssteuerung** der Z-HA-Integration  (disabled alle meine Modi)
 
 Zwischen den Modis kann im Dashboard einfach umgeschaltet werden.
 
@@ -70,3 +70,7 @@ oder [HA in Virtual Box](https://www.home-assistant.io/installation/alternative)
 - Wer in HA UND NodeRed schon zu Hause ist....1..x Stunden (je nachdem, was ihr selbst noch anpassen wollt und müsst)
 - Wer noch keine NodeRed Erfahrung hat....Tage (sollte erst mal mit ein paar einfachen NodeRed-Flows starten, Wechselrichter lesen/schreiben, Shelly lesen....[Beispielflows](https://github.com/surfer1264/Zendure-Stuff/blob/main/testflows-nodered) sind Teil meiner CodeBase)
 - Wer mit HA beginnt, sollte eine HA Lernkurve von 1..4 Wochen einplanen (je nach Zeit, die ihr habt) und dann mit der Integration beginnen. 
+
+### Vorlage
+…für jeden, der daran weiter bauen will. 
+Der Anfang ist gemacht.
