@@ -274,6 +274,10 @@ im HACS als Paket zum Download
 
 ### NodeRed-Flows einrichten
 
+Bevor ihr loslegt, beschäftigt Euch mit ein paar [Testflows](https://github.com/surfer1264/Zendure-Stuff/blob/main/testflows-nodered). Lest euren Wechselrichter aus oder steuert ihn mal an. Lest Euren Shelly/Smartmeter aus. Funktioniert das alles?
+
+Dann erst startet mit der HA-Regelung
+
 [Download der Node-Red-Flows](https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung)
 
 [spezifische Hinweise zur Installation/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
