@@ -54,3 +54,10 @@ oder [HA in Virtual Box](https://www.home-assistant.io/installation/alternative)
 [Doku der Regelung](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelung-zur-Nulleinspeisung-Nullbezug)
 
 [Einrichtungs-Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
+
+## Geeignet für
+
+- ambitionierte Bastler
+- Menschen mit HomeAssistent Erfahrung
+- Solarfreunde, die sich von den smarten Zendure-Diensten befreien möchten
+- Solarfreunde, die Steuerung und Regelung individuell auf ihr eigenes Setup abstimmen wollen  
