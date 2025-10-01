@@ -61,3 +61,9 @@ oder [HA in Virtual Box](https://www.home-assistant.io/installation/alternative)
 - Menschen mit HomeAssistent Erfahrung
 - Solarfreunde, die sich von den smarten Zendure-Diensten befreien möchten
 - Solarfreunde, die Steuerung und Regelung individuell auf ihr eigenes Setup abstimmen wollen  
+
+
+## Aufwand
+- wer in HA UND NodeRed schon zu Hause ist....Stunden
+- Wer noch keine NodeRed Erfahrung hat....Tage (sollte erst mal mit ein paar einfachen NodeRed-Flows starten (Wechselrichter lesen/schreiben, Shelly lesen....Beispielfows sind Teil meiner CodeBase)
+- wer mit HA beginnt, sollte eine HA Lernkurve von 1..4 Wochen einplanen (je nach Zeit, die ihr habt) und dann mit der Integration beginnen. 
