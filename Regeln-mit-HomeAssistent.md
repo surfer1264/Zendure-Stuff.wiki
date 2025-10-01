@@ -1,4 +1,4 @@
-**Regeln mit Home Assistent**
+
 
 ## Meine  Konfiguration
 
