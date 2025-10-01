@@ -1,6 +1,6 @@
 **Regeln mit Home Assistent**
 
-# Grundlage
+## Grundlage
 
 [Z-HA Integration](https://github.com/Zendure/Zendure-HA)
 
@@ -38,15 +38,15 @@ oder Nutzung der Z-HA Integration
 oder Nutzung der
 - **Smarten Leistungssteuerung** der Z-HA-Integration  (disabled alle anderen Modi)
 
-Zwischen den Modis kann im Dashboard umgeschaltet werden.
+Zwischen den Modis kann im Dashboard einfach umgeschaltet werden.
 
-# Start?
+## Start?
 
 [HA Green](https://www.home-assistant.io/green)
 
 oder [HA in Virtual Box](https://www.home-assistant.io/installation/alternative)
 
-# Doku
+## Doku
 
 [Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelung-zur-Nulleinspeisung-Nullbezug)
 
