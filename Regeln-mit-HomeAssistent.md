@@ -15,7 +15,7 @@ Diese liefert alle nötigen Sensoren und Steuerungselemente. Man benötigt keine
 ### Reglermodi
 - effektiver (proportional) P- Regler (Verstärkung kp frei konfigurierbar)
 - Sollwert frei wählbar (mehr Nulleinspeisung oder mehr Nullbezug zw. -20W und +20W)
-- Hysterese ( Regelbereich) frei wählbar (5W bis 35W) 
+- Hysterese (Regelbereich) frei wählbar (5W bis 35W) 
 - maximale Einspeisegrenze dynamisch frei wählbar (quasi Akkupriomodus ordnet sich der Regelung unter)
 - Einspeisegrenze zu drei Tageszeiten verschieden einstellbar (dynamische Akkupriorisierung)
 
