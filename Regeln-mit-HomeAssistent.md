@@ -58,6 +58,7 @@ oder [HA in Virtual Box](https://www.home-assistant.io/installation/alternative)
 ## Geeignet für
 
 - ambitionierte Bastler
+- Menschen mit Lust auf IT
 - Menschen mit HomeAssistent Erfahrung
 - Solarfreunde, die sich von den smarten Zendure-Diensten befreien möchten
 - Solarfreunde, die Steuerung und Regelung individuell auf ihr eigenes Setup abstimmen wollen  
