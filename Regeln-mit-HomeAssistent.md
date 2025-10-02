@@ -43,7 +43,7 @@ oder einfach nur Nutzung der
 Zwischen den Modis kann im Dashboard einfach umgeschaltet werden.
 
 ### Voraussetzung
-Hubs arbeiten im Basismodus ohne jegliche smarten Energiepläne.
+Hubs arbeiten im Basismodus ohne jegliche smarten Energiepläne, HEMS & Co.
 
 ## Start?
 
