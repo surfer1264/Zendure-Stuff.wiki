@@ -37,7 +37,7 @@ konfigurierbar für User mit HA tauglichen Wechselrichtern und vorbereitet für
 oder Nutzung der Z-HA Integration
 - Anbindung der **Manuellen Leistungssteuerung** als Reglerausgang: auch geeignet für Hubs ohne separaten WR wie Hyper&Co
 
-oder Nutzung der
+oder einfach nur Nutzung der
 - **Smarten Leistungssteuerung** der Z-HA-Integration  (disabled alle meine Modi)
 
 Zwischen den Modis kann im Dashboard einfach umgeschaltet werden.
