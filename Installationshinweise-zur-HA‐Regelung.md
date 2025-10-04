@@ -42,7 +42,7 @@ Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür
 <img width="807" alt="image" src="https://github.com/user-attachments/assets/a98bb6d5-d640-40e8-a4c0-24ddff6e01d9" />
 
 ### (1.3) Initialisierung Ausgang ❗
-Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsregelung. Diese werden hier namentlich konfiguriert:
+Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsregelung. Diese werden hier namentlich konfiguriert. Achtet auf die **korrekte Schreibweise** Eurer Sensornamen (sonst läuft NIX).
 
 * 1: absolute Einspeisung: EZ1: z.B. APSystemEZ1 (Typ1)
 * 2: relative Einspeisung: HMS:  z.B. Hoymiles HMS8002T (ohne "W") (Typ2)
