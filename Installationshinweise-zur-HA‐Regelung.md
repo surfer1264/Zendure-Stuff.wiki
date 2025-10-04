@@ -188,13 +188,13 @@ Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert.
 
 ### (6.1) Debug
 
-**Debug einschalten/ausschalten**. Es werden diverse Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben. Hilft zur Laufzeit zu verstehen, welche Daten aktualisiert werden. Wenn Debug läuft wird auch eine Datei mit Daten weggeschrieben aus der Reglerfunktion. `/addon_configs/a0d7b954_nodered/debug-log1.txt`
+**Debug einschalten/ausschalten**. Es werden diverse Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben. Hilft zur Laufzeit zu verstehen, welche Daten aktualisiert werden. Wenn Debug läuft wird auch eine Datei mit Daten weggeschrieben aus der Reglerfunktion. `/addon_configs/a0d7b954_nodered/debug-log1.txt` Das Log wird nur geschrieben, wenn Debug=AN (Ausschalten nicht vergessen!).
 
 ### (6.2) Fange Fehler vom Schreiben auf den WR
-Die zweite Routine fängt alle außergewöhnlichen Fehler zur Regelung (des Flows) ab, listet sie in der Debug-Spalte auf und schreibt einen Eintrag ins Fehlerlog (`/addon_configs/a0d7b954_nodered/debug-log1.txt`) zur späteren Auswertung.
+Die zweite Routine fängt alle Fehler beim Schreiben von Daten auf den WR ab und listet sie in der Debug-Spalte auf und schreibt einen Eintrag ins Fehlerlog (`/addon_configs/a0d7b954_nodered/debug-log1.txt`) zur späteren Auswertung. Die Idee ist zu Erkennen, ob es Zugriffsprobleme (WLAN? oder andere) gibt.
 
 ### (6.3) Initialisierung ins Log schreiben
-Bei jedem Start der Flows (nach Deploy, nach Restart HA) wird eine Zeile mit den aktuellen Startparametern ins Log geschrieben nach `/addon_configs/a0d7b954_nodered/debug-log1.txt`.
+Bei **jedem Start** der Flows (nach Deploy, nach Restart HA) wird eine Zeile mit den aktuellen Startparametern ins Log geschrieben nach `/addon_configs/a0d7b954_nodered/debug-log1.txt`.
 
 
 ### (7) Wechselrichter
@@ -208,12 +208,10 @@ Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal e
 
 ![image](https://github.com/user-attachments/assets/db527b98-8271-41d8-af3c-bcf3acfbdb00)
 
-Ob das gut funktioniert? Testen! Den Debug "Knoten 18" dafür aktivieren, dort seht Ihr welche Daten an den Ausgang weitergegeben werden (siehe folgendes Bild) und ob der korrekte Ausgang gewählt ist.
+Der Debug "Knoten 18" liefert Euch Infos, ob die korrekten Werte für den WR geliefert werden. Ihr seht, welche Daten an den Ausgang weitergegeben werden (siehe folgendes Bild) und ob der korrekte Ausgang gewählt ist.
 
 ![image](https://github.com/user-attachments/assets/fb95ebeb-694c-40a6-832b-2785a203689d)
 
-
-**Dringende Empfehlung:** Baut Euch einen kleinen [Testflow](https://github.com/surfer1264/Zendure-Stuff/blob/main/Testflow_WR_Shelly), nehmt einen function-Node, initialisiert dort einen Einspeisewert und übergebt diesen an Euren WR. Es ist wahrscheinlich, dass diverse WR's divers angesprochen werden. Das solltet Ihr vorher rausbekommen. Diese Erfahrungen dann mappen. Beispiele für Testflows findet Ihr unter (8).
 
 ### (7.2) Wechselrichter AN/AUS ❗
 
@@ -226,7 +224,7 @@ In der Initialisierung (Siehe 1.1) müsst Ihr den richtigen `WRHersteller `hinte
 
 ### (8) Testroutinen
 
-Hier sind Testroutine angelegt für Euren Wechselrichter (Sensornamen anpassen, nicht vergessen). Damit könnt Ihr schauen/üben, wie Euer WR angesprochen wird. Ausgelegt ist die Routine aktuell auf einen HMS800-2T und einen APSystem EZ1.
+Hier sind Testroutinen angelegt für Wechselrichter und Smartmeter (Sensornamen ggf. anpassen, nicht vergessen). Damit könnt Ihr schauen/üben, wie Euer WR angesprochen wird. Ausgelegt ist die Routine aktuell auf einen HMS800-2T und einen APSystem EZ1.
 
 ![image](https://github.com/user-attachments/assets/f0c2c90e-aafb-42d3-a4d8-a1b6d9f0ae7e)
 
