@@ -190,12 +190,6 @@ Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert.
 
 **Debug einschalten/ausschalten**. Es werden diverse Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben. Hilft zur Laufzeit zu verstehen, welche Daten aktualisiert werden. Wenn Debug läuft wird auch eine Datei mit Daten weggeschrieben aus der Reglerfunktion. `/addon_configs/a0d7b954_nodered/debug-log1.txt`
 
-![image](https://github.com/user-attachments/assets/596a1f1e-d07d-4c71-bc19-afc21b4b736c)
-
-![image](https://github.com/user-attachments/assets/80dfa339-5e98-4101-b18c-b6fddeb0fd23)
-
-![image](https://github.com/user-attachments/assets/55fead84-3450-4c7a-a8f9-b4cae5d12e17)
-
 ### (6.2) Fange Fehler vom Schreiben auf den WR
 Die zweite Routine fängt alle außergewöhnlichen Fehler zur Regelung (des Flows) ab, listet sie in der Debug-Spalte auf und schreibt einen Eintrag ins Fehlerlog (`/addon_configs/a0d7b954_nodered/debug-log1.txt`) zur späteren Auswertung.
 
