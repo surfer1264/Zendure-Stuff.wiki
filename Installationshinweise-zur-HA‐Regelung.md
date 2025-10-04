@@ -13,7 +13,9 @@ Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail fun
 
 
 ### (1.1) Initialisierung ❗
-(1) Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselrichter-Parameter WRLeistung und WRminLeistung**. Bitte hier korrekt setzen (keine Mondwerte). ❗ Es gibt auch WR, dessen Startwert größer 0 ist und eine 0 auch nicht als Wert akzeptieren (z.B: APSystemEZ1: WRMin=35W)!
+(1) Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselrichter-Parameter WRLeistung und WRminLeistung**. Bitte hier korrekt setzen (**keine Mondwerte**). ❗ Es gibt auch WR, deren Startwert größer 0 ist und die eine 0 auch nicht als Wert akzeptieren. Daher kümmert Euch hier um die **korrekten Werte**.
+- z.B: APSystemEZ1: WRMin=35W)
+- z.B: HMS8002T: 3% bedeutet = WRMin=24W
 
 ![image](https://github.com/user-attachments/assets/ad4da1e5-1f4e-423c-9085-a75401ffcd3f)
 
