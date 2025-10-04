@@ -90,6 +90,8 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 
 ### (1.4)(1.5.)(1.6) morgentliche Initialisierung
 
+Hier werden drei Routinen angeboten, mit denen Ihr das Laufzeitverhalten Eures Systems anpassen könnt.
+
 (1)
 Die Entladegrenzen werden im Sommer häufig anders eingestellt als im Winter
 ❗ In dieser Routine (Function-Node) können monatsspezifische Werte konfiguriert werden für
