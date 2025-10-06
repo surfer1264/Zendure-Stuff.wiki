@@ -172,11 +172,9 @@ Gleiches gilt für den Solarflow. Geht der Hub offline (WLAN-Status, auch Device
 
 Der Ausfall (oder Neustarts) der (beiden) Shelly-Devices wird gemeldet und die Debugnachrichten werden in eine Datei (debug-log.txt) geschrieben. 
 
-(Diese Routine kann auch deaktiviert werden, sie ist für die Regelfunktion selbst nicht nötig. Wenn Ihr sie benutzt, passt die `device.tracker` ❗ an. (bei mir aus der FritzBox-Tool Integration.)
+(**Diese Routine kann auch deaktiviert werden**, sie ist für die Regelfunktion selbst nicht nötig. Wenn Ihr sie benutzt, passt die `device.tracker` ❗ an. (bei mir aus der FritzBox-Tool Integration.)
 
 ![image](https://github.com/user-attachments/assets/0f2f7400-edf0-43ab-b6e1-804e4f6b3ddb)
-
-![image](https://github.com/user-attachments/assets/846df304-b59a-4b3d-aa34-b4a42c06881d)
 
 
 ### (4.1) (4.2) Reaktion auf Änderungen im Dashboard
