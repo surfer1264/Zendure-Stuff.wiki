@@ -65,8 +65,9 @@ function DruckAlle() {
 ⸻
 
 5. MQTT Listener
+**Achtung**: MyAppKey mus mit dem eigenen und richtigen `AppKey `ersetzt werden
 
-MQTT.subscribe("MyAppKey/#", function (topic, msg) {
+MQTT.subscribe("**MyAppKey**/#", function (topic, msg) {
     let data = JSON.parse(msg);
 
 	•	Abonniert alle Topics unter MyAppKey/#.
