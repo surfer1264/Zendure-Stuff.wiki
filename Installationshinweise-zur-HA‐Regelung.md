@@ -226,7 +226,7 @@ Diese Behandlung habe ich nur für den EZ1 umgesetzt. Aber nicht für einen ande
 
 ### (8) Testroutinen
 
-Hier sind Testroutinen angelegt für Wechselrichter und Smartmeter (Sensornamen ggf. anpassen, nicht vergessen). Damit könnt Ihr schauen/üben, wie Euer WR angesprochen wird. Ausgelegt ist die Routine aktuell auf einen HMS800-2T und einen APSystem EZ1.
+Hier sind [Testroutinen](https://github.com/surfer1264/Zendure-Stuff/blob/main/testflows-nodered) angelegt für Wechselrichter und Smartmeter (Sensornamen ggf. anpassen, nicht vergessen). Damit könnt Ihr schauen/üben, wie Euer WR angesprochen wird. Ausgelegt ist die Routine aktuell auf einen HMS800-2T und einen APSystem EZ1. Die Testroutinen könnt Ihr Euch separat importieren (siehe Link)!
 
 ![image](https://github.com/user-attachments/assets/f0c2c90e-aafb-42d3-a4d8-a1b6d9f0ae7e)
 
