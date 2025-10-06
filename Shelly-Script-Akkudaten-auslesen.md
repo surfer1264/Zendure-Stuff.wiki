@@ -9,6 +9,9 @@ Das Script liest einige Akkudaten der am Solarflow angeschlossenen Akkus aus.
 Im Shelly Device muss eine MQTT Verbindung zum Zendure Server hergestellt werden. 
 
 Hierfür benötigt man die `Serveradresse `und den `AppKey `und das `AppSecret` (Siehe [HIER](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant) )
+Mit diesen Daten richtest man im Shelly-Device zunächst eine MQTT-Verbindung ein.
+
+Den Appkey braucht man noch für folgendes Script und muss dort gegen "MyAppKey" ersetzt werden.
 
 ## Das Shelly Script
 
