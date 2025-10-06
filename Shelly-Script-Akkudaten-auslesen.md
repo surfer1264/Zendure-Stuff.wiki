@@ -16,6 +16,9 @@ Mit diesen Daten richtest man im Shelly-Device zunächst eine MQTT-Verbindung ei
 
 <img height="600" alt="image" src="https://github.com/user-attachments/assets/694b05b0-878e-4629-9544-9c73f905a521" />
 
+Nach SAVE und REBOOT
+
+<img height="600" alt="image" src="https://github.com/user-attachments/assets/255fb4f4-63c7-46a2-9ad2-6f9367f73576" />
 
 
 Den `Appkey` braucht man noch für folgendes Script und muss dort gegen "MyAppKey" ersetzt werden.
