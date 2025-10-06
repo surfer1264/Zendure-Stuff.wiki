@@ -2,6 +2,7 @@ Autor: [ZenUser10Ldv6SB](https://forum.zendure.com/u/f7e50a091fedb1f53a7cca42923
 
 siehe z.B. auch hier: https://forum.zendure.com/d/18847
 
+
 [Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script)
 
 ## Was macht das Script
