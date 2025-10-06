@@ -157,7 +157,7 @@ zum PID-Regler (experimentell):
 Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen **Fixeinspeisung** und **Regelung**.
 
 ### (3.3) Spezial: Ausfall Smartmeter
-Wenn der Smartmeter ausfällt (kann ja mal vorkommen), dann wird der WR gedrosselt auf 80W, um ein undefiniertes Verhalten zu verhindern (Hub läuft weiter und lädt Akku). Dieser Flow nutzt einen **Device-Tracker-Sensor** aus der  FRITZ!Box-Tool-Integration (über den HA-Store nachladbar). Mein Device Tracker Sensor für den Shelly 3EM heißt bspw.: `device_tracker.shellyem3_349454718efc`
+Wenn der Smartmeter ausfällt (kann ja mal vorkommen), dann wird der WR gedrosselt auf 80W, um ein undefiniertes Verhalten zu verhindern (Hub läuft weiter und lädt Akku). Dieser Flow nutzt einen **Device-Tracker-Sensor** ❗ aus der  FRITZ!Box-Tool-Integration (über den HA-Store nachladbar). Mein Device Tracker Sensor für den Shelly 3EM heißt bspw.: `device_tracker.shellyem3_349454718efc`
 
 Nach dem Wiederanmelden des Shelly werden die gesamten Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers sicherzustellen.
 
@@ -168,11 +168,11 @@ Gleiches gilt für den Solarflow. Geht der Hub offline (WLAN-Status, auch Device
 **Diese Routine kann auch deaktiviert werden**, sie ist für die Regelfunktion selbst nicht nötig. Habt ihr keine FRITZ!Box, gibt es auch immer andere Möglichkeiten, die Verfügbarkeit eines Gerätes abzufragen. ChatGPT wird Euch Vorschläge unterbreiten. Diese Routine macht das System nur robuster.
 
 
-### (3.6) Spezial: Verfügbarkeit der Shellys melden
+### (3.6) Spezial: Verfügbarkeit der Shellys melden 
 
 Der Ausfall (oder Neustarts) der (beiden) Shelly-Devices wird gemeldet und die Debugnachrichten werden in eine Datei (debug-log.txt) geschrieben. 
 
-(Diese Routine kann auch deaktiviert werden, sie ist für die Regelfunktion selbst nicht nötig. Wenn Ihr sie benutzt, passt die `device.tracker` an. (bei mir aus der FritzBox-Tool Integration.)
+(Diese Routine kann auch deaktiviert werden, sie ist für die Regelfunktion selbst nicht nötig. Wenn Ihr sie benutzt, passt die `device.tracker` ❗ an. (bei mir aus der FritzBox-Tool Integration.)
 
 ![image](https://github.com/user-attachments/assets/0f2f7400-edf0-43ab-b6e1-804e4f6b3ddb)
 
