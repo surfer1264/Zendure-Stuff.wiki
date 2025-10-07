@@ -85,19 +85,25 @@ Der Ausgang lässt sich dann im Dashboard entsprechend auswählen:
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
 
-### (1.2) Initialisierung Termindaten ❗
-Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man eine Zendure-Integration. ❗
+### (1.2) Initialisierung Termindaten
 
-<img width="807" alt="image" src="https://github.com/user-attachments/assets/a98bb6d5-d640-40e8-a4c0-24ddff6e01d9" />
+nichts zu tun
 
-### (1.3) Initialisierung Ausgang ❗
+### (1.3) Initialisierung Ausgang
+
+nichts zu tun
+
+### (1.5) Zähler Regeleingriffe
+
+Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
 
 
-### (1.4)(1.5.)(1.6) morgentliche Initialisierung
+### (1.4)(1.6)(1.7) Services: morgentliche und abendliche Einstellungen
 
 Hier werden drei Routinen angeboten, mit denen Ihr das Laufzeitverhalten Eures Systems anpassen könnt.
+Die Routinen können alle deaktiviert werden, wenn kein Bedarf für diese Anpassungen besteht.
 
-(1)
+(1.4)
 Die Entladegrenzen werden im Sommer häufig anders eingestellt als im Winter
 ❗ In dieser Routine (Function-Node) können monatsspezifische Werte konfiguriert werden für
 
@@ -109,13 +115,14 @@ Jeden Morgen nach Sonnenaufgang werden diese Werte (erneut) gesetzt.
 
 Bedeutung: Die obigen Werte können tagsüber verändert werden und werden morgens nach Sonnenaufgang wieder auf die Defaultwerte zurückgesetzt.
 
-(2)
-Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
-
-(3)
+(1.6)
 Auf Basis des Akkustandes wird der Sollwert gesetzt. (Mehr Nulleinspeisung bei leerem Akku, mehr Nullbezug bei vollem Akku). Feel free to update. Ihr könnt die Grenzwerte hier anpassen.,
 
 <img width="956" height="568" alt="image" src="https://github.com/user-attachments/assets/6089ba48-a953-4e53-be8b-a6773e29fa76" />
+
+(1.7.)
+nach Sonnenuntergang wird der Ladezustand halbstündlich geprüft. 
+Bei Abfall unter einen Wert, der 10% über der eingestellten Entladegrenze liegt, kann die maximale Einspeisung gedrosselt werden. Dies verringert den Spannungsabfall in den Akkus und soll die Akkus schützen vor kritischen Zellspannungen.
 
 
 ### (2) Reglerfunktion ❗
