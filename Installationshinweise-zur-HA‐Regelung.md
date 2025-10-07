@@ -53,7 +53,6 @@ Es gibt aktuell 5 konfigurierte Zustände des Systems
 
 ![image](https://github.com/user-attachments/assets/8d6fe20e-575a-4bde-96d9-426e3d7e920f)
 
-<img width="1034" height="236" alt="image" src="https://github.com/user-attachments/assets/88e887a2-35dc-4e1e-97d5-542f5ea28831" />
 
 Für wen ist welcher Modus geeignet?
 
