@@ -61,7 +61,8 @@ Es gibt aktuell 5 konfigurierte Zustände des Systems
 |SF1200 / SF2000 / separater Wechselrichter relativ angesteuert | Modus 2 (HMS) und 4 (MAN) und 5 (SMT)|
 |Hyper, SF800, SF800 Pro, Hubs mit integriertem WR | Modus 4 (MAN) und 5 (SMT)|
 
-Passt daher Helfer-Variable an `Regler_Ausgang`, in dem ihr die für Euch ungültigen Modis entfernt: (siehe helfer.yaml)
+
+❗ Passt daher Helfer-Variable an `Regler_Ausgang`, in dem ihr die für Euch ungültigen Modis entfernt: (siehe helfer.yaml)
 
 ```
   input_select:
@@ -98,14 +99,14 @@ nichts zu tun
 Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
 
 
-### (1.4)(1.6)(1.7) Services: morgentliche und abendliche Einstellungen
+### (1.4)(1.6)(1.7) Services: morgentliche und abendliche Einstellungen ❗
 
 Hier werden drei Routinen angeboten, mit denen Ihr das Laufzeitverhalten Eures Systems anpassen könnt.
 Die Routinen können alle deaktiviert werden, wenn kein Bedarf für diese Anpassungen besteht.
 
 (1.4)
 Die Entladegrenzen werden im Sommer häufig anders eingestellt als im Winter
-❗ In dieser Routine (Function-Node) können monatsspezifische Werte konfiguriert werden für
+In dieser Routine (Function-Node) können monatsspezifische Werte konfiguriert werden für
 
 * Entladegrenze
 * Sollwert (eher Nulleinspeisung (positiv), eher Nullbezug (eher negativ), oder exakt "0".)
