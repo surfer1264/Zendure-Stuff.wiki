@@ -1,4 +1,4 @@
-### Disclaimer
+## Disclaimer
 Die Flowroutinen sind nummeriert. Meine Erklärungen beziehen sich auf diese Nummern.
 
 Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail funktioniert, das müsst ihr ggf. selbst erschließen. Die Doku sollte jedoch für den Grundeinstieg hilfreich sein. Achtet auf die ❗, dort habt Ihr ggf. Handlungsbedarf und müsst Eure Konfiguration anpassen.
@@ -8,9 +8,10 @@ Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail fun
 ![image](https://github.com/user-attachments/assets/3ab5add4-3d34-432f-bbab-9555e311c39c)
 
 
-#### Meine Konfiguration
+### Meine Konfiguration
 ![Untitled - Frame 1](https://github.com/user-attachments/assets/86186663-a916-47dc-a15c-f10851a61e68)
 
+## Initialisierung
 
 ### (1.1) Initialisierung ❗
 
@@ -126,7 +127,7 @@ nach Sonnenuntergang wird der Ladezustand halbstündlich geprüft.
 Bei Abfall unter einen Wert, der 10% über der eingestellten Entladegrenze liegt, kann die maximale Einspeisung gedrosselt werden. Dies verringert den Spannungsabfall in den Akkus und soll die Akkus schützen vor kritischen Zellspannungen.
 
 
-### (2) Reglerfunktion ❗
+## (2) Reglerfunktion ❗
 
 **Erstens**: ❗ Hier wird der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** abgefragt (Sensorname konfiguriert oben in (1.3) )
 **Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Wenn Ihr keinen Shelly hinterm WR habt, dann müsst Ihr den Flow hier umbauen (bzw. die beiden umrandeten Knoten überbrücken oder löschen)
@@ -166,8 +167,13 @@ zum PID-Regler (experimentell):
 
 **Sechstens: Debug** Es gibt einen Pfad für das Wegschreiben von Debuginformationen (Aktiviert wird der Teil über eine Hilfsroutine zur Laufzeit (siehe (6)). Im Rahmen der Reglertaktung werden alle relevanten Flow-Variablen weggeschrieben. 
 
-### (3.2) Spezial: Wechsel zwischen Regelalgorithmus und Fixeinspeisung
+### (3.2) Wechsel zwischen Regelalgorithmus und Fixeinspeisung
 Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen **Fixeinspeisung** und **Regelung**.
+
+## Monitoring
+
+**Diese Routinen kann auch deaktiviert werden**, sie sind für die Regelfunktion selbst nicht nötig. Wenn Ihr sie benutzt, passt die `device.tracker` ❗ an. (bei mir aus der FritzBox-Tool Integration.)
+
 
 ### (3.3) Spezial: Ausfall Smartmeter
 Wenn der Smartmeter ausfällt (kann ja mal vorkommen), dann wird der WR gedrosselt auf 80W, um ein undefiniertes Verhalten zu verhindern (Hub läuft weiter und lädt Akku). Dieser Flow nutzt einen **Device-Tracker-Sensor** ❗ aus der  FRITZ!Box-Tool-Integration (über den HA-Store nachladbar). Mein Device Tracker Sensor für den Shelly 3EM heißt bspw.: `device_tracker.shellyem3_349454718efc`
@@ -178,17 +184,14 @@ Gleiches gilt für den Solarflow. Geht der Hub offline (WLAN-Status, auch Device
 
 <img width="910" height="226" alt="image" src="https://github.com/user-attachments/assets/e5e2a84e-d823-48d9-a54d-061a3a68dda4" />
 
-**Diese Routine kann auch deaktiviert werden**, sie ist für die Regelfunktion selbst nicht nötig. Habt ihr keine FRITZ!Box, gibt es auch immer andere Möglichkeiten, die Verfügbarkeit eines Gerätes abzufragen. ChatGPT wird Euch Vorschläge unterbreiten. Diese Routine macht das System nur robuster.
-
 
 ### (3.6) Spezial: Verfügbarkeit der Shellys melden 
 
 Der Ausfall (oder Neustarts) der (beiden) Shelly-Devices wird gemeldet und die Debugnachrichten werden in eine Datei (debug-log.txt) geschrieben. 
 
-(**Diese Routine kann auch deaktiviert werden**, sie ist für die Regelfunktion selbst nicht nötig. Wenn Ihr sie benutzt, passt die `device.tracker` ❗ an. (bei mir aus der FritzBox-Tool Integration.)
-
 ![image](https://github.com/user-attachments/assets/0f2f7400-edf0-43ab-b6e1-804e4f6b3ddb)
 
+## Dashboard
 
 ### (4.1) (4.2) Reaktion auf Änderungen im Dashboard
 Diese Routinen reagieren auf Veränderungen am Dashboard. Diese Routine stellt sicher, dass alle Änderungen an den Parametern sofort erfolgen, “on the fly”.
@@ -198,6 +201,8 @@ Diese Routine kümmert sich um das Handling der Einspeisegrenzen, wenn der Termi
 
 ### (5.3) Spezial: Terminmodus an/aus
 Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert. 
+
+## Debug
 
 ### (6.1) Debug
 
@@ -210,7 +215,7 @@ Die zweite Routine fängt alle Fehler beim Schreiben von Daten auf den WR ab und
 Bei **jedem Start** der Flows (nach Deploy, nach Restart HA) wird eine Zeile mit den aktuellen Startparametern ins Log geschrieben nach `/addon_configs/a0d7b954_nodered/debug-log1.txt`.
 
 
-### (7) Wechselrichter
+## (7) Wechselrichter
 
 **Achtung:**
 Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet und der jeweils gültige Sensor ermittelt (in der Function-Node `Umwandeln`). Die Sensornamen habt ihr in (1.3) hoffentlich korrekt abgebildet. Wer einen EZ1 oder HMS8002T nutzt, muss vermutlich nichts anpassen.
@@ -237,7 +242,7 @@ Die Routine ist etwas komplexer geworden, da der EZ1 ein "interessantes" Verhalt
 
 Diese Behandlung habe ich nur für den EZ1 umgesetzt. Aber nicht für einen anderen Wechselrichter. 
 
-### (8) Testroutinen
+## (8) Testroutinen
 
 Hier sind [Testroutinen](https://github.com/surfer1264/Zendure-Stuff/blob/main/testflows-nodered) angelegt für Wechselrichter und Smartmeter (Sensornamen ggf. anpassen, nicht vergessen). Damit könnt Ihr schauen/üben, wie Euer WR angesprochen wird. Ausgelegt ist die Routine aktuell auf einen HMS800-2T und einen APSystem EZ1. Die Testroutinen könnt Ihr Euch separat importieren (siehe Link)!
 
