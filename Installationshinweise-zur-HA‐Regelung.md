@@ -51,9 +51,6 @@ Es gibt aktuell 5 konfigurierte Zustände des Systems
 * 5: SMT: Aktivierung der Zendure-HA Integration: `Smarte Leistungsregelung` (Typ5), damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert. In diesem Fall dient das Dashboard nur noch als Monitoring, egal was ihr auf dem Dashboard einstellt.
 
 
-![image](https://github.com/user-attachments/assets/8d6fe20e-575a-4bde-96d9-426e3d7e920f)
-
-
 Für wen ist welcher Modus geeignet?
 
 |Ihr habt folgendes Environment....| dann sind folgende Modis geeignet:|
