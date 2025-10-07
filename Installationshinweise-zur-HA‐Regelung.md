@@ -13,13 +13,19 @@ Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail fun
 
 
 ### (1.1) Initialisierung ❗
-(1) Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselrichter-Parameter WRLeistung und WRminLeistung**. Bitte hier korrekt setzen (**keine Mondwerte**). ❗ Es gibt auch WR, deren Startwert größer 0 ist und die eine 0 auch nicht als Wert akzeptieren. Daher kümmert Euch hier um die **korrekten Werte**.
+(1) mein Wechselrichter
+
+Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselrichter-Parameter WRLeistung und WRminLeistung**. Bitte hier korrekt setzen (**keine Mondwerte**). ❗ Es gibt auch WR, deren Startwert größer 0 ist und die eine 0 auch nicht als Wert akzeptieren. Daher kümmert Euch hier um die **korrekten Werte**.
 - z.B: APSystemEZ1: WRMin=35W (oder größer)
 - z.B: HMS8002T: 3% bedeutet = WRMin=24W (oder größer)
 
-![image](https://github.com/user-attachments/assets/ad4da1e5-1f4e-423c-9085-a75401ffcd3f)
+Alle Werte sind wichtig und werden für die Initialisierung benutzt, sie definieren die absoluten Grenzen für den Regel-Algorithmus!!
 
-(2) Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolute Ansteuerung) experimentiert habe, sind beide Wege auch im Code enthalten. 
+**Beispiel**: WRLeistung = 650W bedeutet, dass der Algorithmus nie über 650W regeln wird, auch wenn der WR praktisch 800W ermöglicht.
+
+(2) Absolut oder Relativ
+
+Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolute Ansteuerung) experimentiert habe, sind beide Wege auch im Code enthalten. 
 ❗Setzt den Parameter entsprechend Eures Wechselrichters `WRHersteller` bitte hier richtig.
 
 - `ABS` steht dabei für absolute Ansteuerung (in Watt) (z.B.: APSystemEZ1)
@@ -27,33 +33,27 @@ Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail fun
 
 Der Parameter stellt sicher, dass das Ausgangssignal für den Wechselrichter entweder als Wattzahl oder als Prozentzahl übergeben wird.
 
-(3) Setzt auch den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der Zendure-App eingestellt).
+(3) Output des Hubs zum Haushalt
 
-Alle Werte sind wichtig und werden für die Initialisierung benutzt, sie definieren die absoluten Grenzen für den Regel-Algorithmus!!
-
-**Beispiel**: WRLeistung = 650W bedeutet, dass der Algorithmus nie über 650W regeln wird, auch wenn der WR praktisch 800W ermöglicht.
-
-<img width="817" height="146" alt="image" src="https://github.com/user-attachments/assets/fb27f8c1-841f-47f4-97ca-f4fd7fecdf69" />
+Setzt auch den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der Zendure-App eingestellt).
 
 
-### (1.2) Initialisierung Termindaten ❗
-Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man eine Zendure-Integration. ❗
+(4) Entitäten Eures Systems
 
-<img width="807" alt="image" src="https://github.com/user-attachments/assets/a98bb6d5-d640-40e8-a4c0-24ddff6e01d9" />
-
-### (1.3) Initialisierung Ausgang ❗
 Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsregelung. Diese werden hier namentlich konfiguriert. Achtet auf die **korrekte Schreibweise** Eurer Sensornamen (sonst läuft NIX).
 
-* 1: absolute Einspeisung: EZ1: z.B. APSystemEZ1 (Typ1)
-* 2: relative Einspeisung: HMS:  z.B. Hoymiles HMS8002T (ohne "W") (Typ2)
+Es gibt aktuell 5 konfigurierte Zustände des Systems
+* 0: AUS (der Hub hat die Kontrolle)
+* 1: absolute Einspeisung: EZ1: ihr nutzt z.B. einen APSystemEZ1 (Typ1)
+* 2: relative Einspeisung: HMS:  ihr nutzt z.B. einen Hoymiles HMS8002T (ohne "W") (Typ2)
 * 3: nicht mehr angeboten
-* 4: absolute Einspeisung: MAN: `Manuelle Leistungsregelung` der Zendure-HA Integration (Typ4)
+* 4: absolute Einspeisung: MAN: ihr nutzt die `Manuelle Leistungsregelung` der Zendure-HA Integration (Typ4)
 * 5: SMT: Aktivierung der Zendure-HA Integration: `Smarte Leistungsregelung` (Typ5), damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert. In diesem Fall dient das Dashboard nur noch als Monitoring, egal was ihr auf dem Dashboard einstellt.
+
 
 ![image](https://github.com/user-attachments/assets/8d6fe20e-575a-4bde-96d9-426e3d7e920f)
 
 <img width="1034" height="236" alt="image" src="https://github.com/user-attachments/assets/88e887a2-35dc-4e1e-97d5-542f5ea28831" />
-
 
 Für wen ist welcher Modus geeignet?
 
@@ -63,7 +63,7 @@ Für wen ist welcher Modus geeignet?
 |SF1200 / SF2000 / separater Wechselrichter relativ angesteuert | Modus 2 (HMS) und 4 (MAN) und 5 (SMT)|
 |Hyper, SF800, SF800 Pro, Hubs mit integriertem WR | Modus 4 (MAN) und 5 (SMT)|
 
-Passt insbesondere die folgende Helfer-Variable an `Regler_Ausgang`, in dem ihr die ungültigen Modis entfernt
+Passt daher Helfer-Variable an `Regler_Ausgang`, in dem ihr die für Euch ungültigen Modis entfernt: (siehe helfer.yaml)
 
 ```
   input_select:
@@ -79,14 +79,21 @@ Passt insbesondere die folgende Helfer-Variable an `Regler_Ausgang`, in dem ihr 
       initial: AUS
 ```
 
-<img height="300" alt="image" src="https://github.com/user-attachments/assets/2bb24442-a0a3-459f-9ed7-5345f3f9128a" />
-
 
 Der Ausgang lässt sich dann im Dashboard entsprechend auswählen:
 
 <img width="997" height="73" alt="image" src="https://github.com/user-attachments/assets/69f7c420-302f-4cd2-89b7-2a9f2a284f02" />
 
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
+
+
+### (1.2) Initialisierung Termindaten ❗
+Für die Bypass-Erkennung nutze ich den Solarflow-Sensor `electriclevel`. Dafür braucht man eine Zendure-Integration. ❗
+
+<img width="807" alt="image" src="https://github.com/user-attachments/assets/a98bb6d5-d640-40e8-a4c0-24ddff6e01d9" />
+
+### (1.3) Initialisierung Ausgang ❗
+
 
 ### (1.4)(1.5.)(1.6) morgentliche Initialisierung
 
