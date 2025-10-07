@@ -13,7 +13,10 @@ Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail fun
 
 
 ### (1.1) Initialisierung ❗
-(1) mein Wechselrichter
+
+<img width="668" height="156" alt="image" src="https://github.com/user-attachments/assets/6e724f72-d86d-4d46-9e01-2c731e752932" />
+
+**(1) mein Wechselrichter**
 
 Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselrichter-Parameter WRLeistung und WRminLeistung**. Bitte hier korrekt setzen (**keine Mondwerte**). ❗ Es gibt auch WR, deren Startwert größer 0 ist und die eine 0 auch nicht als Wert akzeptieren. Daher kümmert Euch hier um die **korrekten Werte**.
 - z.B: APSystemEZ1: WRMin=35W (oder größer)
@@ -23,7 +26,7 @@ Alle Werte sind wichtig und werden für die Initialisierung benutzt, sie definie
 
 **Beispiel**: WRLeistung = 650W bedeutet, dass der Algorithmus nie über 650W regeln wird, auch wenn der WR praktisch 800W ermöglicht.
 
-(2) Absolut oder Relativ
+**(2) Absolut oder Relativ**
 
 Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolute Ansteuerung) experimentiert habe, sind beide Wege auch im Code enthalten. 
 ❗Setzt den Parameter entsprechend Eures Wechselrichters `WRHersteller` bitte hier richtig.
@@ -33,12 +36,11 @@ Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolut
 
 Der Parameter stellt sicher, dass das Ausgangssignal für den Wechselrichter entweder als Wattzahl oder als Prozentzahl übergeben wird.
 
-(3) Output des Hubs zum Haushalt
+**(3) Output des Hubs zum Haushalt**
 
 Setzt auch den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der Zendure-App eingestellt).
 
-
-(4) Entitäten Eures Systems
+**(4) Entitäten Eures Systems**
 
 Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsregelung. Diese werden hier namentlich konfiguriert. Achtet auf die **korrekte Schreibweise** Eurer Sensornamen (sonst läuft NIX).
 
@@ -51,7 +53,7 @@ Es gibt aktuell 5 konfigurierte Zustände des Systems
 * 5: SMT: Aktivierung der Zendure-HA Integration: `Smarte Leistungsregelung` (Typ5), damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert. In diesem Fall dient das Dashboard nur noch als Monitoring, egal was ihr auf dem Dashboard einstellt.
 
 
-Für wen ist welcher Modus geeignet?
+**Für wen ist welcher Modus geeignet?**
 
 |Ihr habt folgendes Environment....| dann sind folgende Modis geeignet:|
 |---|---|
