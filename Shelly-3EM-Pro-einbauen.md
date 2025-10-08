@@ -28,6 +28,8 @@ Damit je Phase der korrekte Leistungswert ermittelt wird, müssen Strom und Span
 
 Wenn ich den Strom der Phase L1 mit der Spannung der Phase L2 multipliziere kommt "Quark" raus.
 
+der Fehler passiert, wenn die Stromzange beispielhaft um L1 gelegt wird, das Kabel der Stromzange am Shelly aber auf Anschluss C gesteckt wird. 
+
 Daher ist das folgende Schaubild bei der Installation unbedingt einzuhalten. Die Farben sollen helfen.
 
 
