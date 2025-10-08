@@ -122,8 +122,6 @@ Bedeutung: Die obigen Werte können tagsüber verändert werden und werden morge
 (1.6)
 Auf Basis des Akkustandes wird der Sollwert gesetzt. (Mehr Nulleinspeisung bei leerem Akku, mehr Nullbezug bei vollem Akku). Feel free to update. Ihr könnt die Grenzwerte hier anpassen.,
 
-<img width="956" height="568" alt="image" src="https://github.com/user-attachments/assets/6089ba48-a953-4e53-be8b-a6773e29fa76" />
-
 (1.7.)
 nach Sonnenuntergang wird der Ladezustand halbstündlich geprüft. 
 Bei Abfall unter einen Wert, der 10% über der eingestellten Entladegrenze liegt, kann die maximale Einspeisung gedrosselt werden. Dies verringert den Spannungsabfall in den Akkus und soll die Akkus schützen vor kritischen Zellspannungen.
