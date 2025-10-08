@@ -26,7 +26,7 @@ Ausgeliefert wird der Shelly mit drei Stromzangen (Magnetringe). Sie umschließe
 
 Damit je Phase der korrekte Leistungswert ermittelt wird, müssen Strom und Spannung der gleichen Phase verwendet werden. **Genau hier liegt der oft gemachte Fehler.**
 
-Wenn ich den Strom der Phase L1 mit der Spannung der Phase L2 multipliziere kommt "Quark" raus.
+Wenn ich den Strom der Phase L1 mit der Spannung der Phase L2 multipliziere kommt "Quark" raus. ( Es fehlt die Phasengleichheit)
 
 Der Fehler passiert, wenn die Stromzange beispielhaft um LA (L1) gelegt wird, das Kabel der Stromzange am Shelly aber auf Anschluss IC gesteckt wird. Das kann schnell passieren, wenn in den Anschlusskästen L1, L2, L3 nicht ausgewiesen sind, oder „man“ sich dieses Zusammenhangs nicht bewusst ist. Ausgebildete Elektriker haben diesen Fehler schon gemacht.
 
