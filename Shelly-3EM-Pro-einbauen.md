@@ -4,7 +4,7 @@ Arbeiten an Elektrik und somit Euren Hausanschlusskästen ist von Fachpersonal d
 
 ## Einbau des Shellys und worauf es ankommt
 
-Beim Einbau des Shelly3EM Pro (Smartmeter) werden nicht selten Fehler gemacht. Die führen dazu, dass die gemessenen Leistungen (W), insbesondere die gemessene Arbeit (Wh) nicht korrekt ist.
+Beim Einbau des Shelly3EM Pro (Smartmeter) werden nicht selten Fehler gemacht. Die führen dazu, dass die gemessenen Leistungen (W), in Folge die gemessene Arbeit (Wh) nicht korrekt ist.
 
 Insbesondere trifft das zu, wenn der Shelly 3EMPro in einem 3-Phasennetz eingesetzt wird. Viele Hausanschlüsse verfügen über einen 3-phasigen Anschluß.
 
