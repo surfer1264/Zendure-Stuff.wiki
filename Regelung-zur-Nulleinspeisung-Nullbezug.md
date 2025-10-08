@@ -237,8 +237,7 @@ Sucht schon mal Eure Sensornamen aus dem HA raus, gemäß folgender Liste....das
 ### Verwendete (hilfreiche) Sensoren
 
 Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich. 
-Alle Sensoren werden im Dashboard zur Anzeige benutzt. 
-Für die Bypass-Erkennung nutze ich aktuell `electriclevel ` in den Node-Red-Flows. Im Kapitel zur Installation der Flows gebe ich hier noch einmal Hinweise.🕵️ 
+Alle Sensoren werden im Dashboard zur Anzeige benutzt.  
 
 |Gerät|Entität|Nutzen|im Flow benutzt|zur Anzeige|Alternative|
 |---|---|---|---|---|---|
