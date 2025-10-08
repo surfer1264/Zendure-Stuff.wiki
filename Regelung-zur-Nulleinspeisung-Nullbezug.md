@@ -232,7 +232,7 @@ Sucht schon mal Eure Sensornamen aus dem HA raus, gemäß folgender Liste....das
 |WR Sensor für relative Enspeisung|number.dtu_leistungsbegrenzung||mein HMS8002T|
 |Sensor Outputlimit des Hubs (**Z-HA**)|number.solar_output_limit||schaut in der Zendure Integration nach|
 |Sensor Manuelle Leistungssteuerung (**Z-HA**)|number.zendure_manager_manual_power||schaut in der Zendure Integration nach|
-|Ladezustand des Akkusystems|sensor.solarflow_electric_level|SoC|Ja|Ja|Ist Teil der Zendure Integration|
+|Ladezustand des Akkusystems|sensor.solarflow_electric_level|||
 
 ### Verwendete (hilfreiche) Sensoren
 
