@@ -32,7 +32,7 @@ Der Fehler passiert, wenn die Stromzange beispielhaft um LA (L1) gelegt wird, da
 
 Daher ist das folgende Schaubild bei der Installation unbedingt einzuhalten. Die Farben sollen helfen.
 
-Beispiel (rot) dienZange, die um LA gelegt wird, muss auch an IA angeschlossen werden.
+Beispiel (blau) die Zange, die um LA gelegt wird, muss auch an IA angeschlossen werden.
 
 <img width="457" height="573" alt="shelly_3Phase" src="https://github.com/user-attachments/assets/dcb11809-6a8e-484d-9629-e10b9ea43293" />
 
