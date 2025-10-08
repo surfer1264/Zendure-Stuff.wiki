@@ -28,11 +28,11 @@ Damit je Phase der korrekte Leistungswert ermittelt wird, müssen Strom und Span
 
 Wenn ich den Strom der Phase L1 mit der Spannung der Phase L2 multipliziere kommt "Quark" raus. ( Es fehlt die Phasengleichheit)
 
-Der Fehler passiert, wenn die Stromzange beispielhaft um LA (L1) gelegt wird, das Kabel der Stromzange am Shelly aber auf Anschluss IC gesteckt wird. Das kann schnell passieren, wenn in den Anschlusskästen L1, L2, L3 nicht ausgewiesen sind, oder „man“ sich dieses Zusammenhangs nicht bewusst ist. Ausgebildete Elektriker haben diesen Fehler (auch) schon gemacht.
+Der Fehler passiert, wenn die Stromzange beispielhaft um LA (L1) gelegt wird, das Kabel der Stromzange am Shelly aber auf Anschluss IA gesteckt wird aber Anschluss A von LB (L2) versorgt wird. Das kann schnell passieren, wenn in den Anschlusskästen L1, L2, L3 nicht ausgewiesen sind, oder „man“ sich dieses Zusammenhangs nicht bewusst ist. Ausgebildete Elektriker haben diesen Fehler (auch) schon gemacht.
 
 Daher ist das folgende Schaubild bei der Installation unbedingt einzuhalten. Die Farben sollen helfen.
 
-Beispiel (blau) die Zange, die um LA gelegt wird, muss auch an IA angeschlossen werden. Und Anschluss A **muss** von LA versorgt werden.
+Beispiel (blau): Die Zange, die um LA gelegt wird, **muss** auch an IA angeschlossen werden. Und Anschluss A **muss** von LA versorgt werden.
 
 <img width="457" height="573" alt="shelly_3Phase" src="https://github.com/user-attachments/assets/dcb11809-6a8e-484d-9629-e10b9ea43293" />
 
