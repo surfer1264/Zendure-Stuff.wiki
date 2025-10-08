@@ -44,7 +44,7 @@ Die Korrektheit der Phasenfolge kann man sich in der Shelly App ebenfalls anzeig
 
 ### Einbauskizze im 1-Phasensystem
 
-Soll der Shelly in einem Einphasen-System angeschlossen werden (Beispiel: häufig liegt in den Hausanschlusskästen einer Wohnung exakt nur eine Phase an), dann ist der Anschluss mit der Bezeichnung **C / IC** zu verwenden, da über den Anschluss **C** der Shelly Smartmeter gleichzeitig mit Power versorgt wird. Klemme A und Klemme B kann man weglassen und wird nicht benötigt.
+Soll der Shelly in einem Einphasen-System angeschlossen werden (Beispiel: häufig liegt in den Hausanschlusskästen einer Wohnung exakt nur eine Phase an), dann ist der Anschluss mit der Bezeichnung **C / IC** zu verwenden, da über den Anschluss **C** der Shelly Smartmeter gleichzeitig mit Power versorgt wird. Klemme A und Klemme B kann man weglassen und wird nicht benötigt ( oder für das Messen anderer Stromkreise verwendet werden. )
 
 
 Das folgende Bild zeigt den Shelly3EMPro in einen Setup, in dem 3 verschiedene Stromkreise (der gleichen Phase) überwacht werden.
