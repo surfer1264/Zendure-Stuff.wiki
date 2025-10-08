@@ -60,7 +60,7 @@ Es ist von Bedeutung wie die Stromzangen um die Leiter gelegt werden.
 * Strombezug ist Positiv
 * Stomabgabe ist Negativ
 
-Damit die Shelly-App nachher auch Verbrauch und Stromerzeugung korrekt anzeigt, müssen die Klemmen in der korrekten Richtung angebracht werden. Der Pfeil auf den Klemmen muss in Richtung Hausverteilung zeigen. In der Shelly App kann man für die Shelly3EMPro die Stromrichtung mittlerweile konfigurieren:
+Damit die Shelly-App nachher auch Verbrauch und Stromerzeugung korrekt anzeigt, müssen die Klemmen in der korrekten Richtung angebracht werden. Der Pfeil auf den Klemmen muss in Richtung Hausverteilung zeigen. In der Shelly App kann man für die Shelly3EMPro (und nur bei den Pro) die Stromrichtung mittlerweile (nachträglich) konfigurieren/ anpassen.
 
 <img width="450" height="497" alt="image" src="https://github.com/user-attachments/assets/09d3e297-4b40-4c3a-a2a8-e6f149d953ae" />
 
