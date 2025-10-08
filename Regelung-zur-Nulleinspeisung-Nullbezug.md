@@ -216,8 +216,9 @@ Folgende Sensoren sind nötig und ggf. schon vorhanden:
   - Alternativ kann der Shelly 3EM Pro lokal abgefragt werden mit: `http://<IP-Adresse>/rpc/EM.GetStatus?id=0`
   - Alternativ kann auch der Shelly 3EM lokal abgefragt werden mit: `http://<IP-Adresse>/emeter/0 `
 - einen Wechselrichter, dessen Ausgangssignal man mit HA beeinflussen kann. Ich nutze einen APSystem EZ1-WR: Sensor: `number.solar_maximale_leistung`
+- Ladezustand des Akkusystems.
 
-Diese beiden Sensoren sind auch essentiell für das Funktionieren des Reglers und müssen ggf. von Euch durch adäquate Sensoren ersetzt werden.
+Diese Sensoren sind essentiell für das Funktionieren des Reglers und müssen ggf. von Euch durch adäquate Sensoren ersetzt werden.
 Wenn Ihr HA schon eine Weile benutzt, dann sind diese Sensoren (unter anderem Namen) bereits Teil Eurer Konfiguration.
 
 Nicht alle Wechselrichter-Hersteller bieten eine Integration für den HomeAssistent an und ihr müsst prüfen, ob es die Möglichkeit gibt die Ausgangsleistung steuern zu können. Hier hilft Euch nur Google und die HomeAssistent Community.
@@ -231,6 +232,7 @@ Sucht schon mal Eure Sensornamen aus dem HA raus, gemäß folgender Liste....das
 |WR Sensor für relative Enspeisung|number.dtu_leistungsbegrenzung||mein HMS8002T|
 |Sensor Outputlimit des Hubs (**Z-HA**)|number.solar_output_limit||schaut in der Zendure Integration nach|
 |Sensor Manuelle Leistungssteuerung (**Z-HA**)|number.zendure_manager_manual_power||schaut in der Zendure Integration nach|
+|Ladezustand des Akkusystems|sensor.solarflow_electric_level|SoC|Ja|Ja|Ist Teil der Zendure Integration|
 
 ### Verwendete (hilfreiche) Sensoren
 
@@ -242,7 +244,6 @@ Für die Bypass-Erkennung nutze ich aktuell `electriclevel ` in den Node-Red-Flo
 |---|---|---|---|---|---|
 |Status des Bypass|sensor.sf_bypass|Meldet, ob der Solarflow-Hub im Bypass steckt|Nein|Ja|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren), Hierfür braucht man die Zendure-Integration|
 |Status des Hub|sensor.solarflow_pack_state|Zeigt den Hubstatus an|Nein|Ja|Ist Teil der Zendure Integration|
-|Ladezustand des Akkusystems|sensor.solarflow_electric_level|SoC|Ja|Ja|Ist Teil der Zendure Integration|
 |Laden/Entladen|sensor.batterie_out_in|Meldet einen positiven oder negativen Powerwert|Nein|Ja|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren), Hierfür braucht man die Zendure Integration|
 |diverse Device Tracker|Device Tracker der Fritz!Box-Tool-Integration|hilfreich zur Überwachung der Shelly-Geräte, aber nicht notwendig für die Regelung selbst|Ja|Nein||
 
