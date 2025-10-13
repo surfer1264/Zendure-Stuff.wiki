@@ -102,7 +102,7 @@ Wenn die Manuelle Leistungssteuerung angesteuert wird (von Z-HA), dann erfolgt d
 
 **Frage**: Kann ich das System auch für Hubs mit integriertem Wechselrichter einsetzen? 
 
-**Antwort**: Ja, die Z-HA Integration liefert all erforderlichen Sensoren. Mein Regelsystem kann in die sogenannte "Manuelle Leistungssteuerung" der Z-HA-Integration andocken. Die manuelle Leistungssteuerung fungiert als "WEchselrichter"-Input/-aktor.
+**Antwort**: Ja, die Z-HA Integration liefert all erforderlichen Sensoren. Mein Regelsystem kann an die sogenannte "Manuelle Leistungssteuerung" der Z-HA-Integration andocken. Die manuelle Leistungssteuerung fungiert als "Wechselrichter"-aktor.
 
 
 # Benutzung/Funktion
