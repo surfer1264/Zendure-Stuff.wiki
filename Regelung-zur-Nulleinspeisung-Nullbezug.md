@@ -136,9 +136,9 @@ Wenn die Manuelle Leistungssteuerung angesteuert wird (von Z-HA), dann erfolgt d
 
 ![image](https://github.com/user-attachments/assets/1300c1c2-965f-4a9e-ad0a-1a9d005471d5)
 
-Die vorliegende Implementierung unterstützt **verschiedene Aktoren zur Leistungsregelung**. ( die man nicht alle braucht, ich war es nur leid fünf Versionen des Projektes anzulegen, sondern habe für eigene Testzwecke die Implementierung so flexibel gestaltet.) 
+Die vorliegende Implementierung unterstützt **verschiedene Aktoren zur Leistungsregelung**. ( Ausgangsmodi,die man nicht alle braucht, ich war es nur leid fünf Versionen des Projektes anzulegen, sondern habe für eigene Testzwecke die Implementierung so flexibel gestaltet.) 
 
-Folgende Ansteuerungen stehen zur Auswahl:
+Folgende Ansteuerungen (Ausgangsmodi) stehen zur Auswahl:
 
 * absolute Einspeisung: **EZ1**: z.B. APSystemEZ1 
 * relative Einspeisung: **HMS**:  z.B. Hoymiles HMS8002T (ohne "W")
