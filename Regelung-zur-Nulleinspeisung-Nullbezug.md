@@ -93,7 +93,8 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 
 **Frage**: Erfolgt die Regelung über das Internet?
 
-**Antwort**: Nein, die Regelung erfolgt lokal. Der Smartmeter wird lokal über HA ausgelesen, der Wechselrichter wird lokal angesteuert.
+**Antwort**: Hängt davon ab, welcher Ausgabemodus verwendet wird. Nein bei Wechselrichteransteuerung, die Regelung erfolgt lokal. Der Smartmeter wird lokal über HA ausgelesen, der Wechselrichter wird lokal angesteuert. 
+Wenn die Manuelle Leistungssteuerung angesteuert wird (von Z-HA), dann erfolgt die Steuerung durch Z-HA, wahlweise über die Cloud oder lokal.
 
 **Frage**: Wird eine Zendure API genutzt?
 
