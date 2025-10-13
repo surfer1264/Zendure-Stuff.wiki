@@ -96,10 +96,6 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 **Antwort**: Hängt davon ab, welcher Ausgabemodus verwendet wird. Nein bei Wechselrichteransteuerung, die Regelung erfolgt lokal. Der Smartmeter wird lokal über HA ausgelesen, der Wechselrichter wird lokal angesteuert. 
 Wenn die Manuelle Leistungssteuerung angesteuert wird (von Z-HA), dann erfolgt die Steuerung durch Z-HA, wahlweise über die Cloud oder lokal.
 
-**Frage**: Wird eine Zendure API genutzt?
-
-**Antwort**: Nein, der Hub arbeitet im Basimodus, ist maximal geöffnet in Richtung WR Ausgang. Lediglich der WR wird angesteuert.
-
 **Frage**: Können andere Smartmeter und Wechselrichter genutzt werden?
 
 **Antwort**: Ja, wenn es eine relevante HA Integration für die WR gibt. Die zur Verfügung gestellten Routinen/Sensoren sind dann ggf. anzupassen. Mittlerweile ist APSystemEZ1 und HMS8002T direkt integriert (Sensornamen konfigurieren und im Dashboard auswählbar)
