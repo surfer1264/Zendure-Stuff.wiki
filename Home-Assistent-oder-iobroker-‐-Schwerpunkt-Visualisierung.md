@@ -28,3 +28,6 @@
 | **Fortgeschrittener / Web-affiner Bastler** | → **ioBroker**: maximale Freiheit, mehr Aufwand, aber grenzenlose Gestaltung. |
 | **Industrie- / Technikvisualisierung (z. B. SCADA, Anlagen)** | → Beide gut, aber ioBroker mit FUXA oder WebUI bietet feinere Kontrolle. |
 | **Mobile Nutzung im Alltag** | → Home Assistant: sofort responsive, optimiert für Smartphones. |
+
+
+Supported by AI
