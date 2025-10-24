@@ -38,7 +38,9 @@ Diese wird als Paket aus dem HACS geladen und vereinfacht die [Einrichtung](http
 Mehr braucht man nicht.
 
 
-### Alter Weg
+### Alter Weg (der Vollständigkeit halber)
+
+keine Empfehlung mehr !! Aufwand!!
 
 Ich wiederhole hier nur die wesentlichen Schritte, die an anderer Stelle wirklich verständlich beschrieben sind:
 
