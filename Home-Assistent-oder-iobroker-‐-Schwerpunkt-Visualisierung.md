@@ -5,7 +5,7 @@
 | 🧱 **Standard-Dashboard nach Installation** | ✅ **Ja.** Automatisch generiertes Dashboard mit allen Geräten, sofort nutzbar. | ⚠️ **Nein.** Muss selbst erstellt oder konfiguriert werden (VIS, iQontrol, Jarvis etc.). |
 | 🧩 **Visuelle Gestaltung (Out-of-the-Box)** | Sehr modern, mobilfreundlich, mit Material-Design | Eher technisch, hängt stark vom verwendeten Adapter ab. |
 | 🖱️ **Drag-&-Drop-Editor** | Teilweise (Dashboard-Editor in der Web-UI, für einfache Layouts). | ✅ Vollwertig im VIS-Adapter vorhanden; frei platzierbare Widgets. |
-| 🧑‍🎨 **Individualisierung / Designfreiheit** | Mittel bis hoch – über Themes, CSS-Overrides, Custom-Cards, Viele Komponenten nachladbar. | Sehr hoch – HTML, CSS, JavaScript, eigene Widgets möglich. |
+| 🧑‍🎨 **Individualisierung / Designfreiheit** | Mittel bis hoch – über Themes, CSS-Overrides, Custom-Cards, Viele Komponenten "ready to use" nachladbar. | Sehr hoch – HTML, CSS, JavaScript, eigene Widgets möglich. |
 | ⚙️ **Erweiterbarkeit durch Add-ons / Plugins** | Sehr groß (Community-Cards, HACS Store, Themes). | Extrem groß (viele Visualisierungs-Adapter, z. B. VIS, Jarvis, WebUI, HABPanel). |
 | 📱 **Mobile Optimierung** | ✅ Sehr gut, automatisch responsive. | ⚠️ Unterschiedlich – abhängig vom Adapter (z. B. iQontrol = mobilfreundlich, VIS eher Desktop-orientiert). |
 | 📊 **Diagramme & Graphen** | Mini-Graph-Card, ApexCharts-Card u. a. sehr komfortabel. | VIS unterstützt Diagramm-Widgets, aber meist weniger „out-of-the-box“ schön. |
