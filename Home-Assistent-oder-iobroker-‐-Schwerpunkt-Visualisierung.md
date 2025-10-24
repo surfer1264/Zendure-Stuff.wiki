@@ -1,3 +1,7 @@
+Treffe Deine Entscheidung.
+
+Beide Systeme sind perfekte Systeme für die Heimautomatisierung.
+
 # 🧭 Vergleich: Visualisierung Home Assistant vs. ioBroker
 
 | Kategorie | **Home Assistant (Lovelace UI)** | **ioBroker (VIS, iQontrol, WebUI usw.)** |
