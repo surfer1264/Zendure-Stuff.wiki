@@ -12,6 +12,7 @@
 | 🔄 **Live-Updates / Echtzeitdaten** | Standardmäßig integriert (z. B. Sensorwerte, Energiefluss). | Ebenfalls möglich, aber abhängig vom Adapter und ggf. Polling-Intervallen. |
 | 🧩 **Spezielle Visualisierungen (z. B. Energiefluss, SCADA, 3D-Ansichten)** | Mit Add-ons wie FUXA oder Grafana-Integration möglich. | Mit VIS oder WebUI frei baubar; FUXA-Adapter auch verfügbar. |
 | 🧠 **Komplexität für Einsteiger** | ⭐⭐⭐☆☆ (relativ einfach) | ⭐☆☆☆☆ (mehr Einarbeitung nötig, viele Optionen) |
+| ⚡ **Energiedashboard** | Standardmäßig integriert (nur Sensorwerte konfigurieren)| Mit Add-ons wie Solectrus möglich |
 | ⚡ **Performance / Ladezeiten** | Sehr performant, kompakt durch Lovelace-Architektur. | Hängt stark vom Adapter und Layout ab – VIS kann bei großen Projekten träger sein. |
 | 🌍 **Community & Vorlagen** | Sehr groß (HACS, Foren, GitHub-Beispiele, YouTube-Tutorials). | Ebenfalls groß, aber fragmentiert nach Adapter. |
 | 🧾 **Dokumentation & Tutorials** | Umfangreich, klar strukturiert auf home-assistant.io. | Gut, aber oft verteilt auf Foren, GitHub-Wikis und Blogposts. |
