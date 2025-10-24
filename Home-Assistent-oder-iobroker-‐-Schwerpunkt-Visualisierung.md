@@ -3,7 +3,7 @@
 | Kategorie | **Home Assistant (Lovelace UI)** | **ioBroker (VIS, iQontrol, WebUI usw.)** |
 |------------|----------------------------------|-------------------------------------------|
 | 🧱 **Standard-Dashboard nach Installation** | ✅ **Ja.** Automatisch generiertes Dashboard mit allen Geräten, sofort nutzbar. | ⚠️ **Nein.** Muss selbst erstellt oder konfiguriert werden (VIS, iQontrol, Jarvis etc.). |
-| 🧩 **Visuelle Gestaltung (Out-of-the-Box)** | Sehr modern, mobilfreundlich, mit Material-Design. | Eher technisch, hängt stark vom verwendeten Adapter ab. |
+| 🧩 **Visuelle Gestaltung (Out-of-the-Box)** | Sehr modern, mobilfreundlich, mit Material-Design. Viele Komponenten nachladbar | Eher technisch, hängt stark vom verwendeten Adapter ab. |
 | 🖱️ **Drag-&-Drop-Editor** | Teilweise (Dashboard-Editor in der Web-UI, für einfache Layouts). | ✅ Vollwertig im VIS-Adapter vorhanden; frei platzierbare Widgets. |
 | 🧑‍🎨 **Individualisierung / Designfreiheit** | Mittel bis hoch – über Themes, CSS-Overrides, Custom-Cards. | Sehr hoch – HTML, CSS, JavaScript, eigene Widgets möglich. |
 | ⚙️ **Erweiterbarkeit durch Add-ons / Plugins** | Sehr groß (Community-Cards, HACS Store, Themes). | Extrem groß (viele Visualisierungs-Adapter, z. B. VIS, Jarvis, WebUI, HABPanel). |
