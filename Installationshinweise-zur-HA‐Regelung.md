@@ -191,6 +191,14 @@ Der Ausfall (oder Neustarts) der (beiden) Shelly-Devices wird gemeldet und die D
 
 ![image](https://github.com/user-attachments/assets/0f2f7400-edf0-43ab-b6e1-804e4f6b3ddb)
 
+
+## Messenger
+
+https://www.callmebot.com/blog/free-api-signal-send-messages/
+
+https://github.com/microteq/whatsigram_messenger
+
+
 ## Dashboard
 
 ### (4.1) (4.2) Reaktion auf Änderungen im Dashboard
