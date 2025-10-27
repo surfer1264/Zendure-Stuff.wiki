@@ -23,10 +23,8 @@ Den `Appkey` braucht man noch für folgendes Script und muss dort gegen "MyAppKe
 
 ## Das Shelly Script
 
-
-
 	// ========== Anfang AkkuVolt =======
-	// AkkuVolt105
+	// AkkuVoltCheck
 	print("VORSICHT! DIESES SCRIPT SCHAUT NUR ZU, WENN DU DEINEN AKKU KAPUTT MACHST!");
 
 	// INITIALISIERUNG
@@ -57,7 +55,7 @@ Den `Appkey` braucht man noch für folgendes Script und muss dort gegen "MyAppKe
 	}
 
 	// ---------- MQTT Listener ----------
-	MQTT.subscribe("MyAppKey/#", function (topic, msg) {
+	MQTT.subscribe("MYAppKEY/#", function (topic, msg) {
 		let data = JSON.parse(msg);
 
 		// --- PACKDATEN verarbeiten ---
@@ -87,7 +85,7 @@ Den `Appkey` braucht man noch für folgendes Script und muss dort gegen "MyAppKe
 
 				// Ausgabe für diese Zelle
 				Druck(sn);
-			}        
+			}
 		}
 
 		// --- PACKZUSTAND ---
@@ -110,7 +108,35 @@ Den `Appkey` braucht man noch für folgendes Script und muss dort gegen "MyAppKe
 				Zen = data.electricLevel;
 				// alle Akkus neu ausgeben
 				DruckAlle();
+
+				// Prüfen, ob Akku voll ist (z.B. >= 99%)
+				if (Zen >= 99) {
+					// Nachricht nur einmal senden (nicht bei jedem MQTT-Update)
+					if (!packs.messageSent) {
+						packs.messageSent = true;
+
+						let url = "https://api.callmebot.com/signal/send.php" +
+								  "?phone=PHONE-STRING" +
+								  "&apikey=YOUR_API_KEY" +
+								  "&text=Akku_ist_jetzt_voll_" + Zen + "_Prozent";
+
+						print("Sende Benachrichtigung über Signal: " + url);
+
+						Shelly.call("HTTP.GET", { url: url }, function (result, error_code, error_msg) {
+							if (error_code === 0) {
+								print("✅ Signal-Nachricht erfolgreich gesendet.");
+							} else {
+								print("❌ Fehler beim Senden über Signal: " + error_msg);
+							}
+						});
+					}
+				} else {
+					// Wenn Akku wieder unter 95% fällt, darf die Nachricht später erneut gesendet werden
+					if (Zen < 95) {
+						packs.messageSent = false;
+					}
+				}
 			}
 		}
-	});
+	}); // <-- Schließt MQTT.subscribe sauber
 
