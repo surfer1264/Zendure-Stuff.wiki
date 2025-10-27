@@ -5,7 +5,7 @@ Autor: [ZenUser10Ldv6SB](https://forum.zendure.com/u/f7e50a091fedb1f53a7cca42923
 ## Was macht das Script
 Das Script liest einige Akkudaten der am Solarflow angeschlossenen Akkus aus.
 
-## Voraussetzung
+## 1. Voraussetzung 
 Im Shelly Device muss eine MQTT Verbindung zum Zendure Server hergestellt werden. 
 
 Hierfür benötigt man die `Serveradresse `und den `AppKey `und das `AppSecret` (Siehe [HIER](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant) ) oder hier: https://forum.zendure.com/d/18847
@@ -20,6 +20,25 @@ Nach SAVE und REBOOT
 
 
 Den `Appkey` braucht man noch für folgendes Script und muss dort gegen "MyAppKey" ersetzt werden.
+
+
+## 2. Voraussetzung 
+
+Über [Callmeabot](https://www.callmebot.com) organisiert man sich einen kostenfreien API-Key für den Messenger seiner Wahl
+
+- Signal
+- Telegram
+- Whatsapp
+
+im Script-Code ist dann API-Key und Phone-Number zu ersetzen (beispielhaft hier für Signal
+
+	let url = "https://api.callmebot.com/signal/send.php" +
+	"?phone=PHONE-STRING" +
+	"&apikey=YOUR_API_KEY" +
+	"&text=Akku_ist_jetzt_voll_" + Zen + "_Prozent";
+
+Für Whatsapp und andere Dienste sieht der String, bzw- die Reihenfolge ggf. etwas anders aus (die Beispiele seht Ihr auf der Webseite)
+
 
 ## Das Shelly Script
 
