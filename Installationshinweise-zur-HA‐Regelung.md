@@ -88,6 +88,7 @@ Der Ausgang lässt sich dann im Dashboard entsprechend auswählen:
 
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
+*Neu:* sind zwei Flowvariablen für die Nutzung eines Messenger-Dienstes (siehe unten unter (3.7) die Details)
 
 ### (1.2) Initialisierung Termindaten
 
