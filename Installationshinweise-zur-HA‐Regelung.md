@@ -198,9 +198,24 @@ Dies Routine zeigt wie man einfach Nachrichten an einen Messenger-Dienst schicke
 
 Voraussetzung ist:
 
-- die kostenfreie Registrierung bei [Callmebot](https://www.callmebot.com/blog/free-api-signal-send-messages/)
 - die Installation eines HACS-Paketes: [Whatsigram](https://github.com/microteq/whatsigram_messenger)
-- die Konfiguration von Whatsigram 
+- die Konfiguration von Whatsigram laut Dokumentation
+
+Man kann wählen Whatsapp, Signal, Telegram als Messenger-Dienst
+
+Einmal eingerichtet kann man sich aus dem Projekt heraus Daten schicken lassen.
+
+Wichtig: In der Konfigurationsroutine (1.1) sind zwei FLow-Variablen korrekt zu konfigurieren
+- nutzt ihr den Dienst?: messenger = "on" (sonst "off")
+- der konkrete Name des Messenger-Dienstes ist zu hinterlegen (findet Ihr in den Geräteieinstellungen des Dinstes)
+
+die Funktion ist aktuell angebunden in (6.2 Fehler fangen)
+und exemplarisch hier in (3.7.) implementiert (manueller Aufruf durch Klick auf den Inject-(Test-)Node
+
+<img width="866" height="178" alt="image" src="https://github.com/user-attachments/assets/1c3c1b2c-5557-4c4f-b416-7a841ce2d10b" />
+
+
+
 
 ## Dashboard
 
