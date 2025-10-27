@@ -19,7 +19,9 @@ Nach SAVE und REBOOT
 <img height="600" alt="image" src="https://github.com/user-attachments/assets/255fb4f4-63c7-46a2-9ad2-6f9367f73576" />
 
 
-Den `Appkey` braucht man noch für folgendes Script und muss dort gegen "MyAppKey" ersetzt werden.
+Den `Appkey` braucht man noch für folgendes Shelly-Script und muss dort gegen "MyAppKey" ersetzt werden.
+
+    MQTT.subscribe("MYAppKEY/#", function (topic, msg)
 
 
 ## 2. Voraussetzung 
@@ -37,7 +39,7 @@ im Script-Code ist dann API-Key und Phone-Number zu ersetzen (beispielhaft hier 
 	"&apikey=YOUR_API_KEY" +
 	"&text=Akku_ist_jetzt_voll_" + Zen + "_Prozent";
 
-Für Whatsapp und andere Dienste sieht der String, bzw- die Reihenfolge ggf. etwas anders aus (die Beispiele seht Ihr auf der Webseite)
+Für Whatsapp und andere Dienste sieht der String, bzw- die Reihenfolge ggf. etwas anders aus (die Beispiele seht Ihr auf der Webseite von Callmeabot)
 
 
 ## Das Shelly Script
