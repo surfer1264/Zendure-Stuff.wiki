@@ -194,10 +194,13 @@ Der Ausfall (oder Neustarts) der (beiden) Shelly-Devices wird gemeldet und die D
 
 ### (3.7) Messenger-Modul - Coming Soon
 
-https://www.callmebot.com/blog/free-api-signal-send-messages/
+Dies Routine zeigt wie man einfach Nachrichten an einen Messenger-Dienst schicken kann.
 
-https://github.com/microteq/whatsigram_messenger
+Voraussetzung ist:
 
+- die kostenfreie Registrierung bei [Callmebot](https://www.callmebot.com/blog/free-api-signal-send-messages/)
+- die Installation eines HACS-Paketes: [Whatsigram](https://github.com/microteq/whatsigram_messenger)
+- die Konfiguration von Whatsigram 
 
 ## Dashboard
 
