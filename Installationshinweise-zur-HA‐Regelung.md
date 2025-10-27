@@ -192,7 +192,7 @@ Der Ausfall (oder Neustarts) der (beiden) Shelly-Devices wird gemeldet und die D
 ![image](https://github.com/user-attachments/assets/0f2f7400-edf0-43ab-b6e1-804e4f6b3ddb)
 
 
-### (3.7) Messenger-Modul - Coming Soon
+### (3.7) Messenger-Dienst Whatsigram
 
 Dies Routine zeigt wie man einfach Nachrichten an einen Messenger-Dienst schicken kann.
 
@@ -200,6 +200,8 @@ Voraussetzung ist:
 
 - die Installation eines HACS-Paketes: [Whatsigram](https://github.com/microteq/whatsigram_messenger)
 - die Konfiguration von Whatsigram laut Dokumentation
+
+Whatsigram nutzt [Callmeabot[(https://www.callmebot.com/blog/free-api-signal-send-messages)
 
 Man kann wählen Whatsapp, Signal, Telegram als Messenger-Dienst
 
