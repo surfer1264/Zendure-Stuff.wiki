@@ -16,13 +16,13 @@ Es sammelt Daten zu jedem Akku in einer globalen Struktur (packs) und gibt diese
 - let Zen = 0;      // Gesamt-Ladezustand (State of Charge, SoC) unbekannt
 - let bat = 9;      // Akku-Arbeitsmodus unbekannt
 - let modus = "OPEN "; // Textdarstellung des Akku-Modus
-
 - let packs = {};   // Globale Datenstruktur, Key = Seriennummer (sn) des Akkus
 
-	•	Zen: Gesamt-Ladezustand aller Packs (wird aus data.electricLevel gefüllt).
-	•	bat: aktueller Akku-Arbeitsmodus (Standby, Laden, Entladen).
-	•	modus: Textdarstellung des Modus, für die Ausgabe.
-	•	packs: ein Objekt, in dem jedes Pack mit Seriennummer als Schlüssel abgelegt wird.
+
+* Zen: Gesamt-Ladezustand aller Packs (wird aus data.electricLevel gefüllt).
+* bat: aktueller Akku-Arbeitsmodus (Standby, Laden, Entladen).
+* modus: Textdarstellung des Modus, für die Ausgabe.
+* packs: ein Objekt, in dem jedes Pack mit Seriennummer als Schlüssel abgelegt wird.
 
 ⸻
 
@@ -38,14 +38,14 @@ Es sammelt Daten zu jedem Akku in einer globalen Struktur (packs) und gibt diese
           (daten.minV !== undefined ? daten.minV + "V" : "-V") + " .. " +
           (daten.maxV !== undefined ? daten.maxV + "V" : "-V") + " " +
           (daten.maxT !== undefined ? daten.maxT + "°" : "-°"));
-}
+          }
 
-	•	Ausgabeformat:
+* Ausgabeformat:
 
 MODUS SN: SOC% minV .. maxV maxT°
 
 
-	•	Beispiel:
+* Beispiel:
 
 LOAD 123456: 85% 3,45V .. 4,15V 28°
 
@@ -58,9 +58,9 @@ LOAD 123456: 85% 3,45V .. 4,15V 28°
     for (let sn in packs) {
         Druck(sn);
     }
-}
+    }
 
-	•	Schleife über alle bekannten Akkus (packs) → ruft jeweils Druck(sn) auf.
+* Schleife über alle bekannten Akkus (packs) → ruft jeweils Druck(sn) auf.
 
 ⸻
 
@@ -70,8 +70,8 @@ LOAD 123456: 85% 3,45V .. 4,15V 28°
     MQTT.subscribe("**MyAppKey**/#", function (topic, msg) {
     let data = JSON.parse(msg);
 
-	•	Abonniert alle Topics unter MyAppKey/#.
-	•	Erwartet JSON-Nachrichten und parsed sie in data.
+* Abonniert alle Topics unter MyAppKey/#.
+* Erwartet JSON-Nachrichten und parsed sie in data.
 
 ⸻
 
