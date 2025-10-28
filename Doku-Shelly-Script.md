@@ -172,8 +172,7 @@ STBY 1234567890: 99% 3.60V .. 3.69V 25.0°
 
 * **Sicherheit:** API-Key und Telefonnummer nicht im Klartext speichern.
 * **Grenzwerte:** Schwellen für „voll“ oder „leer“ anpassbar.
-* **Alternative Messenger:** CallMeBot unterstützt auch Telegram und WhatsApp.
-* **Logging:** Optional Speicherung in Datei oder MQTT-Retain-Topic möglich.
+* **Alternative Messenger:** CallMeBot unterstützt auch Telegram und WhatsApp..
 
 ---
 
