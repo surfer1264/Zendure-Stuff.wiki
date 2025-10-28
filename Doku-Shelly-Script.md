@@ -141,8 +141,9 @@ if (data.electricLevel !== undefined) {
 
 	•	Wenn sich der Gesamt-SOC (electricLevel) ändert → alle Akkus neu ausgeben.
 
-        * Benachrichtigung senden:
-                 Wenn der Akku ≥ 99 % geladen ist.
+
+Benachrichtigung senden:
+Wenn der Akku ≥ 99 % geladen ist.
 Nur einmal pro Ladevorgang (durch packs.messageSent abgesichert).
 Reset des Sendeflags:
 Sobald der Ladezustand wieder unter 95 % fällt, kann beim nächsten Voll-Laden erneut eine Nachricht gesendet werden.
