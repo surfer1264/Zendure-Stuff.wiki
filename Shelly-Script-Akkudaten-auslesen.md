@@ -34,7 +34,7 @@ Den `Appkey` braucht man noch für folgendes Shelly-Script und muss dort gegen "
 - Telegram
 - Whatsapp
 
-im Script-Code ist dann API-Key und Phone-Number zu ersetzen (beispielhaft hier für Signal
+im Script-Code ist dann API-Key und Phone-Number zu ersetzen (beispielhaft hier für Signal)
 
 	let url = "https://api.callmebot.com/signal/send.php" +
 	"?phone=PHONE-STRING" +
