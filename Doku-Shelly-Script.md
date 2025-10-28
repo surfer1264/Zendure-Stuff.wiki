@@ -28,17 +28,16 @@ Es sammelt Daten zu jedem Akku in einer globalen Struktur (packs) und gibt diese
 
 3. Druckfunktion für einen Akku
 
-    function Druck(sn) {
-    let daten = packs[sn];
-    if (!daten) return;
-
-    print(modus +
-          sn + ": " +
-          (daten.soc !== undefined ? daten.soc + "%" : "-%") + " " +
-          (daten.minV !== undefined ? daten.minV + "V" : "-V") + " .. " +
-          (daten.maxV !== undefined ? daten.maxV + "V" : "-V") + " " +
-          (daten.maxT !== undefined ? daten.maxT + "°" : "-°"));
-          }
+`    function Druck(sn) {`
+    `let daten = packs[sn];`
+    `if (!daten) return;`
+    `print(modus +`
+          `sn + ": " +`
+          `(daten.soc !== undefined ? daten.soc + "%" : "-%") + " " +`
+          `(daten.minV !== undefined ? daten.minV + "V" : "-V") + " .. " +`
+          `(daten.maxV !== undefined ? daten.maxV + "V" : "-V") + " " +`
+          `(daten.maxT !== undefined ? daten.maxT + "°" : "-°"));`
+          `}`
 
 * Ausgabeformat:
 
