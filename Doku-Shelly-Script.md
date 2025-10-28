@@ -122,7 +122,7 @@ Wenn sich der Modus ändert → `DruckAlle()` zur Aktualisierung.
 
 Wenn sich der Wert ändert:
 
-* `Zen` wird aktualisiert
+* `Zen` wird aktualisiert (electriclevel)
 * `DruckAlle()` erneut aufgerufen
 
 Ab einem Ladezustand von **≥ 99 %**:
