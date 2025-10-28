@@ -28,7 +28,7 @@ Es sammelt Daten zu jedem Akku in einer globalen Struktur (packs) und gibt diese
 
 3. Druckfunktion für einen Akku
 
-function Druck(sn) {
+    function Druck(sn) {
     let daten = packs[sn];
     if (!daten) return;
 
@@ -54,7 +54,7 @@ LOAD 123456: 85% 3,45V .. 4,15V 28°
 
 4. Druckfunktion für alle Akkus
 
-function DruckAlle() {
+    function DruckAlle() {
     for (let sn in packs) {
         Druck(sn);
     }
@@ -67,7 +67,7 @@ function DruckAlle() {
 5. MQTT Listener
 **Achtung**: MyAppKey muss mit dem eigenen und richtigen `AppKey `ersetzt werden
 
-MQTT.subscribe("**MyAppKey**/#", function (topic, msg) {
+    MQTT.subscribe("**MyAppKey**/#", function (topic, msg) {
     let data = JSON.parse(msg);
 
 	•	Abonniert alle Topics unter MyAppKey/#.
@@ -77,7 +77,7 @@ MQTT.subscribe("**MyAppKey**/#", function (topic, msg) {
 
 a) Packdaten verarbeiten
 
-if (data.packData) {
+    if (data.packData) {
     for (let i = 0; i < data.packData.length; i++) {
         let pack = data.packData[i];
         let sn = pack.sn;
@@ -114,7 +114,7 @@ if (data.packData) {
 
 b) Packzustand verarbeiten
 
-if (data.packState !== undefined) {
+    if (data.packState !== undefined) {
     if (bat !== data.packState) {
         bat = data.packState;
         switch (bat) {
@@ -132,7 +132,7 @@ if (data.packState !== undefined) {
 
 c) Gesamtladezustand verarbeiten
 
-if (data.electricLevel !== undefined) {
+    if (data.electricLevel !== undefined) {
     if (Zen !== data.electricLevel) {
         Zen = data.electricLevel;
         DruckAlle();
