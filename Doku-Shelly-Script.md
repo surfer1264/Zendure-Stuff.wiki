@@ -22,7 +22,7 @@ Es überwacht folgende Werte:
 * **Betriebsmodus (Laden, Entladen, Standby)**
 * **Gesamtladezustand aller Packs**
 
-Wenn der Gesamtladestand **≥ 99 %** erreicht, sendet das Skript **einmalig eine Signal-Benachrichtigung** über den Dienst **[[CallMeBot](https://www.callmebot.com/)](https://www.callmebot.com/)**.
+Wenn der Gesamtladestand **≥ 99 %** erreicht, sendet das Skript **einmalig eine Signal-Benachrichtigung** über den Dienst **[[CallMeBot](https://www.callmebot.com/)](https://www.callmebot.com/)**. Der Dienst ist kostenfrei.
 Sinkt der Ladezustand wieder **unter 95 %**, kann beim nächsten Ladevorgang erneut eine Nachricht verschickt werden.
 
 ---
@@ -152,7 +152,7 @@ https://api.callmebot.com/signal/send.php
 Erfordert:
 
 * Ein Signal-Konto
-* Registrierung bei [CallMeBot](https://www.callmebot.com/)
+* Registrierung bei [CallMeBot](https://www.callmebot.com/) - kostenfrei
 
 Erfolgs- oder Fehlermeldungen werden über `print()` ausgegeben.
 
