@@ -17,10 +17,10 @@ https://github.com/Zendure/Zendure-HA
 # Was ist Z-HA?
 
 Der Anspruch ist sehr vielfältig
-- Monitoring Plattform (Nur Lesen)
-- Hubs steuern
+- Monitoring Plattform (Nur Lesen aller Daten)
+- Hubs steuern/konfigurieren (Entladegrenzen einstellen, etc.)
 - komplette Regelung übernehmen
-- Steuerung aller Hubs eines Haushaltes unter Berücksichtigung der untersch. Akkukonfigurationen
+- Regelung aller Hubs eines Haushaltes unter Berücksichtigung der untersch. Akkukonfigurationen
 
 https://github.com/Zendure/Zendure-HA/wiki/Power-distribution-strategy
 
