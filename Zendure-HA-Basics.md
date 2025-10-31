@@ -68,7 +68,7 @@ https://github.com/Zendure/Zendure-HA/wiki/Fuse-Group
 
 ### Smarte Leistungssteuerung
 
-Eine Regelung auf den Sollwert Null
+Eine Regelung auf den Sollwert Null. Hier gibt es keine Einflussmöglichkeiten (Alternative zu Smart CT)
 
 ### Manuelle Leistungsregelung
 
@@ -88,8 +88,11 @@ Die Hubs haben keinen Zugang zur Cloud mehr, die Zendure App verliert Ihre Funkt
 
 
 
+# Meine Nutzung
 
-
+- Monitor
+- Grundlage meines eigenen [Regelframeworks](https://github.com/surfer1264/Zendure-Stuff/wiki/Regeln-mit-HomeAssistent)
+- Cloudmodus
 
 
 
