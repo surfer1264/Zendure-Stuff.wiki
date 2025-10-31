@@ -5,7 +5,7 @@ Manche starten ihr Abenteuer mit Home Assistent wegen Z-HA.
 Z-HA ist eine sehr komplexe HA Integration und die Dokumentation ist leider nur rudimentär.
 Daher werden bei der Inbetriebnahme gerne wichtige Aspekte übersehen.
 
-Ich versuche hier ein paar Basics mitzugeben
+Ich versuche hier ein paar Basics und Einblicke mitzugeben.
 
 # Hintergrund
 Z-HA ist ein OpenSource Projekt und kann über den HACS-Store im HA geladen werden.
