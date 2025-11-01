@@ -21,6 +21,7 @@
 <img  height="300" alt="image" src="https://github.com/user-attachments/assets/e9628e3b-5cab-43e9-aaf6-5f79ce21a98f" />
 
 -----
+## Installation
 
 **Lade das neue Paket Zendure HA Integration aus dem HACS Store**
 
