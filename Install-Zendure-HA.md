@@ -110,10 +110,11 @@ Aha die Akkus sind nun auch angekommen.
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/9727435a-f15f-4ba4-beee-6d10cd28b718" />
 
 -----
+## Konfiguration
 
 **Dont forget to add**
 
-Unbedingt **eine Sicherungsgruppe** auswählen, da sonst keine Steuerungsmechanismen funktionieren (wenn man diese nutzen möchte)
+Unbedingt **eine Sicherungsgruppe** auswählen, da **sonst keine Steuerungsmechanismen** funktionieren (wenn man diese nutzen möchte)
 
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/b8998e93-772e-4614-9827-3f3c41a8bc5d" />
 
@@ -138,8 +139,11 @@ Hier hilft ein **Deaktivieren** und **Aktivieren** der Integration im HA (ggf. R
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/648932b6-980e-41cc-9907-3ce2ef1e8f0c" />
 
 
+**Wichtig**
 
+Wenn ihr Z-Ha zum Regeln einsetzen wollt, dann muss man HEMS&Co und Smart CT deaktivieren, unbedingt.
 
+Es kann nur EINEN geben.
 
 
 
