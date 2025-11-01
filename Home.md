@@ -11,7 +11,7 @@ Ich stelle hier mein(e) Projekt vor, mit dem ich eine Überwachung realisiert ha
 
 * [externe Regelung mit HA bauen](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelung-zur-Nulleinspeisung-Nullbezug)
 
-* [Zendure-HA installieren](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA)
+* [Z-HA Basics](https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HA-Basics)
 
 * [Quellen rund um das Thema und HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
 
