@@ -20,9 +20,9 @@
 
   * [Installations-Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
 
-* [Zendure-HA installieren](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA)
+* [Z-HA Basics](https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HA-Basics)
 
-  * [Z-HA Basics](https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HA-Basics)
+  * [Zendure-HA installieren](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA)
   * [Entitäten des SF1200 der Zendure HA Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200_Entity_der_Zendure_HA_Integration)
 
 * [Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-3EM-Pro-einbauen)
