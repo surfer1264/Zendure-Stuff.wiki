@@ -74,6 +74,23 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 	let minVoltWarn  = 3.0;              // Volt, Unterspannungsgrenze, kleiner als...!!!
 	let minVoltReset = 3.1;              // Volt, Erholungsgrenze zum Zurücksetzen der Warnung
 
+## Achtung: Struktur einer Messengernachricht
+
+Wenn Ihr selber Nachrichten für Euren Messenger kreiert, dann achtet auf EINFACHE Texte: 
+Leerzeichen, Sonderzeichen, Symbole sind nicht erlaubt!
+
+**Beispiel:**
+
+Wenn `text = "ONLY A TEST Akku ist jetzt voll (1%)"` ist, dann enthält es Leerzeichen und Sonderzeichen 
+
+Shelly bricht den Request stillschweigend ab (gibt keinen HTTP-Fehler, weil der Aufruf formal gültig ist, aber der Server die Anfrage verwirft).
+
+Erlaubt ist
+
+`text = "ONLY_A_TEST_Akku_ist_jetzt_voll_(" + Zen + "%)")`
+
+Um die Funktionsfähigkeit des Sendens zu testen, nehmt den Kommentarbegrenzer // aus der letzten Zeile raus, startet das Script und schaut, ob die Nachricht ankommt. Hinterher baut Ihr die Kommentarbegrenzer // wieder ein.
+
 
 ## Das Shelly Script
 
