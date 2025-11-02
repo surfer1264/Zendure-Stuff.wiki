@@ -59,9 +59,9 @@ Stellt Euch die Schwellwerte entsprechend ein.
 Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wird so lange keine Meldung mehr geschickt bis der jeweilige RESET-Wert Über/unterschritten wird.
 
 	// Schwellwerte:
-	let vollSchwelle = 99;               // Prozent, ab wann Akku als „voll“ gilt
+	let vollSchwelle = 99;               // Prozent, ab wann Akku als „voll“ gilt, größer als....!!!
 	let entladeReset = 95;               // Prozent, ab wann erneute Vollmeldung erlaubt ist
-	let minVoltWarn  = 3.0;              // Volt, Unterspannungsgrenze
+	let minVoltWarn  = 3.0;              // Volt, Unterspannungsgrenze, kleiner als...!!!
 	let minVoltReset = 3.1;              // Volt, Erholungsgrenze zum Zurücksetzen der Warnung
 
 
