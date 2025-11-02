@@ -94,8 +94,8 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 	let signalKey   = "YOUR_API_KEY";    // dein API Key
 
 	// Schwellwerte:
-	let vollSchwelle = 29;               // Prozent, ab wann Akku als „voll“ gilt
-	let entladeReset = 28;               // Prozent, ab wann erneute Vollmeldung erlaubt ist
+	let vollSchwelle = 99;               // Prozent, ab wann Akku als „voll“ gilt
+	let entladeReset = 90;               // Prozent, ab wann erneute Vollmeldung erlaubt ist
 	let minVoltWarn  = 3.0;              // Volt, Unterspannungsgrenze
 	let minVoltReset = 3.1;              // Volt, Erholungsgrenze zum Zurücksetzen der Warnung
 
