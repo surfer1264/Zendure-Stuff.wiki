@@ -38,7 +38,7 @@ Den `Appkey` braucht man dann noch für das folgendes Shelly-Script und muss dor
 
 ## 2. Voraussetzung 
 
-Über [Callmeabot](https://www.callmebot.com) organisiert man sich einen kostenfreien API-Key für den Messenger seiner Wahl
+Über [Callmebot](https://www.callmebot.com) organisiert man sich einen kostenfreien API-Key für den Messenger seiner Wahl
 
 - Signal
 - Telegram
@@ -51,7 +51,7 @@ im SorceCode des folgenden Scrip ist dann `API-Key` und `Phone-Number` in den en
 	let signalKey   = "YOUR_API_KEY";    // dein API Key
 
 
-Für Whatsapp und andere Dienste sieht der String, bzw- die Reihenfolge ggf. etwas anders aus (die Beispiele seht Ihr auf der Webseite von Callmeabot)
+Für Whatsapp und andere Dienste sieht der String, bzw- die Reihenfolge ggf. etwas anders aus (die Beispiele seht Ihr auf der Webseite von [Callmebot](https://www.callmebot.com))
 
 Dies ist der Aufruf für Signal. der url-Aufbau für die anderen beiden Messenger ist leicht anzupassen.
 
