@@ -94,13 +94,13 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 	let signalKey   = "YOUR_API_KEY";    // dein API Key
 
 	// Schwellwerte:
-	let vollSchwelle = 99;               // Prozent, ab wann Akku als „voll“ gilt
-	let entladeReset = 95;               // Prozent, ab wann erneute Vollmeldung erlaubt ist
+	let vollSchwelle = 29;               // Prozent, ab wann Akku als „voll“ gilt
+	let entladeReset = 28;               // Prozent, ab wann erneute Vollmeldung erlaubt ist
 	let minVoltWarn  = 3.0;              // Volt, Unterspannungsgrenze
 	let minVoltReset = 3.1;              // Volt, Erholungsgrenze zum Zurücksetzen der Warnung
 
 	// ==================== VARIABLEN ====================
-	let Zen = 0;                         // Gesamt-Ladezustand
+	let Zen = 1;                         // Gesamt-Ladezustand
 	let bat = 9;                         // Akku-Arbeitsmodus
 	let modus = "OPEN ";                 // Textdarstellung Modus
 	let packs = {};                      // Datenstruktur für alle Zellen
@@ -173,7 +173,7 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 					if (packs[sn].minV < minVoltWarn) {
 						if (!lowVoltMsgSent[sn]) {
 							lowVoltMsgSent[sn] = true;
-							sendSignalMessage("⚠️ Zelle " + sn + " hat nur " + packs[sn].minV + " V!");
+							sendSignalMessage("Zelle_" + sn + "hat_nur_" + packs[sn].minV + "_V!");
 						}
 					} else if (packs[sn].minV > minVoltReset) {
 						lowVoltMsgSent[sn] = false;
@@ -208,7 +208,7 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 				if (Zen >= vollSchwelle) {
 					if (!akkuVollMsgSent) {
 						akkuVollMsgSent = true;
-						sendSignalMessage("🔋 Akku ist jetzt voll (" + Zen + "%)");
+						sendSignalMessage("Akku_ist_jetzt_voll_(" + Zen + "%)");
 					}
 				} else if (Zen < entladeReset) {
 					akkuVollMsgSent = false;
@@ -218,6 +218,5 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 	});
 
 	print("📡 MQTT-Überwachung aktiv auf Topic:", mqttTopic);
-
-
-
+	//Test einer Nachricht
+	//sendSignalMessage("ONLY_A_TEST_Akku_ist_jetzt_voll_(" + Zen + "%)");
