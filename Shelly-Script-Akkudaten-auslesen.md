@@ -77,7 +77,7 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 ## Achtung: Struktur einer Messengernachricht
 
 Wenn Ihr selber Nachrichten für Euren Messenger kreiert, dann achtet auf EINFACHE Texte: 
-Leerzeichen, Sonderzeichen, Symbole sind nicht erlaubt!
+Leerzeichen, Sonderzeichen, Symbole sind nicht erlaubt!🚫 (ohne Vorkehrungen)
 
 **Beispiel:**
 
