@@ -1,6 +1,6 @@
 Ursprünglicher Ideengeber: [ZenUser10Ldv6SB](https://forum.zendure.com/u/f7e50a091fedb1f53a7cca42923a3247)
 
-[Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script)
+[Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script) - in einer seiner ersten Fassungen
 
 ## Was macht das Script
 ✅ Das Script liest einige Akkudaten der am Solarflow angeschlossenen Akkus aus. (`minVol`, `maxVol`,`soclevel`, `temperatur`)
