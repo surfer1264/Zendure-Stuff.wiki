@@ -1,3 +1,13 @@
+# 🔋 AkkuVoltCheck — MQTT Akku-Überwachungsskript
+
+## ⚠️ Warnhinweis
+
+> **VORSICHT!**
+> Dieses Skript **beobachtet nur** den Zustand deines Akkus.
+> Es greift **nicht aktiv ein**, wenn du falsche Ladestrategien oder Spannungen einsetzt.
+> Verwende es also **auf eigene Verantwortung!**
+> Test ordentlich
+
 Ursprünglicher Ideengeber: [ZenUser10Ldv6SB](https://forum.zendure.com/u/f7e50a091fedb1f53a7cca42923a3247)
 
 [Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script) - in einer seiner ersten Fassungen
