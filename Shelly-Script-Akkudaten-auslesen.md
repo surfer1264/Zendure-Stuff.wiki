@@ -97,7 +97,7 @@ Um die Funktionsfähigkeit des Sendens zu testen, nehmt den Kommentarbegrenzer /
 
 ## Das Shelly Script
 
-Aktueller Code immer [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/Shelly_Akku_Volt)
+IMMER den aktuellen Code verwenden: [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/Shelly_Akku_Volt)
 
 Alternative für Hyper (Überwachung der Gerätetemperatur des Hyper): [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/Shelly_Akku_Volt_Hyper_Temp)
 
