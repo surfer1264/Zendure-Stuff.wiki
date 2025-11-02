@@ -75,6 +75,12 @@ Dies ist der Aufruf für Signal. der url-Aufbau für die anderen beiden Messenge
 				  "&apikey=" + signalKey +
 				  "&text=" + text;
 
+	// Whatsapp-Nachricht senden: TESTEN/TESTEN
+	function sendSignalMessage(text) {
+		let url = "https://api.callmebot.com/whatsapp.php" +
+				  "?phone=" + signalPhone +
+				   "&text=" + text +;
+				   "&apikey=" signalKey;
 
 ## 3. Schwellwerte
 
