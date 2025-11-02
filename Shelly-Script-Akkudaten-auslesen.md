@@ -96,6 +96,8 @@ Um die Funktionsfähigkeit des Sendens zu testen, nehmt den Kommentarbegrenzer /
 
 Aktueller Code immer [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/Shelly_Akku_Volt)
 
+Alternative für Hyper (Überwachung der Gerätetemperatur des Hyper): [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/Shelly_Akku_Volt_Hyper_Temp)
+
 
 	// ========== AkkuVolt Watchdog mit Signal-Benachrichtigungen ==========
 	// Erkennt Akku-Zustand und sendet Nachrichten bei:
