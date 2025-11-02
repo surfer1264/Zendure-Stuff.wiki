@@ -53,6 +53,16 @@ im SorceCode des folgenden Scrip ist dann `API-Key` und `Phone-Number` in den en
 
 Für Whatsapp und andere Dienste sieht der String, bzw- die Reihenfolge ggf. etwas anders aus (die Beispiele seht Ihr auf der Webseite von Callmeabot)
 
+Dies ist der Aufruf für Signal. der url-Aufbau für die anderen beiden Messenger ist leicht anzupassen.
+
+	// Signal-Nachricht senden:
+	function sendSignalMessage(text) {
+		let url = "https://api.callmebot.com/signal/send.php" +
+				  "?phone=" + signalPhone +
+				  "&apikey=" + signalKey +
+				  "&text=" + text;
+
+
 ## 3. Schwellwerte
 
 Stellt Euch die Schwellwerte entsprechend ein. 
