@@ -262,39 +262,3 @@ Alternative für Hyper (Überwachung der Gerätetemperatur des Hyper): [HIER](ht
 	//Test einer Nachricht
 	//sendSignalMessage("ONLY_A_TEST_Akku_ist_jetzt_voll_(" + Zen + "%)");
 
-
-## Ausgabe ( beispielhaft)
-
-⚡ Starte AkkuVolt + HyperTemp Watchdog — bitte vorsichtig benutzen!
-📡 MQTT-Überwachung aktiv auf Topic: MYAppKEY/#
-
-📨 Sende Signal-Nachricht: https://api.callmebot.com/signal/send.php?phone=%2B4917XXXXXXXX&apikey=YOUR_API_KEY&text=%E2%9C%85%20Watchdog%20gestartet%20%E2%80%93%20Shelly-%C3%9Cberwachung%20aktiv.
-✅ Nachricht erfolgreich gesendet.
-
-OPEN  A1001: 97% 3.42V .. 3.47V  28.9°
-OPEN  A1002: 97% 3.43V .. 3.46V  29.1°
-🌡️ Hyper Temperatur: 27.5 °C
-
-LOAD  A1001: 99% 3.49V .. 3.54V  30.0°
-LOAD  A1002: 99% 3.48V .. 3.53V  30.2°
-🌡️ Hyper Temperatur: 31.8 °C
-📨 Sende Signal-Nachricht: https://api.callmebot.com/signal/send.php?phone=%2B4917XXXXXXXX&apikey=YOUR_API_KEY&text=%F0%9F%94%8B%20Akku%20ist%20jetzt%20voll%20(99%25)
-✅ Nachricht erfolgreich gesendet.
-
-UNLD  A1001: 94% 3.32V .. 3.36V  27.7°
-UNLD  A1002: 93% 3.31V .. 3.35V  27.8°
-🌡️ Hyper Temperatur: 35.0 °C
-
-UNLD  A1001: 92% 3.00V .. 3.33V  28.1°
-⚠️ Zelle A1001 hat nur 3.00V!
-📨 Sende Signal-Nachricht: https://api.callmebot.com/signal/send.php?phone=%2B4917XXXXXXXX&apikey=YOUR_API_KEY&text=%E2%9A%A0%EF%B8%8F%20Zelle%20A1001%20hat%20nur%203.00V%21
-✅ Nachricht erfolgreich gesendet.
-
-UNLD  A1001: 91% 2.98V .. 3.32V  28.0°
-🌡️ Hyper Temperatur: 42.6 °C
-📨 Sende Signal-Nachricht: https://api.callmebot.com/signal/send.php?phone=%2B4917XXXXXXXX&apikey=YOUR_API_KEY&text=%F0%9F%94%A5%20Achtung%21%20Hyper-Temperatur%20zu%20hoch%3A%2042.6%20%C2%B0C
-✅ Nachricht erfolgreich gesendet.
-
-STBY  A1001: 94% 3.36V .. 3.39V  26.7°
-STBY  A1002: 94% 3.37V .. 3.40V  26.5°
-🌡️ Hyper Temperatur: 28.7 °C
