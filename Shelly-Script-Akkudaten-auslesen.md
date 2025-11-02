@@ -3,14 +3,16 @@ Ursprünglicher Ideengeber: [ZenUser10Ldv6SB](https://forum.zendure.com/u/f7e50a
 [Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script)
 
 ## Was macht das Script
-Das Script liest einige Akkudaten der am Solarflow angeschlossenen Akkus aus. (`minVol`, `maxVol`,`soclevel`, `temperatur`)
+✅ Das Script liest einige Akkudaten der am Solarflow angeschlossenen Akkus aus. (`minVol`, `maxVol`,`soclevel`, `temperatur`)
 
-Wenn der `electriclevel `des Systems 100% erreicht, wird eine Nachricht an einen Messenger geschickt.
+✅ Wenn der `electriclevel `des Systems größer 99% erreicht, wird eine Nachricht an einen Messenger geschickt.
 
-Wenn `minVol `unter einen Schwellwert fällt, wird eine Nachricht an einen Messenger geschickt.
+✅ Wenn `minVol `unter einen Schwellwert fällt, wird eine Nachricht an einen Messenger geschickt.
 
 ✅ Alle Konfigurationsparameter (Topic, Telefonnummer, AppKey, ) sind jetzt oben im Script einstellbar.
+
 ✅ Die Benachrichtigungen für „Akku voll“ und „Zelle unter 3 V“ funktionieren unverändert.
+
 ✅ Die Schwellwerte für die Benachrichtigungen der zu überwachenden Werte sind als Variablen definiert und können im Script oben angepasst werden 
 
 ## 1. Voraussetzung 
