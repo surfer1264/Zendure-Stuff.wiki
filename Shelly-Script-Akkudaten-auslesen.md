@@ -11,7 +11,7 @@ Ursprünglicher Ideengeber: [ZenUser10Ldv6SB](https://forum.zendure.com/u/f7e50a
 
 ✅ Alle Konfigurationsparameter (Topic, Telefonnummer, AppKey, ) sind jetzt oben im Script einstellbar.
 
-✅ Die Benachrichtigungen für „Akku voll“ und „Zelle unter 3 V“ funktionieren unverändert.
+✅  Benachrichtigungen für „Akku voll“ und „Zelle unter 3 V“ funktionieren hier mit Signal (aber anpassbar für Whatsapp, Telegram)
 
 ✅ Die Schwellwerte für die Benachrichtigungen der zu überwachenden Werte sind als Variablen definiert und können im Script oben angepasst werden 
 
