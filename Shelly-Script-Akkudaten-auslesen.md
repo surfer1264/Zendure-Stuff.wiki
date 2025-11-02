@@ -43,8 +43,11 @@ Den `Appkey` braucht man dann noch für das folgendes Shelly-Script und muss dor
 - Signal
 - Telegram
 - Whatsapp
+- Facebook
 
-im SorceCode des folgenden Scrip ist dann `API-Key` und `Phone-Number` in den entsprechenden zwei Zeilen zu ersetzen (beispielhaft hier für Signal)
+(WIE?: man sendet eine Nachricht an den BOT von seinem Messenger und erhält den API-Key und eine PHONE-ID zurück, siehe Wenseite)
+
+im SourceCode des folgenden Scrip ist dann `API-Key` und `Phone-Number` in den entsprechenden zwei Zeilen zu ersetzen (beispielhaft hier für Signal)
 
 	// Signal (CallMeBot) Einstellungen:
 	let signalPhone = "PHONE-STRING";    // z. B. +4917XXXXXXXX
