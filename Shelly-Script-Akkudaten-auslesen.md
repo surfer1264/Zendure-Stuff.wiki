@@ -6,7 +6,7 @@
 > Dieses Skript **beobachtet nur** den Zustand deines Akkus.
 > Es greift **nicht aktiv ein**, wenn du falsche Ladestrategien oder Spannungen einsetzt.
 > Verwende es also **auf eigene Verantwortung!**
-> Test ordentlich
+> **Teste ordentlich**
 
 Ursprünglicher Ideengeber: [ZenUser10Ldv6SB](https://forum.zendure.com/u/f7e50a091fedb1f53a7cca42923a3247)
 
