@@ -104,7 +104,10 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 	let bat = 9;                         // Akku-Arbeitsmodus
 	let modus = "OPEN ";                 // Textdarstellung Modus
 	let packs = {};                      // Datenstruktur für alle Zellen
-	let lowVoltMsgSent = false;          // Warnung über Unterspannung gesendet?
+
+	// Flags für Nachrichten
+	let akkuVollMsgSent = false;         // ob Akku-Vollmeldung bereits gesendet wurde
+	let lowVoltMsgSent = {};             // Objekt: pro Zelle merken, ob Unterspannungswarnung gesendet wurde
 
 	// ==================== HILFSFUNKTIONEN ====================
 
@@ -158,6 +161,7 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 
 				if (!packs[sn]) {
 					packs[sn] = { soc: undefined, minV: undefined, maxV: undefined, maxT: undefined };
+					lowVoltMsgSent[sn] = false; // pro Zelle initialisieren
 				}
 
 				// Werte übernehmen
@@ -167,12 +171,12 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 
 					// --- Unterspannung prüfen ---
 					if (packs[sn].minV < minVoltWarn) {
-						if (!lowVoltMsgSent) {
-							lowVoltMsgSent = true;
+						if (!lowVoltMsgSent[sn]) {
+							lowVoltMsgSent[sn] = true;
 							sendSignalMessage("⚠️ Zelle " + sn + " hat nur " + packs[sn].minV + " V!");
 						}
 					} else if (packs[sn].minV > minVoltReset) {
-						lowVoltMsgSent = false;
+						lowVoltMsgSent[sn] = false;
 					}
 				}
 				if (pack.maxTemp !== undefined) packs[sn].maxT = pack.maxTemp - 273.1;
@@ -202,17 +206,18 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 				DruckAlle();
 
 				if (Zen >= vollSchwelle) {
-					if (!packs.messageSent) {
-						packs.messageSent = true;
+					if (!akkuVollMsgSent) {
+						akkuVollMsgSent = true;
 						sendSignalMessage("🔋 Akku ist jetzt voll (" + Zen + "%)");
 					}
 				} else if (Zen < entladeReset) {
-					packs.messageSent = false;
+					akkuVollMsgSent = false;
 				}
 			}
 		}
 	});
 
 	print("📡 MQTT-Überwachung aktiv auf Topic:", mqttTopic);
+
 
 
