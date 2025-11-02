@@ -45,7 +45,7 @@ Den `Appkey` braucht man dann noch für das folgendes Shelly-Script und muss dor
 - Whatsapp
 - Facebook
 
-(WIE?: man sendet eine Nachricht an den BOT von seinem Messenger und erhält den API-Key und eine PHONE-ID zurück, siehe Wenseite)
+(WIE?: man sendet eine Nachricht an den BOT von seinem Messenger und erhält den API-Key und eine PHONE-ID zurück, siehe Webseite von CallMeBot)
 
 im SourceCode des folgenden Scrip ist dann `API-Key` und `Phone-Number` in den entsprechenden zwei Zeilen zu ersetzen (beispielhaft hier für Signal)
 
