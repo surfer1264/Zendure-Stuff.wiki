@@ -94,6 +94,9 @@ Um die Funktionsfähigkeit des Sendens zu testen, nehmt den Kommentarbegrenzer /
 
 ## Das Shelly Script
 
+Aktueller Code immer [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/Shelly_Akku_Volt)
+
+
 	// ========== AkkuVolt Watchdog mit Signal-Benachrichtigungen ==========
 	// Erkennt Akku-Zustand und sendet Nachrichten bei:
 	//  - Akku voll (>= 99 %)
