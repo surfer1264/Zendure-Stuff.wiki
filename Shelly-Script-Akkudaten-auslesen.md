@@ -1,4 +1,4 @@
-# 🔋 AkkuVoltCheck — MQTT Akku-Überwachungsskript
+# 🔋 AkkuWatchDog — MQTT Akku-Überwachungsskript
 
 ## ⚠️ Warnhinweis
 
