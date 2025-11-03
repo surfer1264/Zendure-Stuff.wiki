@@ -56,7 +56,7 @@ Den `Appkey` braucht man dann noch für das folgendes Shelly-Script und muss dor
 
 (WIE?: man sendet eine Nachricht an den BOT von seinem Messenger und erhält den API-Key und eine PHONE-ID zurück, siehe Webseite von CallMeBot).
 
-_Info: die Phone-Number, die zurückkommt ist ggf. eine eindeutige ID 🆔, die so aussehen kann (Beispiel) 25a7d32b-0c51-44d8-b11b-c5bc73294abc. Ihr könnt die API mit der UUID anstelle der Telefonnummer verwenden._
+_Info: die Phone-Number, die zurückkommt ist ggf. eine eindeutige ID 🆔, die so aussehen kann (nur Beispiel) 25a7d32b-0c51-44d8-b11b-c5bc73294abc. Ihr könnt die API mit der UUID anstelle der Telefonnummer verwenden._
 
 im SourceCode des folgenden Script ist dann `API-Key` und `Phone-Number` in den entsprechenden zwei Zeilen zu ersetzen (beispielhaft hier für Signal)
 
