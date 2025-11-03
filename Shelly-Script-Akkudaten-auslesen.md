@@ -10,7 +10,6 @@
 
 Ursprünglicher Ideengeber: [ZenUser10Ldv6SB](https://forum.zendure.com/u/f7e50a091fedb1f53a7cca42923a3247)
 
-[Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script) - in einer seiner ersten Fassungen
 
 ## Was macht das Script
 ✅ Das Script liest einige Akkudaten der am Solarflow angeschlossenen Akkus aus. (`minVol`, `maxVol`,`soclevel`, `temperatur`)
@@ -115,152 +114,9 @@ Um die Funktionsfähigkeit des Sendens zu testen, nehmt den Kommentarbegrenzer /
 
 ## Das Shelly Script
 
-IMMER den aktuellen Code verwenden: [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/Shelly_Akku_Volt)
+[Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script) - in einer seiner ersten Fassungen
+
+**IMMER** den aktuellen Code verwenden: [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/Shelly_Akku_Volt)
 
 Alternative für Hyper (Überwachung der Gerätetemperatur des Hyper): [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/Shelly_Akku_Volt_Hyper_Temp)
-
-
-	// ========== AkkuVolt Watchdog mit Signal-Benachrichtigungen ==========
-	// Erkennt Akku-Zustand und sendet Nachrichten bei:
-	//  - Akku voll (>= 99 %)
-	//  - Unterspannung einzelner Zellen (< 3.0 V)
-
-	print("⚡ Starte AkkuVolt-Watchdog — bitte vorsichtig benutzen!");
-
-	// ==================== EINSTELLUNGEN ====================
-
-	// MQTT-Topic deines BMS oder Gateways:
-	let mqttTopic   = "MYAppKEY/#";
-
-	// Signal (CallMeBot) Einstellungen:
-	let signalPhone = "PHONE-STRING";    // z. B. +4917XXXXXXXX
-	let signalKey   = "YOUR_API_KEY";    // dein API Key
-
-	// Schwellwerte:
-	let vollSchwelle = 99;               // Prozent, ab wann Akku als „voll“ gilt
-	let entladeReset = 90;               // Prozent, ab wann erneute Vollmeldung erlaubt ist
-	let minVoltWarn  = 3.0;              // Volt, Unterspannungsgrenze
-	let minVoltReset = 3.1;              // Volt, Erholungsgrenze zum Zurücksetzen der Warnung
-
-	// ==================== VARIABLEN ====================
-	let Zen = 1;                         // Gesamt-Ladezustand
-	let bat = 9;                         // Akku-Arbeitsmodus
-	let modus = "OPEN ";                 // Textdarstellung Modus
-	let packs = {};                      // Datenstruktur für alle Zellen
-
-	// Flags für Nachrichten
-	let akkuVollMsgSent = false;         // ob Akku-Vollmeldung bereits gesendet wurde
-	let lowVoltMsgSent = {};             // Objekt: pro Zelle merken, ob Unterspannungswarnung gesendet wurde
-
-	// ==================== HILFSFUNKTIONEN ====================
-
-	// Signal-Nachricht senden:
-	function sendSignalMessage(text) {
-		let url = "https://api.callmebot.com/signal/send.php" +
-				  "?phone=" + signalPhone +
-				  "&apikey=" + signalKey +
-				  "&text=" + text;
-
-		print("📨 Sende Signal-Nachricht: " + url);
-
-		Shelly.call("HTTP.GET", { url: url }, function (result, error_code, error_msg) {
-			if (error_code === 0) {
-				print("✅ Nachricht erfolgreich gesendet.");
-			} else {
-				print("❌ Fehler beim Senden: " + error_msg);
-			}
-		});
-	}
-
-	// Ausgabe eines einzelnen Akkus:
-	function Druck(sn) {
-		let daten = packs[sn];
-		if (!daten) return;
-		print(modus +
-			  sn + ": " +
-			  (daten.soc !== undefined ? daten.soc + "%" : "-%") + " " +
-			  (daten.minV !== undefined ? daten.minV + "V" : "-V") + " .. " +
-			  (daten.maxV !== undefined ? daten.maxV + "V" : "-V") + " " +
-			  (daten.maxT !== undefined ? daten.maxT + "°" : "-°"));
-	}
-
-	// Ausgabe aller Akkus:
-	function DruckAlle() {
-		for (let sn in packs) {
-			Druck(sn);
-		}
-	}
-
-	// ==================== MQTT HANDLER ====================
-
-	MQTT.subscribe(mqttTopic, function (topic, msg) {
-		let data = JSON.parse(msg);
-
-		// --- PACKDATEN ---
-		if (data.packData) {
-			for (let i = 0; i < data.packData.length; i++) {
-				let pack = data.packData[i];
-				let sn = pack.sn;
-
-				if (!packs[sn]) {
-					packs[sn] = { soc: undefined, minV: undefined, maxV: undefined, maxT: undefined };
-					lowVoltMsgSent[sn] = false; // pro Zelle initialisieren
-				}
-
-				// Werte übernehmen
-				if (pack.maxVol !== undefined) packs[sn].maxV = pack.maxVol / 100;
-				if (pack.minVol !== undefined) {
-					packs[sn].minV = pack.minVol / 100;
-
-					// --- Unterspannung prüfen ---
-					if (packs[sn].minV < minVoltWarn) {
-						if (!lowVoltMsgSent[sn]) {
-							lowVoltMsgSent[sn] = true;
-							sendSignalMessage("Zelle_" + sn + "hat_nur_" + packs[sn].minV + "_V!");
-						}
-					} else if (packs[sn].minV > minVoltReset) {
-						lowVoltMsgSent[sn] = false;
-					}
-				}
-				if (pack.maxTemp !== undefined) packs[sn].maxT = pack.maxTemp - 273.1;
-				if (pack.socLevel !== undefined) packs[sn].soc = pack.socLevel;
-
-				Druck(sn);
-			}
-		}
-
-		// --- PACKZUSTAND ---
-		if (data.packState !== undefined) {
-			if (bat !== data.packState) {
-				bat = data.packState;
-				switch (bat) {
-					case 0: modus = "STBY "; break;
-					case 1: modus = "LOAD "; break;
-					case 2: modus = "UNLD "; break;
-				}
-				DruckAlle();
-			}
-		}
-
-		// --- GESAMTLADEZUSTAND ---
-		if (data.electricLevel !== undefined) {
-			if (Zen !== data.electricLevel) {
-				Zen = data.electricLevel;
-				DruckAlle();
-
-				if (Zen >= vollSchwelle) {
-					if (!akkuVollMsgSent) {
-						akkuVollMsgSent = true;
-						sendSignalMessage("Akku_ist_jetzt_voll_(" + Zen + "%)");
-					}
-				} else if (Zen < entladeReset) {
-					akkuVollMsgSent = false;
-				}
-			}
-		}
-	});
-
-	print("📡 MQTT-Überwachung aktiv auf Topic:", mqttTopic);
-	//Test einer Nachricht
-	//sendSignalMessage("ONLY_A_TEST_Akku_ist_jetzt_voll_(" + Zen + "%)");
 
