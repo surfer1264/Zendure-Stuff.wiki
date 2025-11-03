@@ -80,7 +80,7 @@ Dies ist der Aufruf für Signal. der url-Aufbau/Aufruf für die anderen Messenge
 ## 3. Schwellwerte
 
 Stellt Euch die Schwellwerte entsprechend ein. 
-Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wird so lange keine Meldung mehr geschickt bis der jeweilige RESET-Wert Über/unterschritten wird.
+Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wird so lange keine Meldung mehr geschickt bis der jeweilige RESET-Wert wieder über-/unterschritten wird.
 
 	// Schwellwerte:
 	let vollSchwelle = 99;               // Prozent, ab wann Akku als „voll“ gilt, größer als....!!!
