@@ -58,7 +58,7 @@ Den `Appkey` braucht man dann noch für das folgendes Shelly-Script und muss dor
 
 _Info: die Phone-ID, die zurückkommt ist ggf. eine eindeutige 🆔, die so aussehen kann (nur Beispiel): 25a7d32b-0c51-44d8-b11b-c5bc73294abc. Ihr könnt die API mit der UUID anstelle der Telefonnummer verwenden._
 
-im SourceCode des folgenden Script ist dann `API-Key` und `Phone-Number` in den entsprechenden zwei Zeilen zu ersetzen (beispielhaft hier für Signal)
+im SourceCode des folgenden Script ist dann `API-Key` und `Phone-String` in den entsprechenden zwei Zeilen zu ersetzen (beispielhaft hier für Signal)
 
 	// Signal (CallMeBot) Einstellungen:
 	let signalPhone = "PHONE-STRING";    // z. B. +4917XXXXXXXX oder UID
