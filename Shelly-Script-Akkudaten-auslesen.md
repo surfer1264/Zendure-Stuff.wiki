@@ -88,6 +88,9 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 	let minVoltWarn  = 3.0;              // Volt, Unterspannungsgrenze, kleiner als...!!!
 	let minVoltReset = 3.1;              // Volt, Erholungsgrenze zum Zurücksetzen der Warnung
 
+
+⚠️ Benutzt die Schwellwerte zum Testen, ihr könnt sie auf andere Werte setzen, um zu schauen, ob alles funktioniert. DO IT.
+
 ## Achtung: Struktur einer Messengernachricht
 
 Wenn Ihr selber Nachrichten für Euren Messenger kreiert, dann achtet auf EINFACHE Texte: 
