@@ -67,7 +67,7 @@ im SourceCode des folgenden Script ist dann `API-Key` und `Phone-Number` in den 
 
 Für Whatsapp und andere Dienste sieht der String, bzw- die Reihenfolge ggf. etwas anders aus (die Beispiele seht Ihr auf der Webseite von [Callmebot](https://www.callmebot.com))
 
-Dies ist der Aufruf für Signal. der url-Aufbau für die anderen beiden Messenger ist leicht anzupassen.
+Dies ist der Aufruf für Signal. der url-Aufbau/Aufruf für die anderen Messenger ist leicht anzupassen.
 
 	// Signal-Nachricht senden:
 	function sendSignalMessage(text) {
