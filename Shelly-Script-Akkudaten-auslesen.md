@@ -29,7 +29,7 @@ Im Shelly Device muss eine MQTT Verbindung zum Zendure Server hergestellt werden
 
 Hierfür benötigt man die `Serveradresse `und den `AppKey `und das `AppSecret` 
 - Siehe [HIER](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant) ), dort wird kurz erklärt, wie ihr unter Windows oder Linux mit dem _curl_ Befehl an diese Daten kommt.
-- oder Siehe hier ein fertiges Script für Shelly zum Abfragen der Credentials: https://github.com/surfer1264/Zendure-Stuff/blob/main/GetSecretfromZendure
+- oder Siehe hier ein [fertiges Script für Shelly zum Abfragen der Credentials](https://github.com/surfer1264/Zendure-Stuff/blob/main/GetSecretfromZendure)
 
 Mit diesen Daten richtet man dann mit dem Shelly-Device zunächst eine MQTT-Verbindung ein.
 
