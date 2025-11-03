@@ -61,7 +61,7 @@ _Info: die Phone-Number, die zurückkommt ist ggf. eine eindeutige 🆔, die so 
 im SourceCode des folgenden Script ist dann `API-Key` und `Phone-Number` in den entsprechenden zwei Zeilen zu ersetzen (beispielhaft hier für Signal)
 
 	// Signal (CallMeBot) Einstellungen:
-	let signalPhone = "PHONE-STRING";    // z. B. +4917XXXXXXXX
+	let signalPhone = "PHONE-STRING";    // z. B. +4917XXXXXXXX oder UID
 	let signalKey   = "YOUR_API_KEY";    // dein API Key
 
 
