@@ -93,7 +93,9 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 
 ## Achtung: Struktur einer Messengernachricht
 
-Wenn Ihr selber Nachrichten für Euren Messenger kreiert, dann achtet auf EINFACHE Texte: 
+Nur relevant, wenn ihr was ändert!
+
+Wenn Ihr selber Nachrichten für Euren Messenger kreiert, dann achtet daher auf EINFACHE Texte: 
 
 Shelly bricht den Request ggf. stillschweigend ab (gibt keinen HTTP-Fehler, weil der Aufruf formal gültig ist, aber der Server die Anfrage verwirft).
 
