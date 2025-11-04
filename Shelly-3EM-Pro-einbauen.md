@@ -23,6 +23,8 @@ Ausgeliefert wird der Shelly mit drei Stromzangen (Magnetringe). Sie umschließe
 
 `Elektrische Leistung (P in W) = Spannung (U in V) x Strom (I in A)`
 
+### Fehler Nummer 1
+
 
 Damit je Phase der korrekte Leistungswert ermittelt wird, müssen Strom und Spannung der gleichen Phase verwendet werden. **Genau hier liegt der oft gemachte Fehler.**
 
