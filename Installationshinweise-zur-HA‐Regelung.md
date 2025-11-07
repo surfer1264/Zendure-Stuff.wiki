@@ -91,7 +91,7 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 **(5) MessengerDienst**
 *Neu:* sind zwei Flowvariablen für die Nutzung eines Messenger-Dienstes (siehe unten unter (8.1) die Details)
 
-**(6) PV Forecast Sensoren
+**(6) PV Forecast Sensoren**
 
 `PVForecast `aktiviert die Routine (1.8)
 
