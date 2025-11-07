@@ -13,19 +13,19 @@ Home Assistent mit [Z-HA Integration](https://github.com/Zendure/Zendure-HA)
 Diese liefert alle nötigen Sensoren und Steuerungselemente. Man benötigt keine **Zendure-APP** mehr.
 
 ### Reglermodi
-- effektiver (proportional) P- Regler (Verstärkung kp frei konfigurierbar)
-- Sollwert frei wählbar (mehr Nulleinspeisung oder mehr Nullbezug zw. -20W und +20W)
-- Hysterese (Regelbereich) frei wählbar (5W bis 35W) 
-- maximale Einspeisegrenze dynamisch frei wählbar (quasi Akkupriomodus UND Regelung in Kooperation)
-- Einspeisegrenze zu drei Tageszeiten verschieden einstellbar (dynamische Akkupriorisierung)
+- effektiver (proportional)** P- Regler** (Verstärkung kp frei konfigurierbar)
+- **Sollwert frei wählbar** (mehr Nulleinspeisung oder mehr Nullbezug zw. -20W und +20W)
+- **Hysterese **(Regelbereich) frei wählbar (5W bis 35W) 
+- maximale Einspeisegrenze dynamisch frei wählbar (quasi **Akkupriomodus UND Regelung in Kooperation**)
+- Einspeisegrenze zu drei Tageszeiten verschieden einstellbar (**dynamische Akkupriorisierung**)
 
 ### Konfigurierbar
 - alle Parameter im Dashboard "on-the-fly" änderbar.....wirken sofort 
 - Beispiel-Dahsboard wird ausgeliefert
 - **jahreszeitliche Konfiguration** (monatsgenau) einstellbar, jeden Morgen werden `Sollwert`, `minimale Entladegrenze` und `Einspeisebegrenzung` gemäß dieser Konfiguration (vor-)eingestellt.
-- jeden Abend kann Sollwert gemäß Akkufüllstand angepasst werden.
-- Nachrichtenmodul (Signal, Whatsapp, Telegram), lasst Euch informieren (HA-Komponente Whatsigram installieren)
-- Auswertung PV Forecast nächster Tag und Anpassung Entladegrenze Akku
+- jeden Abend kann Sollwert gemäß Akkufüllstand verschoben werden.
+- **Nachrichtenmodul **(Signal, Whatsapp, Telegram), lasst Euch informieren (HA-Komponente **Whatsigram **installieren)
+- Auswertung **PV Forecast nächster Tag** und Anpassung Entladegrenze Akku
 
 <img width="2000" alt="image" src="https://github.com/user-attachments/assets/18f6469d-04a1-48e7-9bef-47206ee6b969" />
 
