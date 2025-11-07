@@ -88,7 +88,13 @@ Der Ausgang lässt sich dann im Dashboard entsprechend auswählen:
 
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
-*Neu:* sind zwei Flowvariablen für die Nutzung eines Messenger-Dienstes (siehe unten unter (3.7) die Details)
+**(5) MessengerDienst**
+*Neu:* sind zwei Flowvariablen für die Nutzung eines Messenger-Dienstes (siehe unten unter (8.1) die Details)
+
+**(6) PV Forecast Sensoren
+PVForecast aktiviert die Routine (1.8)
+die Sensoren liefern den PV Forecast des nächsten Tages und (in meinem Fall) halbstündlich den PV Forecast des verbleibenden Tages (beide in kwh)
+
 
 ### (1.2) Initialisierung Termindaten
 
@@ -200,33 +206,6 @@ Der Ausfall (oder Neustarts) der (beiden) Shelly-Devices wird gemeldet und die D
 ![image](https://github.com/user-attachments/assets/0f2f7400-edf0-43ab-b6e1-804e4f6b3ddb)
 
 
-### (3.7) Messenger-Dienst Whatsigram
-
-Dies Routine zeigt wie man einfach Nachrichten an einen Messenger-Dienst schicken kann.
-
-Voraussetzung ist:
-
-- die Installation eines HACS-Paketes: [Whatsigram](https://github.com/microteq/whatsigram_messenger)
-- die Konfiguration von Whatsigram laut Dokumentation von Whatsigram
-
-Whatsigram nutzt [Callmeabot](https://www.callmebot.com/blog/free-api-signal-send-messages)
-
-Man kann wählen Whatsapp, Signal, Telegram als Messenger-Dienst
-
-Einmal eingerichtet kann man sich aus dem Projekt heraus Daten schicken lassen.
-
-Wichtig: In der Konfigurationsroutine (1.1) sind zwei FLow-Variablen korrekt zu konfigurieren
-- nutzt ihr den Dienst?: messenger = "on" (sonst "off")
-- der konkrete Name des Messenger-Dienstes ist zu hinterlegen (findet Ihr in den Geräteieinstellungen des Dinstes)
-
-die Funktion ist aktuell angebunden in (6.2 Fehler fangen)
-und exemplarisch hier in (3.7.) implementiert (manueller Aufruf durch Klick auf den Inject-(Test-)Node
-
-<img width="866" height="178" alt="image" src="https://github.com/user-attachments/assets/1c3c1b2c-5557-4c4f-b416-7a841ce2d10b" />
-
-
-
-
 ## Dashboard
 
 ### (4.1) (4.2) Reaktion auf Änderungen im Dashboard
@@ -283,6 +262,31 @@ Diese Behandlung habe ich nur für den EZ1 umgesetzt. Aber nicht für einen ande
 Hier sind [Testroutinen](https://github.com/surfer1264/Zendure-Stuff/blob/main/testflows-nodered) angelegt für Wechselrichter und Smartmeter (Sensornamen ggf. anpassen, nicht vergessen). Damit könnt Ihr schauen/üben, wie Euer WR angesprochen wird. Ausgelegt ist die Routine aktuell auf einen HMS800-2T und einen APSystem EZ1. Die Testroutinen könnt Ihr Euch separat importieren (siehe Link)!
 
 ![image](https://github.com/user-attachments/assets/f0c2c90e-aafb-42d3-a4d8-a1b6d9f0ae7e)
+
+
+###(8.1) Messenger-Dienst Whatsigram
+
+Dies Routine zeigt wie man einfach Nachrichten an einen Messenger-Dienst schicken kann.
+
+Voraussetzung ist:
+
+- die Installation eines HACS-Paketes: [Whatsigram](https://github.com/microteq/whatsigram_messenger)
+- die Konfiguration von Whatsigram laut Dokumentation von Whatsigram
+
+Whatsigram nutzt [Callmeabot](https://www.callmebot.com/blog/free-api-signal-send-messages)
+
+Man kann wählen Whatsapp, Signal, Telegram als Messenger-Dienst
+
+Einmal eingerichtet kann man sich aus dem Projekt heraus Daten schicken lassen.
+
+Wichtig: In der Konfigurationsroutine (1.1) sind zwei FLow-Variablen korrekt zu konfigurieren
+- nutzt ihr den Dienst?: messenger = "on" (sonst "off")
+- der konkrete Name des Messenger-Dienstes ist zu hinterlegen (findet Ihr in den Geräteieinstellungen des Dinstes)
+
+die Funktion ist aktuell angebunden in (6.2 Fehler fangen)
+und exemplarisch hier in (3.7.) implementiert (manueller Aufruf durch Klick auf den Inject-(Test-)Node
+
+<img width="866" height="178" alt="image" src="https://github.com/user-attachments/assets/1c3c1b2c-5557-4c4f-b416-7a841ce2d10b" />
 
 
 ### Hilfestellungen zur Laufzeit
