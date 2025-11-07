@@ -10,7 +10,7 @@ Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt
 
 Home Assistent mit [Z-HA Integration](https://github.com/Zendure/Zendure-HA)
 
-Diese liefert alle nötigen Sensoren und Steuerungselemente. Man benötigt keine **Zendure-APP** mehr.
+Diese liefert alle nötigen Sensoren und Steuerungselemente des Systems. Man benötigt keine **Zendure-APP** mehr.
 
 ### Reglermodi
 - effektiver (proportional)** P- Regler** (Verstärkung kp frei konfigurierbar)
