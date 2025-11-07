@@ -92,8 +92,10 @@ Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1)
 *Neu:* sind zwei Flowvariablen für die Nutzung eines Messenger-Dienstes (siehe unten unter (8.1) die Details)
 
 **(6) PV Forecast Sensoren
-PVForecast aktiviert die Routine (1.8)
-die Sensoren liefern den PV Forecast des nächsten Tages und (in meinem Fall) halbstündlich den PV Forecast des verbleibenden Tages (beide in kwh)
+
+`PVForecast `aktiviert die Routine (1.8)
+
+die zwei weiteren Sensoren liefern den PV Forecast des nächsten Tages und (in meinem Fall) halbstündlich den PV Forecast des verbleibenden Tages (beide in kwh)
 
 
 ### (1.2) Initialisierung Termindaten
