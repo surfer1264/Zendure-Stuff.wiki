@@ -21,7 +21,7 @@ Diese liefert alle nötigen Sensoren und Steuerungselemente des Systems. Man ben
 
 ### Konfigurierbar
 - alle Parameter im Dashboard "on-the-fly" änderbar.....wirken sofort 
-- Beispiel-Dahsboard wird ausgeliefert
+- Beispiel-Dashboard wird ausgeliefert
 - **jahreszeitliche Konfiguration** (monatsgenau) einstellbar, jeden Morgen werden `Sollwert`, `minimale Entladegrenze` und `Einspeisebegrenzung` gemäß dieser Konfiguration (vor-)eingestellt.
 - jeden Abend kann Sollwert gemäß Akkufüllstand verschoben werden.
 - **Nachrichtenmodul **(Signal, Whatsapp, Telegram), lasst Euch informieren (HA-Komponente **Whatsigram **installieren)
@@ -63,7 +63,7 @@ oder [HA in Virtual Box](https://www.home-assistant.io/installation/alternative)
 
 - ambitionierte Bastler
 - Menschen mit Lust und Freude an IT-Lösungen
-- Menschen mit HomeAssistent Erfahrung
+- Menschen mit Home Assistent Erfahrung
 - Solarfreunde, die sich von den smarten Zendure-Diensten befreien möchten
 - Solarfreunde, die Steuerung und Regelung individuell auf ihr eigenes Setup abstimmen wollen  
 
