@@ -103,7 +103,7 @@ nichts zu tun
 Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
 
 
-### (1.4)(1.6)(1.7) Services: morgentliche und abendliche Einstellungen ❗
+### (1.4)(1.6)(1.7)(1.8) Services: morgentliche und abendliche Einstellungen ❗
 
 Hier werden drei Routinen angeboten, mit denen Ihr das Laufzeitverhalten Eures Systems anpassen könnt.
 Die Routinen können alle deaktiviert werden, wenn kein Bedarf für diese Anpassungen besteht.
@@ -126,6 +126,13 @@ Auf Basis des Akkustandes wird der Sollwert gesetzt. (Mehr Nulleinspeisung bei l
 (1.7.)
 nach Sonnenuntergang wird der Ladezustand halbstündlich geprüft. 
 Bei Abfall unter einen Wert, der 10% über der eingestellten Entladegrenze liegt, kann die maximale Einspeisung gedrosselt werden. Dies verringert den Spannungsabfall in den Akkus und soll die Akkus schützen vor kritischen Zellspannungen.
+
+(1.8.)
+Der Forecast des nächsten Tages wird geprüft und die untere Ladegrenze justiert, um die Depth of Charge ggf. zu erhöhen.
+Beispiel: November, untere Ladegrenze 30%, AB2000 1920Wh ergibt DoC von 1344Wh
+PV Forecast nächster Tag ergibt 1800W => ergibt mögliche Ladetiefe von 93% => Untere Ladegrenze wird auf den `AbsoluteMinVol `von 10% gesetzt.
+
+Achtung: PV-Forecast Sensoren sind zu konfigurieren in (1.1), Über eine Systemvariable `PVForecast` kann das Verhalten deaktiviert werden.
 
 
 ## (2) Reglerfunktion ❗
