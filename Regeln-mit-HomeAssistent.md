@@ -24,7 +24,7 @@ Diese liefert alle nötigen Sensoren und Steuerungselemente. Man benötigt keine
 - Beispiel-Dahsboard wird ausgeliefert
 - **jahreszeitliche Konfiguration** (monatsgenau) einstellbar, jeden Morgen werden `Sollwert`, `minimale Entladegrenze` und `Einspeisebegrenzung` gemäß dieser Konfiguration (vor-)eingestellt.
 - jeden Abend kann Sollwert gemäß Akkufüllstand angepasst werden.
-- Nachrichtenmodul (Signal, Whatsapp, Telegram),, lasst Euch informieren
+- Nachrichtenmodul (Signal, Whatsapp, Telegram), lasst Euch informieren (HA-Komponente Whatsigram installieren)
 - Auswertung PV Forecast nächster Tag und Anpassung Entladegrenze Akku
 
 <img width="2000" alt="image" src="https://github.com/user-attachments/assets/18f6469d-04a1-48e7-9bef-47206ee6b969" />
