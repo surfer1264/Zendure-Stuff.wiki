@@ -18,9 +18,9 @@ Ursprünglicher Ideengeber: [ZenUser10Ldv6SB](https://forum.zendure.com/u/f7e50a
 
 ✅ Wenn `minVol `unter einen Schwellwert fällt, wird eine Nachricht an einen Messenger geschickt.
 
-✅ Alle nötigen Konfigurationsparameter (Topic, Telefonnummer, AppKey, ) sind im Script einstellbar.
+✅ Alle nötigen Konfigurationsparameter sind im Script einstellbar.
 
-✅  Benachrichtigungen für „Akku voll“ und „Zelle unter 3 V“ funktionieren hier mit **Signal** (aber anpassbar für **Whatsapp**, **Telegram**)
+✅ Benachrichtigungen für „Akku voll“ und „Zelle unter 3 V“ funktionieren hier mit **Signal** (aber anpassbar für **Whatsapp**, **Telegram**)
 
 ✅ Die Schwellwerte für die Benachrichtigungen der zu überwachenden Werte sind als Variablen definiert und können im Script oben angepasst werden 
 
