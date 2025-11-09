@@ -113,12 +113,12 @@ Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08
 
 ### (1.4)(1.6)(1.7)(1.8) Services: morgentliche und abendliche Einstellungen ❗
 
-Hier werden drei Routinen angeboten, mit denen Ihr das Laufzeitverhalten Eures Systems anpassen könnt.
-Die Routinen können alle deaktiviert werden, wenn kein Bedarf für diese Anpassungen besteht.
+Hier werden Routinen angeboten, mit denen Ihr das Laufzeitverhalten Eures Systems anpassen könnt.
+Die **Routinen können alle deaktiviert werden**, wenn kein Bedarf für diese Anpassungen besteht.
 
 (1.4)
-Die Entladegrenzen werden im Sommer häufig anders eingestellt als im Winter
-In dieser Routine (Function-Node) können monatsspezifische Werte konfiguriert werden für
+Die **Entladegrenzen **werden im Sommer häufig anders eingestellt als im Winter
+Diese Routine wertet die monatsspezifische Werte aus (1.1) aus für
 
 * Entladegrenze
 * Sollwert (eher Nulleinspeisung (positiv), eher Nullbezug (eher negativ), oder exakt "0".)
@@ -126,19 +126,19 @@ In dieser Routine (Function-Node) können monatsspezifische Werte konfiguriert w
 
 Jeden Morgen nach Sonnenaufgang werden diese Werte (erneut) gesetzt.
 
-Bedeutung: Die obigen Werte können tagsüber verändert werden und werden morgens nach Sonnenaufgang wieder auf die Defaultwerte zurückgesetzt.
+Bedeutung: Die obigen Werte können tagsüber verändert werden und werden morgens nach Sonnenaufgang automatisch wieder auf die monatsspezifischen Defaultwerte zurückgesetzt.
 
 (1.6)
-Auf Basis des Akkustandes wird der Sollwert gesetzt. (Mehr Nulleinspeisung bei leerem Akku, mehr Nullbezug bei vollem Akku). Feel free to update. Ihr könnt die Grenzwerte hier anpassen.,
+Auf Basis des Akkustandes wird der Sollwert (18:30) gesetzt. (Mehr Nulleinspeisung bei leerem Akku, mehr Nullbezug bei vollem Akku). Feel free to update. Ihr könnt die Grenzwerte hier anpassen. oder die ganze Routine deaktivieren 
 
 (1.7.)
-nach Sonnenuntergang wird der Ladezustand halbstündlich geprüft. 
-Bei Abfall unter einen Wert, der 10% über der eingestellten Entladegrenze liegt, kann die maximale Einspeisung gedrosselt werden. Dies verringert den Spannungsabfall in den Akkus und soll die Akkus schützen vor kritischen Zellspannungen.
+nach Sonnenuntergang wird der Ladezustand (SoC) halbstündlich geprüft. (zw. 16:00 und 00:00 Uhr)
+Bei Abfall unter einen Wert, der 10% über der eingestellten (monatlichen) Entladegrenze liegt, kann die maximale Einspeisung gedrosselt werden. Dies **verringert den Spannungsabfall** in den Akkus und soll die Akkus schützen vor dem schnellen Abfall hin zu kritischen Zellspannungen. Passt den Wert an, aktuell ist gesetzt 150W.)
 
 (1.8.)
-Der Forecast des nächsten Tages wird geprüft und die untere Ladegrenze justiert, um die Depth of Charge ggf. zu erhöhen.
+Der Forecast des nächsten Tages wird geprüft und die untere Ladegrenze justiert, um die Depth of Charge (DoC) ggf. zu erhöhen.
 Beispiel: November, untere Ladegrenze 30%, AB2000 1920Wh ergibt DoC von 1344Wh
-PV Forecast nächster Tag ergibt 1800W => ergibt mögliche Ladetiefe von 93% => Untere Ladegrenze wird auf den `AbsoluteMinVol `von 10% gesetzt.
+PV Forecast nächster Tag ergibt 1800W => ergibt mögliche Ladetiefe von 93% => Untere Ladegrenze wird auf `AbsoluteMinVol` gesetzt.
 
 Achtung: PV-Forecast Sensoren sind zu konfigurieren in (1.1), Über eine Systemvariable `PVForecast` kann das Verhalten deaktiviert werden.
 
