@@ -27,7 +27,7 @@ Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselricht
 
 Alle Werte sind wichtig und werden für die Initialisierung benutzt, sie definieren die absoluten Grenzen für den Regel-Algorithmus!!
 
-**Beispiel**: WRLeistung = 650W bedeutet, dass der Algorithmus nie über 650W regeln wird, auch wenn der WR praktisch 800W ermöglicht.
+**Beispiel**: `WRLeistung `= 650W bedeutet, dass der Algorithmus nie über 650W regeln wird, auch wenn der WR praktisch 800W ermöglicht. Eine Angabe von 900W für `WRLeistung` führt bei einem 800W WR zu Fehlern, das Gleiche gilt für 0W für `WRMinLeistung`, wenn der WR "0W" nicht abbilden kann. Hier ist also Korrektheit gefragt.
 
 **(2) Absolut oder Relativ**
 
