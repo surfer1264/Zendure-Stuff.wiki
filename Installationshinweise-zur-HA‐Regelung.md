@@ -47,8 +47,8 @@ Setzt auch den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der Ze
 
 Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsregelung. Diese werden hier namentlich konfiguriert. Achtet auf die **korrekte Schreibweise** Eurer Sensornamen (sonst läuft NIX).
 
-Es gibt aktuell 5 konfigurierte Zustände des Systems
-* 0: AUS (der Hub hat die Kontrolle)
+Es gibt aktuell 5 konfigurierte Ausgangsaktoren des Regelsystems:
+* 0: AUS (der Hub hat die volle Kontrolle, keine Regelung durch HA)
 * 1: absolute Einspeisung: EZ1: ihr nutzt z.B. einen APSystemEZ1 (Typ1)
 * 2: relative Einspeisung: HMS:  ihr nutzt z.B. einen Hoymiles HMS8002T (ohne "W") (Typ2)
 * 3: nicht mehr angeboten
