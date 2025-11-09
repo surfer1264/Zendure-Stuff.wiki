@@ -24,6 +24,8 @@ Ursprünglicher Ideengeber: [ZenUser10Ldv6SB](https://forum.zendure.com/u/f7e50a
 
 ✅ Die Schwellwerte für die Benachrichtigungen der zu überwachenden Werte sind als Variablen definiert und können im Script oben angepasst werden 
 
+[Wie bringe ich Scripte in ein Shelly-Device?](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen#wie-das-mit-den-scripten-funktioniert)
+
 ## 1. Voraussetzung 
 Im Shelly Device muss eine MQTT Verbindung zum Zendure Server hergestellt werden. 
 
