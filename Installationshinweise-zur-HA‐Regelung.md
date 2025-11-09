@@ -188,7 +188,7 @@ Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. E
 
 ## Monitoring
 
-**Diese Routinen kann auch deaktiviert werden**, sie sind für die Regelfunktion selbst nicht nötig. Wenn Ihr sie benutzt, passt die `device.tracker` ❗ an. (bei mir aus der FritzBox-Tool Integration.)
+**Disclaimer: Diese Routinen können auch deaktiviert werden**, sie sind für die Regelfunktion selbst nicht nötig. Wenn Ihr sie benutzt, passt die `device.tracker` ❗ an. (bei mir aus der FritzBox-Tool Integration.)
 
 
 ### (3.3) Spezial: Ausfall Smartmeter
