@@ -216,7 +216,7 @@ Folgende Sensoren sind nötig und ggf. schon vorhanden:
   - Alternativ kann der Shelly 3EM Pro lokal abgefragt werden mit: `http://<IP-Adresse>/rpc/EM.GetStatus?id=0`
   - Alternativ kann auch der Shelly 3EM lokal abgefragt werden mit: `http://<IP-Adresse>/emeter/0 `
 - einen Wechselrichter, dessen Ausgangssignal man mit HA beeinflussen kann. Ich nutze einen APSystem EZ1-WR: Sensor: `number.solar_maximale_leistung`
-- Ladezustand des Akkusystems.
+- Ladezustand des Akkusystems `electriclevel` (Z-HA Integration).
 
 Diese Sensoren sind essentiell für das Funktionieren des Reglers und müssen ggf. von Euch durch adäquate Sensoren ersetzt werden.
 Wenn Ihr HA schon eine Weile benutzt, dann sind diese Sensoren (unter anderem Namen) bereits Teil Eurer Konfiguration.
@@ -227,11 +227,11 @@ Sucht schon mal Eure Sensornamen aus dem HA raus, gemäß folgender Liste....das
 
 |Art|mein Sensorname|Euer adäquater Sensorname|Bemerkung|
 |---|---|---|---|
-|Einspeisesensor hinterm WR|sensor.solarhub_power||mein ShellyPlus1PM|
-|WR-Sensor für absolute Einspeisung|number.solar_maximale_leistung||mein APSystemEZ1|
-|WR Sensor für relative Enspeisung|number.dtu_leistungsbegrenzung||mein HMS8002T|
-|Sensor Outputlimit des Hubs (**Z-HA**)|number.solar_output_limit||schaut in der Zendure Integration nach|
-|Sensor Manuelle Leistungssteuerung (**Z-HA**)|number.zendure_manager_manual_power||schaut in der Zendure Integration nach|
+|Einspeisesensor hinterm WR (nicht zwingend, aber hilfreich)|sensor.solarhub_power||mein ShellyPlus1PM|
+|entweder WR-Sensor für absolute Einspeisung|number.solar_maximale_leistung||mein APSystemEZ1|
+|oder WR Sensor für relative Enspeisung|number.dtu_leistungsbegrenzung||mein HMS8002T|
+|Sensor Outputlimit des Hubs (**Z-HA**)|number.solar_output_limit||schaut in der Zendure-HA Integration nach|
+|Sensor Manuelle Leistungssteuerung (**Z-HA**)|number.zendure_manager_manual_power||schaut in der Zendure-HA Integration nach|
 |Ladezustand des Akkusystems|sensor.solarflow_electric_level|| schaut in der Zendure Integration nach|
 
 ### Verwendete (hilfreiche) Sensoren
