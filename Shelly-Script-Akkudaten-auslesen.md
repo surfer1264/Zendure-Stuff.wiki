@@ -110,7 +110,9 @@ Um die Funktionsfähigkeit des Sendens zu testen, nehmt den Kommentarbegrenzer /
 
 Alternative für Hyper (Überwachung der Gerätetemperatur des Hyper ist ontop dabei): [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/Shelly_Akku_Volt_Hyper_Temp)
 
-## Wie das mit den Scripten funktionier?
+## Wie das mit den Scripten funktioniert?
+
+Rufe die Shelly-Cloud-Umgebung auf und folge den Anweisungen entsprechend der Bilderserie:
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/f045cbb6-95f8-4202-b208-ac45459b55c0" />
 
