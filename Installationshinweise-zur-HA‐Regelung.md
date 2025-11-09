@@ -255,9 +255,9 @@ Der Debug "Knoten 18" liefert Euch Infos, ob die korrekten Werte für den WR gel
 ❗ Falls Ihr einen APSystem EZ1 oder HMS8002T habt, müsst Ihr (vermutlich) nix ändern, ansonsten die passenden Sensornamen für die Aktionen Ein/Aus eintragen. Fertig.
 In der Initialisierung (Siehe 1.1) müsst Ihr den richtigen `WRHersteller `hinterlegen, damit hier der richtige Pfad zur Laufzeit benutzt wird.
 
-Die Routine ist etwas komplexer geworden, da der EZ1 ein "interessantes" Verhalten zeigt. Ohne Input vom Hub geht der WR offline und ist per WLAN nicht mehr erreichbar. Gleichzeitig wird das Ansprechen der WR-Sensoren und Schalter aber **nicht **mit mit einem Fehler beantwortet, wenn der WR offline ist. (man denkt man hat den WR aktiviert, aber eigentlich ist er gar nicht verfügbar). Das Ein-/Ausschalten des WR muss daher überprüft werden auf Verfügbarkeit des Sensors in einer Schleife, um sicherzustellen, dass die geplante Aktion (Hier An- oder Ausschalten) auch tatsächlich funktioniert.
+Die Routine ist etwas komplexer geworden, da der EZ1 ein "interessantes" Verhalten zeigt. Ohne Input vom Hub geht der WR offline und ist per WLAN nicht mehr erreichbar. Gleichzeitig wird das Ansprechen der WR-Sensoren und Schalter aber **nicht** immer mit einem Fehler beantwortet, wenn der WR offline ist. (man denkt man hat den WR aktiviert, aber eigentlich ist er gar nicht verfügbar). Das Ein-/Ausschalten des WR muss daher überprüft werden auf Verfügbarkeit des Sensors in einer Schleife, um sicherzustellen, dass die geplante Aktion (Hier An- oder Ausschalten) auch tatsächlich funktioniert.
 
-Diese Behandlung habe ich nur für den EZ1 umgesetzt. Aber nicht für einen anderen Wechselrichter. 
+Diese Behandlung habe ich nur für den AP System EZ1 umgesetzt. Aber nicht für einen anderen Wechselrichter. 
 
 ## (8) Testroutinen
 
