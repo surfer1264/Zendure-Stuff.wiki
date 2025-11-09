@@ -1,9 +1,9 @@
 Doku bezieht sich auf Stand von ("Release", "2.6.2") des NodeRed-Flows
 
 ## Disclaimer
-Die Flowroutinen sind nummeriert. Meine Erklärungen beziehen sich auf diese Nummern.
+Die Flowroutinen sind nummeriert. Meine Erklärungen beziehen sich auf diese Nummern und geben Einstellungshinweise.
 
-Ich gebe hier Änderungshinweise, keine Erklärungen WIE das ganze im Detail funktioniert, das müsst ihr ggf. selbst erschließen. Die Doku sollte jedoch für den Grundeinstieg hilfreich sein. Achtet auf die ❗, dort habt Ihr ggf. Handlungsbedarf und müsst Eure Konfiguration anpassen.
+Die Doku soll für den Grundeinstieg hilfreich sein. Achtet auf die ❗, dort habt Ihr ggf. Handlungsbedarf und müsst Eure Konfiguration anpassen.
 
 **In den Nodes sind die Sensornamen in jedem Fall zu überprüfen. Die Stellen sind kenntlich gemacht mit dem Commentar-Node:**
 
