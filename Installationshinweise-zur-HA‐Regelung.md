@@ -150,7 +150,7 @@ Achtung: PV-Forecast Sensoren sind zu konfigurieren in (1.1), Über eine Systemv
 
 **Zweitens**: ❗Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten). Hier muss jeweils der korrekte Sensor hinterlegt werden (entweder der von der zu überwachenden Phase oder der `act_total_power-Wert`, falls Ihr drei Phasen betrachten wollt. Für den **direkten HTTP-Request** (empfohlen) braucht Ihr die IP-Adresse Eures Smartmeters.
 
-<img height="412" alt="image" src="https://github.com/user-attachments/assets/c8ecb971-1c6b-41d0-8c3f-c5e64f13bddc" />
+<img height="400" alt="image" src="https://github.com/user-attachments/assets/c8ecb971-1c6b-41d0-8c3f-c5e64f13bddc" />
 
 
 **Drittens**: Im Inject-Knoten dieser Routine könnt Ihr die **Taktung des Reglers** anpassen (mein Standard: 5 Sekunden). (Erst später damit spielen!!!)
