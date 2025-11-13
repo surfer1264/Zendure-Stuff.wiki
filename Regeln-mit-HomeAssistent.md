@@ -13,9 +13,9 @@ Home Assistent mit [Z-HA Integration](https://github.com/Zendure/Zendure-HA)
 Diese liefert alle nötigen Sensoren und Steuerungselemente des Systems. Man benötigt keine **Zendure-APP** mehr.
 
 ### Reglermodi
-- effektiver (proportional)** P- Regler** (Verstärkung kp frei konfigurierbar)
+- effektiver (proportional) **P- Regler** (Verstärkung kp frei konfigurierbar)
 - **Sollwert frei wählbar** (mehr Nulleinspeisung oder mehr Nullbezug zw. -20W und +20W)
-- **Hysterese **(Regelbereich) frei wählbar (5W bis 35W) 
+- **Hysterese** (Regelbereich) frei wählbar (5W bis 35W) 
 - maximale Einspeisegrenze dynamisch frei wählbar (quasi **Akkupriomodus UND Regelung in Kooperation**)
 - Einspeisegrenze zu drei Tageszeiten verschieden einstellbar (**dynamische Akkupriorisierung**)
 
