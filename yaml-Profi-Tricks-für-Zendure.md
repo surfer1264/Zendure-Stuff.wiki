@@ -14,7 +14,7 @@ Es gibt das Konzept der _Template Sensoren_ im HA (aus einzelnen Werten anderer 
 
 Was muss man tun?
 
-* Erzeuge eine [template.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/template.yaml).
+* Erzeuge eine [template.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/yaml/template.yaml).
 * Lege sie am gleichen Ort ab, wie die _mqtt.yaml_
 * Binde die template.yaml in die configuration.yaml ein mit:
 
