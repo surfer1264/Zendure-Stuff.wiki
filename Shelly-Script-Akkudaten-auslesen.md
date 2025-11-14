@@ -31,7 +31,7 @@ Im Shelly Device muss eine MQTT Verbindung zum Zendure Server hergestellt werden
 
 Hierfür benötigt man die `Serveradresse `und den `AppKey `und das `AppSecret` 
 - Siehe [HIER](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant) ), dort wird kurz erklärt, wie ihr unter Windows oder Linux mit dem _curl_ Befehl an diese Daten kommt.
-- oder Siehe hier ein [fertiges Script für Shelly zum Abfragen der Credentials](https://github.com/surfer1264/Zendure-Stuff/blob/main/GetSecretfromZendure), (⚠️ die Shelly Devices sollen direkt im WLAN/LAN hängen, nicht versteckt hinter irgendwelchen Power—LAN Repeatern, das ist eine häufige Fehlerquelle beim Request der Credentials)
+- oder Siehe hier ein [fertiges Script für Shelly zum Abfragen der Credentials](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/GetSecretfromZendure), (⚠️ die Shelly Devices sollen direkt im WLAN/LAN hängen, nicht versteckt hinter irgendwelchen Power—LAN Repeatern, das ist eine häufige Fehlerquelle beim Request der Credentials)
 
 Mit diesen Daten richtet man dann mit dem Shelly-Device zunächst eine MQTT-Verbindung ein.
 
@@ -108,9 +108,9 @@ Um die Funktionsfähigkeit des Sendens zu testen, nehmt den Kommentarbegrenzer /
 
 [Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script) - in einer seiner ersten Fassungen
 
-**IMMER** den aktuellen Code verwenden: [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/Shelly_Akku_Volt)
+**IMMER** den aktuellen Code verwenden: [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt)
 
-Alternative für Hyper (Überwachung der Gerätetemperatur des Hyper ist ontop dabei): [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/Shelly_Akku_Volt_Hyper_Temp)
+Alternative für Hyper (Überwachung der Gerätetemperatur des Hyper ist ontop dabei): [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Hyper_Temp)
 
 ## Wie das mit den Scripten funktioniert?
 
