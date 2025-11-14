@@ -1,4 +1,4 @@
-Doku bezieht sich auf Stand von ("Release", "2.6.2") des NodeRed-Flows
+Doku bezieht sich auf Stand von ("Release", "4.2") des NodeRed-Flows
 
 ## Disclaimer
 Die Flowroutinen sind nummeriert. Meine Erklärungen beziehen sich auf diese Nummern und geben Einstellungshinweise.
