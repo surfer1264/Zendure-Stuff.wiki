@@ -140,10 +140,11 @@ Die vorliegende Implementierung unterstützt **verschiedene Aktoren zur Leistung
 
 Folgende Ansteuerungen (Ausgangsmodi) stehen zur Auswahl:
 
-* absolute Einspeisung: **EZ1**: z.B. APSystemEZ1 
-* relative Einspeisung: **HMS**:  z.B. Hoymiles HMS8002T (ohne "W")
-* absolute Einspeisung: **MAN**: [Zendure-HA-Integration](https://github.com/zendure/Zendure-HA) : `Manuelle Leistungsregelung`
-* **SMT**: Aktivierung der [Zendure-HA-Integration](https://github.com/zendure/Zendure-HA) : `Smarte Leistungsregelung`, damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert 
+* Typ1: absolute Einspeisung: **EZ1**: z.B. APSystemEZ1 
+* Typ2: relative Einspeisung: **HMS**:  z.B. Hoymiles HMS8002T (ohne "W")
+* Typ3: reserviert
+* Typ4: absolute Einspeisung: **MAN**: [Zendure-HA-Integration](https://github.com/zendure/Zendure-HA) : `Manuelle Leistungsregelung`
+* Typ5: **SMT**: Aktivierung der [Zendure-HA-Integration](https://github.com/zendure/Zendure-HA) : `Smarte Leistungsregelung`, damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert 
 
 Der Ausgang lässt sich im Dashboard auswählen!
 
