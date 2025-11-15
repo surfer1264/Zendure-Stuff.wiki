@@ -34,10 +34,9 @@ Ich stelle bereit:
 
 * [Code zum Anlegen der Helfervariablen](https://github.com/surfer1264/Zendure-Stuff/blob/main/helfer.yaml) Wichtig!
 * [Code zum Einrichten eines Dashboards](https://github.com/surfer1264/Zendure-Stuff/blob/main/dashboard_regelung) als initiales Beispiel
-* [Den Node Red Code](https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung)
+* immer ganz frisch [Node Red Code](https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung)
 * [eine vertiefende Einrichtungsdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA%E2%80%90Regelung)
 * [Release 4.2](https://github.com/surfer1264/Zendure-Stuff/releases/tag/4.2.0)
-* oder ganz frisch [Node-RedCode](https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung)
 
 **Ansonsten gilt: Selbst ist der Mann oder die Frau 😀**
 
