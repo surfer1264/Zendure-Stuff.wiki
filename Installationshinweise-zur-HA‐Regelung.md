@@ -29,7 +29,7 @@ Alle Werte sind wichtig und werden für die Initialisierung benutzt, sie definie
 
 **Beispiel**: `WRLeistung `= 650W bedeutet, dass der Algorithmus nie über 650W regeln wird, auch wenn der WR praktisch 800W ermöglicht. Eine Angabe von 900W für `WRLeistung` führt bei einem 800W WR zu Fehlern, das Gleiche gilt für 0W für `WRMinLeistung`, wenn der WR "0W" nicht abbilden kann. Hier ist also Korrektheit gefragt.
 
-**(2) WRTypen**
+**(2) WR Hersteller**
 
 Da ich sowohl mit Hoymiles als auch mit APSystem experimentiert habe, sind beide Wege für Besonderheiten auch im Code enthalten. 
 ❗Setzt den Parameter entsprechend Eures Wechselrichters `WRHersteller` bitte hier richtig.
