@@ -145,9 +145,9 @@ Achtung: PV-Forecast Sensoren sind zu konfigurieren in (1.1), Über eine Systemv
 ## (2) Reglerfunktion ❗
 
 **Erstens**: Hier wird der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** abgefragt (Sensorname konfiguriert oben in (1.1) )
-**Idee ist**: Wenn der Hub keine Energie mehr liefert, dann wird die Reglerfunktion auch nicht mehr aufgerufen. Wenn Ihr keinen Shelly hinterm WR habt, dann müsst Ihr die Variable `EinspeisSensorExist `auf "off setzen in (1.1)
+**Idee ist**: Wenn der Hub keine Energie mehr liefert (Standby), dann wird die Reglerfunktion auch nicht mehr aufgerufen. Wenn Ihr keinen Shelly hinterm WR habt, dann müsst Ihr die Variable `EinspeisSensorExist `auf "off setzen in (1.1)
 
-**Zweitens**: ❗Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten). Hier muss jeweils der korrekte Sensor hinterlegt werden (entweder der von der zu überwachenden Phase oder der `act_total_power-Wert`, falls Ihr drei Phasen betrachten wollt. Für den **direkten HTTP-Request** (empfohlen) braucht Ihr die IP-Adresse Eures Smartmeters.
+**Zweitens**: ❗Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten). Hier muss jeweils der korrekte Sensor hinterlegt werden (entweder der von der zu überwachenden Phase oder der `act_total_power-Wert`, falls Ihr drei Phasen betrachten wollt. Für den **direkten HTTP-Request (empfohlen)** braucht Ihr die IP-Adresse Eures Smartmeters.
 
 <img height="400" alt="image" src="https://github.com/user-attachments/assets/c8ecb971-1c6b-41d0-8c3f-c5e64f13bddc" />
 
@@ -274,15 +274,15 @@ Voraussetzung ist:
 - die Installation eines HACS-Paketes: [Whatsigram](https://github.com/microteq/whatsigram_messenger)
 - die Konfiguration von Whatsigram laut Dokumentation von Whatsigram
 
-Whatsigram nutzt [Callmeabot](https://www.callmebot.com/blog/free-api-signal-send-messages)
+Whatsigram nutzt [Callmabot](https://www.callmebot.com/blog/free-api-signal-send-messages)
 
 Man kann wählen Whatsapp, Signal, Telegram als Messenger-Dienst
 
 Einmal eingerichtet kann man sich aus dem Projekt heraus Daten schicken lassen.
 
-Wichtig: In der Konfigurationsroutine (1.1) sind zwei FLow-Variablen korrekt zu konfigurieren
-- nutzt ihr den Dienst?: messenger = "on" (sonst "off")
-- der konkrete Name des Messenger-Dienstes ist zu hinterlegen (findet Ihr in den Geräteieinstellungen des Dinstes)
+Wichtig: In der Konfigurationsroutine (1.1) sind zwei Flow-Variablen korrekt zu konfigurieren
+- nutzt ihr den Dienst?: `messenger `= "on" (sonst "off")
+- der konkrete Name des Messenger-Dienstes ist zu hinterlegen (findet Ihr in den HA-Geräteieinstellungen des Dienstes)
 
 die Funktion ist aktuell angebunden in (6.2 Fehler fangen)
 und exemplarisch hier in (3.7.) implementiert (manueller Aufruf durch Klick auf den Inject-(Test-)Node
