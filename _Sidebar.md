@@ -29,7 +29,7 @@
 
 * [Links rund um das Thema](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
 
-  * [Visualisierung](https://github.com/surfer1264/Zendure-Stuff/wiki/Home-Assistent-oder-iobroker-%E2%80%90-Schwerpunkt-Visualisierung)
+* [Visualisierung HA vs. ioBroker](https://github.com/surfer1264/Zendure-Stuff/wiki/Home-Assistent-oder-iobroker-%E2%80%90-Schwerpunkt-Visualisierung)
 
 
 # [zum Wiki AB2000](https://github.com/surfer1264/ZendureWiki/wiki)
