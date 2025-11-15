@@ -37,7 +37,7 @@ Ich stelle bereit:
 * [Den Node Red Code](https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung)
 * [eine vertiefende Einrichtungsdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA%E2%80%90Regelung)
 * [Release 4.2](https://github.com/surfer1264/Zendure-Stuff/releases/tag/4.2.0)
-* oder ganz frisch [Code](https://github.com/surfer1264/Zendure-Stuff/blob/4.2.0/HARegelung)
+* oder ganz frisch [Code](https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung)
 
 **Ansonsten gilt: Selbst ist der Mann oder die Frau 😀**
 
