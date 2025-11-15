@@ -29,15 +29,14 @@ Alle Werte sind wichtig und werden für die Initialisierung benutzt, sie definie
 
 **Beispiel**: `WRLeistung `= 650W bedeutet, dass der Algorithmus nie über 650W regeln wird, auch wenn der WR praktisch 800W ermöglicht. Eine Angabe von 900W für `WRLeistung` führt bei einem 800W WR zu Fehlern, das Gleiche gilt für 0W für `WRMinLeistung`, wenn der WR "0W" nicht abbilden kann. Hier ist also Korrektheit gefragt.
 
-**(2) Absolut oder Relativ**
+**(2) WRTypen**
 
-Da ich sowohl mit Hoymiles (relative Ansteuerung) als auch mit APSystem (absolute Ansteuerung) experimentiert habe, sind beide Wege auch im Code enthalten. 
+Da ich sowohl mit Hoymiles als auch mit APSystem experimentiert habe, sind beide Wege für Besonderheiten auch im Code enthalten. 
 ❗Setzt den Parameter entsprechend Eures Wechselrichters `WRHersteller` bitte hier richtig.
 
-- `ABS` steht dabei für absolute Ansteuerung (in Watt) (z.B.: APSystemEZ1)
-- `REL` steht dabei für relative Ansteuerung (in %) (z.B.: HMS8002T)
+- `EZ1` steht dabei für absolute Ansteuerung (in Watt) (z.B.: APSystemEZ1)
+- `HMS` steht dabei für relative Ansteuerung (in %) (z.B.: HMS8002T)
 
-Der Parameter stellt sicher, dass das Ausgangssignal für den Wechselrichter entweder als Wattzahl oder als Prozentzahl übergeben wird.
 
 **(3) Output des Hubs zum Haushalt**
 
@@ -48,12 +47,12 @@ Setzt auch den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der Ze
 Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsregelung. Diese werden hier namentlich konfiguriert. Achtet auf die **korrekte Schreibweise** Eurer Sensornamen (sonst läuft NIX).
 
 Es gibt aktuell 5 konfigurierte Ausgangsaktoren des Regelsystems:
-* 0: AUS (der Hub hat die volle Kontrolle, keine Regelung durch HA)
-* 1: absolute Einspeisung: EZ1: ihr nutzt z.B. einen APSystemEZ1 (Typ1)
-* 2: relative Einspeisung: HMS:  ihr nutzt z.B. einen Hoymiles HMS8002T (ohne "W") (Typ2)
-* 3: nicht mehr angeboten
-* 4: absolute Einspeisung: MAN: ihr nutzt die `Manuelle Leistungsregelung` der Zendure-HA Integration (Typ4)
-* 5: SMT: Aktivierung der Zendure-HA Integration: `Smarte Leistungsregelung` (Typ5), damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert. In diesem Fall dient das Dashboard nur noch als Monitoring, egal was ihr auf dem Dashboard einstellt.
+* Typ 0: AUS (der Hub hat die volle Kontrolle, keine Regelung durch HA)
+* Typ 1: IMMER absolute Einspeisung, z.B: EZ1: ihr nutzt z.B. einen APSystemEZ1 (Typ1)
+* Typ 2: IMMER relative Einspeisung: z.B. HMS:  ihr nutzt z.B. einen Hoymiles HMS8002T (ohne "W") (Typ2)
+* Typ 3: interne Nutzung
+* Typ 4: absolute Einspeisung: MAN: ihr nutzt die `Manuelle Leistungsregelung` der Zendure-HA Integration (Typ4)
+* Typ 5: SMT: Aktivierung der Zendure-HA Integration: `Smarte Leistungsregelung` (Typ5), damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert. In diesem Fall dient das Dashboard nur noch als Monitoring, egal was ihr auf dem Dashboard einstellt.
 
 
 **Für wen ist welcher Modus geeignet?**
