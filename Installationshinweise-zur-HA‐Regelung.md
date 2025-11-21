@@ -200,12 +200,15 @@ Gleiches gilt für den Solarflow. Geht der Hub offline (WLAN-Status, auch Device
 <img width="910" height="226" alt="image" src="https://github.com/user-attachments/assets/e5e2a84e-d823-48d9-a54d-061a3a68dda4" />
 
 
-### (3.6) Spezial: Verfügbarkeit der Shellys melden 
+### (3.6) Spezial: (Nicht-)Verfügbarkeiten melden
 
-Der Ausfall (oder Neustarts) der (beiden) Shelly-Devices wird gemeldet und die Debugnachrichten werden in eine Datei (debug-log.txt) geschrieben. 
+Der Ausfall (oder Neustarts) von Geräten wird hier gemeldet. Je nach Verbindugn als HA-Message und/oder Messenger-Nachricht (siehe 8.1).
 
-![image](https://github.com/user-attachments/assets/0f2f7400-edf0-43ab-b6e1-804e4f6b3ddb)
+<img width="953" height="255" alt="image" src="https://github.com/user-attachments/assets/ef2563fb-ee22-48e5-b996-8e660b1d9b17" />
 
+Die Verfügbarkeit der Geräte wird hier über Device-Tracker-Entitäten der Fritzbox-Tool-Integration zur Verfügung gestellt.
+
+Die ganze Routine kann deaktiviwrt werden. Sie erfüllt "nur" eine Nachrichtenfunktion.
 
 ## Dashboard
 
