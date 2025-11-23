@@ -36,7 +36,7 @@ Ich stelle bereit:
 * [Code zum Einrichten eines Dashboards](https://github.com/surfer1264/Zendure-Stuff/blob/main/dashboard_regelung) als initiales Beispiel
 * immer ganz frisch [Node Red Code](https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung)
 * [eine vertiefende Einrichtungsdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA%E2%80%90Regelung)
-* [Release 4.2](https://github.com/surfer1264/Zendure-Stuff/releases/tag/4.2.0)
+* [Release 5.0](https://github.com/surfer1264/Zendure-Stuff/releases/tag/5.0.0)
 
 **Ansonsten gilt: Selbst ist der Mann oder die Frau 😀**
 
