@@ -35,7 +35,7 @@ Hierfür benötigt man die `Serveradresse `und den `AppKey `und das `AppSecret`
 - oder (Empfohlen) siehe hier ein [fertiges Script für Shelly zum Abfragen der Credentials](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/GetSecretfromZendure), (⚠️ die Shelly Devices sollen direkt im WLAN/LAN hängen, nicht versteckt hinter irgendwelchen Power—LAN Repeatern, das ist eine häufige Fehlerquelle beim Request der Credentials). - für dieses Script braucht Ihr die **Seriennummer** Eures Hubs und die **EMail Adresse** mit der Euer Hub registriert ist. 
 
 
-Mit diesen Daten richtet man dann mit dem Shelly-Device zunächst eine MQTT-Verbindung ein.
+Mit diesen Daten richtet man dann mit dem Shelly-Device zunächst eine MQTT-Verbindung ein. Achtet auf korrekte Schreibweise von `Serveradresse `und `AppKey `und `AppSecret`
 
 <img height="600" alt="image" src="https://github.com/user-attachments/assets/694b05b0-878e-4629-9544-9c73f905a521" />
 
