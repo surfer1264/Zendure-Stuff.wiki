@@ -44,7 +44,7 @@ Nach SAVE und REBOOT
 <img height="600" alt="image" src="https://github.com/user-attachments/assets/255fb4f4-63c7-46a2-9ad2-6f9367f73576" />
 
 
-Den `Appkey` braucht man dann noch für das folgendes Shelly-Script und muss dort gegen "MyAppKey" ersetzt werden in folgender Zeile.
+Den `Appkey` braucht man dann noch für das eigentliche Shelly-Script und muss dort gegen "MyAppKey" ersetzt werden in folgender Zeile.
 
 	// MQTT-Topic deines BMS oder Gateways:
 	let mqttTopic   = "MYAppKEY/#";
