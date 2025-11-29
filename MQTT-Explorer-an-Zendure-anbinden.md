@@ -52,7 +52,7 @@ Habt ihr keine Fehler gemacht, sollte eine Antwort wie folgt erscheinen:
 
 {"code":200,"success":true,"data":{"appKey":"EuerAppKey","secret":"EuerAppSecret","mqttUrl":"mqtt.zen-iot.com","port":1883},"msg":"Successful operation"}
 
-Anstelle der Platzhalter findet ihr dann euren appKey und euer appSecret. Beides sind Buchstaben-Zahlen-Kombinationen.
+Anstelle der Platzhalter findet ihr dann euren `appKey` und euer `appSecret`. Beides sind Buchstaben-Zahlen-Kombinationen.
 
 
 ## MQTT Explorer einrichten
@@ -71,8 +71,8 @@ Es sollten dann ziemlich zeitig Werte reinkommen. Wenn ihr alles aufklappt sieht
 
 <img width="900````" alt="image" src="https://github.com/user-attachments/assets/13f59c13-16dc-4203-89bf-874742e99854" />
 
-Unter der Broker-Adresse erscheint ein Eintrag der wie euer appKey lautet (alles in 🔴). Darunter gibt es drei weitere Einträge; switch, sensor, und einen der euren SolarFlow bezeichnet. Wir nennen ihn daher ab jetzt deviceID (alles in 🔵).
+Unter der Broker-Adresse erscheint ein Eintrag der wie euer `appKey `lautet (alles in 🔴). Darunter gibt es drei weitere Einträge; _**switch**_, _**sensor**_, und einen der euren SolarFlow bezeichnet. Wir nennen ihn daher ab jetzt _**deviceID**_ (alles in 🔵).
 
-switch enthält als Einträge die Bauanleitungen für die bisher verfügbaren Schalter.
-sensor enthält als Einträge die Bauanleitungen für die bisher verfügbaren Sensoren.
-deviceID enthält als Eintrag die Status der Sensoren, jedoch immer nur diejenigen, deren Wert sich geändert hat.
+- _**switch **_enthält als Einträge die Bauanleitungen für die bisher verfügbaren Schalter.
+- _**sensor **_enthält als Einträge die Bauanleitungen für die bisher verfügbaren Sensoren.
+- _**deviceID **_enthält als Eintrag die Status der Sensoren, jedoch immer nur diejenigen, deren Wert sich geändert hat.
