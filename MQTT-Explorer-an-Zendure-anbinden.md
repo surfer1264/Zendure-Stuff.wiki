@@ -78,3 +78,7 @@ Unter der Broker-Adresse erscheint ein Eintrag der wie euer `appKey `lautet (all
 - _**switch**_ enthält als Einträge die Bauanleitungen für die bisher verfügbaren Schalter.
 - _**sensor**_ enthält als Einträge die Bauanleitungen für die bisher verfügbaren Sensoren.
 - _**deviceID**_ enthält als Eintrag die Status der Sensoren, jedoch immer nur diejenigen, deren Wert sich geändert hat.
+
+Im state-Element packdata findet Ihr dann die Daten Eurer Akkus
+ 
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/ff5194c6-1eca-46f7-98e4-6ca6df05294e" />
