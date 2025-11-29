@@ -98,6 +98,9 @@ Der BOT antwortet mit dem persönlichen apikey
 
 _Info: die Phone-ID, die zurückkommt ist ggf. eine eindeutige 🆔, die so aussehen kann (nur Beispiel): 25a7d32b-0c51-44d8-b11b-c5bc73294abc. Ihr könnt die API mit der UUID anstelle der Telefonnummer verwenden._
 
+<img width="450" height="467" alt="image" src="https://github.com/user-attachments/assets/e4849b80-851e-4e43-9c47-50db11ecd77b" />
+
+
 
 ## 4. Das Shelly Script
 
