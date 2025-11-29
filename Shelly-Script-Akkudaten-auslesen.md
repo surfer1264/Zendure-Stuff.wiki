@@ -58,12 +58,6 @@ Nach SAVE und REBOOT
 
 <img height="600" alt="image" src="https://github.com/user-attachments/assets/255fb4f4-63c7-46a2-9ad2-6f9367f73576" />
 
-
-Den `Appkey` braucht man dann noch für das eigentliche Shelly-Script und muss dort gegen "MyAppKey" ersetzt werden in folgender Zeile.
-
-	// MQTT-Topic deines BMS oder Gateways:
-	let mqttTopic   = "MYAppKEY/#";
-
 ## 3. Messenger Deiner Wahl anbinden 
 
 Über [Callmebot](https://www.callmebot.com) organisiert man sich einen kostenfreien API-Key für den Messenger seiner Wahl
@@ -77,7 +71,29 @@ Den `Appkey` braucht man dann noch für das eigentliche Shelly-Script und muss d
 
 _Info: die Phone-ID, die zurückkommt ist ggf. eine eindeutige 🆔, die so aussehen kann (nur Beispiel): 25a7d32b-0c51-44d8-b11b-c5bc73294abc. Ihr könnt die API mit der UUID anstelle der Telefonnummer verwenden._
 
-im SourceCode des folgenden Script ist dann `API-Key` und `Phone-String` in den entsprechenden zwei Zeilen zu ersetzen (beispielhaft hier für Signal)
+
+## 4. Das Shelly Script
+
+[Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script) - in einer seiner ersten Fassungen
+
+**IMMER** den aktuellen Code verwenden: [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt)
+
+Alternative für Hyper (Überwachung der Gerätetemperatur des Hyper ist ontop dabei): [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Hyper_Temp)
+
+### Konfiguration
+
+Das Script ist noch zu konfigurieren:
+
+**Daten aus Schritt 1:**
+
+Den `Appkey` braucht man dann noch für das eigentliche Shelly-Script und muss dort gegen "MyAppKey" ersetzt werden in folgender Zeile.
+
+	// MQTT-Topic deines BMS oder Gateways:
+	let mqttTopic   = "MYAppKEY/#";
+
+**Daten aus Schritt 3:**
+
+`API-Key` und `Phone-String` aus Schritt 3 in den entsprechenden zwei Zeilen ersetzen (beispielhaft hier für Signal)
 
 	// Signal (CallMeBot) Einstellungen:
 	let signalPhone = "PHONE-STRING";    // z. B. +4917XXXXXXXX oder UID
@@ -95,14 +111,6 @@ Dies ist der Aufruf für Signal. der url-Aufbau/Aufruf für die anderen Messenge
 				  "&apikey=" + signalKey +
 				  "&text=" + text;
 
-
-## 4. Das Shelly Script
-
-[Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script) - in einer seiner ersten Fassungen
-
-**IMMER** den aktuellen Code verwenden: [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt)
-
-Alternative für Hyper (Überwachung der Gerätetemperatur des Hyper ist ontop dabei): [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Hyper_Temp)
 
 ### Schwellwerte
 
