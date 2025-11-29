@@ -91,9 +91,9 @@ Nach SAVE und REBOOT
 
 Hier das Beispiel für Signal-Messenger
 ```
-Add the phone number +34 644 52 74 88 into your Phone Contacts. (Name it it as you wish)
-Send this message "I allow callmebot to send me messages" to the new Contact created (using Signal Messaging of course)
-The bot will answer you with your personal apikey
+Richtet im Messenger (hier Signal) einen Kontakt ein mit +34 644 52 74 88 (Nennt den Kontakt wie ihr wollt)
+Sendet folgende Nachricht mit dem Messenger (hier Signal) an den neuen Kontakt: "I allow callmebot to send me messages" 
+Der BOT antwortet mit dem persönlichen apikey
 ```
 
 _Info: die Phone-ID, die zurückkommt ist ggf. eine eindeutige 🆔, die so aussehen kann (nur Beispiel): 25a7d32b-0c51-44d8-b11b-c5bc73294abc. Ihr könnt die API mit der UUID anstelle der Telefonnummer verwenden._
