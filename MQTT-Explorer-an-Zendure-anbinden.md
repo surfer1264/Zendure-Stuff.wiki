@@ -61,7 +61,7 @@ Um zu überprüfen, ob seitens des Zendure-Brokers überhaupt Daten eures SolarF
 
 Erstellt dort eine neue Connection mit euren Zugangsdaten (`appKey`, `appSecret`, `mqttUrl`) wie im Screenshot.
 
-Achtung Server: `mqtt.zen-iot.com` (GLOBAL) oder `mqtt-eu.zen-iot.com` (EU) mit Port 1883.
+Achtung schaut welcher Server Euch in der Antwort geliefert wurde : `mqtt.zen-iot.com` (GLOBAL) oder `mqtt-eu.zen-iot.com` (EU) mit Port 1883.
 
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/683afca9-2039-45c9-96a9-439f0b75c100" />
 
