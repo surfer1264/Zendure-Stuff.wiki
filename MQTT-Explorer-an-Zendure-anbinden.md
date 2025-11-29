@@ -73,12 +73,12 @@ Es sollten dann ziemlich zeitig Werte reinkommen. Wenn ihr alles aufklappt sieht
 
 <img width="900````" alt="image" src="https://github.com/user-attachments/assets/13f59c13-16dc-4203-89bf-874742e99854" />
 
-Unter der Broker-Adresse erscheint ein Eintrag der wie euer `appKey `lautet (alles in 🔴). Darunter gibt es drei weitere Einträge; _**switch**_, _**sensor**_, und einen der euren SolarFlow bezeichnet. Wir nennen ihn daher ab jetzt _**deviceID**_ (alles in 🔵).
+Unter der Broker-Adresse erscheint ein Eintrag der wie euer `appKey `lautet (alles in 🔴). Darunter gibt es drei weitere Einträge; _**switch**_, _**sensor**_, und einen der euren **SolarFlow** bezeichnet. Wir nennen ihn daher ab jetzt _**deviceID**_ (alles in 🔵).
 
 - _**switch**_ enthält als Einträge die Bauanleitungen für die bisher verfügbaren Schalter.
 - _**sensor**_ enthält als Einträge die Bauanleitungen für die bisher verfügbaren Sensoren.
 - _**deviceID**_ enthält als Eintrag die Status der Sensoren, jedoch immer nur diejenigen, deren Wert sich geändert hat.
 
-Im state-Element packdata findet Ihr dann die Daten Eurer Akkus
+Im state-Element der _**deviceID**_ findet ihr die _**packdata**_-Entitätmit all den Akku-Daten
  
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/ff5194c6-1eca-46f7-98e4-6ca6df05294e" />
