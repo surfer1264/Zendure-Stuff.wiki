@@ -126,7 +126,7 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 
 ⚠️ Benutzt die Schwellwerte zum Testen, ihr könnt sie auf andere Werte setzen, um zu schauen, ob alles funktioniert. DO IT.
 
-## Achtung: Struktur einer Messengernachricht
+### Achtung: Struktur einer Messengernachricht
 
 Nur relevant, wenn ihr was ändert!
 
