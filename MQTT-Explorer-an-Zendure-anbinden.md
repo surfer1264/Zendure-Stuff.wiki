@@ -1,4 +1,47 @@
+## Zugangsdaten beschaffen
 
+Vorbereitung
+Voraussetzung zur Nutzung ist ein Account bei Zendure (den ja jeder dadurch haben sollte, dass er sich die App zur Steuerung des SolarFlow installiert hat). Für den Abruf der MQTT-Daten des eigenen SolarFlow benötigt man im weiteren einen appKey und ein appSecret. Um diese beiden Werte zu erhalten, benötigt ihr, neben der Emailadresse mit der ihr euch bei Zendure registriert habt, die Seriennummer eures PV-Hubs. Ich habe zum Abruf das Kommandozeilen-Tool curl verwendet.
+
+Vorgehen auf einem Microsoft Betriebssystem
+
+Öffnet mit Windows-Taste + R die Eingabeaufforderung.
+
+Gebt cmd ein.
+
+Gebt folgenden Befehl in der Kommandozeile ein:
+
+Regionseinstellung in der Zendure-App auf "Global"
+
+curl -i -v --json "{'snNumber': 'EureHubSeriennummer', 'account': 'EureEmailadresse'}" https://app.zendure.tech/v2/developer/api/apply
+Regionseinstellung in der Zendure-App auf einem "Europäischen Land"
+
+curl -i -v --json "{'snNumber': 'EureHubSeriennummer', 'account': 'EureEmailadresse'}" https://app.zendure.tech/eu/developer/api/apply
+Zuvor habt ihr natürlich eure Seriennummer und eure verwendete Emailadresse anstelle der Platzhalter eingetragen.
+
+Vorgehen auf einem Linux Betriebssystem
+
+Öffnet mit Strg+Alt+T ein Terminalfenster.
+
+Gebt folgenden Befehl in der Kommandozeile ein:
+
+Regionseinstellung in der Zendure-App auf "Global"
+
+curl -i -X POST -H 'Content-Type: application/json' -d '{"snNumber": "EureHubSeriennummer", "account": "EureEmailadresse"}' https://app.zendure.tech/v2/developer/api/apply
+Regionseinstellung in der Zendure-App auf einem "Europäischen Land"
+
+curl -i -X POST -H 'Content-Type: application/json' -d '{"snNumber": "EureHubSeriennummer", "account": "EureEmailadresse"}' https://app.zendure.tech/eu/developer/api/apply
+Zuvor habt ihr natürlich eure Seriennummer und eure verwendete Emailadresse anstelle der Platzhalter eingetragen.
+
+Antwort
+
+Habt ihr keine Fehler gemacht, sollte eine Antwort wie folgt erscheinen:
+
+{"code":200,"success":true,"data":{"appKey":"EuerAppKey","secret":"EuerAppSecret","mqttUrl":"mqtt.zen-iot.com","port":1883},"msg":"Successful operation"}
+Anstelle der Platzhalter findet ihr dann euren appKey und euer appSecret. Beides sind Buchstaben-Zahlen-Kombinationen.
+
+
+## MQTT Explorer einrichten
 
 Um zu überprüfen, ob seitens des Zendure-Brokers überhaupt Daten eures SolarFlows ausgespielt werden, bietet sich das Programm [MQTT-Explorer](http://mqtt-explorer.com/) an, welches es für die gängisten Betriebssysteme gibt.
 
