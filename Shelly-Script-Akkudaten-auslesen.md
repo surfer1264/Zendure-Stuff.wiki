@@ -27,7 +27,7 @@ Ursprünglicher Ideengeber: [ZenUser10Ldv6SB](https://forum.zendure.com/u/f7e50a
 
 ## Was muss ich tun? (Kurzfassung)
 
-- Besorge Dir den Zugang zu den Serverdiensten von Zendure mit [Script1](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/GetSecretfromZendure)
+- Besorge Dir den Zugang zu den Serverdiensten von Zendure mit [Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/GetSecretfromZendure)
 - Richte mit diesen Zugangsdaten eine Verbindung in einem Shelly Device ein!
 - Richte eine Verbindung zu einem Messenger Dienst ein [Callmebot](https://www.callmebot.com)
 - Richte nun das [WatchDog-Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt) ein.
