@@ -44,11 +44,11 @@ let SN = "SERIENNUMMER_HUB";
 let ACCOUNT = "EMAIL_HUB_ANMELDUNG";
 ```
 
-Dieses Script ladet Ihr nun in die Script Engine des Shelly Devices und startet es. (Wie das geht siehe weiter unten.)
+Dieses Script ladet Ihr nun in die Script Engine des Shelly Devices und startet es.
 
 [Wie bringe ich Scripte in ein Shelly-Device?](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen#wie-das-mit-den-scripten-funktioniert)
 
-**Im Ergebnis erhaltet Ihr: **
+**Im Ergebnis erhaltet Ihr:**
 
 `Serveradresse` und den `AppKey` und das `AppSecret`
 
