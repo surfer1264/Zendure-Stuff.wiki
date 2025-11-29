@@ -1,4 +1,4 @@
-Quelle: https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant
+Quelle: https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant mit Anpassungen
 
 ## Zugangsdaten beschaffen
 
