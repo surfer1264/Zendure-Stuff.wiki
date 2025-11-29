@@ -106,7 +106,7 @@ Die Kommunikation sieht beispielhaft so aus:
 Wenn Ihr einen anderen Messenger nutzt, schaut auf [Callmebot](https://www.callmebot.com) nach.
 
 
-## 4. Das Shelly Script
+## 4. Das Shelly Script — AkkuWatchDog
 
 **IMMER** den aktuellen Code verwenden: [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt)
 
