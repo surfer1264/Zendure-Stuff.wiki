@@ -24,7 +24,6 @@ Ursprünglicher Ideengeber: [ZenUser10Ldv6SB](https://forum.zendure.com/u/f7e50a
 
 ✅ Die Schwellwerte für die Benachrichtigungen der zu überwachenden Werte sind als Variablen definiert und können im Script oben angepasst werden 
 
-[Wie bringe ich Scripte in ein Shelly-Device?](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen#wie-das-mit-den-scripten-funktioniert)
 
 ## Was muss ich tun? (Kurzfassung)
 
@@ -51,6 +50,7 @@ Für dieses Script braucht Ihr die **Seriennummer** Eures Hubs und die **EMail A
 ```
 
 Dieses Script ladet Ihr nun in die Script Engine des Shelly Devices und startet es. (Wie das geht siehe weiter unten.)
+[Wie bringe ich Scripte in ein Shelly-Device?](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen#wie-das-mit-den-scripten-funktioniert)
 
 Im Ergebnis erhälts Du
 
