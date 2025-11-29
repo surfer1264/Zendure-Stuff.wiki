@@ -53,9 +53,23 @@ Dieses Script ladet Ihr nun in die Script Engine des Shelly Devices und startet 
 
 [Wie bringe ich Scripte in ein Shelly-Device?](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen#wie-das-mit-den-scripten-funktioniert)
 
-Im Ergebnis erhaltet Ihr: 
+**Im Ergebnis erhaltet Ihr: **
 
 `Serveradresse` und den `AppKey` und das `AppSecret`
+
+```
+// ============= Ende Secret =============
+// richtige Antwort von Zendure: 
+// {"code":200,"success":true,"data":
+// {"appKey":"myAPPKEY","secret":"mySECRET",
+// "mqttUrl":"myMQTTURL","port":1883},"msg":"Operation successful"}
+
+//Manchmal geben beide Serverregionen gültige Credentials zurück — du bekommst also vielleicht zwei Sätze:
+//EU-Key + MQTT-Server für Europa
+//Global-Key + MQTT-Server für International
+
+//Du musst dann den Satz verwenden, je nachdem, wo deine Geräte JETZT angemeldet ist.
+```
 
 Daten gut speichern!
 
