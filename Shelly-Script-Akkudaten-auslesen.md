@@ -84,8 +84,6 @@ _Info: die Phone-ID, die zurückkommt ist ggf. eine eindeutige 🆔, die so auss
 
 ## 4. Das Shelly Script
 
-[Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script) - in einer seiner ersten Fassungen
-
 **IMMER** den aktuellen Code verwenden: [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt)
 
 Alternative für Hyper (Überwachung der Gerätetemperatur des Hyper ist ontop dabei): [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Hyper_Temp)
@@ -147,6 +145,7 @@ Shelly bricht den Request ggf. stillschweigend ab (gibt keinen HTTP-Fehler, weil
 Um die Funktionsfähigkeit des Sendens zu testen, nehmt den Kommentarbegrenzer // aus der letzten Zeile raus, startet das Script und schaut, ob die Nachricht ankommt. Hinterher baut Ihr die Kommentarbegrenzer // wieder ein.
 
 
+[Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script) - in einer seiner ersten Fassungen
 
 ## Wie das mit den Scripten funktioniert?
 
