@@ -1,3 +1,5 @@
+Quelle: https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant
+
 ## Zugangsdaten beschaffen
 
 ### Vorbereitung
