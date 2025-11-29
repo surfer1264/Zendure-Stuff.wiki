@@ -11,7 +11,7 @@
 Ursprünglicher Ideengeber: [ZenUser10Ldv6SB](https://forum.zendure.com/u/f7e50a091fedb1f53a7cca42923a3247)
 
 
-## Was macht das Script
+## Was macht das zentrale Script?
 ✅ Das Script liest einige Akkudaten der am Solarflow angeschlossenen Akkus aus. (`minVol`, `maxVol`,`soclevel`, `temperatur`). Es werden alle Akkus automatisch gefunden. (Temperatur des Hypers auch dabei) 
 
 ✅ Wenn der `electriclevel `des Systems größer 99% erreicht, wird eine Nachricht an einen Messenger geschickt.
@@ -26,7 +26,15 @@ Ursprünglicher Ideengeber: [ZenUser10Ldv6SB](https://forum.zendure.com/u/f7e50a
 
 [Wie bringe ich Scripte in ein Shelly-Device?](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen#wie-das-mit-den-scripten-funktioniert)
 
-## 1. Voraussetzung 
+## Was muss ich tun? (Kurzfassung)
+
+- Besorge Dir den Zugang zu den Serverdiensten von Zendure mit [Script1](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/GetSecretfromZendure)
+- Richte mit diesen Zugangsdaten eine Verbindung in einem Shelly Device ein!
+- Richte eine Verbindung zu einem Messenger Dienst ein [Callmebot](https://www.callmebot.com)
+- Richte nun das [WatchDog-Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt) ein.
+
+
+## 1. Voraussetzung (Zugangsdaten)
 Im Shelly Device muss eine MQTT Verbindung zum Zendure Server hergestellt werden. 
 
 Hierfür benötigt man die `Serveradresse `und den `AppKey `und das `AppSecret` 
@@ -34,7 +42,7 @@ Hierfür benötigt man die `Serveradresse `und den `AppKey `und das `AppSecret`
 
 - oder (Empfohlen) siehe hier ein [fertiges Script für Shelly zum Abfragen der Credentials](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/GetSecretfromZendure), (⚠️ die Shelly Devices sollen direkt im WLAN/LAN hängen, nicht versteckt hinter irgendwelchen Power—LAN Repeatern, das ist eine häufige Fehlerquelle beim Request der Credentials). - für dieses Script braucht Ihr die **Seriennummer** Eures Hubs und die **EMail Adresse** mit der Euer Hub registriert ist. 
 
-
+## 2. Verbindung einrichten
 Mit diesen Daten richtet man dann mit dem Shelly-Device zunächst eine MQTT-Verbindung ein. Achtet auf korrekte Schreibweise von `Serveradresse `und `AppKey `und `AppSecret`
 
 <img height="600" alt="image" src="https://github.com/user-attachments/assets/694b05b0-878e-4629-9544-9c73f905a521" />
@@ -49,7 +57,7 @@ Den `Appkey` braucht man dann noch für das eigentliche Shelly-Script und muss d
 	// MQTT-Topic deines BMS oder Gateways:
 	let mqttTopic   = "MYAppKEY/#";
 
-## 2. Voraussetzung 
+## 3. Messenger Deiner Wahl anbinden 
 
 Über [Callmebot](https://www.callmebot.com) organisiert man sich einen kostenfreien API-Key für den Messenger seiner Wahl
 
@@ -81,7 +89,15 @@ Dies ist der Aufruf für Signal. der url-Aufbau/Aufruf für die anderen Messenge
 				  "&text=" + text;
 
 
-## 3. Schwellwerte
+## 4. Das Shelly Script
+
+[Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script) - in einer seiner ersten Fassungen
+
+**IMMER** den aktuellen Code verwenden: [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt)
+
+Alternative für Hyper (Überwachung der Gerätetemperatur des Hyper ist ontop dabei): [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Hyper_Temp)
+
+### Schwellwerte
 
 Stellt Euch die Schwellwerte entsprechend ein. 
 Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wird so lange keine Meldung mehr geschickt bis der jeweilige RESET-Wert wieder über-/unterschritten wird.
@@ -106,13 +122,6 @@ Shelly bricht den Request ggf. stillschweigend ab (gibt keinen HTTP-Fehler, weil
 Um die Funktionsfähigkeit des Sendens zu testen, nehmt den Kommentarbegrenzer // aus der letzten Zeile raus, startet das Script und schaut, ob die Nachricht ankommt. Hinterher baut Ihr die Kommentarbegrenzer // wieder ein.
 
 
-## Das Shelly Script
-
-[Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script) - in einer seiner ersten Fassungen
-
-**IMMER** den aktuellen Code verwenden: [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt)
-
-Alternative für Hyper (Überwachung der Gerätetemperatur des Hyper ist ontop dabei): [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Hyper_Temp)
 
 ## Wie das mit den Scripten funktioniert?
 
