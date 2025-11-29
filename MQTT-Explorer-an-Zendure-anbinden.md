@@ -6,7 +6,7 @@ Erstellt dort eine neue Connection mit euren Zugangsdaten (`appKey`, `appSecret`
 
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/683afca9-2039-45c9-96a9-439f0b75c100" />
 
-Unter Advanced (Button) müsst ihr dann noch euren appKey als Topic abonnieren, also als neue Subscription hinzufügen --> appKey/#.
+**Ganz wichtig:** Unter Advanced (Button) müsst ihr dann noch euren appKey als Topic abonnieren, also als neue Subscription hinzufügen --> **appKey/#.**
 
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/be7d1da2-5e28-47ac-b83f-7317b446f85d" />
 
