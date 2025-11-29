@@ -86,14 +86,14 @@ Das Script ist noch zu konfigurieren:
 
 **Daten aus Schritt 1:**
 
-Den `Appkey` braucht man dann noch für das eigentliche Shelly-Script und muss dort gegen "MyAppKey" ersetzt werden in folgender Zeile.
+Den `Appkey` im Script für "MyAppKey" einsetzen.
 
 	// MQTT-Topic deines BMS oder Gateways:
 	let mqttTopic   = "MYAppKEY/#";
 
 **Daten aus Schritt 3:**
 
-`API-Key` und `Phone-String` aus Schritt 3 in den entsprechenden zwei Zeilen ersetzen (beispielhaft hier für Signal)
+`API-Key` und `Phone-String` in den entsprechenden zwei Zeilen ersetzen (beispielhaft hier für Signal)
 
 	// Signal (CallMeBot) Einstellungen:
 	let signalPhone = "PHONE-STRING";    // z. B. +4917XXXXXXXX oder UID
