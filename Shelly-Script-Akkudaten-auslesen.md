@@ -44,9 +44,9 @@ Hierfür benötigt man die `Serveradresse `und den `AppKey `und das `AppSecret`
 Für dieses Script braucht Ihr die **Seriennummer** Eures Hubs und die **EMail Adresse** mit der Euer Hub registriert ist. Die Daten sind im Script an entsprechender Stelle zu ersetzen.
 
 ```
-  // Seriennummer & Account hier eintragen:
-  let SN = "SERIENNUMMER_HUB";
-  let ACCOUNT = "EMAIL_HUB_ANMELDUNG";
+// Seriennummer & Account hier eintragen:
+let SN = "SERIENNUMMER_HUB";
+let ACCOUNT = "EMAIL_HUB_ANMELDUNG";
 ```
 
 Dieses Script ladet Ihr nun in die Script Engine des Shelly Devices und startet es. (Wie das geht siehe weiter unten.)
