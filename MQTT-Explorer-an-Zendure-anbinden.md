@@ -73,6 +73,6 @@ Es sollten dann ziemlich zeitig Werte reinkommen. Wenn ihr alles aufklappt sieht
 
 Unter der Broker-Adresse erscheint ein Eintrag der wie euer `appKey `lautet (alles in 🔴). Darunter gibt es drei weitere Einträge; _**switch**_, _**sensor**_, und einen der euren SolarFlow bezeichnet. Wir nennen ihn daher ab jetzt _**deviceID**_ (alles in 🔵).
 
-- _**switch **_enthält als Einträge die Bauanleitungen für die bisher verfügbaren Schalter.
-- _**sensor **_enthält als Einträge die Bauanleitungen für die bisher verfügbaren Sensoren.
-- _**deviceID **_enthält als Eintrag die Status der Sensoren, jedoch immer nur diejenigen, deren Wert sich geändert hat.
+- _**switch**_ enthält als Einträge die Bauanleitungen für die bisher verfügbaren Schalter.
+- _**sensor**_ enthält als Einträge die Bauanleitungen für die bisher verfügbaren Sensoren.
+- _**deviceID**_ enthält als Eintrag die Status der Sensoren, jedoch immer nur diejenigen, deren Wert sich geändert hat.
