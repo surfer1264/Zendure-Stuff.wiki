@@ -178,6 +178,18 @@ Um die Funktionsfähigkeit des Sendens zu testen, nehmt den Kommentarbegrenzer /
 
 [Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script) - in einer seiner ersten Fassungen
 
+## Script starten
+
+Nach dem Scriptstart seht Ihr in der Konsole erste Daten.
+
+**Achtung:** Die Datenbereitstellung kann dauern, erst Recht bei mehreren Akkus. Gebt dem Script also Zeit
+
+<img width="607" alt="image" src="https://github.com/user-attachments/assets/559c51ed-a4e4-4fc1-822e-216fce850da6" />
+
+
+
+
+
 ## Wie das mit den Scripten funktioniert?
 
 Rufe die Shelly-Cloud-Umgebung auf und folge den Anweisungen entsprechend der Bilderserie:
