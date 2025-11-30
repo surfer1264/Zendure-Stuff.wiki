@@ -159,7 +159,7 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 	let minVoltWarn  = 3.0;              // Volt, Unterspannungsgrenze, kleiner als...!!!
 	let minVoltReset = 3.1;              // Volt, Erholungsgrenze zum Zurücksetzen der Warnung
 
-Falls Ihr die Signalisierung nicht nutzen wollt, müsst Ihr folgenden Parameter auf `false `setzen.
+Falls Ihr die Signalisierung nicht nutzen wollt, müsst Ihr folgenden Parameter auf `false` setzen.
 
 	// Signalsteuerung:
 	let useSignal = true;                // Signal-Benachrichtigungen aktivieren/deaktivieren
