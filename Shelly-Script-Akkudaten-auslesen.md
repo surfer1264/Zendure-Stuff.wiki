@@ -175,8 +175,6 @@ Wenn Ihr selber Nachrichten für Euren Messenger kreiert, dann achtet daher auf 
 
 Shelly bricht den Request ggf. stillschweigend ab (gibt keinen HTTP-Fehler, weil der Aufruf formal gültig ist, aber der Server die Anfrage verwirft).
 
-Um die Funktionsfähigkeit des Sendens zu testen, nehmt den Kommentarbegrenzer // aus der letzten Zeile raus, startet das Script und schaut, ob die Nachricht ankommt. Hinterher baut Ihr die Kommentarbegrenzer // wieder ein.
-
 
 [Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script) - in einer seiner ersten Fassungen
 
