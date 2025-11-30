@@ -68,7 +68,7 @@ Dieses Script ladet Ihr nun in die Script Engine des Shelly Devices und startet 
 
 Daten gut speichern!
 
-## 2. Verbindung einrichten
+## 2. Verbindung einrichten (Shelly Device)
 
 Mit diesen Daten richtet man dann mit dem Shelly-Device zunächst eine MQTT-Verbindung ein. Achtet auf korrekte Schreibweise von `Serveradresse `und `AppKey `und `AppSecret`
 
@@ -106,7 +106,7 @@ Die Kommunikation sieht beispielhaft so aus:
 Wenn Ihr einen anderen Messenger nutzt, schaut auf [Callmebot](https://www.callmebot.com) nach.
 
 
-## 4. Das Shelly Script — AkkuWatchDog
+## 4. Das Shelly Script — Der AkkuWatchDog
 
 **IMMER** den aktuellen Code verwenden: [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt)
 
