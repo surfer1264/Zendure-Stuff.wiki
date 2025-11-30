@@ -129,6 +129,8 @@ Den `Appkey` im Script für "MyAppKey" einsetzen.
 
 `API-Key` und `Phone-String` in den entsprechenden zwei Zeilen ersetzen (beispielhaft hier für Signal)
 
+Falls Ihr die Signalisierung nicht nutzen wollt, könnt Ihr diesen Punkt überspringen.
+
 	// Signal (CallMeBot) Einstellungen:
 	let signalPhone = "PHONE-STRING";    // z. B. +4917XXXXXXXX oder UID
 	let signalKey   = "YOUR_API_KEY";    // dein API Key
@@ -157,7 +159,7 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 	let minVoltWarn  = 3.0;              // Volt, Unterspannungsgrenze, kleiner als...!!!
 	let minVoltReset = 3.1;              // Volt, Erholungsgrenze zum Zurücksetzen der Warnung
 
-Mit folgendem Parameter kann man die Signalisierung ein- oder ausstellen
+Falls Ihr die Signalisierung nicht nutzen wollt, müsst Ihr folgenden Parameter auf `false `setzen.
 
 	// Signalsteuerung:
 	let useSignal = true;                // Signal-Benachrichtigungen aktivieren/deaktivieren
