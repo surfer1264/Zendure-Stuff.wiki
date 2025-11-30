@@ -80,6 +80,8 @@ Nach SAVE und REBOOT
 
 ## 3. Messenger Deiner Wahl anbinden 
 
+**Achtung:** Wer kein Messaging möchte, kann das im AkkuWatchDog deaktivieren und diesen Punkt hier überspringen.
+
 Über [Callmebot](https://www.callmebot.com) organisiert man sich einen kostenfreien API-Key für den Messenger seiner Wahl
 
 - Signal
@@ -154,6 +156,11 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 	let entladeReset = 95;               // Prozent, ab wann erneute Vollmeldung erlaubt ist
 	let minVoltWarn  = 3.0;              // Volt, Unterspannungsgrenze, kleiner als...!!!
 	let minVoltReset = 3.1;              // Volt, Erholungsgrenze zum Zurücksetzen der Warnung
+
+Mit folgendem Parameter kann man die Signalisierung ein- oder ausstellen
+
+	// Signalsteuerung:
+	let useSignal = true;                // Signal-Benachrichtigungen aktivieren/deaktivieren
 
 
 ⚠️ Benutzt die Schwellwerte zum Testen, ihr könnt sie auf andere Werte setzen, um zu schauen, ob alles funktioniert. DO IT.
