@@ -50,6 +50,7 @@ Hubs arbeiten im Basismodus ohne jegliche smarten Energiepläne, HEMS & Co.
 ## Start?
 
 [HA Green](https://www.home-assistant.io/green)
+
 [Warum HA für Einsteiger gut ist](https://alkly.de/home-assistant-green-die-perfekte-loesung-fuer-einsteiger/)
 
 oder [HA in Virtual Box](https://www.home-assistant.io/installation/alternative)
