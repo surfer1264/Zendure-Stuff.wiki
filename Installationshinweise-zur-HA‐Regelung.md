@@ -45,7 +45,7 @@ Setzt auch den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der Ze
 **(4) Ansteuerungen und Ausgänge Eures Systems**
 
 Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsregelung. Diese werden hier namentlich konfiguriert. Achtet auf die **korrekte Schreibweise** Eurer Sensornamen (sonst läuft NIX).
-Welcher Aktor benutzt wird, wird über das Dashboard ausgewählt!
+
 
 Es gibt aktuell 5 konfigurierte Ausgangsaktoren des Regelsystems:
 * Typ 0: AUS (der Hub hat die volle Kontrolle, keine Regelung durch HA)
@@ -65,7 +65,7 @@ Es gibt aktuell 5 konfigurierte Ausgangsaktoren des Regelsystems:
 |Hyper, SF800, SF800 Pro, Hubs mit integriertem WR | Modus 4 (MAN) und 5 (SMT)|
 
 
-❗ Passt daher Helfer-Variable an `Regler_Ausgang`, in dem ihr die für Euch ungültigen Modis entfernt: (siehe helfer.yaml)
+❗ Welcher Aktor benutzt wird, wird über das Dashboard ausgewählt!. Passt daher Helfer-Variable an `Regler_Ausgang`, in dem ihr die für Euch ungültigen Modis entfernt: (siehe helfer.yaml)
 
 ```
   input_select:
@@ -80,9 +80,6 @@ Es gibt aktuell 5 konfigurierte Ausgangsaktoren des Regelsystems:
         - SMT
       initial: AUS
 ```
-
-
-Der Ausgang lässt sich dann im Dashboard entsprechend auswählen:
 
 <img width="997" height="73" alt="image" src="https://github.com/user-attachments/assets/69f7c420-302f-4cd2-89b7-2a9f2a284f02" />
 
