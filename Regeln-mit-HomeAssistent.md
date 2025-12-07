@@ -16,7 +16,7 @@ Diese liefert alle nötigen Sensoren und Steuerungselemente des Systems. Man ben
 - effektiver (proportional) **P- Regler** (Verstärkung kp frei konfigurierbar)
 - **Sollwert frei wählbar** (mehr Nulleinspeisung oder mehr Nullbezug zw. -20W und +20W)
 - **Hysterese** (Regelbereich) frei wählbar (5W bis 35W) 
-- maximale Einspeisegrenze dynamisch frei wählbar (quasi **Akkupriomodus UND Regelung in Kooperation**)
+- **minimale und maximale Einspeisegrenze** dynamisch frei wählbar (quasi **Akkupriomodus UND Regelung in Kooperation**)
 - Einspeisegrenze zu drei Tageszeiten verschieden einstellbar (**dynamische Akkupriorisierung**)
 
 ### Konfigurierbar
@@ -24,14 +24,14 @@ Diese liefert alle nötigen Sensoren und Steuerungselemente des Systems. Man ben
 - Beispiel-Dashboard wird ausgeliefert
 - **jahreszeitliche Konfiguration** (monatsgenau) einstellbar, jeden Morgen werden `Sollwert`, `minimale Entladegrenze` und `Einspeisebegrenzung` gemäß dieser Konfiguration (vor-)eingestellt.
 - jeden Abend kann Sollwert gemäß Akkufüllstand verschoben werden.
-- **Nachrichtenmodul** (Signal, Whatsapp, Telegram), lasst Euch informieren (HA-Komponente **Whatsigram** installieren)
 - Auswertung **PV Forecast nächster Tag** und Anpassung Entladegrenze Akku
+- **Nachrichtenmodul** (Signal, Whatsapp, Telegram), informiert über wichtige Ereignisse (HA-Komponente **Whatsigram** installieren)
 
 <img width="2000" alt="image" src="https://github.com/user-attachments/assets/18f6469d-04a1-48e7-9bef-47206ee6b969" />
 
 
 ### Reglerausgänge/-aktoren
-konfigurierbar für User mit HA tauglichen Wechselrichtern und vorbereitet für
+konfigurierbar für User mit HA tauglichen Wechselrichtern und vorbereitet für:
 
 - APSystem EZ1 (absolute Ansteuerung in Watt) geeignet für SF1200/2000
 - Hoymiles HMS/HM (relative Ansteuerung in Prozent) geeignet für SF1200/2000
