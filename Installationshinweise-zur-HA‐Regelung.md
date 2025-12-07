@@ -42,9 +42,10 @@ Da ich sowohl mit Hoymiles als auch mit APSystem experimentiert habe, sind beide
 
 Setzt auch den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der Zendure-App eingestellt).
 
-**(4) Entitäten Eures Systems**
+**(4) Ansteuerungen und Ausgänge Eures Systems**
 
 Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsregelung. Diese werden hier namentlich konfiguriert. Achtet auf die **korrekte Schreibweise** Eurer Sensornamen (sonst läuft NIX).
+Welcher Aktor benutzt wird, wird über das Dashboard ausgewählt!
 
 Es gibt aktuell 5 konfigurierte Ausgangsaktoren des Regelsystems:
 * Typ 0: AUS (der Hub hat die volle Kontrolle, keine Regelung durch HA)
