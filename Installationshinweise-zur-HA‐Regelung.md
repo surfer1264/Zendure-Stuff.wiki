@@ -86,14 +86,15 @@ Es gibt aktuell 5 konfigurierte Ausgangsaktoren des Regelsystems:
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
 **(5) MessengerDienst**
-*Neu:* sind zwei Flowvariablen für die Nutzung eines Messenger-Dienstes (siehe unten unter (8.1) die Details)
+Zwei Flowvariablen sind für die Nutzung eines Messenger-Dienstes zu konfigurieren (siehe unten unter (8.1) die Details)
+Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
 
 **(6) PV Forecast Sensoren**
 
 `PVForecast `aktiviert die Routine (1.8)
 
-die zwei weiteren Sensoren liefern den PV Forecast des nächsten Tages und (in meinem Fall) halbstündlich den PV Forecast des verbleibenden Tages (beide in kwh)
-
+Die zwei Sensoren liefern den PV Forecast des nächsten Tages und (in meinem Fall) halbstündlich den PV Forecast des verbleibenden Tages (beide in kwh)
+Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
 
 ### (1.2) Initialisierung Termindaten
 
