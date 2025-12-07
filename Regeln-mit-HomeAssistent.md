@@ -22,7 +22,7 @@ Diese liefert alle nötigen Sensoren und Steuerungselemente des Systems. Man ben
 ### Konfigurierbar
 - alle Parameter im Dashboard "on-the-fly" änderbar.....wirken sofort 
 - Beispiel-Dashboard wird ausgeliefert
-- **jahreszeitliche Konfiguration** (monatsgenau) einstellbar, jeden Morgen werden `Sollwert`, `minimale Entladegrenze` und `Einspeisebegrenzung` gemäß dieser Konfiguration (vor-)eingestellt.
+- **jahreszeitliche Konfiguration** (monatsgenau) einstellbar, jeden Morgen werden `Sollwert`, `minimale Entladegrenze der Akkus` und `Einspeisebegrenzung` gemäß einer anpassbaren Konfiguration (vor-)eingestellt.
 - jeden Abend kann Sollwert gemäß Akkufüllstand verschoben werden.
 - Auswertung **PV Forecast nächster Tag** und Anpassung Entladegrenze Akku
 - **Nachrichtenmodul** (Signal, Whatsapp, Telegram), informiert über wichtige Ereignisse (HA-Komponente **Whatsigram** installieren)
