@@ -15,8 +15,7 @@ Anbei ein paar Ideen, wie man ein Lademanagement der Akkus betreiben kann (natü
 
 
 ## 1.) Die untere Ladegrenze ist im Winter anders einzustellen, als im Sommer.
-Die untere Ladegrenze schützt vor Tiefentladung, wenn richtig eingestellt.
-Im Sommer niedriger, im Winter höher.
+Die untere Ladegrenze schützt vor Tiefentladung, wenn richtig eingestellt. Akkus werden im Winter selten voll und manchmal fast gar nicht geladen. Warum sollten Akkus an der unteren Ladegrenze betrieben werden? Man setzt die Entladegrenze also hoch (sogar auf 50%) und schafft Reserven nach unten.
 
 **Maßnahme:**
 
