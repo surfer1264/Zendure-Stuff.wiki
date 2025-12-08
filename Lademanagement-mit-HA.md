@@ -1,11 +1,18 @@
 Anbei ein paar Ideen, wie man ein Lademanagement der Akkus betreiben kann (natürlich, oder leider nur) mit Home Assistant Mitteln (oder ioBroker, oder….)  
 
-**Lademanagement** hat zwei Ziele:
+**Lademanagement** hat dabei zwei Ziele:
 
 - Akku schützen (keine Tiefentladung, und oft genug voll ohne extra Klimmzüge)
-- Akkukapazität optimal ausnutzen  
+- Akkukapazität optimal ausnutzen, Ausnutzung der maximalen Depth of Charge (DoC). 
 
-**Methoden:**
+Mit HA lassen sich diese Ziele dynamisch verbinden. Schutz und maximale Auslastung der verfügbaren Akkukapazität ist damit kein Widerspruch mehr.
+
+**Welche Methoden kommen zum Einsatz:**
+
+- Regel- und Systemparameter automatisiert nach Jahreszeit einstellen. (Schutz des Akkus)
+- PV-Forecast Angebote nutzen, um die Entladegrenzen des Akkus zu justieren (maximale Auslastung nach Wetter)
+- Entladeleistung nach Akkukapazität einstellen (Spannungsabfall/Belastung reduzieren vor dem Erreichen der unteren Ladegrenze)
+
 
 ## 1.) Die untere Ladegrenze ist im Winter anders einzustellen, als im Sommer.
 Die untere Ladegrenze schützt vor Tiefentladung, wenn richtig eingestellt.
@@ -33,7 +40,7 @@ const config = {
 
 **Vollautomat**: Ich mach nix.
 
-## 2.) Besonders im Winter: Es gibt auch sonnige Tage, die will man nutzen. Ärgerlich wenn die Entladegrenze bei 50% steht, aber die Sonne morgen ballert
+## 2.) Besonders im Winter: Es gibt auch sonnige Tage, die will man nutzen. Ärgerlich wenn die Entladegrenze bei 50% steht, aber die Sonne morgen ballert und die Ladetiefe des Akkus nicht genutzt werden kann.
 
 **Maßnahme:**
 
@@ -47,7 +54,7 @@ Ziel: die Ladeleistung des nächsten Tages ausnutzen und verfügbar machen.
 
 **Maßnahme:**
 
-Jeden Morgen (Sonnenuntergang) wird der PV-Forecast des aktuellen Tages ermittelt und die untere Ladegrenze angepasst, im Zweifel von 40% auf 23% verändert (Beispiel). 
+Jeden Morgen (Sonnenaufgang +45 Min) wird der PV-Forecast des aktuellen Tages ermittelt und die untere Ladegrenze ggf. angepasst, wenn der PV Forecast höher ausfällt, als die eingestellte DoC (Depth of Charge), d.h. im Zweifel von 40% auf 23% verändert (Beispiel). 
 
 Ziel: die Ladeleistung des aktuellen Tages ausnutzen und verfügbar machen, d.h. die aktuelle Kapazität des Akkus schnell nutzbar machen
 
@@ -70,6 +77,10 @@ Mit Sonnenuntergang wird die Energie des Akkus in jedem Fall bereitgestellt. Der
 **Vollautomat**: Ich mach nix.
 
 Das Spiel geht am nächsten Morgen wieder bei (1) los.
+
+## Fazit
+Die Systemparameter sind per Default so eingestellt, dass der Akku vor Tiefentladung geschützt wird.
+Gleichzeitig wird der PV Foracast verwendet, um die Entladegrenze (nach unten) zu justieren bei guten Forecastwerten (unter Berücksichtigung der eigenen Ladekapazitäten.
 
 
 Ich habe bloß den SF1200 und einen HA Green.
