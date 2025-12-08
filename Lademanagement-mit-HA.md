@@ -7,7 +7,7 @@ Anbei ein paar Ideen, wie man ein Lademanagement der Akkus betreiben kann (natü
 
 **Methoden:**
 
-1.) Die untere Ladegrenze ist im Winter anders einzustellen, als im Sommer.
+## 1.) Die untere Ladegrenze ist im Winter anders einzustellen, als im Sommer.
 Die untere Ladegrenze schützt vor Tiefentladung, wenn richtig eingestellt.
 Im Sommer niedriger, im Winter höher.
 
@@ -33,7 +33,7 @@ const config = {
 
 **Vollautomat**: Ich mach nix.
 
-2.) Besonders im Winter: Es gibt auch sonnige Tage, die will man nutzen. Ärgerlich wenn die Entladegrenze bei 50% steht, aber die Sonne morgen ballert
+## 2.) Besonders im Winter: Es gibt auch sonnige Tage, die will man nutzen. Ärgerlich wenn die Entladegrenze bei 50% steht, aber die Sonne morgen ballert
 
 **Maßnahme:**
 
@@ -43,7 +43,7 @@ Ziel: die Ladeleistung des nächsten Tages ausnutzen und verfügbar machen.
 
 **Vollautomat:** Ich mach nix.
 
-3.) Forecast ändert sich auch über Nacht.
+## 3.) Forecast ändert sich auch über Nacht.
 
 **Maßnahme:**
 
@@ -54,7 +54,7 @@ Ziel: die Ladeleistung des aktuellen Tages ausnutzen und verfügbar machen, d.h.
 **Vollautomat:** Ich mach nix.
 
 
-4.) Jeden Tag wird der PV-Forecast für den Rest des Tages geprüft (im Halb-Stundentakt).
+## 4.) Jeden Tag wird der PV-Forecast für den Rest des Tages geprüft (im Halb-Stundentakt).
 
 - Reicht der PV-Forecast, den Akku voll zu bekommen, bleibt der Akku am Netz und ist Teil der Einspeisestrategie, 
 - Reicht der Forecast nicht, wird der Akku abgeklemmt (Soft Off Wechselrichter). 
@@ -65,7 +65,7 @@ Mit Sonnenuntergang wird die Energie des Akkus in jedem Fall bereitgestellt. Der
 
 **Vollautomat:** Ich mach nix.
 
-5.) Wenn der SoC sich seiner Entladegrenze nähert (minSoC + 15% ), wird die Entladeleistung reduziert, dies reduziert den Spannungsabfall ( Akkuschutz). Leer wird der Akku sowieso von allein.
+## 5.) Wenn der SoC sich seiner Entladegrenze nähert (minSoC + 15% ), wird die Entladeleistung reduziert, dies reduziert den Spannungsabfall ( Akkuschutz). Leer wird der Akku sowieso von allein.
 
 **Vollautomat**: Ich mach nix.
 
