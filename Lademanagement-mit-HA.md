@@ -5,7 +5,7 @@ Anbei ein paar Ideen, wie man ein Lademanagement der Akkus betreiben kann (natü
 - Akku schützen (keine Tiefentladung, und oft genug voll ohne extra Klimmzüge)
 - Akkukapazität optimal ausnutzen, Ausnutzung der maximalen Depth of Charge (DoC). 
 
-Mit HA lassen sich diese Ziele dynamisch verbinden. Schutz und maximale Auslastung der verfügbaren Akkukapazität ist damit kein Widerspruch mehr.
+**Mit HA lassen sich diese Ziele dynamisch verbinden. Schutz und maximale Auslastung der verfügbaren Akkukapazität ist damit kein Widerspruch mehr.**
 
 **Welche Methoden kommen zum Einsatz:**
 
