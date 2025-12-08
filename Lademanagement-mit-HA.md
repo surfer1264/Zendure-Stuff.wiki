@@ -39,11 +39,12 @@ const config = {
 
 **Vollautomat**: Ich mach nix.
 
-## 2.) Besonders im Winter: Es gibt auch sonnige Tage, die will man nutzen. Ärgerlich wenn die Entladegrenze bei 50% steht, aber die Sonne morgen ballert und die Ladetiefe des Akkus nicht genutzt werden kann.
+## 2.) PV Forecast nutzen
+**Besonders im Winter:** Es gibt auch sonnige Tage, die will man nutzen. Ärgerlich wenn die Entladegrenze bei 50% steht, aber die Sonne morgen ballert und die Ladetiefe des Akkus nicht genutzt werden kann. Man verschenkt Energie.
 
 **Maßnahme:**
 
-Jeden Abend (Sonnenuntergang) wird der PV-Forecast des nächsten Tages ermittelt und die untere Ladegrenze angepasst, im Zweifel von 40% auf 23% verändert (Beispiel). 
+Jeden Abend (Sonnenuntergang) wird der PV-Forecast des nächsten Tages ermittelt und die untere Ladegrenze angepasst, im Zweifel von 40% auf 23% verändert (Beispiel). Der Akku wird entladen und ist bereit für mehr am nächsten Tag.
 
 Ziel: die Ladeleistung des nächsten Tages ausnutzen und verfügbar machen.
 
@@ -53,9 +54,9 @@ Ziel: die Ladeleistung des nächsten Tages ausnutzen und verfügbar machen.
 
 **Maßnahme:**
 
-Jeden Morgen (Sonnenaufgang +45 Min) wird der PV-Forecast des aktuellen Tages ermittelt und die untere Ladegrenze ggf. angepasst, wenn der PV Forecast höher ausfällt, als die eingestellte DoC (Depth of Charge), d.h. im Zweifel von 40% auf 23% verändert (Beispiel). 
+Jeden Morgen (Sonnenaufgang +45 Min) wird der PV-Forecast des aktuellen Tages ermittelt und die untere Ladegrenze ggf. angepasst, wenn der PV Forecast höher ausfällt, als die eingestellte DoC (Depth of Charge), d.h. im Zweifel von 40% auf 23% verändert (Beispiel). Die Einspeisung vom Akku beginnt sofort und macht Platz für neue Energie. 
 
-Ziel: die Ladeleistung des aktuellen Tages ausnutzen und verfügbar machen, d.h. die aktuelle Kapazität des Akkus schnell nutzbar machen
+Ziel: die Ladeleistung des aktuellen Tages ausnutzen und verfügbar machen
 
 **Vollautomat:** Ich mach nix.
 
