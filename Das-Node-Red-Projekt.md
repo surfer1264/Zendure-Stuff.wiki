@@ -92,11 +92,13 @@ In diesem FLow werden folgende Daten zu einer Nachricht zusammengefasst:
  -  _letzte_Kalibierung_
  -  _ladung_erreicht_
 
- Es wird eine Mail aufbereitet und versendet. Die Node müsst ihr mit Euren Zugangsdaten konfigurieren. Fragt mal ChatGPT.
- 
- Es wird eine Nachricht in die Konsole geschrieben.
+Es gibt verschiedene Kommunikationsmöglichkeiten:
 
- Es wird ein Datensatz (CSV-Datei) erzeugt im Verzeichnis: /addon_configs/a0d7b954_nodered zur externen Weiterverarbeitung.
+- Es wird eine Mail aufbereitet und versendet. Die Node müsst ihr mit Euren Zugangsdaten konfigurieren. 
+- Es wird eine Nachricht in die Konsole geschrieben. 
+- Es wird ein Datensatz (CSV-Datei) erzeugt im Verzeichnis: /addon_configs/a0d7b954_nodered zur externen Weiterverarbeitung.
+- Es wird eine Nachricht an einen Messeager geschickt (Whatsigram Integration) 
+
 
 ### 5. Akku fällt unter Min-Wert; letzte Kalibrierung zu lange her
 
