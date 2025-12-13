@@ -76,6 +76,11 @@ Wenn Ihr nun alles richtig gemacht habt könnt Ihr Euch ein Dashboard im HA baue
 
 
 
+## Beispielprojekt
+
+Und hier ist ein Beispielprojekt zur freien Verfügung:
+
+https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt
 
 
 
