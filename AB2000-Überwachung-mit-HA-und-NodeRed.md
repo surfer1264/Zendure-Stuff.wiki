@@ -27,7 +27,7 @@ Also man braucht (**für meine Konfiguration**)
  - Eine Wechserichter-Integration. Die WR von Hoymiles und APSystem lassen sich integrieren. Hierfür gibt es eine HA- oder HACS-Integrationen.
 - und man braucht die Sensoren der Zendure Anlage, dafür gibt es zwei Wege:
 
-Im Folgenden: Schaut euch zuerst den neuen Weg an. 
+## Wie kommt man an die Daten?
 
 ### Neuer Weg
 
