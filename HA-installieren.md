@@ -27,4 +27,6 @@ Ergebnis: Jetzt kann die Zendure-HomeAssistent-Integration (Z-HA) geladen werden
 
 ## Z-HA installieren
 
-SO gehts: 
+So gehts: 
+https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA
+
