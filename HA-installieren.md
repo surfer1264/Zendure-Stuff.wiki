@@ -4,6 +4,8 @@ Ja kann man!
 
 Kostet das was? Ja: Zeit 😁 ⌛ 
 
+**Disclaimer**: Es gibt noch viele Wege zu HomeAssistent. Folegnder ist nur EINER
+
 ## Oracle VM VirtualBox installieren
 
 Installationspaket herunterladen und installieren 
@@ -11,7 +13,7 @@ https://www.oracle.com/de/virtualization/technologies/vm/downloads/virtualbox-do
 
 **Ergebnis**: Voraussetzung für virtuelle Umgebungen sind erstellt
 
-## HomeAssistent OS als Vmware Image installieren
+## HomeAssistent OS als VirtualBox Image installieren
 
 https://www.home-assistant.io/installation/windows
 
@@ -38,3 +40,11 @@ https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA
 
 Hier nachlesen: 
 https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HA-Basics
+
+
+## Und wenn ich mehr will?
+
+- Dann kauft man (vielleicht) einen [HA Green](https://www.home-assistant.io/green/)
+- Dann macht man ein Backup des HA-Systems (Systemfunktion) 
+- Dann spielt man das Backup seines VirtualBox Systems auf den HA Green ein und fertig ist das autonome Heimautomatisierungssystem.
+
