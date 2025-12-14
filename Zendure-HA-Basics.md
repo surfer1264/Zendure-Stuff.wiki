@@ -27,7 +27,7 @@ https://github.com/Zendure/Zendure-HA/wiki/Power-distribution-strategy
 
 https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA
 
-Nach der Installation findet Ihr 2..X neue Geräte im HA
+Nach der Installation findet Ihr 2 plus X neue Geräte im HA.
 
 - Zendure Manager
 - Hub (Kopfgerät)
