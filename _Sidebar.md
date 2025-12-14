@@ -33,5 +33,7 @@
 
 * [Visualisierung HA vs. ioBroker](https://github.com/surfer1264/Zendure-Stuff/wiki/Home-Assistent-oder-iobroker-%E2%80%90-Schwerpunkt-Visualisierung)
 
+  * [Home Assistent](https://github.com/surfer1264/Zendure-Stuff/wiki/HA-installieren)
+
 
 # [zum Wiki AB2000](https://github.com/surfer1264/ZendureWiki/wiki)
