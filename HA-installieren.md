@@ -33,3 +33,8 @@ So gehts:
 https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA
 
 **Ergebnis**: Jetzt läuft Z-HA bei Euch
+
+## Was kann Z-HA?
+
+Hier nachlesen: 
+https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HA-Basics
