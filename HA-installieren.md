@@ -2,6 +2,8 @@
 
 Ja kann man!
 
+Kostet das was? Ja: Zeit 😁 ⌛ 
+
 ## Oracle VM VirtualBox installieren
 
 Installationspaket herunterladen und installieren 
@@ -23,10 +25,11 @@ https://www.home-assistant.io/installation/windows
 - eine Schritt für Schritt Anleitung: https://alkly.de/hacs-in-home-assistant-installieren-schritt-fuer-schritt-anleitung/
 - eine Videoanleitung: https://www.simon42.com/hacs-installieren-home-assistant/
 
-Ergebnis: Jetzt kann die Zendure-HomeAssistent-Integration (Z-HA) geladen werden
+**Ergebnis**: Jetzt kann die Zendure-HomeAssistent-Integration (Z-HA) geladen werden
 
 ## Z-HA installieren
 
 So gehts: 
 https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA
 
+**Ergebnis**: Jetzt läuft Z-HA bei Euch
