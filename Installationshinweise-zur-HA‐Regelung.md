@@ -1,4 +1,4 @@
-Doku bezieht sich auf Stand von ("Release", "4.2") des NodeRed-Flows
+Doku bezieht sich auf Stand von ("Release", "5.2") des NodeRed-Flows
 
 ## Disclaimer
 Die Flowroutinen sind nummeriert. Meine Erklärungen beziehen sich auf diese Nummern und geben Einstellungshinweise.
@@ -95,6 +95,9 @@ Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
 
 Die zwei Sensoren liefern den PV Forecast des nächsten Tages und (in meinem Fall) halbstündlich den PV Forecast des verbleibenden Tages (beide in kwh)
 Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
+
+**(7) Akkupack
+Aktualisiert Eure Akkudaten, diese werden in der Forecaststeuerung benutzt.
 
 ### (1.2) Initialisierung Termindaten
 
