@@ -93,7 +93,7 @@ Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
 
 `PVForecast `aktiviert die Routine (1.8)
 
-Die zwei Sensoren liefern den PV Forecast des nächsten Tages und (in meinem Fall) halbstündlich den PV Forecast des verbleibenden Tages (beide in kwh)
+Die zwei Sensoren liefern den [PVForecast](https://forecast.solar) des nächsten Tages und halbstündlich den PV Forecast des verbleibenden Tages (beide in kwh)
 Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
 
 **(7) Akkupack**
@@ -139,7 +139,7 @@ nach Sonnenuntergang wird der Ladezustand (SoC) halbstündlich geprüft. (zw. 16
 Bei Abfall unter einen Wert, der 15% über der eingestellten (monatlichen) Entladegrenze liegt, kann die maximale Einspeisung gedrosselt werden. Dies **verringert den Spannungsabfall** in den Akkus und soll die Akkus schützen vor dem schnellen Abfall hin zu kritischen Zellspannungen. Passt den Wert an, aktuell ist gesetzt 130W.)
 
 (1.8.)
-Diese Routine nutzt eine **Forecastfunktion** im HA zur Justierung der Entladegrenze der Akkupacks.
+Diese Routine nutzt eine **Forecastfunktion** im HA [PVForecast](https://forecast.solar) zur Justierung der Entladegrenze der Akkupacks.
 
 Auslöser für die Betrachtung sind:
 - Sonnenuntergang
