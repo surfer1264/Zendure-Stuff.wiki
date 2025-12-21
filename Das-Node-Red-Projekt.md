@@ -118,12 +118,3 @@ Dieser Flow wird automatisch aufgerufen, wenn sich _batterie_kritisch_ ändert
  - wird eine Nachricht in die Konsole geschrieben
 
 
-### 7. Überprüfung kritischer Werte (deaktiviert)
-
-Ob dieser Flow (noch) sinnvoll ist, ist fraglich.
-Der Wert Wechselrichter AN/AUS scheint flüchtig zu sein (zumindest war er es mal).
-Der WR  geht z.B. in den Standby wenn keine Eingangsspannung anliegt. Die Einstellungen sind daher flüchtig. 
-Wenn das so wäre, würde der WR aufwachen und wieder Energie einspeisen, 
-
-Um die Funktion sicherzustellen, wird dieser Flow daher alle 120 Minuten aufgerufen und überprüft _batterie_kritisch_== "on". Sind die Eingangsvoraussetzungen unverändert, werden die Einstellungen (WR AUS) daher aufgefrischt.
-
