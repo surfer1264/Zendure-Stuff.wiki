@@ -96,7 +96,7 @@ Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
 Die zwei Sensoren liefern den PV Forecast des nächsten Tages und (in meinem Fall) halbstündlich den PV Forecast des verbleibenden Tages (beide in kwh)
 Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
 
-**(7) Akkupack
+**(7) Akkupack**
 Aktualisiert Eure Akkudaten, diese werden in der Forecaststeuerung benutzt.
 
 ### (1.2) Initialisierung Termindaten
@@ -129,6 +129,8 @@ Jeden Morgen nach Sonnenaufgang werden diese Werte (erneut) gesetzt.
 
 **Bedeutung**: Die obigen Werte können tagsüber im Dashboard verändert werden und werden morgens nach Sonnenaufgang automatisch wieder auf die monatsspezifischen Defaultwerte zurückgesetzt. Eine versehentliche Falscheinstellung wird so verhindert.
 
+Achtung: Über die Systemvariable `PVForecast` (konfiguriert in (1.1) kann eingestellt werden, ob die Entladegrenze über den PVForecast (1.8) oder über den monatlichen Festwert hier bestimmt wird.
+
 (1.6)
 Auf Basis des Akkustandes wird der Sollwert (18:30) gesetzt. (Mehr Nulleinspeisung bei leerem Akku, mehr Nullbezug bei vollem Akku). Feel free to update. Ihr könnt die Grenzwerte hier anpassen. oder die ganze Routine deaktivieren. Ziel: Energie optimal nutzen.
 
@@ -137,11 +139,25 @@ nach Sonnenuntergang wird der Ladezustand (SoC) halbstündlich geprüft. (zw. 16
 Bei Abfall unter einen Wert, der 15% über der eingestellten (monatlichen) Entladegrenze liegt, kann die maximale Einspeisung gedrosselt werden. Dies **verringert den Spannungsabfall** in den Akkus und soll die Akkus schützen vor dem schnellen Abfall hin zu kritischen Zellspannungen. Passt den Wert an, aktuell ist gesetzt 130W.)
 
 (1.8.)
-Der Forecast des nächsten Tages wird geprüft und die untere Ladegrenze justiert, um die Depth of Charge (DoC) ggf. zu erhöhen.
-Beispiel: November, untere Ladegrenze 30%, AB2000 1920Wh ergibt DoC von 1344Wh
-PV Forecast nächster Tag ergibt 1800W => dies ergibt mögliche Ladetiefe von 93% => Untere Ladegrenze wird auf `AbsoluteMinVol` gesetzt.
+Diese Routine nutzt eine Forecastfunktion im HA zur Justierung der Entladegrenze der Akkupacks.
 
-Achtung: PV-Forecast Sensoren sind zu konfigurieren in (1.1), Über eine Systemvariable `PVForecast` kann das Verhalten deaktiviert werden.
+Auslöser für die Betrachtung sind:
+- Sonnenuntergang
+- Sonnenaufgang
+- Aufwachen des Hubs (über einen Devicetracker)
+- stündlich zw. 19:00 und 22:00
+
+Ziel: Einstellen der optimalen Depth of Charge für den (nächsten) Tag.
+
+Beispiel: 
+- November, 
+- untere Ladegrenze 30% bei einem AB2000 (mit 1920Wh) ergibt DoC von 1344Wh
+- PV Forecast ergibt z.B. 1650W => dies entspricht einer mögliche Ladetiefe von 86% des AB2000 (oder einer Entladegrenze von 14%)
+- die untere Ladegrenze wird auf 14% gesetzt (nach unten abgesichert durch `AbsoluteMinVol`)
+
+Achtung: Über die Systemvariable `PVForecast` (konfiguriert in (1.1) kann eingestellt werden, ob die Entladegrenze über den PVForecast (1.8) oder über den monatlichen Festwert (in 1.4) bestimmt wird.
+
+Nach Sonnenaufgang wird der Forecast des aktuellen Tages erneut geprüft und die untere Ladegrenze (nach-)justiert, um die Depth of Charge (DoC) anzupassen.
 
 
 ## (2) Reglerfunktion ❗
