@@ -76,6 +76,10 @@ oder [HA in Virtual Box](https://www.home-assistant.io/installation/alternative)
 
 [Einrichtungs-Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
 
+Ergänzend
+
+[Monitoring der Zellspannungen und Signalisierung als eigenständiges Projekt](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
+
 ## Geeignet für
 
 - ambitionierte Bastler
