@@ -20,6 +20,7 @@ Diese liefert alle nötigen Sensoren und Steuerungselemente des Systems. Man ben
 - Einspeisegrenze zu drei Tageszeiten verschieden einstellbar (**dynamische Akkupriorisierung**)
 
 ### Konfigurierbar
+- zentraler Konfigurationsknoten 
 - alle Parameter im Dashboard "on-the-fly" änderbar.....wirken sofort 
 - Beispiel-Dashboard wird ausgeliefert
 - **jahreszeitliche Konfiguration** (monatsgenau) einstellbar, jeden Morgen werden `Sollwert`, `minimale Entladegrenze der Akkus` und `Einspeisebegrenzung` gemäß einer anpassbaren Konfiguration (vor-)eingestellt.
