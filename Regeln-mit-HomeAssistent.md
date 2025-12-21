@@ -10,7 +10,7 @@ Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt
 
 - Home Assistent mit [Z-HA Integration](https://github.com/Zendure/Zendure-HA) liefert alle Sensoren und Schalter des Hubs
 - PV Forcast mit [forecast.solar](https://forecast.solar) liefert Forecast des Tages und Folgetages mit 30 minütiger Aktualisierung
-- Nchrichtenkomponente [text](url), wählt den Messenger Eurer Wahl für die Benachrichtigung.
+- Nchrichtenkomponente [CallmeBot](https://www.callmebot.com) und [Whatsigram](https://github.com/microteq/whatsigram_messenger), wählt den Messenger Eurer Wahl für die Benachrichtigung.
 
 ### Reglermodi
 - effektiver (proportional) **P- Regler**
