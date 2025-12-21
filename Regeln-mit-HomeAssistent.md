@@ -12,6 +12,11 @@ Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt
 - PV Forcast mit [forecast.solar](https://forecast.solar) liefert Forecast des Tages und Folgetages mit 30 minütiger Aktualisierung
 - Nchrichtenkomponente [CallmeBot](https://www.callmebot.com) und [Whatsigram](https://github.com/microteq/whatsigram_messenger), wählt den Messenger Eurer Wahl für die Benachrichtigung.
 
+### Ziel
+- Vollautomat
+- Nulleinspeisung oder Nullbezug im Rahmen der technischen Möglichkeiten, ausgerichtet am Wetter
+- optimale Nutzung der Akkukapazität
+
 ### Reglermodi
 - effektiver (proportional) **P- Regler**
 - **Sollwert frei wählbar** (mehr Nulleinspeisung oder mehr Nullbezug zw. -20W und +20W)
