@@ -13,7 +13,7 @@ Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt
 - Nchrichtenkomponente [text](url), wählt den Messenger Eurer Wahl für die Benachrichtigung.
 
 ### Reglermodi
-- effektiver (proportional) **P- Regler** (Verstärkung kp frei konfigurierbar)
+- effektiver (proportional) **P- Regler**
 - **Sollwert frei wählbar** (mehr Nulleinspeisung oder mehr Nullbezug zw. -20W und +20W)
 - **Hysterese** (Regelbereich) frei wählbar (5W bis 35W) 
 - **minimale und maximale Einspeisegrenze** dynamisch frei wählbar (quasi **Akkupriomodus UND Regelung in Kooperation**)
@@ -24,8 +24,8 @@ Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt
 - alle Parameter im Dashboard "on-the-fly" änderbar.....wirken sofort 
 - Beispiel-Dashboard wird ausgeliefert
 - **jahreszeitliche Konfiguration** (monatsgenau) einstellbar, jeden Morgen werden `Sollwert`, `minimale Entladegrenze der Akkus` und `Einspeisebegrenzung` gemäß einer anpassbaren Konfiguration (vor-)eingestellt.
-- jeden Abend kann Sollwert gemäß Akkufüllstand verschoben werden. (Gleitender Sollwert)
-- Nutzung **PV Forecast** zur Anpassung Entladegrenze Akku 🔋 und optimierter Depth of Charge (DoC)
+- jeden Abend wird Sollwert gemäß Akkufüllstand verschoben (konfigurierbar). (Gleitender Sollwert)
+- Nutzung **PV Forecast** zur Anpassung Entladegrenze Akku 🔋 für optimierte Depth of Charge (DoC)
 - **Nachrichtenmodul** (Signal, Whatsapp, Telegram), informiert über wichtige Ereignisse (HA-Komponente **Whatsigram** installieren)
 
 <img width="2000" alt="image" src="https://github.com/user-attachments/assets/18f6469d-04a1-48e7-9bef-47206ee6b969" />
