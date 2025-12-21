@@ -12,6 +12,15 @@ Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt
 - PV Forecast mit [forecast.solar](https://forecast.solar) liefert Forecast des Tages und Folgetages mit 30 minütiger Aktualisierung
 - Nchrichtenkomponente [CallmeBot](https://www.callmebot.com) und [Whatsigram](https://github.com/microteq/whatsigram_messenger), wählt den Messenger Eurer Wahl für die Benachrichtigung.
 
+### Geeignet für
+
+|Ihr habt folgendes Environment....| dann sind folgende Modis geeignet:|
+|---|---|
+|SF1200 / SF2000 / separater Wechselrichter absolut angesteuert | Modus 1 (EZ1) und 4 (MAN) und 5 (SMT)|
+|SF1200 / SF2000 / separater Wechselrichter relativ angesteuert | Modus 2 (HMS) und 4 (MAN) und 5 (SMT)|
+|Hyper, SF800, SF800 Pro, Hubs mit integriertem WR | Modus 4 (MAN) und 5 (SMT)|
+
+
 ### Ziel
 - Vollautomat
 - Nulleinspeisung oder Nullbezug im Rahmen der technischen Möglichkeiten, ausgerichtet am Wetter
