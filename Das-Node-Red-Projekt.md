@@ -50,21 +50,14 @@ Folgende Entities der HA-Integrationen werden verwendet:
 ## Dokumentation
 Die Umsetzung erfolgt mit Node-Red. Mein Ziel mit dem Project war auch ein paar Konzepte mit Node-Red auszuprobieren (E-Mail versenden, Dateien schreiben, join-Node, function-Node, etc.). Auf die Konzepte selbst gehe ich nicht im Detail ein. Ein paar Dinge sind ggf. überflüssig geworden. Bedient Euch und passt an. 
 
-### Konfigurationsflow
+### 1. Konfigurationsflow
 In diesem Flow werden zwei allgemeine Flow-Variablen gesetzt.
  - _minVol_SOLL_ gegen diesen Wert wird die untere Zellspannung der Akkus geprüft. Wird der Wert von einem Akku unterschritten wird die Variabe _Batterie kritisch_ auf "on" gesetzt.
  - _check_kalibrierung_ gegen diesen Wert wird der Wert der letzten Kalibrierung geprüft. Wird der Wert überschritten wird die Variabe _Batterie kritisch_ auf "on" gesetzt.
 
  Dieser Flow ist dafür gedacht, eine individuelle Konfiguration zu ermöglichen, ohne in den einzelnen Nodes/Flows nach diesen Werten suchen zu müssen, wenn ihr diese Werte anpassen möchtet.
 
-### 1. Hilfsflows
- 1. Der erste Hilfsflow setzt den Helfer _Letzte Kalibrierung_ auf den Wert 0 (eine Art Reset). Dieser Flow kann auch verwendet werden, um jeden anderen Wert einzustellen.
- 2. Mit dem zweiten Hilfsflow wird der WR auf AUS gesetzt. (_button.wechselrichter_ausschalten_)
- 3. Mit dem dritten Hilfsflow lässt sich der Akku abfragen (_electriclevel_)
-
- Alle drei **Hilfsflows** sind experimentell, anpassbar und werden für den Betrieb **nicht** benötigt.
-
-### 2. Überwachungsflow Akku 100%
+### 2. Akkustatus überprüfen
 Der Flow wird mit Statuswechsel des Akkus auf 100% automatisch angestoßen.
 
 Ist _electriclevel_ = 100% 
@@ -77,7 +70,7 @@ Ist _electriclevel_ = 100%
 
 Dieser Flow hebt damit eine (mögliche) Einspeisesperre auf, die im FLow 5 "Überprüfung kritischer Werte" und FLow 6 "kritische Zellspannung" gesetzt wird.
 
-### 3. Inkrementiere _Letzte Kalibrierung_ täglich
+### 3. Status Letzte Kalibrierung prüfen
 Dieser FLow wird täglich eine Stunde nach Sonnenaufgang ausgeführt.
 Bedeutung: Wieviel Tage sind vergangen seit letzter Ladung auf 100%?
 Hier wird der Helfer _Letzte Kalibierung_ 
@@ -97,8 +90,7 @@ Es gibt verschiedene Kommunikationsmöglichkeiten:
 - Es wird eine Mail aufbereitet und versendet. Die Node müsst ihr mit Euren Zugangsdaten konfigurieren. 
 - Es wird eine Nachricht in die Konsole geschrieben. 
 - Es wird ein Datensatz (CSV-Datei) erzeugt im Verzeichnis: /addon_configs/a0d7b954_nodered zur externen Weiterverarbeitung.
-- Es wird eine Nachricht an einen Messeager geschickt (Whatsigram Integration) 
-
+- Es wird eine Nachricht an einen Messeager geschickt (Whatsigram Integration notwendig) 
 
 ### 5. Akku fällt unter Min-Wert; letzte Kalibrierung zu lange her
 
@@ -117,4 +109,14 @@ Dieser Flow wird automatisch aufgerufen, wenn sich _batterie_kritisch_ ändert
  - der Kommunikationsflow wird aufgerufen
  - wird eine Nachricht in die Konsole geschrieben
 
+### 7. Schreibe Akkudaten
+Dieser Flow schreibt einmal am Tag (morgens nach Sonnenaufgang) und bei Erreichen der 100% des Akkupacks Akkudaten in eine CSV-Datei
+
+
+### Hilfsflows
+ 1. Der erste Hilfsflow setzt den Helfer _Letzte Kalibrierung_ auf den Wert 0 (eine Art Reset). Dieser Flow kann auch verwendet werden, um jeden anderen Wert einzustellen.
+ 2. Mit dem zweiten Hilfsflow wird der WR auf AUS gesetzt. (_button.wechselrichter_ausschalten_)
+ 3. Mit dem dritten Hilfsflow lässt sich der Akku abfragen (_electriclevel_)
+
+ Alle drei **Hilfsflows** sind experimentell, anpassbar und werden für den Betrieb **nicht** benötigt.
 
