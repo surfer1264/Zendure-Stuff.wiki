@@ -139,7 +139,7 @@ nach Sonnenuntergang wird der Ladezustand (SoC) halbstündlich geprüft. (zw. 16
 Bei Abfall unter einen Wert, der 15% über der eingestellten (monatlichen) Entladegrenze liegt, kann die maximale Einspeisung gedrosselt werden. Dies **verringert den Spannungsabfall** in den Akkus und soll die Akkus schützen vor dem schnellen Abfall hin zu kritischen Zellspannungen. Passt den Wert an, aktuell ist gesetzt 130W.)
 
 (1.8.)
-Diese Routine nutzt eine Forecastfunktion im HA zur Justierung der Entladegrenze der Akkupacks.
+Diese Routine nutzt eine **Forecastfunktion** im HA zur Justierung der Entladegrenze der Akkupacks.
 
 Auslöser für die Betrachtung sind:
 - Sonnenuntergang
@@ -147,7 +147,7 @@ Auslöser für die Betrachtung sind:
 - Aufwachen des Hubs (über einen Devicetracker)
 - stündlich zw. 19:00 und 22:00
 
-Ziel: Einstellen der optimalen Depth of Charge für den (nächsten) Tag.
+**Ziel**: Einstellen der optimalen Depth of Charge für den (nächsten) Tag.
 
 Beispiel: 
 - November, 
@@ -155,9 +155,7 @@ Beispiel:
 - PV Forecast ergibt z.B. 1650W => dies entspricht einer mögliche Ladetiefe von 86% des AB2000 (oder einer Entladegrenze von 14%)
 - die untere Ladegrenze wird auf 14% gesetzt (nach unten abgesichert durch `AbsoluteMinVol`)
 
-Achtung: Über die Systemvariable `PVForecast` (konfiguriert in (1.1) kann eingestellt werden, ob die Entladegrenze über den PVForecast (1.8) oder über den monatlichen Festwert (in 1.4) bestimmt wird.
-
-Nach Sonnenaufgang wird der Forecast des aktuellen Tages erneut geprüft und die untere Ladegrenze (nach-)justiert, um die Depth of Charge (DoC) anzupassen.
+**Achtung**: Über die Systemvariable `PVForecast` (konfiguriert in (1.1) kann eingestellt werden, ob die Entladegrenze über den PVForecast (1.8) oder über den monatlichen Festwert (in 1.4) bestimmt wird.
 
 
 ## (2) Reglerfunktion ❗
