@@ -23,8 +23,8 @@ Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt
 - zentraler Konfigurationsknoten 
 - alle Parameter im Dashboard "on-the-fly" änderbar.....wirken sofort 
 - Beispiel-Dashboard wird ausgeliefert
-- **jahreszeitliche Konfiguration** (monatsgenau) einstellbar, jeden Morgen werden `Sollwert`, `minimale Entladegrenze der Akkus` und `Einspeisebegrenzung` gemäß einer anpassbaren Konfiguration (vor-)eingestellt.
-- jeden Abend wird Sollwert gemäß Akkufüllstand verschoben (konfigurierbar). (Gleitender Sollwert)
+- **jahreszeitliche Konfiguration** (monatsgenau) einstellen (`Sollwert`, `minimale Entladegrenze der Akkus` und `Einspeisebegrenzung`)
+- Sollwert gemäß Akkufüllstand verschieben (konfigurierbar). (Gleitender Sollwert)
 - Nutzung **PV Forecast** zur Anpassung Entladegrenze Akku 🔋 für optimierte Depth of Charge (DoC)
 - **Nachrichtenmodul** (Signal, Whatsapp, Telegram), informiert über wichtige Ereignisse (HA-Komponente **Whatsigram** installieren)
 
