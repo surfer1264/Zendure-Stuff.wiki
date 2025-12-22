@@ -14,8 +14,8 @@ Der Sollwert wird direkt im (virtuellen) Sensor berücksichtigt.  Der Sollwert w
 
 Die Regelung „denkt“, sie regelt auf **0 W**, tatsächlich wird jedoch **auf einen beliebigen Sollwert optimiert**.
 
-**Grundidee:**
 
+**Grundidee:**
 
 Regelgröße = Istleistung − Sollwert
 
