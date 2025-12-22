@@ -5,6 +5,8 @@ Mit Nutzung der Z-HA Integration kann kein Sollwert vorgegeben werden. Z-HA opti
 
 Es gibt Gründe hiervon abzuweichen und das flexibler zu gestalten. Die Lösung ist einen Template-Sensor zu definieren, als Ableitung des echten P1-Sensors, der in Z-HA hinterlegt wird.
 
+Statt des echten P1 wird der virtuelle P1 beim Z-HA hinterlegt.
+
 Dieser (neue) virtuelle Sensor dient als **Regelgröße (P1-Sensor)** für eine Regelung, die **keinen eigenen Sollwert** unterstützt.
 
 
