@@ -47,13 +47,13 @@ Regelgröße = Istleistung − Sollwert
 
 Vorteile dieses Ansatzes
 
-✔ Regelung ohne eigenen Sollwert nutzbar
+✔ Regelung in Z-HA mit konfigurierbarem Sollwert nutzbar
 
 ✔ Ruhiges Regelverhalten
 
 ✔ Schutz vor Messrauschen
 
-✔ Anpassbar über wenige Parameter
+✔ Anpassbar über wenige Parameter im virtuellen Sensor
 
 ---
 
