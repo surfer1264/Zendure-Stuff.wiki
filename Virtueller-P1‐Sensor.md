@@ -93,8 +93,6 @@ sensor:
 
 ## 1️⃣ Logischer Ablauf (Blockdiagramm – Mermaid)
 
-> Kann direkt in GitHub, Obsidian oder vielen Markdown-Viewern angezeigt werden.
-
 ```mermaid
 flowchart TD
     A[Istleistung<br>Sensor Shelly Pro 3EM] --> B[Abzug Sollwert]
