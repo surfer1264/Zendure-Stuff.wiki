@@ -106,11 +106,11 @@ sensor:
 ---
 ### Logikbescheibung
 
-_1. Initialisierung_
+:one: _Initialisierung_
 
 Wenn kein vorheriger Trigger existiert, liefert der Sensor 0 W.
 
-_2. Totzone (Hysterese)_
+:two: _Totzone (Hysterese)_
 
 −10 W < Abweichung < +10 W → 0 W
 
@@ -118,11 +118,11 @@ kleine Abweichungen um den Sollwert innerhalb der Hysterese liefert => 0 W
 
 Verhindert Schwingen der Regelung bei kleinen Abweichungen.
 
-_3. Sprungdetektion (große Änderung)_
+:three: _3. Sprungdetektion (große Änderung)_
 
 Bei großen Änderungen (≥ 30 W) wird der aktuelle Wert des P1 (abzüglich Sollwert) direkt übernommen, um träge Reaktionen zu vermeiden.
 
-_4. Glättung (bei kleinen Änderungen_
+:four: _Glättung (bei kleinen Änderungen_
 
 Bei kleinen Änderungen (kleiner 30W) erfolgt eine lineare Glättung:
 
@@ -133,7 +133,7 @@ neuer Wert = alter Wert + α · (neuer − alter)
 
 ## 📊 Funktionsgrafik
 
-### 1️⃣ Logischer Ablauf
+### Logischer Ablauf
 
 ```mermaid
 flowchart TD
