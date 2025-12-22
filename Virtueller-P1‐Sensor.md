@@ -25,7 +25,7 @@ Regelgröße = Istleistung − Sollwert
 
 ## Eigenschaften
 
-- Dynamischer Sollwert über `input_number`
+- Dynamischer Sollwert über `input_number` Diese input_number ist als Helfer anzulegen in HA.
 - Totzone (Hysterese) zur Schwingungsunterdrückung
 - Sprungdetektion für schnelle Reaktion
 - Glättung zur Beruhigung des Regelverhaltens
