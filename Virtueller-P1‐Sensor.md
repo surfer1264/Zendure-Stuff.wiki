@@ -1,15 +1,22 @@
 # Virtueller P1-Sensor mit integriertem Sollwert (Home Assistant)
 
+## Problem
+Mit Nutzung der Z-HA Integration kann kein Sollwert vorgegeben werden. Z-HA optimiert grundsätzlich auf NULL.
+
+Es gibt Gründe hiervon abzuweichen. Die Lösung ist einen Template-Sensor zu definieren, als Ableitung des echten P1-Sensors, der in Z-HA hinterlegt wird.
+
+Dieser (neue) virtuelle Sensor dient als **Regelgröße (P1-Sensor)** für eine Regelung, die **keinen eigenen Sollwert** unterstützt.
+
+
 ## Überblick
 
-Dieser virtuelle Sensor dient als **Regelgröße (P1-Sensor)** für eine Regelung,
-die **keinen eigenen Sollwert** unterstützt.
+Der Sollwert wird direkt im (virtuellen) Sensor berücksichtigt.  Der Sollwert wird als externe Helfer-Entität definiert und eingebunden. Der Sollwert kann damit flexibel von  außen angepasst werden.
 
-Der Sollwert wird direkt im Sensor berücksichtigt.  
 Die Regelung „denkt“, sie regelt auf **0 W**, tatsächlich wird jedoch a**uf einen**
 **beliebigen Sollwert optimiert**.
 
 **Grundidee:**
+
 
 Regelgröße = Istleistung − Sollwert
 
