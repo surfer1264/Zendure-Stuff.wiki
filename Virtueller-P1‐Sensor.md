@@ -67,7 +67,7 @@ die folgende Definition wird entweder direkt in die `configuration.yaml` aufgeno
 
 
 ```yaml
-trigger:
+- trigger:
   - platform: state
     entity_id: sensor.shellypro3em_power_actual_total
     for:
