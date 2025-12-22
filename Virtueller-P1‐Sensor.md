@@ -88,6 +88,31 @@ sensor:
       {% endif %}
 ```
 
+### Logikbescheibung
+
+1. Initialisierung
+
+Wenn kein vorheriger Trigger existiert, liefert der Sensor 0 W.
+
+2. Totzone (Hysterese)
+
+−10 W < Abweichung < +10 W → 0 W
+
+kleine Abweichungen um den Sollwert innerhalb der Hysterese liefert => 0 W
+
+Verhindert Schwingen der Regelung bei kleinen Abweichungen.
+
+3. Sprungdetektion
+
+Bei großen Änderungen (≥ 30 W) wird der aktuelle Wert des P1 (abzüglich Sollwert) direkt übernommen, um träge Reaktionen zu vermeiden.
+
+4. Glättung
+
+Bei kleinen Änderungen (kleiner 30W) erfolgt eine lineare Glättung:
+
+neuer Wert = alter Wert + α · (neuer − alter)
+
+
 
 
 ---
