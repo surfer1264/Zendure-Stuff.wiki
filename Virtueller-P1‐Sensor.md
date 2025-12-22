@@ -12,8 +12,7 @@ Dieser (neue) virtuelle Sensor dient als **Regelgröße (P1-Sensor)** für eine 
 
 Der Sollwert wird direkt im (virtuellen) Sensor berücksichtigt.  Der Sollwert wird als externe Helfer-Entität definiert und eingebunden. Der Sollwert kann damit flexibel von  außen angepasst werden.
 
-Die Regelung „denkt“, sie regelt auf **0 W**, tatsächlich wird jedoch a**uf einen**
-**beliebigen Sollwert optimiert**.
+Die Regelung „denkt“, sie regelt auf **0 W**, tatsächlich wird jedoch **auf einen beliebigen Sollwert optimiert**.
 
 **Grundidee:**
 
