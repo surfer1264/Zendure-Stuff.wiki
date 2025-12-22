@@ -49,6 +49,8 @@ Bei der Übernahme der Definition achtet auf die Sensornamen, die ggf. zu korrig
 - sensor.shellypro3em_power_actual_total (steht für den P1-Sensor/hier Shelly3EMPro)
 - input_number.regler_sollwer (steht für die Helfer-Entität, die vorher anzulegen und mit einem Wert zu initialisieren ist )
 
+die folgende Definition wird entweder direkt in die configuration.yaml aufgenommen oder als template.yaml abgelegt und mit einem include-Statement in die configuration.yaml integriert.
+
 
 ```yaml
 trigger:
@@ -90,11 +92,11 @@ sensor:
 
 ### Logikbescheibung
 
-1. Initialisierung
+_1. Initialisierung_
 
 Wenn kein vorheriger Trigger existiert, liefert der Sensor 0 W.
 
-2. Totzone (Hysterese)
+_2. Totzone (Hysterese)_
 
 −10 W < Abweichung < +10 W → 0 W
 
@@ -102,17 +104,15 @@ kleine Abweichungen um den Sollwert innerhalb der Hysterese liefert => 0 W
 
 Verhindert Schwingen der Regelung bei kleinen Abweichungen.
 
-3. Sprungdetektion
+_3. Sprungdetektion (große Änderung)_
 
 Bei großen Änderungen (≥ 30 W) wird der aktuelle Wert des P1 (abzüglich Sollwert) direkt übernommen, um träge Reaktionen zu vermeiden.
 
-4. Glättung
+_4. Glättung (bei kleinen Änderungen_
 
 Bei kleinen Änderungen (kleiner 30W) erfolgt eine lineare Glättung:
 
 neuer Wert = alter Wert + α · (neuer − alter)
-
-
 
 
 ---
