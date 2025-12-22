@@ -140,13 +140,13 @@ neuer Wert = alter Wert + α · (neuer − alter)
 
 ```mermaid
 flowchart TD
-    A[Istleistung<br>Sensor Shelly Pro 3EM] --> B[Abzug Sollwert]
+    A[Istleistung<br>Sensor Shelly Pro 3EM] --> B
     S[Sollwert<br>input_number] --> B
-    B[Regelabweichung<br>Ist − Soll] --> C{Totzone ±10 W}
+    B[Regelabweichung<br>Ist − Soll] --> C{Hysterese ±10 W<br>um Sollwert}
     C -->|Ja| Z[Ausgabe = 0 W]
     C -->|Nein| D{Sprung ≥ 30 W}
     D -->|Ja| E[Direkte Ausgabe]
     D -->|Nein| F[Glättung<br>alpha = 0.2]
-    F --> G[Sensorwert]
+    F --> G[virtueller Sensorwert]
     E --> G
     Z --> G
