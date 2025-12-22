@@ -65,6 +65,7 @@ Bei der Übernahme der Definition achtet auf die Sensornamen, die ggf. zu korrig
 
 Die folgende Definition wird entweder direkt in die `configuration.yaml` aufgenommen oder als `template.yaml` abgelegt und mit einem include-Statement in die `configuration.yaml` integriert.
 
+[Download](https://github.com/surfer1264/Zendure-Stuff/blob/main/yaml/P1_Sensor_externer_Sollwert)
 
 ```yaml
 trigger:
