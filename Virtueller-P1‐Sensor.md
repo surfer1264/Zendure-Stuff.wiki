@@ -6,8 +6,8 @@ Dieser virtuelle Sensor dient als **Regelgröße (P1-Sensor)** für eine Regelun
 die **keinen eigenen Sollwert** unterstützt.
 
 Der Sollwert wird direkt im Sensor berücksichtigt.  
-Die Regelung „denkt“, sie regelt auf **0 W**, tatsächlich wird jedoch auf einen
-beliebigen Sollwert optimiert.
+Die Regelung „denkt“, sie regelt auf **0 W**, tatsächlich wird jedoch a**uf einen**
+**beliebigen Sollwert optimiert**.
 
 **Grundidee:**
 
@@ -28,7 +28,7 @@ Regelgröße = Istleistung − Sollwert
 ## Funktionsprinzip
 
 1. Istleistung wird gemessen (Shelly Pro 3EM)
-2. Sollwert wird aus `input_number.regler_sollwert` gelesen
+2. Sollwert wird aus `input_number.regler_sollwert` gelesen. Diese input_number ist als Helfer anzulegen in HA.
 3. Differenz `Ist − Soll` wird berechnet
 4. Filterlogik bestimmt den ausgegebenen Wert
 5. Die Regelung arbeitet immer auf **0 W**
