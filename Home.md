@@ -18,6 +18,7 @@ Meine Anlage:
 * Shelly 3EM
 * zwei 370W Panels
 * diverse ShellyPlugs erste und zweite Generation
+* Steuerung über HA Green
 
 
 ![Meine Anlage](https://github.com/surfer1264/Zendure-Stuff/blob/main/meineAnlage.jpeg)
