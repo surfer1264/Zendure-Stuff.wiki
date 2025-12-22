@@ -165,12 +165,27 @@ Beispiel:
 
 **Zweitens**: ❗Passt die **Abfrage Eures Smartmeters** an. 
 
-- entweder als http/RPC-Anfrage (wie vorgegeben, IP-Adresse im Knoten anpassen)
-- oder klassisch mit "get-entity" Knoten (der Sensorname des P!-Sensors ist in (1.1) zu konfigurieren. 
+Zwei Varianten der ANbindung sind möglich 
 
-Nutzt Ihr Variante 2, dann müsste ihr die Verbindungen entsprechend neu setzen.
+- (a) als http/RPC-Anfrage (wie vorgegeben, **IP-Adresse im Knoten anpassen**), es ist nichts weiter zu tun !
+- (b) oder klassisch mit "get-entity" Knoten (der Sensorname des P!-Sensors ist in (1.1) vorher korrekt zu konfigurieren!
 
-<img width="433" height="193" alt="image" src="https://github.com/user-attachments/assets/642df3f9-fc4a-438e-982b-cf4824bc4454" />
+Nutzt Ihr Variante 2, dann müsste ihr 
+- die Verbindungen entsprechend neu setzen.
+- im Knoten des P-Regelers ist die Übernahme des Leistungswertes anzupassen
+
+VON
+//Hole aktuellen Verbrauchswert vom Shelly3EM RPC Abfrage
+**// let leistung = Number(Number(msg.payload.total_act_power).toFixed(1));**
+
+NACH
+// Hole aktuelle Verbrauchswerte vom Shelly3EM event Knoten (get entity)
+**// let leistung = Number(msg.payload);**
+
+
+
+<img width="560" height="195" alt="image" src="https://github.com/user-attachments/assets/d4ea570f-603a-4ec3-b520-f847f3aa23f8" />
+
 
 
 
