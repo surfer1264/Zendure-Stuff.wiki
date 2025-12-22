@@ -36,10 +36,10 @@ Regelgröße = Istleistung − Sollwert
 ## Funktionsprinzip
 
 1. Istleistung wird gemessen (Shelly Pro 3EM)
-2. Sollwert wird aus `input_number.regler_sollwert` gelesen. Diese input_number ist als Helfer anzulegen in HA.
+2. Sollwert wird aus `input_number.regler_sollwert` gelesen.
 3. Differenz `Ist − Soll` wird berechnet
-4. Filterlogik bestimmt den ausgegebenen Wert
-5. Die Regelung arbeitet immer auf **0 W**
+4. Filterlogik (siehe Grafik unten) bestimmt den Wert des virtuellen Sensors
+5. Die Regelung arbeitet immer auf **virtuelle 0 W**
 
 ---
 
