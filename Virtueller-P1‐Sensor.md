@@ -60,8 +60,8 @@ Vorteile dieses Ansatzes
 ## YAML-Definition
 
 Bei der Übernahme der Definition achtet auf die Sensornamen, die ggf. zu korrigieren sind
-- sensor.shellypro3em_power_actual_total (steht für den P1-Sensor/hier Shelly3EMPro)
-- input_number.regler_sollwer (steht für die Helfer-Entität, die vorher anzulegen und mit einem Wert zu initialisieren ist )
+- `sensor.shellypro3em_power_actual_total` (steht für den P1-Sensor/hier Shelly3EMPro)
+- `input_number.regler_sollwert` (steht für die Helfer-Entität, die vorher anzulegen und mit einem Wert zu initialisieren ist )
 
 die folgende Definition wird entweder direkt in die `configuration.yaml` aufgenommen oder als `template.yaml` abgelegt und mit einem include-Statement in die `configuration.yaml` integriert.
 
