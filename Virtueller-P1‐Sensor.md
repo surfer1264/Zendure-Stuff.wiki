@@ -41,18 +41,6 @@ Regelgröße = Istleistung − Sollwert
 
 ---
 
-## Sensorwert-Interpretation
-
-Der virtuelle Sensor interpretiert den Original-Sensor wie folgt:
-
-| Sensorwert | Bedeutung |
-|-----------|-----------|
-| `0 W` | Sollwert erreicht |
-| `< 0 W` | Leistung zu niedrig |
-| `> 0 W` | Leistung zu hoch |
-
----
-
 ## YAML-Definition
 
 ```yaml
