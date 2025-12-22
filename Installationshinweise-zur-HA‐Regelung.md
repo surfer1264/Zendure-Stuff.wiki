@@ -163,9 +163,15 @@ Beispiel:
 **Erstens**: Hier wird der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** abgefragt (Sensorname konfiguriert oben in (1.1) )
 **Idee ist**: Wenn der Hub keine Energie mehr liefert (Standby), dann wird die Reglerfunktion auch nicht mehr aufgerufen. Wenn Ihr keinen Shelly hinterm WR habt, dann müsst Ihr die Variable `EinspeisSensorExist `auf "off setzen in (1.1)
 
-**Zweitens**: ❗Passt die **Abfrage Eures Smartmeters** an. (Entweder als http/RPC-Anfrage oder klassisch mit "current-state" Knoten). Hier muss jeweils der korrekte Sensor hinterlegt werden (entweder der von der zu überwachenden Phase oder der `act_total_power-Wert`, falls Ihr drei Phasen betrachten wollt. Für den **direkten HTTP-Request (empfohlen)** braucht Ihr die IP-Adresse Eures Smartmeters.
+**Zweitens**: ❗Passt die **Abfrage Eures Smartmeters** an. 
 
-<img height="400" alt="image" src="https://github.com/user-attachments/assets/c8ecb971-1c6b-41d0-8c3f-c5e64f13bddc" />
+- entweder als http/RPC-Anfrage (wie vorgegeben, IP-Adresse im Knoten anpassen)
+- oder klassisch mit "get-entity" Knoten (der Sensorname des P!-Sensors ist in (1.1) zu konfigurieren. 
+
+Nutzt Ihr Variante 2, dann müsste ihr die Verbindungen entsprechend neu setzen.
+
+<img width="433" height="193" alt="image" src="https://github.com/user-attachments/assets/642df3f9-fc4a-438e-982b-cf4824bc4454" />
+
 
 
 **Drittens**: Im Inject-Knoten dieser Routine könnt Ihr die **Taktung des Reglers** anpassen (mein Standard: 5 Sekunden). (Erst später damit spielen!!!)
