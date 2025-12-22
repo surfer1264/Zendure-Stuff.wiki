@@ -122,9 +122,9 @@ Verhindert Schwingen der Regelung bei kleinen Abweichungen.
 
 Bei großen Änderungen (≥ 30 W) wird der aktuelle Wert des P1 (abzüglich Sollwert) direkt übernommen, um träge Reaktionen zu vermeiden.
 
-:four: _Glättung (bei kleinen Änderungen_
+:four: _Glättung (bei kleinen Änderungen)_
 
-Bei kleinen Änderungen (kleiner 30W) erfolgt eine lineare Glättung:
+Bei kleinen Änderungen (kleiner 30W) erfolgt eine lineare Glättung und Annährung an den Sollwert:
 
 neuer Wert = alter Wert + α · (neuer − alter)
 
