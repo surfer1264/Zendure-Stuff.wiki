@@ -131,9 +131,9 @@ neuer Wert = alter Wert + α · (neuer − alter)
 
 ---
 
-# 📊 Funktionsgrafik
+## 📊 Funktionsgrafik
 
-## 1️⃣ Logischer Ablauf (Blockdiagramm – Mermaid)
+### 1️⃣ Logischer Ablauf (Blockdiagramm – Mermaid)
 
 ```mermaid
 flowchart TD
