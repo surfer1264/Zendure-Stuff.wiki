@@ -43,6 +43,8 @@ Regelgröße = Istleistung − Sollwert
 
 ## Sensorwert-Interpretation
 
+Der virtuelle Sensor interpretiert den Original-Sensor wie folgt:
+
 | Sensorwert | Bedeutung |
 |-----------|-----------|
 | `0 W` | Sollwert erreicht |
