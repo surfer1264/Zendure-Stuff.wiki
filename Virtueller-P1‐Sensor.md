@@ -41,6 +41,8 @@ Regelgröße = Istleistung − Sollwert
 4. Filterlogik bestimmt den ausgegebenen Wert
 5. Die Regelung arbeitet immer auf **0 W**
 
+---
+
 ## Vorteile
 
 Vorteile dieses Ansatzes
