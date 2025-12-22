@@ -169,7 +169,7 @@ Beispiel:
 Zwei Varianten der Anbindung sind möglich 
 
 - (a) als http/RPC-Anfrage (wie vorgegeben, **IP-Adresse im Knoten anpassen**), es ist nichts weiter zu tun !
-- (b) oder klassisch mit "get-entity" Knoten (der Sensorname des P!-Sensors ist in (1.1) vorher korrekt zu konfigurieren!
+- (b) oder klassisch mit "get-entity" Knoten (der Sensorname des P1-Sensors ist in (1.1) vorher korrekt zu konfigurieren!
 
 Nutzt Ihr Variante 2, dann müsste ihr noch 
 - die Verbindungen entsprechend neu setzen.
