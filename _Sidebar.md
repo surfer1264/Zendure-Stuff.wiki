@@ -23,7 +23,6 @@
   * [Kurzvorstellung](https://github.com/surfer1264/Zendure-Stuff/wiki/Regeln-mit-HomeAssistent)
   * [Installations-Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
   * [Lademanagement mit HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-mit-HA)
-  * [Warum HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Warum-HA)
 
 * [Z-HA Grundlagen](https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HA-Basics)
 
@@ -35,9 +34,9 @@
 
 * [Links rund um das Thema](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
 
-* [Visualisierung HA vs. ioBroker](https://github.com/surfer1264/Zendure-Stuff/wiki/Home-Assistent-oder-iobroker-%E2%80%90-Schwerpunkt-Visualisierung)
-
-  * [Home Assistent](https://github.com/surfer1264/Zendure-Stuff/wiki/HA-installieren)
+* [Warum HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Warum-HA)
+  * [Visualisierung HA vs. ioBroker](https://github.com/surfer1264/Zendure-Stuff/wiki/Home-Assistent-oder-iobroker-%E2%80%90-Schwerpunkt-Visualisierung)
+  * [Home Assistent installieren](https://github.com/surfer1264/Zendure-Stuff/wiki/HA-installieren)
 
 
 # [zum Wiki AB2000](https://github.com/surfer1264/ZendureWiki/wiki)
