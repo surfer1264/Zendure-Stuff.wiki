@@ -101,7 +101,10 @@ sensor:
         {% else %}
           {{ (alt + alpha * diff) | round(1) }}
         {% endif %}
-      {% endif %}```
+      {% endif %}
+
+```
+
 ---
 ### Logikbescheibung
 
