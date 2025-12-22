@@ -175,12 +175,14 @@ Nutzt Ihr Variante 2, dann müsste ihr
 - im Knoten des P-Regelers ist die Übernahme des Leistungswertes anzupassen
 
 VON
-//Hole aktuellen Verbrauchswert vom Shelly3EM RPC Abfrage
-**// let leistung = Number(Number(msg.payload.total_act_power).toFixed(1));**
+
+- //Hole aktuellen Verbrauchswert vom Shelly3EM RPC Abfrage
+- **// let leistung = Number(Number(msg.payload.total_act_power).toFixed(1));**
 
 NACH
-// Hole aktuelle Verbrauchswerte vom Shelly3EM event Knoten (get entity)
-**// let leistung = Number(msg.payload);**
+
+- // Hole aktuelle Verbrauchswerte vom Shelly3EM event Knoten (get entity)
+- **// let leistung = Number(msg.payload);**
 
 
 
