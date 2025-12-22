@@ -72,6 +72,8 @@ Keine Stolperfalle aber Pflicht für die Regelung: ein Smartmeter Eurer Wahl, de
 
 Eine Regelung auf den Sollwert Null. Hier gibt es keine Einflussmöglichkeiten (Alternative zu Smart CT)
 
+Um einen Sollwert vorgeben zu können, kann man sich mit einem [virtuellen P1-Sensor](https://github.com/surfer1264/Zendure-Stuff/wiki/Virtueller-P1‐Sensor) behelfen.
+
 ### Manuelle Leistungsregelung
 
 Durch Vorgabe eines positiven (_Entladen_) oder negativen (_Laden_) Wertes, kann das Laden oder Entladen angesteuert werden.
