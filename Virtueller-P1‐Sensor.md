@@ -41,6 +41,18 @@ Regelgröße = Istleistung − Sollwert
 4. Filterlogik bestimmt den ausgegebenen Wert
 5. Die Regelung arbeitet immer auf **0 W**
 
+## Vorteile
+
+Vorteile dieses Ansatzes
+
+✔ Regelung ohne eigenen Sollwert nutzbar
+
+✔ Ruhiges Regelverhalten
+
+✔ Schutz vor Messrauschen
+
+✔ Anpassbar über wenige Parameter
+
 ---
 
 ## YAML-Definition
