@@ -23,7 +23,7 @@
   * [Kurzvorstellung](https://github.com/surfer1264/Zendure-Stuff/wiki/Regeln-mit-HomeAssistent)
   * [Installations-Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
   * [Lademanagement mit HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-mit-HA)
-  * [My Release](https://github.com/surfer1264/Zendure-Stuff/wiki/My-Release)
+  * [Warum HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Warum-HA)
 
 * [Z-HA Grundlagen](https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HA-Basics)
 
