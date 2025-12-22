@@ -25,10 +25,11 @@
   * [Lademanagement mit HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-mit-HA)
   * [My Release](https://github.com/surfer1264/Zendure-Stuff/wiki/My-Release)
 
-* [Z-HA Basics](https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HA-Basics)
+* [Z-HA Grundlagen](https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HA-Basics)
 
   * [Zendure-HA installieren](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA)
   * [Entitäten des SF1200 der Zendure HA Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200_Entity_der_Zendure_HA_Integration)
+  * [virtueller P1 Sensor](https://github.com/surfer1264/Zendure-Stuff/wiki/Virtueller-P1‐Sensor)
 
 * [Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-3EM-Pro-einbauen)
 
