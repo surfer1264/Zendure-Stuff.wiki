@@ -15,6 +15,7 @@
 * [Zellspannungen mit HA überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
   
 * [Zellspannungen mit Shelly überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
+  * [Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-3EM-Pro-einbauen)
 
 * [Zellspannungen mit MQTT-Explorer überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/MQTT-Explorer-an-Zendure-anbinden)
 
@@ -30,13 +31,10 @@
   * [Entitäten des SF1200 der Zendure HA Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200_Entity_der_Zendure_HA_Integration)
   * [virtueller P1 Sensor](https://github.com/surfer1264/Zendure-Stuff/wiki/Virtueller-P1‐Sensor)
 
-* [Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-3EM-Pro-einbauen)
-
-* [Links rund um das Thema](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
-
 * [Warum HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Warum-HA)
   * [Visualisierung HA vs. ioBroker](https://github.com/surfer1264/Zendure-Stuff/wiki/Home-Assistent-oder-iobroker-%E2%80%90-Schwerpunkt-Visualisierung)
   * [Home Assistent installieren](https://github.com/surfer1264/Zendure-Stuff/wiki/HA-installieren)
 
+* [Links rund um das Thema](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
 
 # [zum Wiki AB2000](https://github.com/surfer1264/ZendureWiki/wiki)
