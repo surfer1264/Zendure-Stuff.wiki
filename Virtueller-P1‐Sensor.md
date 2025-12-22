@@ -103,7 +103,7 @@ sensor:
         {% endif %}
       {% endif %}
 ```
-
+---
 ### Logikbescheibung
 
 _1. Initialisierung_
