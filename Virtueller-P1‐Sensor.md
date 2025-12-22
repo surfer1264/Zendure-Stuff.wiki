@@ -83,3 +83,27 @@ sensor:
           {{ (alt + alpha * diff) | round(1) }}
         {% endif %}
       {% endif %}
+```
+
+
+
+---
+
+# 📊 Funktionsgrafik
+
+## 1️⃣ Logischer Ablauf (Blockdiagramm – Mermaid)
+
+> Kann direkt in GitHub, Obsidian oder vielen Markdown-Viewern angezeigt werden.
+
+```mermaid
+flowchart TD
+    A[Istleistung<br>Sensor Shelly Pro 3EM] --> B[Abzug Sollwert]
+    S[Sollwert<br>input_number] --> B
+    B[Regelabweichung<br>Ist − Soll] --> C{Totzone ±10 W}
+    C -->|Ja| Z[Ausgabe = 0 W]
+    C -->|Nein| D{Sprung ≥ 30 W}
+    D -->|Ja| E[Direkte Ausgabe]
+    D -->|Nein| F[Glättung<br>alpha = 0.2]
+    F --> G[Sensorwert]
+    E --> G
+    Z --> G
