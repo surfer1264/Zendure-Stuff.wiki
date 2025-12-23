@@ -248,7 +248,7 @@ Der Ausfall (oder Neustarts) von Geräten wird hier gemeldet. Je nach Verbindugn
 
 Die Verfügbarkeit der Geräte wird hier über Device-Tracker-Entitäten der Fritzbox-Tool-Integration zur Verfügung gestellt.
 
-Die ganze Routine kann deaktiviwrt werden. Sie erfüllt "nur" eine Nachrichtenfunktion.
+Die ganze Routine kann deaktiviert werden. Sie erfüllt "nur" eine Nachrichtenfunktion. Die Routine ist generisch und kann um weitere Devicetracker ergänzt werden, die nur mit dem entsprechenden Nachrichtenknoten zu verbinden sind.
 
 ## Dashboard
 
