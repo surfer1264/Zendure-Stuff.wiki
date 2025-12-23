@@ -19,7 +19,7 @@ Die Doku soll für den Grundeinstieg hilfreich sein. Achtet auf die ❗, dort ha
 
 <img width="668" height="156" alt="image" src="https://github.com/user-attachments/assets/6e724f72-d86d-4d46-9e01-2c731e752932" />
 
-**(1) mein Wechselrichter**
+**(1️⃣) mein Wechselrichter**
 
 Es werden grundlegende Variablen initialisiert. Unter anderem die **Wechselrichter-Parameter WRLeistung und WRminLeistung**. Bitte hier korrekt setzen (**keine Mondwerte**). ❗ Es gibt auch WR, deren Startwert größer 0 ist und die eine 0 auch nicht als Wert akzeptieren. Daher kümmert Euch hier um die **korrekten Werte**.
 - z.B: APSystemEZ1: WRMin=35W (oder größer)
@@ -29,7 +29,8 @@ Alle Werte sind wichtig und werden für die Initialisierung benutzt, sie definie
 
 **Beispiel**: `WRLeistung `= 650W bedeutet, dass der Algorithmus nie über 650W regeln wird, auch wenn der WR praktisch 800W ermöglicht. Eine Angabe von 900W für `WRLeistung` führt bei einem 800W WR zu Fehlern, das Gleiche gilt für 0W für `WRMinLeistung`, wenn der WR "0W" nicht abbilden kann. Hier ist also Korrektheit gefragt.
 
-**(2) WR Hersteller**
+**(2️⃣) WR Hersteller**
+(❗ nicht relevant für Hyper, SF800 und Co)
 
 Da ich sowohl mit Hoymiles als auch mit APSystem experimentiert habe, sind beide Wege für Besonderheiten auch im Code enthalten. 
 ❗Setzt den Parameter entsprechend Eures Wechselrichters `WRHersteller` bitte hier richtig.
@@ -38,21 +39,21 @@ Da ich sowohl mit Hoymiles als auch mit APSystem experimentiert habe, sind beide
 - `HMS` steht dabei für relative Ansteuerung (in %) (z.B.: HMS8002T)
 
 
-**(3) Output des Hubs zum Haushalt**
+**(3️⃣) Output des Hubs zum Haushalt**
 
 Setzt auch den Wert des maximalen Outputs `SFMax` Eures Solarflow (wie in der Zendure-App eingestellt).
 
-**(4) Ansteuerungen und Ausgänge Eures Systems**
+**(4️⃣) Ansteuerungen und Ausgänge Eures Systems**
 
 Die vorliegende Implementierung unterstützt verschiedene Aktoren zur Leistungsregelung. Diese werden hier namentlich konfiguriert. Achtet auf die **korrekte Schreibweise** Eurer Sensornamen (sonst läuft NIX).
 
 
 Es gibt aktuell 5 konfigurierte Ausgangsaktoren des Regelsystems:
 * Typ 0: AUS (der Hub hat die volle Kontrolle, keine Regelung durch HA)
-* Typ 1: IMMER absolute Einspeisung, z.B: EZ1: ihr nutzt z.B. einen APSystemEZ1 (Typ1)
-* Typ 2: IMMER relative Einspeisung: z.B. HMS:  ihr nutzt z.B. einen Hoymiles HMS8002T (ohne "W") (Typ2)
+* Typ 1: IMMER absolute Einspeisung, z.B: EZ1: ihr nutzt z.B. einen APSystemEZ1 (Typ1) (Nicht Hyper & Co)
+* Typ 2: IMMER relative Einspeisung: z.B. HMS:  ihr nutzt z.B. einen Hoymiles HMS8002T (ohne "W") (Typ2) (Nicht Hyper & Co)
 * Typ 3: interne Nutzung
-* Typ 4: absolute Einspeisung: MAN: ihr nutzt die `Manuelle Leistungsregelung` der Zendure-HA Integration (Typ4)
+* Typ 4: absolute Einspeisung: MAN: ihr nutzt die `Manuelle Leistungsregelung` der Zendure-HA Integration (Typ4) (Hyper und Co.)
 * Typ 5: SMT: Aktivierung der Zendure-HA Integration: `Smarte Leistungsregelung` (Typ5), damit wird meine HA Regelung deaktiviert und die Z-HA Regelung aktiviert. In diesem Fall dient das Dashboard nur noch als Monitoring, egal was ihr auf dem Dashboard einstellt.
 
 
@@ -85,18 +86,18 @@ Es gibt aktuell 5 konfigurierte Ausgangsaktoren des Regelsystems:
 
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
-**(5) MessengerDienst**
+**(5️⃣) MessengerDienst**
 Zwei Flowvariablen sind für die Nutzung eines Messenger-Dienstes zu konfigurieren (siehe unten unter (8.1) die Details)
 Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
 
-**(6) PV Forecast Sensoren**
+**(6️⃣) PV Forecast Sensoren**
 
 `PVForecast `aktiviert die Routine (1.8)
 
 Die zwei Sensoren liefern den [PVForecast](https://forecast.solar) des nächsten Tages und halbstündlich den PV Forecast des verbleibenden Tages (beide in kwh)
 Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
 
-**(7) Akkupack**
+**(7️⃣) Akkupack**
 Aktualisiert Eure Akkudaten, diese werden in der Forecaststeuerung benutzt.
 
 ### (1.2) Initialisierung Termindaten
