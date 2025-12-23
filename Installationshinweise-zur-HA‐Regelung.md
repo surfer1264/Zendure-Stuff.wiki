@@ -289,6 +289,8 @@ Der Debug "Knoten 18" liefert Euch Infos, ob die korrekten Werte für den WR gel
 
 ### (7.2) Wechselrichter AN/AUS ❗
 
+**Achtung:** Diese Routine kümmert sich nur um die Wechselrichter. Die Routine ist für Hyper, SF800 und Co. nicht relevant, daher deaktivieren!
+
 ...reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus oder Ein.
 
 ❗ Falls Ihr einen APSystem EZ1 oder HMS8002T habt, müsst Ihr (vermutlich) nix ändern, ansonsten die passenden Sensornamen für die Aktionen Ein/Aus eintragen. Fertig.
