@@ -163,15 +163,15 @@ Beispiel:
 
 ## (2) Reglerfunktion ❗
 
-**Erstens**: Hier wird der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** abgefragt (Sensorname konfiguriert oben in (1.1) )
+** 1️⃣  **: Hier wird der **Einspeisesensor (bei mir ein Shelly 1PlusPM)** abgefragt (Sensorname konfiguriert oben in (1.1) )
 **Idee ist**: Wenn der Hub keine Energie mehr liefert (Standby), dann wird die Reglerfunktion auch nicht mehr aufgerufen. 
 **Wichtig:** Wenn Ihr keinen Shelly hinterm WR habt, dann müsst Ihr die Variable `EinspeisSensorExist `auf "off setzen in (1.1)
 
-**Zweitens**: ❗Passt die **Abfrage Eures Smartmeters** an. 
+** 2️⃣  **: ❗Passt die **Abfrage Eures Smartmeters** an. 
 
 Zwei Varianten der Anbindung sind möglich 
 
-- (a) als http/RPC-Anfrage (wie vorgegeben, **IP-Adresse im Knoten anpassen**), es ist nichts weiter zu tun !
+- (a) als http/RPC-Anfrage (wie vorgegeben, **IP-Adresse im Knoten anpassen**), es ist nichts weiter zu tun ! Weiter bei 3️⃣!
 - (b) oder klassisch mit "get-entity" Knoten (der Sensorname des P1-Sensors ist in (1.1) vorher korrekt zu konfigurieren!
 
 Nutzt Ihr Variante 2, dann müsste ihr noch 
@@ -192,15 +192,15 @@ NACH
 <img width="560" height="195" alt="image" src="https://github.com/user-attachments/assets/d4ea570f-603a-4ec3-b520-f847f3aa23f8" />
 
 
-**Drittens**: Im Inject-Knoten dieser Routine könnt Ihr die **Taktung des Reglers** anpassen (mein Standard: 5 Sekunden). (Erst später damit spielen!!!)
+** 3️⃣ **: Im Inject-Knoten dieser Routine könnt Ihr die **Taktung des Reglers** anpassen (mein Standard: 5 Sekunden). (Erst später damit spielen!!!)
 
-**Viertens: Bypass-Info**: In der Reglerroutine wird die Flowvariable `bypass `abgefragt. Es findet **keine Reglerfunktion** statt, wenn die Flowvariable `bypass `den Wert 1 liefert. Dies bedeutet ein Zendure-Bypass wird durchgeschliffen. (Der Bypass wird erkannt, wenn die Akkus bei 100% stehen)
+** 4️⃣  Bypass-Info**: In der Reglerroutine wird die Flowvariable `bypass `abgefragt. Es findet **keine Reglerfunktion** statt, wenn die Flowvariable `bypass `den Wert 1 liefert. Dies bedeutet ein Zendure-Bypass wird durchgeschliffen. (Der Bypass wird erkannt, wenn die Akkus bei 100% stehen)
 
 Die Routine bildet für den Fall: "Bypass ist aktiv im Solarflow" etwas das Verhalten des Hubs (hier SF1200) nach.
 Der Hub fährt die Panelleistung runter, um lastfrei das Bypass-Releais zu schalten. 
 Die Reglerroutine setzt den Ausgang des WR auf NULL, wenn Zendure-Sensor `electriclevel `100% meldet. Dies soll sicherstellen, dass der Wechselrichter nicht auf einen Schlag eine hohe Leistung abfordert. Damit die Bypass-Energie der Panels dann jedoch durchgelassen wird, wird in der Reglerroutine in 50W Schritten der Wechselrichter geöffnet. (bei 600W = 12 Schritte; bei einem Takt von 5 Sekunden in 60 Sekunden.
 
-**Fünftens: Reglerroutine, Info:** Die Routine beinhaltet aktuell drei Reglermodule. 
+** 5️⃣ Reglerroutine, Info:** Die Routine beinhaltet aktuell drei Reglermodule. 
 * einen P-Regler 
 * eine PI-Regler (experimentell)
 * ein PID-Regler (experimentell)
@@ -220,7 +220,7 @@ zum PID-Regler (experimentell):
 * Wenn der Regler überreagiert (Zappeln, Schwingen): Kd reduzieren; D_Filter kleiner machen (z. B. 0.1)
 * Wenn der Regler zu langsam ist: Kp oder Kd erhöhen
 
-**Sechstens: Debug** Es gibt einen Pfad für das Wegschreiben von Debuginformationen (Aktiviert wird der Teil über eine Hilfsroutine zur Laufzeit (siehe (6)). Im Rahmen der Reglertaktung werden alle relevanten Flow-Variablen weggeschrieben. 
+** 6️⃣ Debug** Es gibt einen Pfad für das Wegschreiben von Debuginformationen (Aktiviert wird der Teil über eine Hilfsroutine zur Laufzeit (siehe (6)). Im Rahmen der Reglertaktung werden alle relevanten Flow-Variablen weggeschrieben. 
 
 ### (3.2) Wechsel zwischen Regelalgorithmus und Fixeinspeisung
 Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen **Fixeinspeisung** und **Regelung**.
