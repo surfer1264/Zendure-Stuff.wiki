@@ -121,7 +121,7 @@ Hier werden Routinen angeboten, mit denen Ihr das Laufzeitverhalten Eures System
 Die **Routinen können alle deaktiviert werden**, wenn kein Bedarf für diese Anpassungen besteht.
 
 (1.4)
-Die **Entladegrenzen **werden im Sommer häufig anders eingestellt als im Winter
+Die **Entladegrenzen** werden im Sommer häufig anders eingestellt als im Winter
 Diese Routine wertet die monatsspezifische Werte aus (1.1) aus für
 
 * Entladegrenze
