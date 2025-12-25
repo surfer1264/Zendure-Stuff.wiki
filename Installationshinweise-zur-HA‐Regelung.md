@@ -248,7 +248,7 @@ Fällt eine der Akkuspannungen unter einen in (1.1) definierten Wert `minVolLimi
 
 ### (3.6) Spezial: (Nicht-)Verfügbarkeiten melden
 
-Der Ausfall (oder Neustarts) von Geräten wird hier gemeldet. Je nach Verbindugn als HA-Message und/oder Messenger-Nachricht (siehe 8.1).
+Der Ausfall (oder Neustarts) von Geräten wird hier gemeldet. Je nach Verbindung als HA-Message und/oder Messenger-Nachricht (siehe 8.1).
 
 <img width="953" height="255" alt="image" src="https://github.com/user-attachments/assets/ef2563fb-ee22-48e5-b996-8e660b1d9b17" />
 
