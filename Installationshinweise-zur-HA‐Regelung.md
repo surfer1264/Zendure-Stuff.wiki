@@ -232,8 +232,8 @@ zum PID-Regler (experimentell):
 **Disclaimer: Diese Routinen können auch deaktiviert werden**, sie sind für die Regelfunktion selbst nicht nötig. Wenn Ihr sie benutzt, passt die `device.tracker` ❗ an. (bei mir aus der FritzBox-Tool Integration.)
 
 
-### (3.3) Spezial: Ausfall Smartmeter
-Wenn der Smartmeter ausfällt (kann ja mal vorkommen), dann wird der WR gedrosselt auf 80W, um ein undefiniertes Verhalten zu verhindern (Hub läuft weiter und lädt Akku). Dieser Flow nutzt einen **Device-Tracker-Sensor** ❗ aus der  FRITZ!Box-Tool-Integration (über den HA-Store nachladbar). Mein Device Tracker Sensor für den Shelly 3EM heißt bspw.: `device_tracker.shellyem3_349454718efc`
+### (3.3) Spezial: Ausfall Smartmeter oder Hub
+Dieser Flow nutzt einen **Device-Tracker-Sensor** ❗aus der  FRITZ!Box-Tool-Integration (über den HA-Store nachladbar). Die Regelung wird aktiviert  / deaktiviert 
 
 Nach dem Wiederanmelden des Shelly werden die gesamten Flowvariablen erneut initialisiert, um das korrekte Funktionieren des Reglers sicherzustellen.
 
