@@ -247,6 +247,8 @@ Gleiches gilt für den Solarflow. Geht der Hub offline (WLAN-Status, auch Device
 ### (3.4) Spezial: Akku-Spannung zu niedrig
 Fällt eine der Akkuspannungen unter einen in (1.1) definierten Wert `minVolLimit` wird ein Batteriealarm ausgelöst
 
+❗Bitte hier die Sensornamen Eurer Akkus eintragen und ggf. die Anzahl der Knoten erhöhen, wenn mehr als zwei Akkus
+
 ### (3.6) Spezial: (Nicht-)Verfügbarkeiten melden
 
 Der Ausfall (oder Neustarts) von Geräten wird hier gemeldet. Je nach Verbindugn als HA-Message und/oder Messenger-Nachricht (siehe 8.1).
