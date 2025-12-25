@@ -227,9 +227,6 @@ zum PID-Regler (experimentell):
 
 ** 6️⃣ Debug** Es gibt einen Pfad für das Wegschreiben von Debuginformationen (Aktiviert wird der Teil über eine Hilfsroutine zur Laufzeit (siehe (6)). Im Rahmen der Reglertaktung werden alle relevanten Flow-Variablen weggeschrieben. 
 
-### (3.2) Wechsel zwischen Regelalgorithmus und Fixeinspeisung
-Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen **Fixeinspeisung** und **Regelung**.
-
 ## Monitoring
 
 **Disclaimer: Diese Routinen können auch deaktiviert werden**, sie sind für die Regelfunktion selbst nicht nötig. Wenn Ihr sie benutzt, passt die `device.tracker` ❗ an. (bei mir aus der FritzBox-Tool Integration.)
@@ -263,6 +260,10 @@ Die ganze Routine kann deaktiviert werden. Sie erfüllt "nur" eine Nachrichtenfu
 
 ### (4.1) (4.2) Reaktion auf Änderungen im Dashboard
 Diese Routinen reagieren auf Veränderungen am Dashboard. Diese Routine stellt sicher, dass alle Änderungen an den Parametern sofort erfolgen, “on the fly”.
+
+### (4.3) Wechsel zwischen Regelalgorithmus und Fixeinspeisung
+Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen **Fixeinspeisung** und **Regelung**.
+
 
 ### (5.1) (5.2) Terminmodus
 Diese Routine kümmert sich um das Handling der Einspeisegrenzen, wenn der Terminservice aktiv ist. Stichwort Terminüberwachung. (läuft einmal pro Minute)
