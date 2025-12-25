@@ -62,7 +62,7 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 |Überschusspriorisierung|Akkuprioritätsmodus, allerdings nur mit festem Einspeisewert (100W)|Ja, **Einspeisegrenze beliebig wählbar**, der Regler arbeitet unterhalb dieser Grenze weiter auf den Sollwert|
 |flexibler Terminmodus|Terminmodus mit festen Einspeisewerten, beliebig viele Termine|zu drei Tageszeiten kann die Einspeisebegrenzung angepasst werden, unterhalb der Grenzen wird auf Sollwert ausgeregelt, **zusätzlicher Vorteil**: auch im aktiven Termin kann die Einspeisgrenze dynamisch verändert werden!|
 |Bypass||Ich arbeite mit Bypass automatisch im Hub, der Bypass wird durchgeleitet wenn Akku 100%, die Energiemenge kann aber eingeschränkt werden|
-|Warnmodul Zellspannung|NEIN|Warnung bei Unterschreiten einer definierten Zellspannung|
+|Warnmodul Zellspannung|NEIN|Ja: Warnung bei Unterschreiten einer definierten Zellspannung|
 
 
 **Meine Konfiguration**
