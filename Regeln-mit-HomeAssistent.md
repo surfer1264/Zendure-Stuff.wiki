@@ -41,6 +41,7 @@ Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt
 - Sollwert gemäß Akkufüllstand verschieben (konfigurierbar). (Gleitender Sollwert)
 - Nutzung **PV Forecast** zur Anpassung Entladegrenze Akku 🔋 für optimierte Depth of Charge (DoC)
 - **Nachrichtenmodul** (Signal, Whatsapp, Telegram), informiert über wichtige Ereignisse (HA-Komponente **Whatsigram** installieren)
+- **Low-Batterie-Warnmodul**
 
 <img width="2000" alt="image" src="https://github.com/user-attachments/assets/18f6469d-04a1-48e7-9bef-47206ee6b969" />
 
