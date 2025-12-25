@@ -99,8 +99,13 @@ Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
 Die zwei Sensoren liefern den [PVForecast](https://forecast.solar) des nächsten Tages und halbstündlich den PV Forecast des verbleibenden Tages (beide in kwh)
 Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
 
-**(7️⃣) Akkupack**
-Aktualisiert Eure Akkudaten, diese werden in der Forecaststeuerung benutzt.
+**(7️⃣) Akkupack** 
+Aktualisiert Eure Akkudaten, diese werden in der Forecaststeuerung (1.8) benutzt.
+
+Aktualisiert die Minimaleinstellung der Entladegrenze der Akkus für zwei Jahreszeiten.
+
+Definiert die Warngenze für die untere Zellspannung der Akkus (siehe 3.4)
+
 
 ### (1.2) Initialisierung Termindaten
 
@@ -239,6 +244,8 @@ Gleiches gilt für den Solarflow. Geht der Hub offline (WLAN-Status, auch Device
 
 <img width="910" height="226" alt="image" src="https://github.com/user-attachments/assets/e5e2a84e-d823-48d9-a54d-061a3a68dda4" />
 
+### (3.4) Spezial: Akku-Spannung zu niedrig
+Fällt eine der Akkuspannungen unter einen in (1.1) definierten Wert `minVolLimit` wird ein Batteriealarm ausgelöst
 
 ### (3.6) Spezial: (Nicht-)Verfügbarkeiten melden
 
