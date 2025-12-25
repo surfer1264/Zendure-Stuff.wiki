@@ -63,6 +63,8 @@ Grundeinspeisung einstellbar|entspricht Basismodus, Grundeinstellung, | Ja|
 |flexibler Terminmodus|Terminmodus mit festen Einspeisewerten, beliebig viele Termine|zu drei Tageszeiten kann die Einspeisebegrenzung angepasst werden, unterhalb der Grenzen wird auf Sollwert ausgeregelt, **zusätzlicher Vorteil**: auch im aktiven Termin kann die Einspeisgrenze dynamisch verändert werden!|
 |Bypass||Ich arbeite mit Bypass automatisch im Hub, der Bypass wird durchgeleitet wenn Akku 100%, die Energiemenge kann aber eingeschränkt werden|
 |Warnmodul Zellspannung|NEIN|Warnung bei Unterschreiten einer definierten Zellspannung|
+
+
 **Meine Konfiguration**
 ![Untitled - Frame 1](https://github.com/user-attachments/assets/24b4d339-4a45-4a5d-a13f-2119b3ec9b42)
 
