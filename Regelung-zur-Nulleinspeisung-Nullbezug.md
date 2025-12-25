@@ -189,6 +189,7 @@ Diese Hilfssensoren müssen angelegt werden.
 |Regler Init|input_button.regler_init|Taste, Dient der Re-Initialisierung der Reglerparameter von der Oberfläche/Dashboard aus|
 |Regel-Algorithmus aktiv|input_boolean.regler_aktiv|Boolsche Eingabe, Schalter, Hier wird nur die Reglerfunktion selbst deaktiviert, die verbleibenden HA-Energiemodi bleiben aktiv|
 |Regler WR Aus|input_boolean.regler_wr_aus|Boolsche Eingabe, Schalter, Wechselrichter EIN/AUS|
+|Batterie kritisch|input_boolean.batterie_kritisch|Boolsche Eingabe|
 |Regler kp|input_number.regler_kp|Zahlenwert Eingabe, min:0,8, max:1, Schrittweite 0,1|
 |Regler Hysterese|input_number.regler_hysterese|Zahlenwert-Eingabe, min:5, max: 35, Schrittweite 5|
 |Regler maximale Einspeisung|input_number.regler_maximale_einspeisung|Zahlenwert-Eingabe, min:0, max: 800, Schrittweite 10|
