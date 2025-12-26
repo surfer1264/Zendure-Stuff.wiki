@@ -246,6 +246,15 @@ Fällt eine der Akkuspannungen unter einen in (1.1) definierten Wert `minVolLimi
 
 ❗Bitte hier die Sensornamen Eurer Akkus eintragen und ggf. die Anzahl der Knoten erhöhen, wenn mehr als zwei Akkus
 
+### (3.5) Einmal am Tag über Forecast und Systemzustand informieren
+
+Nach Sonnenaufgang wird
+- ein Systemnachricht aufbereitet
+- CSV-Datensatz aufbereitet (zum Wegschreiben in eine Datei)
+- eine Nachricht für den angebundenen Messenger aufbereitet
+
+Kann beliebig ausgebaut werden, oder deaktiviert werden. 
+
 ### (3.6) Spezial: (Nicht-)Verfügbarkeiten melden
 
 Der Ausfall (oder Neustarts) von Geräten wird hier gemeldet. Je nach Verbindung als HA-Message und/oder Messenger-Nachricht (siehe 8.1).
