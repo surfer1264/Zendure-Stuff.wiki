@@ -242,9 +242,10 @@ Gleiches gilt für den Solarflow. Geht der Hub offline (WLAN-Status, auch Device
 <img width="910" height="226" alt="image" src="https://github.com/user-attachments/assets/e5e2a84e-d823-48d9-a54d-061a3a68dda4" />
 
 ### (3.4) Spezial: Akku-Spannung zu niedrig
-Fällt eine der Akkuspannungen unter einen in (1.1) definierten Wert `minVolLimit` wird ein Batteriealarm ausgelöst
+Fällt eine der Akkuspannungen unter einen in (1.1) definierten Wert `minVolLimit` wird ein Batteriealarm ausgelöst.
+Die Routine skaliert für beliebig viele Akkus, einfach weitere Akkusensoren am Eingang hinzufügen und mit eindeutigem Topic benennen.
 
-❗Bitte hier die Sensornamen Eurer Akkus eintragen und ggf. die Anzahl der Knoten erhöhen, wenn mehr als zwei Akkus
+❗Bitte die richtigen Sensornamen Eurer Akkus eintragen!
 
 ### (3.5) Einmal am Tag über Forecast und Systemzustand informieren
 
@@ -254,6 +255,12 @@ Nach Sonnenaufgang wird
 - eine Nachricht für den angebundenen Messenger aufbereitet
 
 Kann beliebig ausgebaut werden, oder deaktiviert werden. 
+
+Gemeldet wird:
+- PV Forecast
+- aktueller SoC Level
+- eingestellte Entladegrenze
+- die kleinste Zellspannung eines Akkus
 
 ### (3.6) Spezial: (Nicht-)Verfügbarkeiten melden
 
