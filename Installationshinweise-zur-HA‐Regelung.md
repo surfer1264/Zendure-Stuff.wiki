@@ -294,23 +294,32 @@ Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert.
 
 ### (6.1) Debug
 
-**Debug einschalten/ausschalten**. Es werden diverse Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben. Hilft zur Laufzeit zu verstehen, welche Daten aktualisiert werden. Wenn Debug läuft wird auch eine Datei mit Daten weggeschrieben aus der Reglerfunktion. `/addon_configs/a0d7b954_nodered/debug-log1.txt` Das Log wird nur geschrieben, wenn Debug=AN (Ausschalten nicht vergessen!).
+**Debug einschalten/ausschalten**. Zur Laufzeit kann Debug aktiviert werden.
+- Es werden diverse Daten des Reglers in der Debug-Spalte von Node-Red ausgegeben. 
+- Es wird eine Datei mit Debugdaten erzeigt
+ 
+Hilft zur Laufzeit zu verstehen, welche Daten aktualisiert werden. 
+Debugfile: `/addon_configs/a0d7b954_nodered/debug-log1.txt` 
 
 ### (6.2) Fange Fehler vom Schreiben auf den WR
 Die zweite Routine fängt alle Fehler beim Schreiben von Daten auf den WR ab und listet sie in der Debug-Spalte auf und schreibt einen Eintrag ins Fehlerlog (`/addon_configs/a0d7b954_nodered/debug-log1.txt`) zur späteren Auswertung. Die Idee ist zu Erkennen, ob es Zugriffsprobleme (WLAN? oder andere) gibt.
 
 ### (6.3) Initialisierung ins Log schreiben
+
 Bei **jedem Start** der Flows (nach Deploy, nach Restart HA) wird eine Zeile mit den aktuellen Startparametern ins Log geschrieben nach `/addon_configs/a0d7b954_nodered/debug-log1.txt`.
 
+Standardmäßig ist der Verbindungsknoten deaktiviert. Hilfreich ist das insbesondere in der Anlernphase oder, wenn man viel ändert
 
 ## (7) Wechselrichter
 
 **Achtung:**
 Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet und der jeweils gültige Sensor ermittelt (in der Function-Node `Umwandeln`). Die Sensornamen habt ihr in (1.3) hoffentlich korrekt abgebildet. Wer einen EZ1 oder HMS8002T nutzt, muss vermutlich nichts anpassen.
 
-* absolute Einspeisung Typ1 : z.B. APSystemEZ1
-* relative Einspeisung TYp2 : z.B. Hoymiles HMS8002T (ohne "W")
-* absolute Einspeisung Typ4 : Zendure-HA-Integration: `Manuelle Leistungsregelung`
+zur Wiederholung:
+
+* absolute Einspeisung Typ1 : z.B. APSystemEZ1 (nicht für AC-fähige Hubs mit integriertem WR)
+* relative Einspeisung TYp2 : z.B. Hoymiles HMS8002T (ohne "W") (nicht für AC-fähige Hubs mit integriertem WR)
+* absolute Einspeisung Typ4 : Zendure-HA-Integration: `Manuelle Leistungsregelung` (für alle Hubs, auch Hyper)
 
 ![image](https://github.com/user-attachments/assets/db527b98-8271-41d8-af3c-bcf3acfbdb00)
 
