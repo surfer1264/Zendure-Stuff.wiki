@@ -344,7 +344,7 @@ Voraussetzung ist:
 - die Installation eines HACS-Paketes: [Whatsigram](https://github.com/microteq/whatsigram_messenger)
 - die Konfiguration von Whatsigram laut Dokumentation von Whatsigram
 
-Whatsigram nutzt [Callmabot](https://www.callmebot.com/blog/free-api-signal-send-messages)
+Whatsigram nutzt [Callmebot](https://www.callmebot.com/blog/free-api-signal-send-messages)
 
 Man kann wählen Whatsapp, Signal, Telegram als Messenger-Dienst
 
