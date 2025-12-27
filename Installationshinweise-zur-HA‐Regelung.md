@@ -37,7 +37,7 @@ Da ich sowohl mit Hoymiles als auch mit APSystem experimentiert habe, sind beide
 
 - `EZ1` steht dabei für absolute Ansteuerung (in Watt) (z.B.: APSystemEZ1)
 - `HMS` steht dabei für relative Ansteuerung (in %) (z.B.: HMS8002T)
-
+- `INT` steht dabei für integrierten WR (z.B.: Hyper/SF800)
 
 **(3️⃣) Output des Hubs zum Haushalt**
 
