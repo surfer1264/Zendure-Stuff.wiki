@@ -89,22 +89,21 @@ Es gibt aktuell 5 konfigurierte Ausgangsaktoren des Regelsystems:
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
 **(5️⃣) MessengerDienst**
-Zwei Flowvariablen sind für die Nutzung eines Messenger-Dienstes zu konfigurieren (siehe unten unter (8.1) die Details)
+Zwei Flowvariablen sind für die Nutzung eines Messenger-Dienstes zu konfigurieren (siehe Details zum Dienst unten unter (8.1) die Details)
 Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
 
 **(6️⃣) PV Forecast Sensoren**
 
-`PVForecast `aktiviert die Routine (1.8)
+Die Sensoren liefern den **PVForecast** Eures Forecast-Providers des aktuellen, nächsten Tages und halbstündlich den PV Forecast des verbleibenden Tages (in kwh). ZUm STandard von HA gehört [forecast.solar](https://forecast.solar) oder installierbar über HACS [SolCast](https://github.com/david-rapan/ha-solcast).
 
-Die zwei Sensoren liefern den [PVForecast](https://forecast.solar) des nächsten Tages und halbstündlich den PV Forecast des verbleibenden Tages (beide in kwh)
-Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
+Die Nutzung dieses Dienstes kann hier auch abgewählt werden. `PVForecast `aktiviert die Routine (1.8)
 
 **(7️⃣) Akkupack** 
 Aktualisiert Eure Akkudaten, diese werden in der Forecaststeuerung (1.8) benutzt.
 
-Aktualisiert die Minimaleinstellung der Entladegrenze der Akkus für zwei Jahreszeiten.
+Aktualisiert die Minimaleinstellung der Entladegrenze der Akkus für zwei Jahreszeiten. z.B: 10% (aber nicht kleiner)
 
-Definiert die Warngenze für die untere Zellspannung der Akkus (siehe 3.4)
+Definiert die Warngenze für die untere Zellspannung der Akkus (siehe 3.4), z.B: 3V (aber nicht kleiner)
 
 
 ### (1.2) Initialisierung Termindaten
@@ -119,7 +118,6 @@ nichts zu tun
 
 Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
 
-
 ### (1.4)(1.6)(1.7)(1.8) Services: morgentliche und abendliche Einstellungen ❗
 
 Hier werden Routinen angeboten, mit denen Ihr das Laufzeitverhalten Eures Systems anpassen könnt.
@@ -129,7 +127,7 @@ Die **Routinen können alle deaktiviert werden**, wenn kein Bedarf für diese An
 Die **Entladegrenzen** werden im Sommer häufig anders eingestellt als im Winter
 Diese Routine wertet die monatsspezifische Werte aus (1.1) aus für
 
-* Entladegrenze
+* Entladegrenze des Akkupacks
 * Sollwert (eher Nulleinspeisung (positiv), eher Nullbezug (eher negativ), oder exakt "0".)
 * Maximale Einspeisegrenze (im Winter eher runter, im Sommer eher hoch)
 
@@ -137,9 +135,10 @@ Jeden Morgen nach Sonnenaufgang werden diese Werte (erneut) gesetzt.
 
 **Bedeutung**: Die obigen Werte können tagsüber im Dashboard verändert werden und werden morgens nach Sonnenaufgang automatisch wieder auf die monatsspezifischen Defaultwerte zurückgesetzt. Eine versehentliche Falscheinstellung wird so verhindert.
 
-Achtung: Über die Systemvariable `PVForecast` (konfiguriert in (1.1) kann eingestellt werden, ob die Entladegrenze über den PVForecast (1.8) oder über den monatlichen Festwert hier bestimmt wird.
+**Achtung**: Über die Systemvariable `PVForecast` (konfiguriert in (1.1) kann eingestellt werden, ob die Entladegrenze über den PVForecast (1.8) oder über den monatlichen Festwert hier bestimmt wird.
 
 (1.6)
+**Eine kleine Spielerei:**
 Auf Basis des Akkustandes wird der Sollwert (18:30) gesetzt. (Mehr Nulleinspeisung bei leerem Akku, mehr Nullbezug bei vollem Akku). Feel free to update. Ihr könnt die Grenzwerte hier anpassen. oder die ganze Routine deaktivieren. Ziel: Energie optimal nutzen.
 
 (1.7.)
@@ -147,7 +146,7 @@ nach Sonnenuntergang wird der Ladezustand (SoC) halbstündlich geprüft. (zw. 16
 Bei Abfall unter einen Wert, der 15% über der eingestellten (monatlichen) Entladegrenze liegt, kann die maximale Einspeisung gedrosselt werden. Dies **verringert den Spannungsabfall** in den Akkus und soll die Akkus schützen vor dem schnellen Abfall hin zu kritischen Zellspannungen. Passt den Wert an, aktuell ist gesetzt 130W.)
 
 (1.8.)
-Diese Routine nutzt eine **Forecastfunktion** im HA [PVForecast](https://forecast.solar) zur Justierung der Entladegrenze der Akkupacks.
+Diese Routine nutzt eine **Forecastfunktion** im HA (siehe 1.1) zur Justierung der Entladegrenze der Akkupacks.
 
 Auslöser für die Betrachtung sind:
 - Sonnenuntergang
