@@ -355,7 +355,7 @@ Man kann wählen Whatsapp, Signal, Telegram als Messenger-Dienst
 Einmal eingerichtet kann man sich aus dem Projekt heraus Daten schicken lassen.
 
 Wichtig: In der Konfigurationsroutine (1.1) sind zwei Flow-Variablen korrekt zu konfigurieren
-- nutzt ihr den Dienst?: `messenger `= "on" (sonst "off")
+- nutzt ihr den Dienst?: `messengerExists `= "on" (sonst "off")
 - der konkrete Name des Messenger-Dienstes ist zu hinterlegen (findet Ihr in den HA-Geräteieinstellungen des Dienstes)
 
 die Funktion ist aktuell angebunden in (6.2 Fehler fangen)
