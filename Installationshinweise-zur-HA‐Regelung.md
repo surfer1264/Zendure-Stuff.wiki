@@ -64,11 +64,11 @@ Es gibt aktuell 5 konfigurierte Ausgangsaktoren des Regelsystems:
 
 **Für wen ist welcher Modus geeignet?**
 
-|Ihr habt folgendes Environment....| dann sind folgende Modis geeignet:|
-|---|---|WRHersteller|Typ-Auswahl Dashboard|
+|Ihr habt folgendes Environment....| dann sind folgende Modis geeignet:|WRHersteller 2️⃣ |gültige Typ-Auswahl Dashboard|
+|---|---|---|---|
 |SF1200 / SF2000 / separater Wechselrichter absolut angesteuert | Modus 1 (EZ1) und 4 (MAN) und 5 (SMT)|EZ1|EZ1/MAN/SMT|
 |SF1200 / SF2000 / separater Wechselrichter relativ angesteuert | Modus 2 (HMS) und 4 (MAN) und 5 (SMT)|HMS|HMS/MAN/SMT|
-|Hyper, SF800, SF800 Pro, Hubs mit integriertem WR | Modus 4 (MAN) und 5 (SMT)|INT|MSN/SMT|
+|Hyper, SF800, SF800 Pro, Hubs mit integriertem WR | Modus 4 (MAN) und 5 (SMT)|INT|MAN/SMT|
 
 
 ❗ Welcher Aktor benutzt wird, wird über das Dashboard ausgewählt!. Passt daher Helfer-Variable an `Regler_Ausgang`, in dem ihr die für Euch ungültigen Modis entfernt: (siehe helfer.yaml)
