@@ -89,6 +89,7 @@ Es gibt aktuell 5 konfigurierte Ausgangsaktoren des Regelsystems:
 Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
 
 **(5️⃣) MessengerDienst**
+
 Zwei Flowvariablen sind für die Nutzung eines Messenger-Dienstes zu konfigurieren (siehe Details zum Dienst unten unter (8.1) die Details)
 Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
 
