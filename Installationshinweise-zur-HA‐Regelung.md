@@ -182,8 +182,8 @@ Beispiel:
 
 Zwei Varianten der Anbindung sind möglich 
 
-- (a) als http/RPC-Anfrage (wie vorgegeben, **IP-Adresse im Knoten anpassen**), es ist nichts weiter zu tun ! Weiter bei 3️⃣! Dies ist die schnellste (Echtzeitvariante)
-- (b) oder klassisch mit "get-entity" Knoten (der Sensorname des P1-Sensors ist in (1.1) vorher korrekt zu konfigurieren! Hier kann man auch einen virtuellen P!-Sensor statt des echten P1-Sensors nutzen.
+- (a) als http/RPC-Anfrage (wie vorgegeben, **IP-Adresse im Knoten anpassen**), es ist nichts weiter zu tun ! Weiter bei 3️⃣! Dies ist die schnellste (Echtzeit)Variante
+- (b) oder klassisch mit "get-entity" Knoten (der Sensorname des P1-Sensors ist in (1.1) vorher korrekt zu konfigurieren! Hier kann man auch einen virtuellen P1-Sensor statt des echten P1-Sensors nutzen.
 
 Nutzt Ihr Variante 2, dann müsst ihr noch 
 - die Verbindungen entsprechend neu setzen.
@@ -192,6 +192,9 @@ Nutzt Ihr Variante 2, dann müsst ihr noch
 
 
 ** 3️⃣ **: Im Inject-Knoten dieser Routine könnt Ihr die **Taktung des Reglers** anpassen (mein Standard: 5 Sekunden). (Erst später damit spielen!!!)
+
+Warum Taktung und nicht Event-gesteuert? Der HTTP-Request des P1-Sensors kann sich nicht selbst triggern.
+
 
 ** 4️⃣  Bypass-Info**: In der Reglerroutine wird die Flowvariable `bypass `abgefragt. Es findet **keine Reglerfunktion** statt, wenn die Flowvariable `bypass `den Wert 1 liefert. Dies bedeutet ein Zendure-Bypass wird durchgeschliffen. (Der Bypass wird erkannt, wenn die Akkus bei 100% stehen)
 
