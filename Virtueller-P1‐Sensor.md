@@ -20,6 +20,7 @@ Der Sollwert wird direkt im (virtuellen) Sensor berücksichtigt.  Der Sollwert w
 
 Die Regelung „denkt“, sie regelt auf **0 W**, tatsächlich wird jedoch **auf einen beliebigen Sollwert optimiert**.
 
+Gleichzeitig glättet der Sensor den Original-P1.
 
 **Grundidee:**
 
@@ -29,10 +30,10 @@ Regelgröße = Istleistung − Sollwert
 
 ## Eigenschaften
 
-- Dynamischer Sollwert über `input_number` Diese input_number ist als Helfer anzulegen in HA.
-- Hysterese zur Schwingungsunterdrückung
-- Sprungdetektion für schnelle Reaktion bei großen Änderungen
-- Glättung zur Beruhigung des Regelverhaltens bei kleinen Änderungen
+- **Dynamischer Sollwert** über `input_number` Diese input_number ist als Helfer anzulegen in HA.
+- **Hysterese** zur Schwingungsunterdrückung
+- **Sprungdetektion** für schnelle Reaktion bei großen Änderungen
+- **Glättung** zur Beruhigung des Regelverhaltens bei kleinen Änderungen
 - Geeignet für Energie-, PV- und Leistungsregelungen
 
 ---
