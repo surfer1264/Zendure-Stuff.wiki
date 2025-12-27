@@ -99,6 +99,7 @@ Die Sensoren liefern den **PVForecast** Eures Forecast-Providers des aktuellen, 
 Die Nutzung dieses Dienstes kann hier auch abgewählt werden. `PVForecast `aktiviert die Routine (1.8)
 
 **(7️⃣) Akkupack** 
+
 Aktualisiert Eure Akkudaten, diese werden in der Forecaststeuerung (1.8) benutzt.
 
 Aktualisiert die Minimaleinstellung der Entladegrenze der Akkus für zwei Jahreszeiten. z.B: 10% (aber nicht kleiner)
