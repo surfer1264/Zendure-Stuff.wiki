@@ -177,25 +177,13 @@ Beispiel:
 
 Zwei Varianten der Anbindung sind möglich 
 
-- (a) als http/RPC-Anfrage (wie vorgegeben, **IP-Adresse im Knoten anpassen**), es ist nichts weiter zu tun ! Weiter bei 3️⃣!
-- (b) oder klassisch mit "get-entity" Knoten (der Sensorname des P1-Sensors ist in (1.1) vorher korrekt zu konfigurieren!
+- (a) als http/RPC-Anfrage (wie vorgegeben, **IP-Adresse im Knoten anpassen**), es ist nichts weiter zu tun ! Weiter bei 3️⃣! Dies ist die schnellste (Echtzeitvariante)
+- (b) oder klassisch mit "get-entity" Knoten (der Sensorname des P1-Sensors ist in (1.1) vorher korrekt zu konfigurieren! Hier kann man auch einen virtuellen P!-Sensor statt des echten P1-Sensors nutzen
 
 Nutzt Ihr Variante 2, dann müsste ihr noch 
 - die Verbindungen entsprechend neu setzen.
-- im Knoten des P-Regelers die Übernahme des Leistungswertes anzupassen, da die Übergabe etwas anders aussieht 
 
-VON
-
-- //Hole aktuellen Verbrauchswert vom Shelly3EM RPC Abfrage
-- **// let leistung = Number(Number(msg.payload.total_act_power).toFixed(1));**
-
-NACH
-
-- // Hole aktuelle Verbrauchswerte vom Shelly3EM event Knoten (get entity)
-- **// let leistung = Number(msg.payload);**
-
-
-<img width="560" height="195" alt="image" src="https://github.com/user-attachments/assets/d4ea570f-603a-4ec3-b520-f847f3aa23f8" />
+<img height="200" alt="image" src="https://github.com/user-attachments/assets/1428d81e-a204-446f-9f30-46fa1209bf8d" />
 
 
 ** 3️⃣ **: Im Inject-Knoten dieser Routine könnt Ihr die **Taktung des Reglers** anpassen (mein Standard: 5 Sekunden). (Erst später damit spielen!!!)
