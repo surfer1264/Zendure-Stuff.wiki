@@ -5,7 +5,7 @@
 
 Es gibt Gründe hiervon abzuweichen und das flexibler zu gestalten. Die Lösung ist einen Template-Sensor zu definieren, als Ableitung des echten P1-Sensors, der in Z-HA hinterlegt wird.
 
-2️⃣ Der P! Sensor kann starken Schwankungen unterliegen und die Regelung "herausfordern".
+2️⃣ Der P1 Sensor kann starken Schwankungen unterliegen und die Regelung "herausfordern".
 
 **Lösung:** Statt des echten P1 wird ein virtueller P1 beim Z-HA hinterlegt.
 
