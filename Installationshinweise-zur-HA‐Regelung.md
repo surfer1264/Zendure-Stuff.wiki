@@ -257,10 +257,10 @@ Nach Sonnenaufgang wird
 Kann beliebig ausgebaut werden, oder deaktiviert werden. 
 
 Gemeldet wird:
-- PV Forecast
-- aktueller SoC Level
-- eingestellte Entladegrenze
-- die kleinste Zellspannung eines Akkus
+- PV Forecast (in 1.1 konfigurierte Sensoren)
+- aktueller SoC Level (Z-HA) (siehe 5.2)
+- eingestellte Entladegrenze (Z-HA)
+- die kleinste Zellspannung eines Akkus (Z-HA) (siehe 3.4)
 
 ### (3.6) Spezial: (Nicht-)Verfügbarkeiten melden
 
@@ -283,6 +283,8 @@ Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. E
 
 ### (5.1) (5.2) Terminmodus
 Diese Routine kümmert sich um das Handling der Einspeisegrenzen, wenn der Terminservice aktiv ist. Stichwort Terminüberwachung. (läuft einmal pro Minute)
+
+In 5.2. wird der SoC Level des Akkupacks im Minutentakt ausgelesen und in einer Flow-Variable gespeichert. 
 
 ### (5.3) Spezial: Terminmodus an/aus
 Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert. 
