@@ -367,8 +367,7 @@ Wichtig: In der Konfigurationsroutine (1.1) sind zwei Flow-Variablen korrekt zu 
 - nutzt ihr den Dienst?: `messengerExists `= "on" (sonst "off")
 - der konkrete Name des Messenger-Dienstes ist zu hinterlegen (findet Ihr in den HA-Geräteieinstellungen des Dienstes)
 
-die Funktion ist aktuell angebunden in (6.2 Fehler fangen)
-und exemplarisch hier in (3.7.) implementiert (manueller Aufruf durch Klick auf den Inject-(Test-)Node
+die Funktion ist aktuell angebunden in (6.2 Fehler fangen) und Monitoringfunktionen (3.5) und (3.6)
 
 <img width="866" height="178" alt="image" src="https://github.com/user-attachments/assets/1c3c1b2c-5557-4c4f-b416-7a841ce2d10b" />
 
