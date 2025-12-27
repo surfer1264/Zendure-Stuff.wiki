@@ -64,11 +64,11 @@ Vorteile dieses Ansatzes
 
 ## YAML-Definition
 
-Bei der Übernahme der Definition achtet auf die Sensornamen, die ggf. zu korrigieren sind
+Bei der Übernahme der Definition achtet auf die Sensornamen, die ggf. im Script zu korrigieren sind, benutzt wird aktuell:
 - `sensor.shellypro3em_power_actual_total` (steht für den P1-Sensor/hier Shelly3EMPro)
 - `input_number.regler_sollwert` (steht für die Helfer-Entität, die vorher anzulegen und mit einem Wert zu initialisieren ist )
 
-Die folgende Definition wird entweder direkt in die `configuration.yaml` aufgenommen oder als `template.yaml` abgelegt und mit einem include-Statement in die `configuration.yaml` integriert.
+Die folgende yaml-Definition wird entweder direkt in die `configuration.yaml` aufgenommen oder als `template.yaml` abgelegt und mit einem include-Statement in die `configuration.yaml` integriert.
 
 [Download](https://github.com/surfer1264/Zendure-Stuff/blob/main/yaml/P1_Sensor_externer_Sollwert)
 
