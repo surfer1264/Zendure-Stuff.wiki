@@ -1,11 +1,13 @@
 Doku bezieht sich auf Stand von ("Release", "5.4") des NodeRed-Flows
 
 ## Disclaimer
-Die Flowroutinen sind nummeriert. Meine Erklärungen beziehen sich auf diese Nummern und geben Einstellungshinweise.
+Die Flowroutinen sind nummeriert (z.B. 1.1). Meine Erklärungen beziehen sich auf diese Nummern und geben Einstellungshinweise.
 
 Die Doku soll für den Grundeinstieg hilfreich sein. Achtet auf die ❗, dort habt Ihr ggf. Handlungsbedarf und müsst Eure Konfiguration anpassen.
 
-**In den Nodes sind die Sensornamen in jedem Fall zu überprüfen. Die Stellen sind kenntlich gemacht mit dem Commentar-Node:**
+Das Kernsystem sollte laufen durch eine sorgfältige Konfiguration des Konfigurationsknotens in (1.1). 
+
+**In einigen Nodes sind die Sensornamen in jedem Fall zu überprüfen. Die Stellen sind kenntlich gemacht mit dem Kommentar-Node:**
 
 ![image](https://github.com/user-attachments/assets/3ab5add4-3d34-432f-bbab-9555e311c39c)
 
@@ -13,9 +15,13 @@ Die Doku soll für den Grundeinstieg hilfreich sein. Achtet auf die ❗, dort ha
 ### Meine Konfiguration
 ![Untitled - Frame 1](https://github.com/user-attachments/assets/86186663-a916-47dc-a15c-f10851a61e68)
 
+Daraus leitet sich ab, dass eine Konfiguration mit einem Hyper/SF800 nie getestet werden konnte. Grundsätzlich sollte das aber möglich sein.
+
+
 ## Initialisierung
 
 ### (1.1) Initialisierung ❗
+Hier ist es wichtig ordentlich zu arbeiten, sorgfältig Lesen, auf jeden Fall auch die Kommentare im Knoten selbst!
 
 <img width="668" height="156" alt="image" src="https://github.com/user-attachments/assets/6e724f72-d86d-4d46-9e01-2c731e752932" />
 
@@ -177,9 +183,9 @@ Beispiel:
 Zwei Varianten der Anbindung sind möglich 
 
 - (a) als http/RPC-Anfrage (wie vorgegeben, **IP-Adresse im Knoten anpassen**), es ist nichts weiter zu tun ! Weiter bei 3️⃣! Dies ist die schnellste (Echtzeitvariante)
-- (b) oder klassisch mit "get-entity" Knoten (der Sensorname des P1-Sensors ist in (1.1) vorher korrekt zu konfigurieren! Hier kann man auch einen virtuellen P!-Sensor statt des echten P1-Sensors nutzen
+- (b) oder klassisch mit "get-entity" Knoten (der Sensorname des P1-Sensors ist in (1.1) vorher korrekt zu konfigurieren! Hier kann man auch einen virtuellen P!-Sensor statt des echten P1-Sensors nutzen.
 
-Nutzt Ihr Variante 2, dann müsste ihr noch 
+Nutzt Ihr Variante 2, dann müsst ihr noch 
 - die Verbindungen entsprechend neu setzen.
 
 <img height="200" alt="image" src="https://github.com/user-attachments/assets/1428d81e-a204-446f-9f30-46fa1209bf8d" />
@@ -198,7 +204,7 @@ Die Reglerroutine setzt den Ausgang des WR auf NULL, wenn Zendure-Sensor `electr
 * eine PI-Regler (experimentell)
 * ein PID-Regler (experimentell)
 
-Ich nutze nur den P-Regler. Die beiden anderen Modelle sind experimentell. Testet das für Euch aus (Wichtig sind die Parametrisierungen `kp` und `ki`, `kd` die das Verhalten des Reglers beeinflussen).
+**Ich nutze nur den P-Regler**. Die beiden anderen Modelle sind experimentell. Testet das für Euch aus (Wichtig sind die Parametrisierungen `kp` und `ki`, `kd` die das Verhalten des Reglers beeinflussen).
 
 zum P-Regler:
 * Wenn der Regler schwingt oder übersteuert → Kp reduzieren.
@@ -240,12 +246,12 @@ Die Routine skaliert für beliebig viele Akkus, einfach weitere Akkusensoren am 
 Nach Sonnenaufgang wird
 - ein Systemnachricht aufbereitet
 - CSV-Datensatz aufbereitet (zum Wegschreiben in eine Datei)
-- eine Nachricht für den angebundenen Messenger aufbereitet
+- eine Nachricht für den angebundenen Messenger aufbereitet (erfordert HACS: Whatsigram, siehe 8.1))
 
 Kann beliebig ausgebaut werden, oder deaktiviert werden. 
 
 Gemeldet wird:
-- PV Forecast (in 1.1 konfigurierte Sensoren)
+- PV Forecast (in 1.1 konfigurierte Sensoren) (erfordert verfügbare PV Forecast-Sensoren, z.B. SolCast)
 - aktueller SoC Level (Z-HA) (siehe 5.2)
 - eingestellte Entladegrenze (Z-HA)
 - die kleinste Zellspannung eines Akkus (Z-HA) (siehe 3.4)
