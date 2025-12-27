@@ -68,7 +68,7 @@ Es gibt aktuell 5 konfigurierte Ausgangsaktoren des Regelsystems:
 
 ❗ Welcher Aktor benutzt wird, wird über das Dashboard ausgewählt!. Passt daher Helfer-Variable an `Regler_Ausgang`, in dem ihr die für Euch ungültigen Modis entfernt: (siehe helfer.yaml)
 
-❗ Hyper, SF800 & Co User: streicht die Modis EZ1 und HMS aus der Liste, unbedingt!
+❗ Hyper, SF800 & Co User: streicht die Modis EZ1 und HMS aus der Liste, unbedingt! (siehe zuvor angelegte `helfer.yaml`)
 
 ```
   input_select:
