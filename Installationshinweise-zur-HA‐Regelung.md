@@ -114,7 +114,7 @@ Dies ergibt einen PV-Faktor von 0,7. Dies ist über ein paar Tage zu beobachten 
 
 **(7️⃣) Akkupack** 
 
-Aktualisiert Eure Akkudaten (Accustack), diese werden in der Forecaststeuerung (1.8) benutzt. Angenommen ihr habt zwei AB2000S, dann sieht die Konfiguration wie folgt aus:
+Aktualisiert Eure Accustack-Daten. Angenommen ihr habt zwei AB2000S, dann sieht die Konfiguration wie folgt aus:
 
 ```
   const accustack = {
@@ -124,6 +124,8 @@ Aktualisiert Eure Akkudaten (Accustack), diese werden in der Forecaststeuerung (
     4: 3840
   };
 ```
+
+Aktualisiert die Akku-Monatstabelle, diese werden in der Forecaststeuerung (1.8) benutzt. 
 
 Aktualisiert die Minimaleinstellung der Entladegrenze der Akkus für zwei Jahreszeiten. z.B: 10% (aber nicht kleiner)
 
