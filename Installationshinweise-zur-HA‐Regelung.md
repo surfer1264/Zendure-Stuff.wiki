@@ -211,6 +211,7 @@ Die Reglerroutine setzt den Ausgang des WR auf NULL, wenn Zendure-Sensor `electr
 
 zum P-Regler:
 * Wenn der Regler schwingt oder übersteuert → Kp reduzieren.
+* grafische Darstellung der [Reglerroutine](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelalgorithmus)
 
 ❗Je Regler-Ausgang kann in Routine 1.3 in der Function-Node der Verstärkungsfaktor (`reglerkP`) gesetzt werden, der Einfluss auf die Geschwindigkeit des Regler nimmt (nur beim Hochregeln). Standard ist kp=1 (das Deltasignal am Smartmeter wird 1:1 an den Ausgang weitergegeben).
 
