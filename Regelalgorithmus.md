@@ -1,5 +1,13 @@
 https://mermaid-drawing.com
 
+Regelung der WR-Einspeisung anhand des Netzbezugs (P1)
+ - Hysterese verhindert Takten
+ - Negative Abweichung (=Bezug) wird gedämpft (kp) korrigiert, Leistungssteigerung erfolgt langsam
+ - Positive Abweichung (Einspiesung wird direkt korrigiert
+ - Regelwert wird nur gesendet, wenn er sich ändert
+
+Folgendes Bild gibt abstrakt (nicht in jedem Detail) den Ablauf wieder.
+
 ```mermaid
 flowchart TD
     A([Start: Takt alle 5 Sekunden]) --> B[Hole aktuellen Leistungswert vom P1 Sensor]
