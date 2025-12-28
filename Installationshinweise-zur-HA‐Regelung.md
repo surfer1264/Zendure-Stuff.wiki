@@ -100,9 +100,17 @@ Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
 
 **(6️⃣) PV Forecast Sensoren**
 
-Die Sensoren liefern den **PVForecast** Eures Forecast-Providers des aktuellen, nächsten Tages und halbstündlich den PV Forecast des verbleibenden Tages (in kwh). ZUm STandard von HA gehört [forecast.solar](https://forecast.solar) oder installierbar über HACS [SolCast](https://github.com/david-rapan/ha-solcast).
+Die Sensoren liefern den **PVForecast** Eures Forecast-Providers des aktuellen, nächsten Tages und halbstündlich den PV Forecast des verbleibenden Tages (in kwh). Zum Standard von HA gehört [forecast.solar](https://forecast.solar) oder installierbar über HACS [SolCast](https://github.com/david-rapan/ha-solcast).
 
 Die Nutzung dieses Dienstes kann hier auch abgewählt werden. `PVForecast `aktiviert die Routine (1.8)
+
+Die Variable `global.set("PV_factor", 0.8);` dient zum Feintuning des PV-Forecast-Dienstes. Über ein paar Tage ist der vorhergesagte Forecast mit der tatsächlichen PV-Leistung zu vergleichen. Der PV_Factor soll beide Werte angleichen.
+
+Beispiel: 
+- PV Forecast für den Tag: 3kwh
+- Tatsächliche PV-Leistung: 2,1kwh
+
+Dies ergibt einen PV-Faktor von 0,7. Dies ist über ein paar Tage zu beobachten und ggf. anzupassen.
 
 **(7️⃣) Akkupack** 
 
