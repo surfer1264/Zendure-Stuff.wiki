@@ -4,7 +4,7 @@ Regelung der WR-Einspeisung anhand des Netzbezugs (P1)
  - Zeittakt verhindert (Flattern)
  - Hysterese verhindert zu häufige Regelaktionen.
  - Negative Abweichung (=Bezug) wird gedämpft (kp) korrigiert, Leistungssteigerung erfolgt langsam nach oben
- - Positive Abweichung (Einspeisung) wird direkt (nach unten) korrigiert
+ - Positive Abweichung (Netz-Einspeisung) wird direkt (nach unten) korrigiert
  - Regelaktion wird nur gesendet, wenn er Änderung vorliegt
 
 Folgendes Bild gibt abstrakt (nicht in jedem Detail) den Ablauf wieder.
