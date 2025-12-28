@@ -12,16 +12,16 @@ flowchart TD
     E -- Ja --> H[Delta = Sollwert minus Leistung] --> I{Energie-Bezug wenn Delta negativ}
     
     I -- Ja --> J[um Delta gedämpft mit kP-Faktor erhöhen]
-    I -- Nein --> K[um Delta schnell absenken]
+    I -- Nein --> K[um Delta schnell ohne Dämpfung absenken]
     
-    J --> O[Neuen Regelwert berechnen]
-    K --> O[Neuen Regelwert berechnen]
+    J --> O[Neuen Regelwert aus letztem Regelwert und Delta berechnen]
+    K --> O[Neuen Regelwert aus letztem Regelwert und Delta berechnen]
     
     O --> P[Auf WR Grenzwerte prüfen]
     P --> Q[ggf. neue Einspeisebegrenzung beachten]
     Q --> R[Regelwert speichern]
     
-    R --> S[Diff zum vorherigen Regelwert berechnen]
+    R --> S[Abweichung zur vorherigen Regelaktion berechnen]
     
     S --> T{Diff ungleich 0?}
     T -- Ja --> U[WR ansprechen]
@@ -30,3 +30,11 @@ flowchart TD
     V --> W[Nächster Zyklus nach 5 Sekunden]
     U --> W
     X --> W
+    %% Farbliche Markierungen
+    class J green
+    class K red
+    class U,V,W blue
+
+    classDef green fill:#d4f4dd,stroke:#0f9d58,color:#0f9d58,stroke-width:1px;
+    classDef red fill:#fddede,stroke:#d93025,color:#d93025,stroke-width:1px;
+    classDef blue fill:#ddeeff,stroke:#1a73e8,color:#1a73e8,stroke-width:1px;
