@@ -1,3 +1,5 @@
+https://mermaid-drawing.com
+
 ```mermaid
 flowchart TD
     A([Start: Takt alle 5 Sekunden]) --> B[Hole aktuellen Leistungswert vom P1 Sensor]
