@@ -6,7 +6,7 @@ flowchart TD
     
     C -- Nein --> E{Abweichung größer als Hysterese?}
     
-    E -- Nein --> F[Keine Regelung nötig] --> G[Delta = 0] --> O
+    E -- Nein --> F[Keine Regelung nötig] --> G[Delta = 0] --> Q
     E -- Ja --> H[Delta = Sollwert minus Leistung] --> I{Energie-Bezug wenn Delta negativ}
     
     I -- Ja --> J[um Delta gedämpft mit kP-Faktor erhöhen]
