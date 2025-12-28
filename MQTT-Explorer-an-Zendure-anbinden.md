@@ -52,7 +52,7 @@ Zuvor habt ihr natürlich eure Seriennummer und eure verwendete Emailadresse ans
 
 Habt ihr keine Fehler gemacht, sollte eine Antwort wie folgt erscheinen:
 
-{"code":200,"success":true,"data":{"appKey":"EuerAppKey","secret":"EuerAppSecret","mqttUrl":"mqtt.zen-iot.com","port":1883},"msg":"Successful operation"}
+{"code":200,"success":true,"data":{"appKey":"**EuerAppKey**","secret":"**EuerAppSecret**","mqttUrl":"mqtt.zen-iot.com","port":1883},"msg":"Successful operation"}
 
 Anstelle der Platzhalter findet ihr dann euren `appKey` und euer `appSecret`. Beides sind Buchstaben-Zahlen-Kombinationen.
 
