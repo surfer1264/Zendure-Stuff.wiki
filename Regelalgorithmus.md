@@ -4,9 +4,7 @@ flowchart TD
     
     B --> C[letzten Regelwert holen, aktuelle Abweichung vom SOLL ermitteln]
     
-    C --> D{Abweichung kleiner als 5W?}
-    D -- Ja --> X[Keine Aktion, nächster Zyklus]
-    D -- Nein --> E{Abweichung größer als Hysterese?}
+    C -- Nein --> E{Abweichung größer als Hysterese?}
     
     E -- Nein --> F[Keine Regelung nötig] --> G[Delta = 0] --> O
     E -- Ja --> H[Delta = Sollwert minus Leistung] --> I{Energie-Bezug wenn Delta negativ}
@@ -29,7 +27,7 @@ flowchart TD
     
     V --> W[Nächster Zyklus nach 5 Sekunden]
     U --> W
-    X --> W
+
     %% Farbliche Markierungen
     class J green
     class K red
