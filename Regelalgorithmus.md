@@ -6,6 +6,7 @@ Regelung der WR-Einspeisung anhand des Netzbezugs (P1)
  - Negative Abweichung (Netz-Bezug) wird gedämpft (kp) korrigiert, Leistungssteigerung erfolgt langsam nach oben
  - Positive Abweichung (Netz-Einspeisung) wird direkt (nach unten) korrigiert
  - Regelaktion wird nur gesendet, wenn er Änderung vorliegt
+ - Regelaktionen werden auf 5W Schritte gerundet
 
 Folgendes Bild gibt abstrakt (nicht in jedem Detail) den Ablauf wieder.
 
