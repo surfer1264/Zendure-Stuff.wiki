@@ -1,37 +1,32 @@
+```mermaid
 flowchart TD
-    %% Zeitlicher Takt
     A([Start: Takt alle 5 Sekunden]) --> B[Hole aktuellen Leistungswert vom P1 Sensor]
     
-    B --> C[Leistung runden und speichern: flow.set("3em", leistung)]
-    C --> D[Abweichung von Sollwert berechnen]
-    D --> E{Abweichung > Hysterese?}
+    B --> C[Runde Leistung und speichern]
     
-    E -- Nein --> F[fehler = 0, keine Änderung nötig] --> G[delta = 0]
-    E -- Ja --> H[fehler = soll - leistung] --> I{fehler < 0?}
+    C --> D{Abweichung kleiner als small?}
+    D -- Ja --> X[Keine Aktion, nächster Zyklus]
+    D -- Nein --> E{Abweichung größer als Hysterese?}
     
-    I -- Ja --> J[delta = kp * fehler (gedämpft erhöhen)]
-    I -- Nein --> K[delta = fehler (schnell absenken)]
+    E -- Nein --> F[Keine Regelung nötig] --> G[delta = 0]
+    E -- Ja --> H[fehler = Sollwert minus Leistung] --> I{Energie-Bezug (fehler negativ)?}
     
-    J --> L{|delta| < small?}
-    K --> L
+    I -- Ja --> J[delta gedämpft erhöhen]
+    I -- Nein --> K[delta schnell absenken]
     
-    L -- Ja --> M[delta = 0, Änderung ignorieren]
-    L -- Nein --> N[delta unverändert]
+    J --> O[Neuen Regelwert berechnen]
+    K --> O[Neuen Regelwert berechnen]
     
-    M --> O[neuer Regelwert: neu = vorher - delta] 
-    N --> O
+    O --> P[Auf WR Grenzwerte prüfen]
+    P --> Q[Einspeisebegrenzung beachten]
+    Q --> R[Regelwert speichern]
     
-    O --> P[Auf gültige Grenzen prüfen: wrmin/minimal <= neu <= wrmax]
-    P --> Q[Begrenzung: neu <= grenze]
-    Q --> R[flow.set("Regelwert", neu)]
+    R --> S[Diff berechnen: neuer Wert minus vorheriger Wert]
     
-    R --> S[diff = neu - vorher]
+    S --> T{Diff ungleich 0?}
+    T -- Ja --> U[WR ansprechen]
+    T -- Nein --> V[keine WR Aktion]
     
-    S --> T{diff ≠ 0?}
-    T -- Ja --> U[WRRepeat = 0; msg.payload = {einspeisewert: neu}; WR ansprechen]
-    T -- Nein --> V[Repeat erhöhen: WRRepeat++]
-    
-    V --> W[Keine Änderung? Regelung ggf. wiederholen im nächsten Takt]
+    V --> W[Nächster Zyklus nach 5 Sekunden]
     U --> W
-    
-    W --> X([Ende des Zyklus, warte 5 Sekunden bis nächster Aufruf])
+    X --> W
