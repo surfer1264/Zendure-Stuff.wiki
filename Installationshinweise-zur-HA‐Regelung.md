@@ -264,7 +264,7 @@ zum PID-Regler (experimentell):
 
 ** 6️⃣ Debug** Es gibt einen Pfad für das Wegschreiben von Debuginformationen (Aktiviert wird der Teil über eine Hilfsroutine zur Laufzeit (siehe (6)). Im Rahmen der Reglertaktung werden alle relevanten Flow-Variablen weggeschrieben. 
 
-## (2.1) Wechselrichter
+### (2.1) Wechselrichter Ansteuerung
 
 **Achtung:**
 Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet und der jeweils gültige Sensor ermittelt (in der Function-Node `Umwandeln`). Die Sensornamen habt ihr in (1.3) hoffentlich korrekt abgebildet. Wer einen EZ1 oder HMS8002T nutzt, muss vermutlich nichts anpassen.
