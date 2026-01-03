@@ -120,9 +120,9 @@ Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich.
 
 |Gerät|Entität|Nutzen|im Flow benutzt|zur Anzeige|Alternative|
 |---|---|---|---|---|---|
-|Status des Bypass|sensor.sf_bypass|Meldet, ob der Solarflow-Hub im Bypass steckt|Nein|Ja|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren), Hierfür braucht man die Zendure-Integration|
+|Status des Bypass|sensor.sf_bypass|Meldet, ob der Solarflow-Hub im Bypass steckt|Nein|Ja|[Bypass Sensor selber anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren), oder Zendure-Integration nutzen|
 |Status des Hub|sensor.solarflow_pack_state|Zeigt den Hubstatus an|Nein|Ja|Ist Teil der Zendure Integration|
-|Laden/Entladen|sensor.batterie_out_in|Meldet einen positiven oder negativen Powerwert|Nein|Ja|[Bypass Sensor anlegen](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren), Hierfür braucht man die Zendure Integration|
+|Laden/Entladen|sensor.batterie_out_in|Meldet einen positiven oder negativen Powerwert|Nein|Ja|[Selber anlegen, siehe:](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren), Hierfür braucht man aber auch die Zendure Integration|
 |diverse Device Tracker|Device Tracker der Fritz!Box-Tool-Integration|hilfreich zur Überwachung der Shelly-Geräte, aber nicht notwendig für die Regelung selbst|Ja|Nein||
 
 ## Installation
