@@ -50,14 +50,15 @@ Ihr habt die Zendure-Integration am Start für Euren Hub: [Zendure-HA-Integratio
 Wenn Ihr alles mit JA beantwortet, dann weitermachen.
 
 ### Hilfs-Sensoren anlegen
-Diese Hilfssensoren müssen angelegt werden.
+Diese Hilfssensoren müssen angelegt werden. ES gibt dafür drei Wege:
 
-* **Kopiert Euch die Definitionen aus dieser Datei:** [Helfervariablen](https://github.com/surfer1264/Zendure-Stuff/blob/main/helfer.yaml) und übernehmt die Helfer-Definitionen in die `configuration.yaml`.
-* oder kopiert die `helfer.yaml` als `helfer-zendure.yaml` in das `packages` Verzeichnis von HA und legt in der configuration.yaml folgenden Eintrag an.
+* 1️⃣  **Kopiert Euch die Definitionen aus dieser Datei:** [Helfervariablen](https://github.com/surfer1264/Zendure-Stuff/blob/main/helfer.yaml) und übernehmt die Helfer-Definitionen in die `configuration.yaml`.
+* 2️⃣ oder kopiert die `helfer.yaml` als `helfer-zendure.yaml` in das `packages` Verzeichnis von HA und legt in der configuration.yaml folgenden Eintrag an.
 
 <img width="1412" alt="image" src="https://github.com/user-attachments/assets/dd289b6e-b3c2-49ae-8adb-6b2ce1ff2cf5" />
 
-* ihr könnt die Helfer nach den Vorgaben natürlich auch manuell anlegen (HA => Einstellungen => Geräte und Dienste => Helfer). Nennt die Entitäten bitte auch genau so, **dann lässt sich das Dashboard fast 1:1 übernehmen.**
+
+* 3️⃣ ihr könnt die Helfer nach den Vorgaben natürlich auch manuell anlegen (HA => Einstellungen => Geräte und Dienste => Helfer). Nennt die Entitäten bitte auch genau so, **dann lässt sich das Dashboard fast 1:1 übernehmen.**
 
 |Sensorname|Entität|Sensortyp|
 |---|---|---|
