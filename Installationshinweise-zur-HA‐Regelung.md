@@ -119,7 +119,7 @@ Die Nutzung dieses Dienstes kann hier auch abgewählt werden.
 
 Die Sensoren liefern den **PVForecast** Eures Forecast-Providers des aktuellen, nächsten Tages und halbstündlich den PV Forecast des verbleibenden Tages (in kwh). Zum Standard von HA gehört [forecast.solar](https://forecast.solar) oder installierbar über HACS [SolCast](https://github.com/david-rapan/ha-solcast).
 
-Die Nutzung dieses Dienstes kann hier auch abgewählt werden. `PVForecast `aktiviert die Routine (1.8)
+Die Nutzung dieses Dienstes kann hier auch abgewählt werden. `PVForecast `aktiviert die Routine (5.8)
 
 Die Variable `global.set("PV_factor", 0.8);` dient zum Feintuning des PV-Forecast-Dienstes. Über ein paar Tage ist der vorhergesagte Forecast mit der tatsächlichen PV-Leistung zu vergleichen. Der PV_Factor soll beide Werte angleichen.
 
@@ -142,7 +142,7 @@ Aktualisiert Eure Accustack-Daten. Angenommen ihr habt zwei AB2000S, dann sieht 
   };
 ```
 
-Aktualisiert die Akku-Monatstabelle, diese werden in der Forecaststeuerung (1.8) benutzt. 
+Aktualisiert die Akku-Monatstabelle, diese werden in der Forecaststeuerung (5.8) benutzt. 
 
 Aktualisiert die Minimaleinstellung der Entladegrenze der Akkus für zwei Jahreszeiten. z.B: 10% (aber nicht kleiner)
 
@@ -181,7 +181,7 @@ Jeden Morgen nach Sonnenaufgang werden diese Werte (erneut) gesetzt.
 
 **Bedeutung**: Die obigen Werte können tagsüber im Dashboard verändert werden und werden morgens nach Sonnenaufgang automatisch wieder auf die monatsspezifischen Defaultwerte zurückgesetzt. Eine versehentliche Falscheinstellung wird so verhindert.
 
-**Achtung**: Über die Systemvariable `PVForecast` (konfiguriert in (1.1) kann eingestellt werden, ob die Entladegrenze über den PVForecast (1.8) oder über den monatlichen Festwert hier bestimmt wird.
+**Achtung**: Über die Systemvariable `PVForecast` (konfiguriert in (1.1) kann eingestellt werden, ob die Entladegrenze über den PVForecast (5.8) oder über den monatlichen Festwert hier bestimmt wird.
 
 (5.6)
 **Eine kleine Spielerei:**
@@ -208,7 +208,7 @@ Beispiel:
 - PV Forecast ergibt z.B. 1650W => dies entspricht einer mögliche Ladetiefe von 86% des AB2000 (oder einer Entladegrenze von 14%)
 - die untere Ladegrenze wird auf 14% gesetzt (nach unten abgesichert durch `AbsoluteMinVol`)
 
-**Achtung**: Über die Systemvariable `PVForecast` (konfiguriert in (1.1) kann eingestellt werden, ob die Entladegrenze über den PVForecast (1.8) oder über den monatlichen Festwert (in 1.4) bestimmt wird.
+**Achtung**: Über die Systemvariable `PVForecast` (konfiguriert in (1.1) kann eingestellt werden, ob die Entladegrenze über den PVForecast (5.8) oder über den monatlichen Festwert (in 5.4) bestimmt wird.
 
 
 ## (2) Reglerfunktion ❗
