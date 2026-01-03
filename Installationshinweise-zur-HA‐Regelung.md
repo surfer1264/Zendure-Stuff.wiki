@@ -22,17 +22,17 @@ https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung
 
 Wenn Ihr den Flow importiert habt, seht Ihr farbliche Gruppierungen von Routinen:
 
-1️⃣ Initalisierung, der "gelbe" Bereich: Hier werden alle Vorbereitungen getroffen, die Konfiguration abgelegt, Variablen initialisiert. Hier ist in (1.1)  die Konfiguration für Euer System abzubilden
+1️⃣ Initalisierung, der "gelbe" Bereich: Hier werden alle Vorbereitungen getroffen, die Konfiguration abgelegt, Variablen initialisiert. Hier ist in (1.1)  die Konfiguration für Euer System abzubilden. Wichtig!
 
-2️⃣ Regelung und Ansteuerung Wechselrichter, der "grüne" Bereich: Hier befindet sich de Regelalgorithmus (2) und die Wechselrichteransteuerung (7.x)
+2️⃣ Regelung und Ansteuerung Wechselrichter, der "grüne" Bereich: Hier befindet sich de Regelalgorithmus (2) und die Wechselrichteransteuerung (2.x). Hier sind kleine Anpassungen erforderlich. Achtet auf die entsprechenden Hinweise.
 
-3️⃣ Monitoring, der "orange Bereich", Hier werden bestimmte Ereignisse überwacht (Spannung, SoC Level, oder der Ausfall von Geräten); Hier sind vor Inbetriebnahme in jedem Fall die Sensornamen zu überprüfen
+3️⃣ Monitoring, der "orange Bereich", Hier werden bestimmte Ereignisse überwacht (Spannung, SoC Level, oder der Ausfall von Geräten); Hier sind vor Inbetriebnahme in jedem Fall die Sensornamen zu überprüfen.
 
-4️⃣ Dashboard-Verarbeitung, der "blaue" Bereich, Hier werden die Änderungen am Dashboard für alle Regelparameter just-in-time verarbeitet.
+4️⃣ Dashboard-Verarbeitung, der "blaue" Bereich, Hier werden die Änderungen am Dashboard für alle Regelparameter just-in-time verarbeitet. Hier sind keine Anpassungen erforderlich.
 
-5️⃣ Servicefunktionen, der "graue" Bereich, Hier werden kontextbezogen Regelparaneter angepasst auf Basis des PV-Forecast oder auf Basis von Systemzuständen (SoC Level, etc.). Diese Funktionen können alle deaktiviert werden, sie gehören nicht zu den Kern-Regelfunktionen. 
+5️⃣ Servicefunktionen, der "graue" Bereich, Hier werden kontextbezogen Regelparaneter angepasst auf Basis des PV-Forecast oder auf Basis von Systemzuständen (SoC Level, etc.). Diese Funktionen können alle deaktiviert werden, sie gehören nicht zu den Kern-Regelfunktionen. Hier sind keine Anpassungen erforderlich.
 
-6️⃣ Debug, der "rote" Bereich, Diese Funktionen (wenn aktiviert) erzeugen Debug-Informationen im Debugbereich von NodeRed und/oder als Datei.
+6️⃣ Debug, der "rote" Bereich, Diese Funktionen (wenn aktiviert) erzeugen Debug-Informationen im Debugbereich von NodeRed und/oder als Datei. Hier sind keine Anpassungen erforderlich.
 
 
 ## Initialisierung
