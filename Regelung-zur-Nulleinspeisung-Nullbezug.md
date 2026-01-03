@@ -49,7 +49,7 @@ Optional:
 Beide Komponenten  können in der Konfiguration abgewählt werden.
 
 ### Hilfs-Sensoren anlegen
-Diese Hilfssensoren müssen angelegt werden. ES gibt dafür drei Wege:
+Diese Hilfssensoren müssen angelegt werden. Es gibt dafür drei Wege:
 
 * 1️⃣  **Kopiert Euch die Definitionen aus dieser Datei:** [Helfervariablen](https://github.com/surfer1264/Zendure-Stuff/blob/main/helfer.yaml) und übernehmt die Helfer-Definitionen in die `configuration.yaml`.
 * 2️⃣ oder kopiert die `helfer.yaml` als `helfer-zendure.yaml` in das `packages` Verzeichnis von HA und legt in der configuration.yaml folgenden Eintrag an.
