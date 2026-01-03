@@ -44,7 +44,9 @@ Wenn Ihr alles mit JA beantwortet, dann weitermachen.
 
 Optional: 
 - PV Forecast mit [Solcast](https://solcast.com) liefert Forecast des Tages und Folgetages mit 30 minütiger Aktualisierung
-- Nchrichtenkomponente [CallmeBot](https://www.callmebot.com) und [Whatsigram](https://github.com/microteq/whatsigram_messenger), wählt den Messenger Eurer Wahl für die Benachrichtigung.
+- Nachrichtenkomponente [CallmeBot](https://www.callmebot.com) und [Whatsigram](https://github.com/microteq/whatsigram_messenger), wählt den Messenger Eurer Wahl für die Benachrichtigung.
+
+Beide Komponenten  können in der Konfiguration abgewählt werden.
 
 ### Hilfs-Sensoren anlegen
 Diese Hilfssensoren müssen angelegt werden. ES gibt dafür drei Wege:
