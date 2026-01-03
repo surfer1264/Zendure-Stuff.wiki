@@ -26,13 +26,13 @@ Wenn Ihr den Flow importiert habt, seht Ihr farbliche Gruppierungen von Routinen
 
 2️⃣ Regelung und Ansteuerung Wechselrichter, der "grüne" Bereich: Hier befindet sich de Regelalgorithmus (2) und die Wechselrichteransteuerung (7.x)
 
-3️⃣ Monitoring, der "blaue Bereich", Hier werden bestimmte Ereignisse überwacht (Spannung, SoC Level, oder der Ausfall von Geräten); Hier sind vor Inbetriebnahme in jedem Fall die Sensornamen zu überprüfen
+3️⃣ Monitoring, der "orange Bereich", Hier werden bestimmte Ereignisse überwacht (Spannung, SoC Level, oder der Ausfall von Geräten); Hier sind vor Inbetriebnahme in jedem Fall die Sensornamen zu überprüfen
 
 4️⃣ Dashboard-Verarbeitung, der "blaue" Bereich, Hier werden die Änderungen am Dashboard für alle Regelparameter just-in-time verarbeitet.
 
 5️⃣ Servicefunktionen, der "graue" Bereich, Hier werden kontextbezogen Regelparaneter angepasst auf Basis des PV-Forecast oder auf Basis von Systemzuständen (SoC Level, etc.). Diese Funktionen können alle deaktiviert werden, sie gehören nicht zu den Kern-Regelfunktionen. 
 
-6️⃣ Debug, Diese Funktionen (wenn aktiviert) erzeugen Debug-Informationen im Debugbereich von NodeRed und/oder als Datei.
+6️⃣ Debug, der "rote" Bereich, Diese Funktionen (wenn aktiviert) erzeugen Debug-Informationen im Debugbereich von NodeRed und/oder als Datei.
 
 
 ## Initialisierung
