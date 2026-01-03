@@ -114,8 +114,9 @@ Wenn die Manuelle Leistungssteuerung angesteuert wird (von Z-HA), dann erfolgt d
 
 * Die gesamte Home Assistent Implementieurung kann aktiviert/deaktiviert werden. (Hier wird lediglich die Ansteuerung an den WR deaktiviert, Die Zendure Prozesse können wieder übernehmen), **die vorliegende Implementierung ist wirkungslos**
 * Der **Regelalgorithmus** selbst kann aktiviert/deaktiviert werden. Ist der **Regelalgorithmus** deaktiviert, gilt die **Einspeisegrenze als fixer Wert** (quasi Akkuprio).
-* Der Regelausgang kann nach oben begrenzt (**Einspeisegrenze**) werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt.
+* Der Regelausgang kann nach oben begrenzt (**(max) Einspeisegrenze**) werden. Anforderungen oberhalb des Grenzwertes werden beschnitten, unterhalb des Grenzwertes exakt nach Bedarf ausgeregelt.
   * Beispiel Einspeisegrenze 270W. Es werden nie mehr als 270W vom Hub in das Hausnetz abgegeben. Werden aber nur 85W gebraucht, dann werden exakt nur diese bereit gestellt. Die Grenze wirkt wie eine Akkupriorität. Alle PV Leistungen oberhalb der 270W gehen in den Akku.
+* Für den Regelausgang kann ein Minimalwert festgelegt werden (**(min) Einspeisegrenze**).   
 * **Sollwert**, definiert den anzustrebenden Sollwert
   * +20W, strebt eine Nulleinspeisung an, keine Einspeisung ins Netz!
   * 0W !
