@@ -2,7 +2,7 @@
 
 ## Meine  Konfiguration
 
-Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt, das ich auf meinem GitHub-Account teile und seit mehr als 6 Monaten mein System regelt:
+Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt:
 
 ![image](https://github.com/user-attachments/assets/d2eb6f8b-3f55-464b-98dd-d3b3cc12ae11)
 
