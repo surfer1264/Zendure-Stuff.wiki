@@ -132,7 +132,8 @@ Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich.
 4. [Beispieldashboard laden und einfügen](https://github.com/surfer1264/Zendure-Stuff/blob/main/dashboard_regelung); Dashboard einrichten (nach Vorgabe), Sensornamen, wenn nötig, ändern.
 5. Testen, das Dashboard sollte aussehen , wie auf dem Bild, (keine Fehler, keine fehlenden, ungültigen Sensoren sichtbar)
 6. Bevor ihr loslegt, beschäftigt Euch mit ein paar [Testflows](https://github.com/surfer1264/Zendure-Stuff/blob/main/testflows-nodered). Lest euren Wechselrichter aus oder steuert ihn mal an. Lest Euren Shelly/Smartmeter aus. Funktioniert das alles?
-7. Erst jetzt dem Node-Red-Code widmen, [Detail](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
+7. Erst jetzt dem Node-Red-Code widmen, [Installationshinweise](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung); 
+[Download der Node-Red-Flows](https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung)
 8. Alle Entwicklerhinweise zu Anpassungen lesen und umsetzen.
 9. Testen, Testen, Testen
 
@@ -151,12 +152,6 @@ Ich benutze übrigens das
 
 im HACS als Paket zum Download
 
-
-### NodeRed-Flows einrichten
-
-[Download der Node-Red-Flows](https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung)
-
-[spezifische Hinweise zur Installation/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
 
 **VIEL SPASS**
 
