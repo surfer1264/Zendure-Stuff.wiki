@@ -125,21 +125,22 @@ Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich.
 |Laden/Entladen|sensor.batterie_out_in|Meldet einen positiven oder negativen Powerwert|Nein|Ja|[Selber anlegen, siehe:](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren), Hierfür braucht man aber auch die Zendure Integration|
 |diverse Device Tracker|Device Tracker der Fritz!Box-Tool-Integration|hilfreich zur Überwachung der Shelly-Geräte, aber nicht notwendig für die Regelung selbst|Ja|Nein||
 
-## Installation
+## Installationsvorgehen
 1. [Helfervariablen anlegen](https://github.com/surfer1264/Zendure-Stuff/blob/main/helfer.yaml) (wie oben angegeben)
 2. Verwendete (notwendige) Sensoren prüfen, Namen der Sensoren aufschreiben
 3. Verwendete (hilfreiche) Sensoren prüfen, Anlegen, Namen der Sensoren aufschreiben
-4. Dashboard einrichten (nach Vorgabe), Sensornamen, wenn nötig, ändern.
+4. [Beispieldashboard laden und einfügen](https://github.com/surfer1264/Zendure-Stuff/blob/main/dashboard_regelung); Dashboard einrichten (nach Vorgabe), Sensornamen, wenn nötig, ändern.
 5. Testen, das Dashboard sollte aussehen , wie auf dem Bild, (keine Fehler, keine fehlenden, ungültigen Sensoren sichtbar)
-6. Erst jetzt dem Node-Red-Code widmen
-7. Alle Entwicklerhinweise zu Anpassungen lesen und umsetzen.
-8. Testen, Testen, Testen
+6. Bevor ihr loslegt, beschäftigt Euch mit ein paar [Testflows](https://github.com/surfer1264/Zendure-Stuff/blob/main/testflows-nodered). Lest euren Wechselrichter aus oder steuert ihn mal an. Lest Euren Shelly/Smartmeter aus. Funktioniert das alles?
+7. Erst jetzt dem Node-Red-Code widmen, [Detail](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
+8. Alle Entwicklerhinweise zu Anpassungen lesen und umsetzen.
+9. Testen, Testen, Testen
 
 ### Dashboard einrichten
 [Dashboard laden und einfügen](https://github.com/surfer1264/Zendure-Stuff/blob/main/dashboard_regelung)
 Den Code könnt Ihr über die Edit-Ansicht im HA (siehe Bild) einfügen. Legt dafür bitte ein nagelneues Dashboard an.
 
-Ersetzt ggf. `sensor.wohnung_channel_a_power` mit Eurem Verbrauchssensor, sowie `sensor.solarhub_power`, `sensor.solarflow_electric_level`, `sensor.batterie_out_in` mit den passenden Sensornamen. (Suchen/Ersetzen im Quellcode geht super)
+Ersetzt die Sensornamen durch die Sensornamen Eures Systems. (Suchen/Ersetzen im Quellcode geht auch super)
 
 ![image](https://github.com/user-attachments/assets/30c09930-66fe-49de-8436-e1bf3cc63105)
 
@@ -152,10 +153,6 @@ im HACS als Paket zum Download
 
 
 ### NodeRed-Flows einrichten
-
-Bevor ihr loslegt, beschäftigt Euch mit ein paar [Testflows](https://github.com/surfer1264/Zendure-Stuff/blob/main/testflows-nodered). Lest euren Wechselrichter aus oder steuert ihn mal an. Lest Euren Shelly/Smartmeter aus. Funktioniert das alles?
-
-Dann erst startet mit der HA-Regelung
 
 [Download der Node-Red-Flows](https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung)
 
@@ -173,8 +170,5 @@ Bevor Ihr die Regelung aktiviert, also die Regelung in Betrieb nehmt....
 
 **und Los Gehts!**
 
-### Schamtische Darstellung
-am Besten in einem neuen Tab öffnen: [RAW](https://raw.githubusercontent.com/surfer1264/Zendure-Stuff/main/Schema%20HARegelung.jpg)
 
-![Schema HA Regelung](https://github.com/surfer1264/Zendure-Stuff/blob/main/Schema%20HARegelung.jpg)
 
