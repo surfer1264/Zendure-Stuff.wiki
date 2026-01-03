@@ -17,6 +17,8 @@ Das Kernsystem sollte laufen durch eine sorgfältige Konfiguration des Konfigura
 
 Daraus leitet sich ab, dass eine Konfiguration mit einem Hyper/SF800 nie getestet werden konnte. Grundsätzlich sollte das aber möglich sein.
 
+###  Der NodeRed-Code
+https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung
 
 ## Initialisierung
 
