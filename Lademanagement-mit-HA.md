@@ -88,4 +88,4 @@ Ich habe bloß den SF1200 und einen HA Green.
 Beides zusammen ist mein „personell HEMS“ und das alles ziemlich lokal und sehr zuverlässig.
 Z-HA ist natürlich Grundlage und den Rest findet Ihr wie immer hier. 
 
-https://github.com/surfer1264/Zendure-Stuff/wiki/Regeln-mit-HomeAssistent 
+https://github.com/surfer1264/Zendure-Stuff/wiki/Regeln-mit-HomeAssistent
