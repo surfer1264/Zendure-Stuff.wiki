@@ -129,7 +129,7 @@ Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich.
 1. [Helfervariablen anlegen](https://github.com/surfer1264/Zendure-Stuff/blob/main/helfer.yaml) (wie oben angegeben)
 2. Verwendete (notwendige) Sensoren prüfen, Namen der Sensoren aufschreiben
 3. Verwendete (hilfreiche) Sensoren prüfen, Anlegen, Namen der Sensoren aufschreiben
-4. [Beispieldashboard laden und einfügen](https://github.com/surfer1264/Zendure-Stuff/blob/main/dashboard_regelung); Dashboard einrichten (nach Vorgabe), Sensornamen, wenn nötig, ändern.
+4. [Beispieldashboard laden und einfügen](https://github.com/surfer1264/Zendure-Stuff/blob/main/dashboard_regelung); Dashboard einrichten (nach Vorgabe), Sensornamen, wenn nötig, ändern. 
 5. Testen, das Dashboard sollte aussehen , wie auf dem Bild, (keine Fehler, keine fehlenden, ungültigen Sensoren sichtbar)
 6. Bevor ihr loslegt, beschäftigt Euch mit ein paar [Testflows](https://github.com/surfer1264/Zendure-Stuff/blob/main/testflows-nodered). Lest euren Wechselrichter aus oder steuert ihn mal an. Lest Euren Shelly/Smartmeter aus. Funktioniert das alles?
 7. Erst jetzt dem Node-Red-Code widmen, [Installationshinweise](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung); 
