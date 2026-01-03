@@ -73,9 +73,13 @@ oder [HA in Virtual Box](https://www.home-assistant.io/installation/alternative)
 
 ## Doku
 
-[Doku der Regelung](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelung-zur-Nulleinspeisung-Nullbezug)
+* [meine HA Regelung, Kurzvorstellung](https://github.com/surfer1264/Zendure-Stuff/wiki/Regeln-mit-HomeAssistent)
+  * [Reglerfunktion](https://github.com/surfer1264/Zendure-Stuff/wiki/Reglerfunktion)
+  * [Regelalgorithmus](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelalgorithmus)
+  * [Installation, Vorbereitung](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelung-zur-Nulleinspeisung-Nullbezug)
+  * [Installation, Details](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
+  * [Lademanagement mit HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-mit-HA)
 
-[Einrichtungs-Doku](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
 
 Ergänzend
 
