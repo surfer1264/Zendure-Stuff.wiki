@@ -1,6 +1,3 @@
-# Werbeblock
-[Regelung in HA in Kurzvorstellung](https://github.com/surfer1264/Zendure-Stuff/wiki/Regeln-mit-HomeAssistent)
-
 # Disclaimer
 
 Folgende Implementierung zeigt eine Reglerimplementierung, die sehr genau und zeitnah einen gewünschten Energiebedarf bereitstellt. Je nach Konfiguration ist diese als Nulleinspeisung oder Nullbezug einsetzbar.
@@ -11,7 +8,7 @@ Die Implementierung hat keinen Produktstatus. Insofern sind keine kontinuierlich
 
 **Use at your own risk!**
 
-Die folgende Beschreibung richtet sich an Kenner und Nutzer vom HomeAssistent. Es handelt sich hier um keine Integration, die man mit einem Klick installiert. 
+Die folgende Beschreibung richtet sich an Kenner und Nutzer vom HomeAssistent. Es handelt sich hier um keine Integration, die man mit einem Klick installiert. HA-Grundkenntnisse sind hilfreich.
 
 - Ihr könnt Helfer im HA anlegen, 
 - Ihr könnt Entitäten umbenennen im Code, 
@@ -22,8 +19,8 @@ Die folgende Beschreibung richtet sich an Kenner und Nutzer vom HomeAssistent. E
 - ein Wechselrichter ist verfügbar im HA
 - [Zendure-HA](https://github.com/zendure/Zendure-HA), liefert alle Entitäten der Solarflows und Zendure-Akkus und mit dem Zendure Manager auch eine Smarte Leistungssteuerung.
 
-**Dies ist Voraussetzung für die Einrichtung.**
-Dennoch versuche ich die Schritte der Einrichtung sehr detailliert wieder zu geben. Grundverständnis von NodeRed-Konzepten ist vorausgesetzt.
+**Dies sind Voraussetzungen für die Einrichtung.**
+Dennoch versuche ich die Schritte der Einrichtung sehr detailliert wieder zu geben. Grundverständnis von NodeRed-Konzepten wird vorausgesetzt.
 
 **Wichtig!**: Es gibt bei den Wechselrichtern die Diskussion rund um die Haltbarkeit der EEPROMs, wenn man im Sekundentakt Steuerungsbefehle an den WR schickt. Die Anzahl der Schreibvorgänge ist je nach Implementierung der Zugriffe durch die Hersteller ggf. begrenzt. Die Hersteller handhaben das unterschiedlich. Ich will hier nur auf das Thema aufmerksam machen. Ich habe keinen Marktüberblick.
 
