@@ -17,8 +17,23 @@ Das Kernsystem sollte laufen durch eine sorgfältige Konfiguration des Konfigura
 
 Daraus leitet sich ab, dass eine Konfiguration mit einem Hyper/SF800 nie getestet werden konnte. Grundsätzlich sollte das aber möglich sein.
 
-###  Der NodeRed-Code
+##  Der NodeRed-Code
 https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung
+
+Wenn Ihr den Flow importiert habt, seht Ihr farbliche Gruppierungen von Routinen:
+
+1️⃣ Initalisierung, der "gelbe" Bereich: Hier werden alle Vorbereitungen getroffen, die Konfiguration abgelegt, Variablen initialisiert. Hier ist in (1.1)  die Konfiguration für Euer System abzubilden
+
+2️⃣ Regelung und Ansteuerung Wechselrichter, der "grüne" Bereich: Hier befindet sich de Regelalgorithmus (2) und die Wechselrichteransteuerung (7.x)
+
+3️⃣ Monitoring, der "blaue Bereich", Hier werden bestimmte Ereignisse überwacht (Spannung, SoC Level, oder der Ausfall von Geräten); Hier sind vor Inbetriebnahme in jedem Fall die Sensornamen zu überprüfen
+
+4️⃣ Dashboard-Verarbeitung, der "blaue" Bereich, Hier werden die Änderungen am Dashboard für alle Regelparameter just-in-time verarbeitet.
+
+5️⃣ Servicefunktionen, der "graue" Bereich, Hier werden kontextbezogen Regelparaneter angepasst auf Basis des PV-Forecast oder auf Basis von Systemzuständen (SoC Level, etc.). Diese Funktionen können alle deaktiviert werden, sie gehören nicht zu den Kern-Regelfunktionen. 
+
+6️⃣ Debug, Diese Funktionen (wenn aktiviert) erzeugen Debug-Informationen im Debugbereich von NodeRed und/oder als Datei.
+
 
 ## Initialisierung
 
@@ -142,16 +157,19 @@ nichts zu tun
 
 nichts zu tun
 
-### (1.5) Zähler Regeleingriffe
+
+## Services
+
+### (5.5) Zähler Regeleingriffe
 
 Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
 
-### (1.4)(1.6)(1.7)(1.8) Services: morgentliche und abendliche Einstellungen ❗
+### (5.4)(5.6)(5.7)(5.8) Services: morgentliche und abendliche Einstellungen ❗
 
 Hier werden Routinen angeboten, mit denen Ihr das Laufzeitverhalten Eures Systems anpassen könnt.
 Die **Routinen können alle deaktiviert werden**, wenn kein Bedarf für diese Anpassungen besteht.
 
-(1.4)
+(5.4)
 Die **Entladegrenzen** werden im Sommer häufig anders eingestellt als im Winter
 Diese Routine wertet die monatsspezifische Werte aus (1.1) aus für
 
@@ -165,15 +183,15 @@ Jeden Morgen nach Sonnenaufgang werden diese Werte (erneut) gesetzt.
 
 **Achtung**: Über die Systemvariable `PVForecast` (konfiguriert in (1.1) kann eingestellt werden, ob die Entladegrenze über den PVForecast (1.8) oder über den monatlichen Festwert hier bestimmt wird.
 
-(1.6)
+(5.6)
 **Eine kleine Spielerei:**
 Auf Basis des Akkustandes wird der Sollwert (18:30) gesetzt. (Mehr Nulleinspeisung bei leerem Akku, mehr Nullbezug bei vollem Akku). Feel free to update. Ihr könnt die Grenzwerte hier anpassen. oder die ganze Routine deaktivieren. Ziel: Energie optimal nutzen.
 
-(1.7.)
+(5.7.)
 nach Sonnenuntergang wird der Ladezustand (SoC) halbstündlich geprüft. (zw. 16:00 und 00:00 Uhr)
 Bei Abfall unter einen Wert, der 15% über der eingestellten (monatlichen) Entladegrenze liegt, kann die maximale Einspeisung gedrosselt werden. Dies **verringert den Spannungsabfall** in den Akkus und soll die Akkus schützen vor dem schnellen Abfall hin zu kritischen Zellspannungen. Passt den Wert an, aktuell ist gesetzt 130W.)
 
-(1.8.)
+(5.8.)
 Diese Routine nutzt eine **Forecastfunktion** im HA (siehe 1.1) zur Justierung der Entladegrenze der Akkupacks.
 
 Auslöser für die Betrachtung sind:
@@ -246,6 +264,37 @@ zum PID-Regler (experimentell):
 
 ** 6️⃣ Debug** Es gibt einen Pfad für das Wegschreiben von Debuginformationen (Aktiviert wird der Teil über eine Hilfsroutine zur Laufzeit (siehe (6)). Im Rahmen der Reglertaktung werden alle relevanten Flow-Variablen weggeschrieben. 
 
+## (2.1) Wechselrichter
+
+**Achtung:**
+Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet und der jeweils gültige Sensor ermittelt (in der Function-Node `Umwandeln`). Die Sensornamen habt ihr in (1.3) hoffentlich korrekt abgebildet. Wer einen EZ1 oder HMS8002T nutzt, muss vermutlich nichts anpassen.
+
+zur Wiederholung:
+
+* absolute Einspeisung Typ1 : z.B. APSystemEZ1 (nicht für AC-fähige Hubs mit integriertem WR)
+* relative Einspeisung TYp2 : z.B. Hoymiles HMS8002T (ohne "W") (nicht für AC-fähige Hubs mit integriertem WR)
+* absolute Einspeisung Typ4 : Zendure-HA-Integration: `Manuelle Leistungsregelung` (für alle Hubs, auch Hyper)
+
+![image](https://github.com/user-attachments/assets/db527b98-8271-41d8-af3c-bcf3acfbdb00)
+
+Der Debug "Knoten 18" liefert Euch Infos, ob die korrekten Werte für den WR geliefert werden. Ihr seht, welche Daten an den Ausgang weitergegeben werden (siehe folgendes Bild) und ob der korrekte Ausgang gewählt ist.
+
+![image](https://github.com/user-attachments/assets/fb95ebeb-694c-40a6-832b-2785a203689d)
+
+
+### (2.2) Wechselrichter AN/AUS ❗
+
+**Achtung:** Diese Routine kümmert sich nur um die Wechselrichter. Die Routine ist für Hyper, SF800 und Co. nicht relevant, daher deaktivieren!
+
+...reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus oder Ein.
+
+❗ Falls Ihr einen APSystem EZ1 oder HMS8002T habt, müsst Ihr (vermutlich) nix ändern, ansonsten die passenden Sensornamen für die Aktionen Ein/Aus eintragen. Fertig.
+In der Initialisierung (Siehe 1.1) müsst Ihr den richtigen `WRHersteller `hinterlegen, damit hier der richtige Pfad zur Laufzeit benutzt wird.
+
+Die Routine ist etwas komplexer geworden, da der EZ1 ein "interessantes" Verhalten zeigt. Ohne Input vom Hub geht der WR offline und ist per WLAN nicht mehr erreichbar. Gleichzeitig wird das Ansprechen der WR-Sensoren und Schalter aber **nicht** immer mit einem Fehler beantwortet, wenn der WR offline ist. (man denkt man hat den WR aktiviert, aber eigentlich ist er gar nicht verfügbar). Das Ein-/Ausschalten des WR muss daher überprüft werden auf Verfügbarkeit des Sensors in einer Schleife, um sicherzustellen, dass die geplante Aktion (Hier An- oder Ausschalten) auch tatsächlich funktioniert.
+
+Diese Behandlung habe ich nur für den AP System EZ1 umgesetzt. Aber nicht für einen anderen Wechselrichter. 
+
 ## Monitoring
 
 **Disclaimer: Diese Routinen können auch deaktiviert werden**, sie sind für die Regelfunktion selbst nicht nötig. Wenn Ihr sie benutzt, passt die `device.tracker` ❗ an. (bei mir aus der FritzBox-Tool Integration.)
@@ -299,13 +348,10 @@ Diese Routinen reagieren auf Veränderungen am Dashboard. Diese Routine stellt s
 ### (4.3) Wechsel zwischen Regelalgorithmus und Fixeinspeisung
 Hier wird auf eine Änderung des Schalters "Regel Algorithmus aktiv" reagiert. Es erfolgt der Wechsel zwischen **Fixeinspeisung** und **Regelung**.
 
+### (4.4) (4.5) Terminmodus
+Diese Routinen kümmern sich um das Handling der Einspeisegrenzen, wenn der Terminservice aktiv ist. Stichwort Terminüberwachung. (läuft einmal pro Minute)
 
-### (5.1) (5.2) Terminmodus
-Diese Routine kümmert sich um das Handling der Einspeisegrenzen, wenn der Terminservice aktiv ist. Stichwort Terminüberwachung. (läuft einmal pro Minute)
-
-In 5.2. wird der SoC Level des Akkupacks im Minutentakt ausgelesen und in einer Flow-Variable gespeichert. 
-
-### (5.3) Spezial: Terminmodus an/aus
+### (4.6) Spezial: Terminmodus an/aus
 Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert. 
 
 ## Debug
@@ -328,36 +374,6 @@ Bei **jedem Start** der Flows (nach Deploy, nach Restart HA) wird eine Zeile mit
 
 Standardmäßig ist der Verbindungsknoten deaktiviert. Hilfreich ist das insbesondere in der Anlernphase oder, wenn man viel ändert
 
-## (7) Wechselrichter
-
-**Achtung:**
-Je nach Auswahl des `WRTyp` in der Initialisierung wird das Ansteuerungssignal entsprechend aufbereitet und der jeweils gültige Sensor ermittelt (in der Function-Node `Umwandeln`). Die Sensornamen habt ihr in (1.3) hoffentlich korrekt abgebildet. Wer einen EZ1 oder HMS8002T nutzt, muss vermutlich nichts anpassen.
-
-zur Wiederholung:
-
-* absolute Einspeisung Typ1 : z.B. APSystemEZ1 (nicht für AC-fähige Hubs mit integriertem WR)
-* relative Einspeisung TYp2 : z.B. Hoymiles HMS8002T (ohne "W") (nicht für AC-fähige Hubs mit integriertem WR)
-* absolute Einspeisung Typ4 : Zendure-HA-Integration: `Manuelle Leistungsregelung` (für alle Hubs, auch Hyper)
-
-![image](https://github.com/user-attachments/assets/db527b98-8271-41d8-af3c-bcf3acfbdb00)
-
-Der Debug "Knoten 18" liefert Euch Infos, ob die korrekten Werte für den WR geliefert werden. Ihr seht, welche Daten an den Ausgang weitergegeben werden (siehe folgendes Bild) und ob der korrekte Ausgang gewählt ist.
-
-![image](https://github.com/user-attachments/assets/fb95ebeb-694c-40a6-832b-2785a203689d)
-
-
-### (7.2) Wechselrichter AN/AUS ❗
-
-**Achtung:** Diese Routine kümmert sich nur um die Wechselrichter. Die Routine ist für Hyper, SF800 und Co. nicht relevant, daher deaktivieren!
-
-...reagiert auf den Schalter an der Oberfläche zum Ausschalten des WR und schaltet den WR Aus oder Ein.
-
-❗ Falls Ihr einen APSystem EZ1 oder HMS8002T habt, müsst Ihr (vermutlich) nix ändern, ansonsten die passenden Sensornamen für die Aktionen Ein/Aus eintragen. Fertig.
-In der Initialisierung (Siehe 1.1) müsst Ihr den richtigen `WRHersteller `hinterlegen, damit hier der richtige Pfad zur Laufzeit benutzt wird.
-
-Die Routine ist etwas komplexer geworden, da der EZ1 ein "interessantes" Verhalten zeigt. Ohne Input vom Hub geht der WR offline und ist per WLAN nicht mehr erreichbar. Gleichzeitig wird das Ansprechen der WR-Sensoren und Schalter aber **nicht** immer mit einem Fehler beantwortet, wenn der WR offline ist. (man denkt man hat den WR aktiviert, aber eigentlich ist er gar nicht verfügbar). Das Ein-/Ausschalten des WR muss daher überprüft werden auf Verfügbarkeit des Sensors in einer Schleife, um sicherzustellen, dass die geplante Aktion (Hier An- oder Ausschalten) auch tatsächlich funktioniert.
-
-Diese Behandlung habe ich nur für den AP System EZ1 umgesetzt. Aber nicht für einen anderen Wechselrichter. 
 
 ## (8) Testroutinen
 
