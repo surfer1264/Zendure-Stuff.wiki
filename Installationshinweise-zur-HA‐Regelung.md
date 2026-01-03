@@ -108,7 +108,7 @@ Es gibt aktuell 5 konfigurierte Ausgangsaktoren des Regelsystems:
 
 <img width="997" height="73" alt="image" src="https://github.com/user-attachments/assets/69f7c420-302f-4cd2-89b7-2a9f2a284f02" />
 
-Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (7.1), siehe unten, unbedingt Testen!!!
+Diese Einstellung beeinflusst das Ansteuern des Ausgangssignals in Routine (2.1), siehe unten, unbedingt Testen!!!
 
 **(5️⃣) MessengerDienst**
 
@@ -156,60 +156,6 @@ nichts zu tun
 ### (1.3) Initialisierung Ausgang
 
 nichts zu tun
-
-
-## Services
-
-### (5.5) Zähler Regeleingriffe
-
-Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
-
-### (5.4)(5.6)(5.7)(5.8) Services: morgentliche und abendliche Einstellungen ❗
-
-Hier werden Routinen angeboten, mit denen Ihr das Laufzeitverhalten Eures Systems anpassen könnt.
-Die **Routinen können alle deaktiviert werden**, wenn kein Bedarf für diese Anpassungen besteht.
-
-(5.4)
-Die **Entladegrenzen** werden im Sommer häufig anders eingestellt als im Winter
-Diese Routine wertet die monatsspezifische Werte aus (1.1) aus für
-
-* Entladegrenze des Akkupacks
-* Sollwert (eher Nulleinspeisung (positiv), eher Nullbezug (eher negativ), oder exakt "0".)
-* Maximale Einspeisegrenze (im Winter eher runter, im Sommer eher hoch)
-
-Jeden Morgen nach Sonnenaufgang werden diese Werte (erneut) gesetzt.
-
-**Bedeutung**: Die obigen Werte können tagsüber im Dashboard verändert werden und werden morgens nach Sonnenaufgang automatisch wieder auf die monatsspezifischen Defaultwerte zurückgesetzt. Eine versehentliche Falscheinstellung wird so verhindert.
-
-**Achtung**: Über die Systemvariable `PVForecast` (konfiguriert in (1.1) kann eingestellt werden, ob die Entladegrenze über den PVForecast (5.8) oder über den monatlichen Festwert hier bestimmt wird.
-
-(5.6)
-**Eine kleine Spielerei:**
-Auf Basis des Akkustandes wird der Sollwert (18:30) gesetzt. (Mehr Nulleinspeisung bei leerem Akku, mehr Nullbezug bei vollem Akku). Feel free to update. Ihr könnt die Grenzwerte hier anpassen. oder die ganze Routine deaktivieren. Ziel: Energie optimal nutzen.
-
-(5.7.)
-nach Sonnenuntergang wird der Ladezustand (SoC) halbstündlich geprüft. (zw. 16:00 und 00:00 Uhr)
-Bei Abfall unter einen Wert, der 15% über der eingestellten (monatlichen) Entladegrenze liegt, kann die maximale Einspeisung gedrosselt werden. Dies **verringert den Spannungsabfall** in den Akkus und soll die Akkus schützen vor dem schnellen Abfall hin zu kritischen Zellspannungen. Passt den Wert an, aktuell ist gesetzt 130W.)
-
-(5.8.)
-Diese Routine nutzt eine **Forecastfunktion** im HA (siehe 1.1) zur Justierung der Entladegrenze der Akkupacks.
-
-Auslöser für die Betrachtung sind:
-- Sonnenuntergang
-- Sonnenaufgang
-- Aufwachen des Hubs (über einen Devicetracker)
-- stündlich zw. 19:00 und 22:00
-
-**Ziel**: Einstellen der optimalen Depth of Charge für den (nächsten) Tag.
-
-Beispiel: 
-- November, 
-- untere Ladegrenze 30% bei einem AB2000 (mit 1920Wh) ergibt DoC von 1344Wh
-- PV Forecast ergibt z.B. 1650W => dies entspricht einer mögliche Ladetiefe von 86% des AB2000 (oder einer Entladegrenze von 14%)
-- die untere Ladegrenze wird auf 14% gesetzt (nach unten abgesichert durch `AbsoluteMinVol`)
-
-**Achtung**: Über die Systemvariable `PVForecast` (konfiguriert in (1.1) kann eingestellt werden, ob die Entladegrenze über den PVForecast (5.8) oder über den monatlichen Festwert (in 5.4) bestimmt wird.
-
 
 ## (2) Reglerfunktion ❗
 
@@ -281,6 +227,9 @@ Der Debug "Knoten 18" liefert Euch Infos, ob die korrekten Werte für den WR gel
 
 ![image](https://github.com/user-attachments/assets/fb95ebeb-694c-40a6-832b-2785a203689d)
 
+**Wichtig!**: Es gibt bei den Wechselrichtern die Diskussion rund um die Haltbarkeit der EEPROMs, wenn man im Sekundentakt Steuerungsbefehle an den WR schickt. Die Anzahl der Schreibvorgänge ist je nach Implementierung der Zugriffe durch die Hersteller ggf. begrenzt. Die Hersteller handhaben das unterschiedlich. Ich will hier nur auf das Thema aufmerksam machen. Ich habe keinen Marktüberblick.
+
+Für alle, die einen APSystem EZ1-M häufiger als einmal alle 300 Sekunden beschreiben wollen: Bitte verwendet dafür nur EZ1-M-Wechselrichter, deren Seriennummer mit „Ex70**1**” beginnt. Laut Hersteller halten die Flash-Speicher der neueren EZ1-M das besser aus, wenn sie häufiger als alle 300 Sekunden beschrieben werden. Kann man auch [hier](https://www.home-assistant.io/integrations/apsystems#flash-endurance) nachlesen.
 
 ### (2.2) Wechselrichter AN/AUS ❗
 
@@ -353,6 +302,59 @@ Diese Routinen kümmern sich um das Handling der Einspeisegrenzen, wenn der Term
 
 ### (4.6) Spezial: Terminmodus an/aus
 Hier wird auf eine Änderung des Schalters "Terminmodus aktiv" reagiert. 
+
+
+## Services
+
+### (5.5) Zähler Regeleingriffe
+
+Ich zähle die Anzahl der Regeleingriffe. Dieser Counter wird jeden Morgen um 08:00 zurückgesetzt.
+
+### (5.4)(5.6)(5.7)(5.8) Services: morgentliche und abendliche Einstellungen ❗
+
+Hier werden Routinen angeboten, mit denen Ihr das Laufzeitverhalten Eures Systems anpassen könnt.
+Die **Routinen können alle deaktiviert werden**, wenn kein Bedarf für diese Anpassungen besteht.
+
+(5.4)
+Die **Entladegrenzen** werden im Sommer häufig anders eingestellt als im Winter
+Diese Routine wertet die monatsspezifische Werte aus (1.1) aus für
+
+* Entladegrenze des Akkupacks
+* Sollwert (eher Nulleinspeisung (positiv), eher Nullbezug (eher negativ), oder exakt "0".)
+* Maximale Einspeisegrenze (im Winter eher runter, im Sommer eher hoch)
+
+Jeden Morgen nach Sonnenaufgang werden diese Werte (erneut) gesetzt.
+
+**Bedeutung**: Die obigen Werte können tagsüber im Dashboard verändert werden und werden morgens nach Sonnenaufgang automatisch wieder auf die monatsspezifischen Defaultwerte zurückgesetzt. Eine versehentliche Falscheinstellung wird so verhindert.
+
+**Achtung**: Über die Systemvariable `PVForecast` (konfiguriert in (1.1) kann eingestellt werden, ob die Entladegrenze über den PVForecast (5.8) oder über den monatlichen Festwert hier bestimmt wird.
+
+(5.6)
+**Eine kleine Spielerei:**
+Auf Basis des Akkustandes wird der Sollwert (18:30) gesetzt. (Mehr Nulleinspeisung bei leerem Akku, mehr Nullbezug bei vollem Akku). Feel free to update. Ihr könnt die Grenzwerte hier anpassen. oder die ganze Routine deaktivieren. Ziel: Energie optimal nutzen.
+
+(5.7.)
+nach Sonnenuntergang wird der Ladezustand (SoC) halbstündlich geprüft. (zw. 16:00 und 00:00 Uhr)
+Bei Abfall unter einen Wert, der 15% über der eingestellten (monatlichen) Entladegrenze liegt, kann die maximale Einspeisung gedrosselt werden. Dies **verringert den Spannungsabfall** in den Akkus und soll die Akkus schützen vor dem schnellen Abfall hin zu kritischen Zellspannungen. Passt den Wert an, aktuell ist gesetzt 130W.)
+
+(5.8.)
+Diese Routine nutzt eine **Forecastfunktion** im HA (siehe 1.1) zur Justierung der Entladegrenze der Akkupacks.
+
+Auslöser für die Betrachtung sind:
+- Sonnenuntergang
+- Sonnenaufgang
+- Aufwachen des Hubs (über einen Devicetracker)
+- stündlich zw. 19:00 und 22:00
+
+**Ziel**: Einstellen der optimalen Depth of Charge für den (nächsten) Tag.
+
+Beispiel: 
+- November, 
+- untere Ladegrenze 30% bei einem AB2000 (mit 1920Wh) ergibt DoC von 1344Wh
+- PV Forecast ergibt z.B. 1650W => dies entspricht einer mögliche Ladetiefe von 86% des AB2000 (oder einer Entladegrenze von 14%)
+- die untere Ladegrenze wird auf 14% gesetzt (nach unten abgesichert durch `AbsoluteMinVol`)
+
+**Achtung**: Über die Systemvariable `PVForecast` (konfiguriert in (1.1) kann eingestellt werden, ob die Entladegrenze über den PVForecast (5.8) oder über den monatlichen Festwert (in 5.4) bestimmt wird.
 
 ## Debug
 
