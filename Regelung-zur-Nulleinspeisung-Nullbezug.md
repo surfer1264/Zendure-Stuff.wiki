@@ -36,13 +36,15 @@ Ich stelle bereit:
 
 # Installation
 ## Vorbereitung
-Habt Ihr einen Sensor verfügbar, der Euch Euren Hausverbrauch zur Verfügung stellt? (z.B. Shelly3EM)
-
-Habt Ihr eine Möglichkeit, Euren Wechselrichterausgang mit HA-Mitteln zu beeinflussen? (z.B: WR APSystem EZ1)
-
-Ihr habt die Zendure-Integration am Start für Euren Hub: [Zendure-HA-Integration](https://github.com/zendure/Zendure-HA)
+- Home Assistent mit [Z-HA Integration](https://github.com/Zendure/Zendure-HA) ist installiert
+- Ihr habt einen Sensor verfügbar, der Euch Euren Hausverbrauch zur Verfügung stellt? (z.B. Shelly3EMPro)
+- Ihr habt eine Möglichkeit, Euren Wechselrichterausgang mit HA-Mitteln zu beeinflussen? (z.B: WR APSystem EZ1)
 
 Wenn Ihr alles mit JA beantwortet, dann weitermachen.
+
+Optional: 
+- PV Forecast mit [Solcast](https://solcast.com) liefert Forecast des Tages und Folgetages mit 30 minütiger Aktualisierung
+- Nchrichtenkomponente [CallmeBot](https://www.callmebot.com) und [Whatsigram](https://github.com/microteq/whatsigram_messenger), wählt den Messenger Eurer Wahl für die Benachrichtigung.
 
 ### Hilfs-Sensoren anlegen
 Diese Hilfssensoren müssen angelegt werden. ES gibt dafür drei Wege:
