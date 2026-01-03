@@ -1,11 +1,11 @@
-Anbei ein paar Ideen, wie man ein Lademanagement der Akkus betreiben kann (natürlich, oder leider nur) mit Home Assistant Mitteln (oder ioBroker, oder….)  
+Anbei ein paar Ideen, wie man ein Lademanagement der Akkus betreiben kann , die ich in meinem Regelsystem umgesetzt habe. 
 
 **Lademanagement** hat dabei zwei Ziele:
 
 - Akku schützen (keine Tiefentladung, und oft genug voll ohne extra Klimmzüge)
 - Akkukapazität optimal ausnutzen, Ausnutzung der maximalen Depth of Charge (DoC). 
 
-**Mit HA lassen sich diese Ziele dynamisch verbinden. Schutz und maximale Auslastung der verfügbaren Akkukapazität ist damit kein Widerspruch mehr.**
+**Schutz und maximale Auslastung der verfügbaren Akkukapazität ist damit kein Widerspruch mehr.**
 
 **Welche Methoden kommen zum Einsatz:**
 
@@ -37,8 +37,6 @@ const config = {
 };
 ```
 
-**Vollautomat**: Ich mach nix.
-
 ## 2.) PV Forecast nutzen
 **Besonders im Winter:** Es gibt auch sonnige Tage, die will man nutzen. Ärgerlich wenn die Entladegrenze bei 50% steht, aber die Sonne morgen ballert und die Ladetiefe des Akkus nicht genutzt werden kann. Man verschenkt Energie.
 
@@ -48,17 +46,15 @@ Jeden Abend (Sonnenuntergang) wird der PV-Forecast des nächsten Tages ermittelt
 
 Ziel: die Ladeleistung des nächsten Tages ausnutzen und verfügbar machen.
 
-**Vollautomat:** Ich mach nix.
+
 
 ## 3.) Forecast ändert sich auch über Nacht.
 
 **Maßnahme:**
 
-Jeden Morgen (Sonnenaufgang +45 Min) wird der PV-Forecast des aktuellen Tages ermittelt und die untere Ladegrenze ggf. angepasst, wenn der PV Forecast höher ausfällt, als die eingestellte DoC (Depth of Charge), d.h. im Zweifel von 40% auf 23% verändert (Beispiel). Die Einspeisung vom Akku beginnt sofort und macht Platz für neue Energie. 
+Jeden Morgen (Sonnenaufgang +45 Min) wird der PV-Forecast des aktuellen Tages erneut ermittelt und die untere Ladegrenze ggf. angepasst, wenn der PV Forecast höher ausfällt, als die eingestellte DoC (Depth of Charge), d.h. im Zweifel von 40% auf 23% verändert (Beispiel). Die Einspeisung vom Akku beginnt sofort und macht Platz für neue Energie. 
 
 Ziel: die Ladeleistung des aktuellen Tages ausnutzen und verfügbar machen
-
-**Vollautomat:** Ich mach nix.
 
 
 ## 4.) Jeden Tag wird der PV-Forecast für den Rest des Tages geprüft (im Halb-Stundentakt).
@@ -70,22 +66,15 @@ Diese Entscheidung wird halbstündlich geprüft und unterstützt die Akkus gen 1
 
 Mit Sonnenuntergang wird die Energie des Akkus in jedem Fall bereitgestellt. Der WR wird geöffnet.
 
-**Vollautomat:** Ich mach nix.
 
 ## 5.) Wenn der SoC sich seiner Entladegrenze nähert (minSoC + 15% ), wird die Entladeleistung reduziert, dies reduziert den Spannungsabfall ( Akkuschutz). Leer wird der Akku sowieso von allein.
-
-**Vollautomat**: Ich mach nix.
 
 Das Spiel geht am nächsten Morgen wieder bei (1) los.
 
 ## Fazit
 Die Systemparameter sind per Default so eingestellt, dass der Akku vor Tiefentladung geschützt wird.
-Gleichzeitig wird der PV Foracast verwendet, um die Entladegrenze (nach unten) zu justieren bei guten Forecastwerten (unter Berücksichtigung der eigenen Ladekapazitäten.
+Gleichzeitig wird der PV Forecast verwendet, um die Entladegrenze (nach unten) zu justieren bei guten Forecastwerten (unter Berücksichtigung der eigenen Ladekapazitäten.
 
-
-Ich habe bloß den SF1200 und einen HA Green.
-
-Beides zusammen ist mein „personell HEMS“ und das alles ziemlich lokal und sehr zuverlässig.
 Z-HA ist natürlich Grundlage und den Rest findet Ihr wie immer hier. 
 
 https://github.com/surfer1264/Zendure-Stuff/wiki/Regeln-mit-HomeAssistent
