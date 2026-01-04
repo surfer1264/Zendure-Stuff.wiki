@@ -295,9 +295,6 @@ Die ganze Routine kann deaktiviert werden. Sie erfüllt "nur" eine Nachrichtenfu
 Je nach Konfiguration in (1.1.) wird die Nachricht entweder über Whatsigram versendet oder als Notification im HA.
 
 
-
-
-
 ## Dashboard
 
 ### (4.1) (4.2) Reaktion auf Änderungen im Dashboard
@@ -343,6 +340,7 @@ Jeden Morgen nach Sonnenaufgang werden diese Werte (erneut) gesetzt.
 Auf Basis des Akkustandes wird der Sollwert (18:30) gesetzt. (Mehr Nulleinspeisung bei leerem Akku, mehr Nullbezug bei vollem Akku). Feel free to update. Ihr könnt die Grenzwerte hier anpassen. oder die ganze Routine deaktivieren. Ziel: Energie optimal nutzen.
 
 (5.7.)
+**Eine kleine Spielerei:**
 nach Sonnenuntergang wird der Ladezustand (SoC) halbstündlich geprüft. (zw. 16:00 und 00:00 Uhr)
 Bei Abfall unter einen Wert, der 15% über der eingestellten (monatlichen) Entladegrenze liegt, kann die maximale Einspeisung gedrosselt werden. Dies **verringert den Spannungsabfall** in den Akkus und soll die Akkus schützen vor dem schnellen Abfall hin zu kritischen Zellspannungen. Passt den Wert an, aktuell ist gesetzt 130W.)
 
@@ -350,10 +348,10 @@ Bei Abfall unter einen Wert, der 15% über der eingestellten (monatlichen) Entla
 Diese Routine nutzt eine **Forecastfunktion** im HA (siehe 1.1) zur Justierung der Entladegrenze der Akkupacks.
 
 Auslöser für die Betrachtung sind:
-- Sonnenuntergang
-- Sonnenaufgang
+- Sonnenuntergang 
+- Sonnenaufgang +45 Min
 - Aufwachen des Hubs (über einen Devicetracker)
-- stündlich zw. 19:00 und 22:00
+- weitere Auslöser selbst ergänzen
 
 **Ziel**: Einstellen der optimalen Depth of Charge für den (nächsten) Tag.
 
