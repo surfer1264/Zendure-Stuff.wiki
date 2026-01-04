@@ -14,7 +14,7 @@ Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt
 
 ### Geeignet für
 
-|Ihr habt folgendes Environment....| dann sind folgende Modis geeignet:|
+|Ihr habt folgendes Environment....| dann sind folgende Regler-Modis geeignet:|
 |---|---|
 |SF1200 / SF2000 / separater Wechselrichter absolut angesteuert | Modus 1 (EZ1) und 4 (MAN) und 5 (SMT)|
 |SF1200 / SF2000 / separater Wechselrichter relativ angesteuert | Modus 2 (HMS) und 4 (MAN) und 5 (SMT)|
