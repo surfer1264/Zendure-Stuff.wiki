@@ -62,6 +62,7 @@ Diese Hilfssensoren müssen angelegt werden. Es gibt dafür drei Wege:
 |Sensorname|Entität|Sensortyp|
 |---|---|---|
 |Regler Init|input_button.regler_init|Taste, Dient der Re-Initialisierung der Reglerparameter von der Oberfläche/Dashboard aus|
+|Regler AdHocMsg|input_button.regler_adhocmsg|Taste, Dient der Versendung einer Statusnachricht von der Oberfläche/Dashboard aus|
 |Regel-Algorithmus aktiv|input_boolean.regler_aktiv|Boolsche Eingabe, Schalter, Hier wird nur die Reglerfunktion selbst deaktiviert, die verbleibenden HA-Energiemodi bleiben aktiv|
 |Regler WR Aus|input_boolean.regler_wr_aus|Boolsche Eingabe, Schalter, Wechselrichter EIN/AUS|
 |Batterie kritisch|input_boolean.batterie_kritisch|Boolsche Eingabe|
