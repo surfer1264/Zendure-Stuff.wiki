@@ -289,6 +289,15 @@ Die Verfügbarkeit der Geräte wird hier über Device-Tracker-Entitäten der Fri
 
 Die ganze Routine kann deaktiviert werden. Sie erfüllt "nur" eine Nachrichtenfunktion. Die Routine ist generisch und kann um weitere Devicetracker ergänzt werden, die nur mit dem entsprechenden Nachrichtenknoten zu verbinden sind.
 
+### (3.7) Spezial: AdHoc-Status Nachricht versenden
+
+Über das DashBoard kann eine AdHoc-Status-Nachricht generiert werden. (Button: AdHocMsg) 
+Je nach Konfiguration in (1.1.) wird die Nachricht entweder über Whatsigram versendet oder als Notification im HA.
+
+
+
+
+
 ## Dashboard
 
 ### (4.1) (4.2) Reaktion auf Änderungen im Dashboard
