@@ -26,6 +26,10 @@ Gleichzeitig glättet der Sensor den Original-P1.
 
 Regelgröße = Istleistung − Sollwert
 
+
+![](https://forum.zendure.com/assets/files/2025-12-21/1766309224-489986-image.png)
+
+
 ---
 
 ## Eigenschaften
