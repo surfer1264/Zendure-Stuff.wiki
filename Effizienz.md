@@ -39,7 +39,7 @@ Für die Umsetzung braucht man diverse Entitäten
 
 [utility.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/effizienz/utility.yaml)
 
-- Die Datei _utility.yaml_ im Konfigurationsverzeichnis anlegen.
+- Die Datei `_utility.yaml_` im Konfigurationsverzeichnis anlegen.
 - Einen Eintrag in der `configuration.yaml` erstellen mit  `utility_meter: !include utility.yaml`
 
 Ein Beispieleintrag in der utiliy.yaml
