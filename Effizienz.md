@@ -120,7 +120,7 @@ In der obigen template.yaml sind daher vier weitere Sensoren enthalten, die
 - den ac-Einspeiswert 
 - den Systemwirkungsgrad
 
-an den jeweiligen Zeitgrenzen speichern.
+an den jeweiligen Zeitgrenzen (Stunde, Tag) speichern.
 
 Anpassungen sind eigentlich nicht erforderlich, da dieser Sensor sich ausschließlich auf die zuvor definierten Wirkungsgradsensoren bezieht. Trotzdem bitte die Namensgebung kontrollieren. (Manchmal ist mir die Vergabe der Sensornamen ein Rätsel)
 
