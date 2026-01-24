@@ -29,7 +29,7 @@ Es werden Energiewerte benutzt (Wh), keine Powerwerte (W). Letzteres sind nur Mo
 
 Für die Umsetzung braucht man diverse Entitäten
 
-- Wir benötigen eine zeitliche Abgrenzung der Energiewerte (Stunde, Tag, Monat....). Home Assistent bietet hierfür sogenannte **Verbrauchssensoren **(utility-meter) an, die diese Abgrenzung ermöglichen
+- Wir benötigen eine zeitliche Abgrenzung der Energiewerte (Stunde, Tag, Monat....). Home Assistent bietet hierfür sogenannte **Verbrauchssensoren**(utility-meter) an, die diese Abgrenzung ermöglichen.
 
 - Auf Basis dieser Verbrauchssensoren lassen sich die Wirkungsgrade berechnen. Hierfür verwenden wir klassische Template-Sensoren
 
