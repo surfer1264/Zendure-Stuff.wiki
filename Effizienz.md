@@ -144,7 +144,7 @@ Kurz vor Ablauf der Stunde wird hier der Systemwirkungsgrad (Stunde) in dem neue
 
 [Dashboard](https://github.com/surfer1264/Zendure-Stuff/blob/main/effizienz/dashboard1)
 
-Fügt den Dashboard Code in eine neue Dashboard Datei ein. Ggf. sind Sensornamen anzupassen.
+Fügt den Dashboard Code in eine neue Dashboard Datei ein. Bis auf das Gauge Diagramm links unten sollte nicht viel anzupassen sein.
 
 <img width="1500" alt="image" src="https://github.com/user-attachments/assets/cf0a4deb-5b1f-47f0-89d2-ebda22aba5d6" />
 
