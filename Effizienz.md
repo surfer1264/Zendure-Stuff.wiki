@@ -67,6 +67,8 @@ je
 - Tag 
 - Monat
 
+**Wichtig:** Hier müssen definitiv die Sensornamen Eurer Konfiguration entsprechend angepasst werden!! Die Stelle ist oben gekennzeichnet mit `#Sensorname ändern`
+
 **Wichtig:** Die Verbrauchssensoren werden an den Zeitgrenzen zurückgesetzt auf Null, automatisch. Das ist das Wesen dieser Verbrauchssensoren.
 
 ## Wirkungsgrad-Entitäten
