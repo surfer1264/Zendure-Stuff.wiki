@@ -150,6 +150,12 @@ Kurz vor Ablauf der Stunde wird hier der Systemwirkungsgrad (Stunde) in dem neue
 
 Fügt den Dashboard Code in eine neue Dashboard Datei ein. Bis auf das Gauge Diagramm links unten sollte nicht viel anzupassen sein.
 
+Für das Dashboard nutze ich folgende HACS-Pakete
+
+- Gauge Card Pro (Gauge links unten)
+- apexcharts-card (die beiden Grafiken) 
+- iOS Themes - Dark Mode and Light Mode (Background)
+
 <img width="1500" alt="image" src="https://github.com/user-attachments/assets/cf0a4deb-5b1f-47f0-89d2-ebda22aba5d6" />
 
 
