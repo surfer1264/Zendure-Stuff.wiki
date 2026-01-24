@@ -18,7 +18,7 @@ Systemwirkungsgrad = ac / (pv + entladen - laden)
 
 Diese Methode funktioniert zur Tag- und Nachtzeit.
 
-Es werden Energiewerte benutzt (wh), kein Powerwerte (W). Letzteres sind nur Momentanwerte und lassen keine zeitliche Betrachtung zu.
+Es werden Energiewerte benutzt (Wh), keine Powerwerte (W). Letzteres sind nur Momentanwerte und lassen keine zeitliche Betrachtung zu.
 
 
 * Umsetzung
