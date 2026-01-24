@@ -37,6 +37,35 @@ Für die Umsetzung braucht man diverse Entitäten
 
 ## Verbrauchssensoren
 
+[utility.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/effizienz/utility.yaml)
+
+- Die Datei _utility.yaml_ im Konfigurationsverzeichnis anlegen.
+- Einen Eintrag in der `configuration.yaml` erstellen mit  `utility_meter: !include utility.yaml`
+
+Ein Beispieleintrag in der utiliy.yaml
+
+Ein Stunden-Verbrauchs-Sensor
+```
+sf_akku_laden_hourly:
+  unique_id: sf_akku_laden_hourly
+  source: sensor.solarherwegh_aggr_charge_total #Sensorname ändern
+  name: Hourly Charging Energy
+  cycle: hourly
+```
+
+Die utility.yaml enthält die Energie-Verbrauchssensoren für 
+
+- Akku laden (DC; Zendure
+- Akku Entladen (DC, Zendure)
+- PV Input (DC, Zendure)
+- Output Home (DC, Zendure)
+- Einspeisung Home (AC, Shelly)
+
+je
+- Stunde
+- Tag 
+- Monat
+
 ## Wirkungsgrad-Entitäten
 
 ## Darstellungs-Entitäten (Verlaufsgrafiken)
