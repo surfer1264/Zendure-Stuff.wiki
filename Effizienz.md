@@ -63,9 +63,11 @@ je
 - Tag 
 - Monat
 
+**Wichtig:** Die Verbrauchssensoren werden an den Zeitgrenzen zurückgesetzt auf Null, automatisch. Das ist das Wesen dieser Verbrauchssensoren.
+
 ## Wirkungsgrad-Entitäten
 
-Aus den Verbrauchssensoren werden die Wirkungsgrad-Sensoren errechnet. (Template Sensoren)
+Aus den Verbrauchssensoren werden die Wirkungsgrad-Sensoren errechnet/abgeleitet. (Template Sensoren)
 
 [template.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/effizienz/template.yaml)
 
@@ -74,7 +76,7 @@ Aus den Verbrauchssensoren werden die Wirkungsgrad-Sensoren errechnet. (Template
 
 Ein Beispieleintrag in der template.yaml
 
-Systemwirkungsgrad Stunde, Anpassungen sind eigentlich nicht erforderlich, da dieser Sensor sich ausschließlich auf die zuvor definierten Verbrauchssensoren bezieht. Trotzdem bitte die Namensgebung kontrollieren. (Manchmal ist mir die Vergabe der Sensornamen ein Rätsel)
+_**Systemwirkungsgrad Stunde**_, Anpassungen sind eigentlich nicht erforderlich, da dieser Sensor sich ausschließlich auf die zuvor definierten Verbrauchssensoren bezieht. Trotzdem bitte die Namensgebung kontrollieren. (Manchmal ist mir die Vergabe der Sensornamen ein Rätsel)
 
 ```
     - name: "Solarflow PV→AC Systemwirkungsgrad Hour"
@@ -103,9 +105,44 @@ für jeweils
 - Tag
 - Monat
 
-
-
+**Wichtig:** Da die Verbrauchssensoren an den Zeitgrenzen (Stunde, Tag, Monat) zurückgesetzt werden, starten auch die Wirkungsgradsensoren wieder bei NULL nach dem Start einer Stunde, Tages, Monats.
 
 ## Darstellungs-Entitäten (Verlaufsgrafiken)
+
+Durch das Zurücksetzen der Wirkungsgrad-Sensoren muss man VOR dem Reset die Werte "retten".
+
+In der obigen template.yaml sind daher vier weitere Sensoren enthalten, die
+
+- den ac-Einspeiswert 
+- den Systemwirkungsgrad
+
+an den jeweiligen Zeitgrenzen speichern.
+
+Anpassungen sind eigentlich nicht erforderlich, da dieser Sensor sich ausschließlich auf die zuvor definierten Wirkungsgradsensoren bezieht. Trotzdem bitte die Namensgebung kontrollieren. (Manchmal ist mir die Vergabe der Sensornamen ein Rätsel)
+
+
+Beispiel:
+
+```
+# Sensoren für Scatter Chart Diagramme
+- trigger:
+  - platform: time_pattern
+    minutes: 59
+  sensor:
+    - name: "Solarflow Stundendaten"
+      unique_id: sf_pv_ac_system_wirkungsgrad_hourly_scatter
+      unit_of_measurement: "%"
+      state_class: measurement
+      state: >
+        {{ states('sensor.solarflow_pv_ac_systemwirkungsgrad_hour') | float(0) }}
+```
+
+Kurz vor Ablauf der Stunde wird hier der Systemwirkungsgrad (Stunde) in dem neuen Sensor "Solarflow Stundendaten" gespeichert.
+
+
+## Darstellung
+
+
+
 
   
