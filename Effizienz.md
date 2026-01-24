@@ -14,7 +14,7 @@ Da man den Akku mit berücksichtigen muss:
 Systemwirkungsgrad = ac / (pv + entladen - laden)
 
 - laden = Lade-Energie - ein Wert aus der Z-HA Integration, die der Hub liefert
-- entladen = entlade-Energie - ein Wert aus der Z-HA Integration, die der Hub liefert
+- entladen = Entlade-Energie - ein Wert aus der Z-HA Integration, die der Hub liefert
 
 Diese Methode funktioniert zur Tag- und Nachtzeit.
 
