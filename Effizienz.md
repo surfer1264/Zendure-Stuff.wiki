@@ -32,9 +32,6 @@ Für die Umsetzung braucht man diverse Entitäten
 - Für die Darstellung in entsprechenden Diagrammen benötigt man weitere Sensoren, die die jeweiligen Stunden, Tages, Wochenwerte als finale Werte aufnehmen.
 
 
-
-
-
 ## Verbrauchssensoren
 
 [utility.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/effizienz/utility.yaml)
@@ -67,6 +64,47 @@ je
 - Monat
 
 ## Wirkungsgrad-Entitäten
+
+Aus den Verbrauchssensoren werden die Wirkungsgrad-Sensoren errechnet. (Template Sensoren)
+
+[template.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/effizienz/template.yaml)
+
+- Die Datei `template.yaml` im Konfigurationsverzeichnis anlegen.
+- Einen Eintrag in der `configuration.yaml` erstellen mit  `template: !include template.yaml`
+
+Ein Beispieleintrag in der template.yaml
+
+Systemwirkungsgrad Stunde, Anpassungen sind eigentlich nicht erforderlich, da dieser Sensor sich ausschließlich auf die zuvor definierten Verbrauchssensoren bezieht. Trotzdem bitte die Namensgebung kontrollieren. (Manchmal ist mir die Vergabe der Sensornamen ein Rätsel)
+
+```
+    - name: "Solarflow PV→AC Systemwirkungsgrad Hour"
+      unique_id: sf_pv_ac_system_wirkungsgrad_hourly
+      unit_of_measurement: "%"
+      state: >
+        {% set laden = states('sensor.hourly_charging_energy')|float(0)|round(2) %}
+        {% set entladen = states('sensor.hourly_discharging_energy')|float(0)|round(2) %}  
+        {% set pv = states('sensor.hourly_solarpower_energy')|float(0)|round(2) %}
+        {% set ac = states('sensor.hourly_ac_power_home_energy')|float(0)|round(2) %}
+        {% set input = (pv + entladen - laden)|float(0) %}
+        {% if (input > 0) %}
+          {{ (ac / input * 100) | round(1) }}
+        {% else %}
+          0
+        {% endif %}
+```
+
+Angelegt werden hier zwei Sensoren:
+
+- AC/DC Wirkungsgrad (AC Eingang / DC-Ausgang), beinhaltet die WR-Effiziemz
+- AC/PV Systemwirkungsgrad 
+
+für jeweils 
+- Stunde
+- Tag
+- Monat
+
+
+
 
 ## Darstellungs-Entitäten (Verlaufsgrafiken)
 
