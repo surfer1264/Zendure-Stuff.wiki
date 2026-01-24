@@ -35,10 +35,10 @@ Für die Umsetzung braucht man diverse Entitäten
 
 
 
-** Verbrauchssensoren
+## Verbrauchssensoren
 
-** Wirkungsgrad-Entitäten
+## Wirkungsgrad-Entitäten
 
-** 
+## Darstellungs-Entitäten (Verlaufsgrafiken)
 
   
