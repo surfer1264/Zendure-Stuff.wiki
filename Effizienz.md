@@ -146,7 +146,7 @@ Kurz vor Ablauf der Stunde wird hier der Systemwirkungsgrad (Stunde) in dem neue
 
 Fügt den Dashboard Code in eine neue Dashboard Datei ein. Ggf. sind Sensornamen anzupassen.
 
-<img width="2145" height="1260" alt="image" src="https://github.com/user-attachments/assets/cf0a4deb-5b1f-47f0-89d2-ebda22aba5d6" />
+<img width="1500" alt="image" src="https://github.com/user-attachments/assets/cf0a4deb-5b1f-47f0-89d2-ebda22aba5d6" />
 
 
 
