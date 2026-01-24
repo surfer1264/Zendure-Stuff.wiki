@@ -21,7 +21,7 @@ Diese Methode funktioniert zur Tag- und Nachtzeit.
 Es werden Energiewerte benutzt (Wh), keine Powerwerte (W). Letzteres sind nur Momentanwerte und lassen keine zeitliche Betrachtung zu.
 
 
-* Umsetzung
+# Umsetzung
 
 Für die Umsetzung braucht man diverse Entitäten
 
