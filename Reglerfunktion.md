@@ -143,5 +143,5 @@ Das Regelsignal pendelt damit zwischen den Einspeisegrenzen. Jede Anforderung in
 ### Schamtische Darstellung
 am Besten in einem neuen Tab öffnen: [RAW](https://raw.githubusercontent.com/surfer1264/Zendure-Stuff/main/Schema%20HARegelung.jpg)
 
-![Schema HA Regelung](https://github.com/surfer1264/Zendure-Stuff/blob/main/Schema%20HARegelung.jpg)
+<img width="1200" alt="image" src="https://github.com/user-attachments/assets/4c28cdb0-def9-439d-8a4f-c7da8bdcde70" />
 
