@@ -22,9 +22,9 @@ https://github.com/surfer1264/Zendure-Stuff/blob/main/HARegelung
 
 Wenn Ihr den Flow importiert habt, seht Ihr farbliche Gruppierungen von Routinen:
 
-1️⃣ Initalisierung, der "gelbe" Bereich: Hier werden alle Vorbereitungen getroffen, die Konfiguration abgelegt, Variablen initialisiert. Hier ist in (1.1)  die Konfiguration für Euer System abzubilden. Wichtig!
+1️⃣ Initalisierung, der "gelbe" Bereich: Hier werden alle Vorbereitungen getroffen, die Konfiguration abgelegt, Variablen initialisiert. Hier ist in (1.1)  die Konfiguration für Euer System abzubilden. **Wichtig**!
 
-2️⃣ Regelung und Ansteuerung Wechselrichter, der "grüne" Bereich: Hier befindet sich de Regelalgorithmus (2) und die Wechselrichteransteuerung (2.x). Hier sind kleine Anpassungen erforderlich. Achtet auf die entsprechenden Hinweise.
+2️⃣ Regelung und Ansteuerung Wechselrichter, der "grüne" Bereich: Hier befindet sich der Regelalgorithmus (2) und die Wechselrichteransteuerung (2.x). Hier sind kleine Anpassungen erforderlich. Achtet auf die entsprechenden Hinweise.
 
 3️⃣ Monitoring, der "orange Bereich", Hier werden bestimmte Ereignisse überwacht (Spannung, SoC Level, oder der Ausfall von Geräten); Hier sind vor Inbetriebnahme in jedem Fall die Sensornamen zu überprüfen.
 
