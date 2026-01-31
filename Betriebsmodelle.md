@@ -1,6 +1,6 @@
 ### Betrieb mit Home Assistent, installierter Z-HA-Integration und Zendure Cloud
 
-<img width="1200" alt="image" src="https://github.com/user-attachments/assets/b97f3931-adb1-4464-9530-b63fa4f6713e" />
+<img width="1200" alt="image" src="https://github.com/user-attachments/assets/1c43b23c-bcd7-4ea2-9032-e6ba0580e59d" />
 
 
 ### Betrieb mit Home Assistent, installierter Z-HA-Integration ohne Zendure Cloud
