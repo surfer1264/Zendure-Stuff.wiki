@@ -4,7 +4,6 @@
 
 Ich habe mit HA auf Basis der Z-HA Integration ein eigenes Reglersystem erstellt:
 
-![image](https://github.com/user-attachments/assets/d2eb6f8b-3f55-464b-98dd-d3b3cc12ae11)
 
 <img width="1200" alt="image" src="https://github.com/user-attachments/assets/4a79f00d-73a2-4cd7-9543-6edfeffd441f" />
 
