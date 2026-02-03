@@ -22,6 +22,7 @@ BMS Firmware | softVersion | v2.0.31 | int | Software version BMS
 |Akku entladen|0,09 kWh|aggr_discharge_total|amount discharged energy|
 |Akku geladen| 0,02 kWh|aggr_charge_total|amount charged energy|
 |Solar-Energie erzeugt| 0,07 kWh|aggr_solar_total|amount of produced solar energy|
+|Home Einspeisung total| 165 kwh|aggr_output_home_total|amount of energy provided to home|
 |Ausgangsleistung| 9 W|output_home_power|output power to home electricity|
 |Batterieanzahl| 2|pack_num|number of battery packs|
 |Batterie Ausgangsleistung| 0 W|pack_input_power|battery pack input power (discharging)|
