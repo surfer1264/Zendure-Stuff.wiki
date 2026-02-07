@@ -7,7 +7,8 @@
 
 Laden mit pulsierendem Ladeeefekt (in grün)
 
-<img height="219" alt="image" src="https://github.com/user-attachments/assets/e226904c-bcf8-4cec-84a4-5d7700ba7418" />
+<img height="220" alt="image" src="https://github.com/user-attachments/assets/a30ab0d4-c88c-4e1f-b00e-ab0e2caf2401" />
+
 
 
 ## Custom-Batterie-Card
