@@ -46,6 +46,10 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
 - label_name: AB2000 (Dein Name)
 - max_power: 600 (Lade/Entladeleistung des Akkus, hierüber wird die Geschweindigkeit des Pulsierens gesteuert
 
+## Code
+
+https://github.com/surfer1264/Zendure-Stuff/blob/main/Battery_Card/custom-button-card
+
 
 ```
 type: custom:button-card
