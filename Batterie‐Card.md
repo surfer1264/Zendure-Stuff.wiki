@@ -24,6 +24,7 @@ Entladen
 - Manuelle Card hinzufügen zum Dashboard
 - Code einfügen
 - Sensornamen austauschen/anpassen (Zeile 3 bis 8)
+- Labelnamen vergeben
 - Fertig
 
 ````
