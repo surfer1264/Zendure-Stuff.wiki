@@ -5,18 +5,9 @@
 
 ## Design
 
-Standby
-
-<img height="223" alt="image" src="https://github.com/user-attachments/assets/9ed65891-465a-4cf0-9dac-5668a611d39a" />
-
 Laden mit pulsierendem Ladeeefekt (in grün)
 
-<img height="218" alt="image" src="https://github.com/user-attachments/assets/2af98e10-972b-4422-a7c3-981c312de739" />
-
-Entladen mit pulsierendem Entladeeffekt (in rot)
-
-<img height="212" alt="image" src="https://github.com/user-attachments/assets/eac84464-7781-4cf1-b1ee-c43522f614d1" />
-
+<img height="219" alt="image" src="https://github.com/user-attachments/assets/e226904c-bcf8-4cec-84a4-5d7700ba7418" />
 
 
 ## Custom-Batterie-Card
