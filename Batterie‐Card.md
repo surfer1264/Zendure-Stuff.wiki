@@ -11,10 +11,11 @@ Laden mit pulsierendem Ladeeefekt (in grün)
 
 - 5 Sektoren farblich von rot nach grün
 - Rahmen entspricht Ladezustand (von rot nach grün)
-- Lade-/Entladeleistung
+- Lade-/Entladeleistung, Soc-Level als Wert
 - Status: "Standby", Ladepfeil Ab, Entladepfeil Auf, "n/a" im obersten Segemnt
 - pulsierender Rahmen um den Akkukörper (rot: Entladen; grün: Laden)
 - Zellspannung (min/max)
+- Verwendung der 5 Standardsensoren eines Akkus
 
 ## Custom-Batterie-Card
 
