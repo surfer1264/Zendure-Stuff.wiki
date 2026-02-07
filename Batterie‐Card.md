@@ -1,0 +1,157 @@
+## Voraussetzung
+
+HACS Paket: custom:button-card
+
+## Custom-Batterie-Card
+
+- Manuelle Card hinzufügen zum Dashboard
+- Code einfügen
+- Sensornamen austauschen/anpassen (Zeile 3 bis 8)
+- Fertig
+
+````
+type: custom:button-card
+variables:
+  soc_sensor: sensor.AKKU_soc_level
+  state_sensor: sensor.AKKU_state
+  power_sensor: sensor.AKKU_power
+  min_vol_sensor: sensor.AKKU_min_vol
+  max_vol_sensor: sensor.AKKU_max_vol
+  label_name: L2
+entity: "[[[ return variables.soc_sensor ]]]"
+show_name: false
+theme: liquid glass
+font-family: monospace
+show_icon: false
+show_state: true
+state_display: |
+  [[[
+    const s = states[variables.soc_sensor];
+    const isOff = !s || ['unavailable', 'unknown'].includes(s.state);
+    const valText = isOff ? 'n/a' : parseFloat(s.state).toFixed(0) + ' %';
+    const textColor = isOff ? '#999999' : '#ffffff';
+    
+    return `
+      <div style="display: flex; justify-content: center; align-items: center; gap: 8px; height: 16px; font-family: monospace; font-size: 16px; font-weight: 700; color: ${textColor};">
+        <span>${variables.label_name}:</span>
+        <span>${valText}</span>
+      </div>
+    `;
+  ]]]
+styles:
+  grid:
+    - grid-template-areas: "'header' 'batt' 'power' 'cells'"
+    - grid-template-columns: 1fr
+    - grid-template-rows: 16px auto 20px 16px
+  card:
+    - padding: 4px 8px 8px 8px
+    - border-radius: 16px
+    - background: var(--ha-card-background, var(--card-background-color, '#1c1c1e'))
+    - box-shadow: var(--ha-card-box-shadow, '0px 2px 8px rgba(0,0,0,0.3)')
+    - border: 1px solid rgba(255,255,255,0.05)
+    - height: 200px
+  state:
+    - grid-area: header
+    - align-self: start
+  custom_fields:
+    batt:
+      - grid-area: batt
+      - display: flex
+      - justify-content: center
+      - align-items: center
+      - margin-top: "-2px"
+      - margin-bottom: 2px
+    power:
+      - grid-area: power
+      - font-size: 16px
+      - font-weight: 600
+      - align-self: center
+    cells:
+      - grid-area: cells
+      - font-size: 12px
+      - align-self: center
+custom_fields:
+  cells: |
+    [[[
+      const minS = states[variables.min_vol_sensor];
+      const maxS = states[variables.max_vol_sensor];
+      const isOff = !minS || minS.state === 'unavailable' || !maxS || maxS.state === 'unavailable';
+      const cellCol = isOff ? '#888888' : 'rgba(230,230,230,0.9)';
+      if (isOff) return `<span style="color: ${cellCol};">- / -</span>`;
+      const fmt = v => parseFloat(v).toFixed(2) + ' V';
+      return `<span style="color: ${cellCol};">${fmt(minS.state)} / ${fmt(maxS.state)}</span>`;
+    ]]]
+  batt: |
+    [[[
+      const sState = states[variables.soc_sensor];
+      const isOff = !sState || ['unavailable', 'unknown'].includes(sState.state);
+      const socVal = isOff ? 0 : Math.max(0, Math.min(100, parseFloat(sState.state)));
+      const segCount = 5;
+      const hPerSeg = 100 / segCount;
+      const bColors = ['#ff0000', '#ff7f00', '#ffd600', '#c6ff00', '#00c853'];
+      const activeColor = isOff ? '#888888' : bColors[Math.min(Math.floor(socVal / 20), 4)];
+      
+      const bStatus = states[variables.state_sensor]?.state;
+      let bArrow = 'n/a';
+      let bArrowCol = '#888888';
+      let glowStyle = 'none';
+
+      if (!isOff) {
+        if (bStatus === '1') { 
+          bArrow = '↑'; 
+          bArrowCol = '#00e676';
+          glowStyle = '0px 0px 12px 2px rgba(0, 230, 118, 0.4)';
+        }
+        else if (bStatus === '2') { 
+          bArrow = '↓'; 
+          bArrowCol = '#ff5252';
+          glowStyle = '0px 0px 12px 2px rgba(255, 82, 82, 0.4)';
+        }
+        else { 
+          bArrow = 'Standby'; 
+          bArrowCol = '#ffffff';
+        }
+      }
+
+      let battHtml = `<div style="display: flex; flex-direction: column; align-items: center;">`;
+      battHtml += `<div style="width: 18px; height: 5px; background: ${activeColor}; border-radius: 2px 2px 0 0; margin-bottom: -1px;"></div>`;
+      
+      // Batteriekörper mit dynamischem Glow
+      battHtml += `
+        <div style="
+          position: relative; 
+          width: 60px; 
+          height: 100px; 
+          display: flex; 
+          flex-direction: column-reverse; 
+          gap: 3px; 
+          border: 2px solid ${activeColor}; 
+          border-radius: 6px; 
+          padding: 3px; 
+          box-sizing: border-box; 
+          background: rgba(0,0,0,0.2);
+          box-shadow: ${glowStyle};
+          transition: box-shadow 0.5s ease;
+        ">
+          <div style="position: absolute; top: 3px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: bold; color: ${bArrowCol}; z-index: 2; white-space: nowrap;">${bArrow}</div>`;
+      
+      for (let i = 0; i < segCount; i++) {
+        const sStart = i * hPerSeg;
+        const sFill = isOff ? 0 : Math.max(0, Math.min(1, (socVal - sStart) / hPerSeg));
+        battHtml += `
+          <div style="flex: 1; background: rgba(255,255,255,0.08); border-radius: 2px; position: relative; overflow: hidden;">
+            <div style="position: absolute; bottom: 0; width: 100%; height: ${sFill * 100}%; background: ${bColors[i]}; transition: height 0.4s ease;"></div>
+          </div>`;
+      }
+      battHtml += `</div></div>`;
+      return battHtml;
+    ]]]
+  power: |
+    [[[
+      const pS = states[variables.power_sensor];
+      const isOff = !pS || ['unavailable', 'unknown'].includes(pS.state);
+      const pText = isOff ? 'offline' : parseFloat(pS.state).toFixed(0) + ' W';
+      const pCol = isOff ? '#888888' : 'rgba(230,230,230,0.9)';
+      return `<span style="color: ${pCol}">${pText}</span>`;
+    ]]]
+```
