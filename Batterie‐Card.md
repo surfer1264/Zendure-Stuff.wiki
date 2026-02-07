@@ -14,7 +14,7 @@
 - Rahmen entspricht Ladezustand (von rot nach grün)
 - Lade-/Entladeleistung, Soc-Level als Wert
 - Status: "Standby", Ladepfeil Ab, Entladepfeil Auf, "n/a" im obersten Segemnt
-- pulsierender Rahmen um den Akkukörper (rot: Entladen; grün: Laden)
+- pulsierender Rahmen um den Akkukörper (rot: Entladen; grün: Laden, orange: Heizen)
 - dynamische Pulsieren, das sich der aktuellen Leistung anpasst
 - Zellspannung (min) und Temperatur
 - Temperatur-Textfarbe: Rot ab 50°C, Orange ab 40°C
