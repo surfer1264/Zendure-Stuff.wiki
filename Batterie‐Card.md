@@ -27,12 +27,12 @@ Laden mit pulsierendem Ladeeefekt (in grün)
 
 Es werden nur die Standardsensoren der Z-HA Integration verwendet
 
-- soc_sensor: sensor.AKKU_soc_level (SOC-Level)
-- state_sensor: sensor.AKKU_state (Status Akku: 1=Laden, 2=Entladen, 0= Standby)
-- power_sensor: sensor.AKKU_power (Lade- oder Entladepower)
-- min_vol_sensor: sensor.AKKU_min_vol (kleinste Zellspannung)
-- max_vol_sensor: sensor.AKKU_max_vol (größte Zellspannung)
-- temp_sensor: sensor.AKKU_max_temp (Temperatur des Akkus)
+- sensor.AKKU_soc_level (SOC-Level)
+- sensor.AKKU_state (Status Akku: 1=Laden, 2=Entladen, 0= Standby)
+- sensor.AKKU_power (Lade- oder Entladepower)
+- sensor.AKKU_min_vol (kleinste Zellspannung)
+- sensor.AKKU_max_vol (größte Zellspannung)
+- sensor.AKKU_max_temp (Temperatur des Akkus)
 
 ```
 type: custom:button-card
