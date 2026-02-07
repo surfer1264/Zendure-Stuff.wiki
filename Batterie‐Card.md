@@ -36,17 +36,23 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
 - sensor.AKKU_min_vol (kleinste Zellspannung)
 - sensor.AKKU_max_vol (größte Zellspannung)
 - sensor.AKKU_max_temp (Temperatur des Akkus)
+- binary_sensor.[HUB]_heat_state
+- label_name: AB2000 (Dein Name)
+- max_power: 600 (Lade/Entladeleistung des Akkus, hierüber wird die Geschweindigkeit des Pulsierens gesteuert
+
 
 ```
 type: custom:button-card
 variables:
-  soc_sensor: sensor.[AKKU_SN]_soc_level
-  state_sensor: sensor.[AKKU_SN]_state
-  power_sensor: sensor.[AKKU_SN]_power
-  min_vol_sensor: sensor.[AKKU_SN]_min_vol
-  max_vol_sensor: sensor.[AKKU_SN]_max_vol
-  temp_sensor: sensor.[AKKU_SN]_max_temp
+  soc_sensor: sensor.[AKKUSN]_soc_level
+  state_sensor: sensor.[AKKUSN]_state
+  power_sensor: sensor.[AKKUSN]_power
+  min_vol_sensor: sensor.[AKKUSN]_min_vol
+  max_vol_sensor: sensor.[AKKUSN]_max_vol
+  temp_sensor: sensor.[AKKUSN]_max_temp
+  heat_sensor: binary_sensor.[HUB]_heat_state
   label_name: AB2000
+  max_power: 600
 entity: "[[[ return variables.soc_sensor ]]]"
 show_name: false
 theme: liquid glass
@@ -107,7 +113,6 @@ custom_fields:
       if (!minS || minS.state === 'unavailable' || !tmpS || tmpS.state === 'unavailable') return `<span style="color: #888888;">- / -</span>`;
       
       const temp = parseFloat(tmpS.state);
-      // Temperaturfarbe: Rot ab 50°C, Orange ab 40°C
       const tempCol = temp > 50 ? '#ff5252' : temp > 40 ? '#ff7f00' : 'rgba(230,230,230,0.9)';
       
       const fmt = v => parseFloat(v).toFixed(2) + ' V';
@@ -118,12 +123,19 @@ custom_fields:
     [[[
       const sState = states[variables.soc_sensor];
       const pState = states[variables.power_sensor];
+      const hState = states[variables.heat_sensor];
       const isOff = !sState || ['unavailable', 'unknown'].includes(sState.state);
+      const isHeating = hState && (hState.state === 'on' || hState.state === '1');
       const socVal = isOff ? 0 : Math.max(0, Math.min(100, parseFloat(sState.state)));
       
-      // Dynamische Puls-Geschwindigkeit basierend auf Watt
       const watt = pState ? Math.abs(parseFloat(pState.state)) : 0;
-      let pulseSpeed = watt > 500 ? '0.6s' : watt > 300 ? '1s' : watt > 100 ? '1.8s' : '3s';
+      const maxP = variables.max_power;
+      
+      let pulseSpeed = '3s';
+      if (watt > (maxP * 0.75)) pulseSpeed = '0.6s';
+      else if (watt > (maxP * 0.5)) pulseSpeed = '1s';
+      else if (watt > (maxP * 0.25)) pulseSpeed = '1.8s';
+      else if (watt > 20) pulseSpeed = '2.5s';
 
       const segCount = 5;
       const hPerSeg = 100 / segCount;
@@ -136,17 +148,19 @@ custom_fields:
       let animation = 'none';
 
       if (!isOff) {
-        if (bStatus === '1') { // Laden
+        if (isHeating) {
+          bArrow = '♨';
+          bArrowCol = '#ff9800';
+          animation = `batt-pulse-heat 1.5s infinite ease-in-out`;
+        } else if (bStatus === '1') {
           bArrow = '↓'; 
           bArrowCol = '#00e676';
           animation = `batt-pulse-green ${pulseSpeed} infinite ease-in-out`;
-        }
-        else if (bStatus === '2') { // Entladen
+        } else if (bStatus === '2') {
           bArrow = '↑'; 
           bArrowCol = '#ff5252';
           animation = `batt-pulse-red ${pulseSpeed} infinite ease-in-out`;
-        }
-        else { 
+        } else {
           bArrow = 'Standby'; 
           bArrowCol = '#ffffff';
         }
@@ -163,6 +177,11 @@ custom_fields:
             0% { box-shadow: 0px 0px 4px 1px rgba(255, 82, 82, 0.2); }
             50% { box-shadow: 0px 0px 16px 3px rgba(255, 82, 82, 0.7); }
             100% { box-shadow: 0px 0px 4px 1px rgba(255, 82, 82, 0.2); }
+          }
+          @keyframes batt-pulse-heat {
+            0% { box-shadow: 0px 0px 4px 1px rgba(255, 152, 0, 0.2); }
+            50% { box-shadow: 0px 0px 16px 4px rgba(255, 152, 0, 0.8); }
+            100% { box-shadow: 0px 0px 4px 1px rgba(255, 152, 0, 0.2); }
           }
         </style>
         <div style="display: flex; flex-direction: column; align-items: center;">
