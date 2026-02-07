@@ -121,18 +121,21 @@ custom_fields:
       const bStatus = states[variables.state_sensor]?.state;
       let bArrow = 'n/a';
       let bArrowCol = '#888888';
-      let glowStyle = 'none';
+      let animation = 'none';
+      let glowColor = '';
 
       if (!isOff) {
-        if (bStatus === '1') { 
-          bArrow = '↑'; 
-          bArrowCol = '#00e676';
-          glowStyle = '0px 0px 12px 2px rgba(0, 230, 118, 0.4)';
-        }
-        else if (bStatus === '2') { 
+        if (bStatus === '1') { // Laden
           bArrow = '↓'; 
+          bArrowCol = '#00e676';
+          glowColor = 'rgba(0, 230, 118, 0.7)';
+          animation = 'batt-pulse-green 2s infinite';
+        }
+        else if (bStatus === '2') { // Entladen
+          bArrow = '↑'; 
           bArrowCol = '#ff5252';
-          glowStyle = '0px 0px 12px 2px rgba(255, 82, 82, 0.4)';
+          glowColor = 'rgba(255, 82, 82, 0.7)';
+          animation = 'batt-pulse-red 2s infinite';
         }
         else { 
           bArrow = 'Standby'; 
@@ -140,10 +143,24 @@ custom_fields:
         }
       }
 
-      let battHtml = `<div style="display: flex; flex-direction: column; align-items: center;">`;
+      let battHtml = `
+        <style>
+          @keyframes batt-pulse-green {
+            0% { box-shadow: 0px 0px 5px 1px rgba(0, 230, 118, 0.3); }
+            50% { box-shadow: 0px 0px 20px 4px rgba(0, 230, 118, 0.8); }
+            100% { box-shadow: 0px 0px 5px 1px rgba(0, 230, 118, 0.3); }
+          }
+          @keyframes batt-pulse-red {
+            0% { box-shadow: 0px 0px 5px 1px rgba(255, 82, 82, 0.3); }
+            50% { box-shadow: 0px 0px 20px 4px rgba(255, 82, 82, 0.8); }
+            100% { box-shadow: 0px 0px 5px 1px rgba(255, 82, 82, 0.3); }
+          }
+        </style>
+        <div style="display: flex; flex-direction: column; align-items: center;">
+      `;
+      
       battHtml += `<div style="width: 18px; height: 5px; background: ${activeColor}; border-radius: 2px 2px 0 0; margin-bottom: -1px;"></div>`;
       
-      // Batteriekörper mit dynamischem Glow
       battHtml += `
         <div style="
           position: relative; 
@@ -157,10 +174,20 @@ custom_fields:
           padding: 3px; 
           box-sizing: border-box; 
           background: rgba(0,0,0,0.2);
-          box-shadow: ${glowStyle};
-          transition: box-shadow 0.5s ease;
+          animation: ${animation};
         ">
-          <div style="position: absolute; top: 3px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: bold; color: ${bArrowCol}; z-index: 2; white-space: nowrap;">${bArrow}</div>`;
+          <div style="
+            position: absolute; 
+            top: 2px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            font-size: 16px;
+            font-weight: 900;
+            color: ${bArrowCol}; 
+            z-index: 2; 
+            white-space: nowrap;
+            text-shadow: 0px 0px 3px rgba(0,0,0,0.5);
+          ">${bArrow}</div>`;
       
       for (let i = 0; i < segCount; i++) {
         const sStart = i * hPerSeg;
@@ -181,4 +208,5 @@ custom_fields:
       const pCol = isOff ? '#888888' : 'rgba(230,230,230,0.9)';
       return `<span style="color: ${pCol}">${pText}</span>`;
     ]]]
+
 ```
