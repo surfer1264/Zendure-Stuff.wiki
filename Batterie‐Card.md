@@ -14,6 +14,7 @@ Laden mit pulsierendem Ladeeefekt (in grün)
 - Lade-/Entladeleistung, Soc-Level als Wert
 - Status: "Standby", Ladepfeil Ab, Entladepfeil Auf, "n/a" im obersten Segemnt
 - pulsierender Rahmen um den Akkukörper (rot: Entladen; grün: Laden)
+- dynamische Pulsieren, das sich der aktuellen Leistung anpasst
 - Zellspannung (min) und Temperatur
 - Verwendung der 6 Standardsensoren eines Akkus
 
