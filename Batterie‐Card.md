@@ -20,6 +20,11 @@ Laden mit pulsierendem Ladeeefekt (in grün)
 - Temperatur-Textfarbe: Rot ab 50°C, Orange ab 40°C
 - Verwendung der 6 Standardsensoren eines Akkus
 
+Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)
+
+<img width="542" height="219" alt="image" src="https://github.com/user-attachments/assets/9c6bb43b-e59a-4617-be43-6378ff865a2a" />
+
+
 ## Custom-Batterie-Card
 
 - Manuelle Card hinzufügen zum Dashboard
