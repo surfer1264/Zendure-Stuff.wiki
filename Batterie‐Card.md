@@ -2,6 +2,11 @@
 
 HACS Paket: custom:button-card
 
+## Design
+
+<img height="223" alt="image" src="https://github.com/user-attachments/assets/9ed65891-465a-4cf0-9dac-5668a611d39a" />
+
+
 ## Custom-Batterie-Card
 
 - Manuelle Card hinzufügen zum Dashboard
