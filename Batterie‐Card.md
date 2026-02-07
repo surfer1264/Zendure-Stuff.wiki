@@ -17,6 +17,7 @@ Laden mit pulsierendem Ladeeefekt (in grün)
 - pulsierender Rahmen um den Akkukörper (rot: Entladen; grün: Laden)
 - dynamische Pulsieren, das sich der aktuellen Leistung anpasst
 - Zellspannung (min) und Temperatur
+- Temperatur-Textfarbe: Rot ab 50°C, Orange ab 40°C
 - Verwendung der 6 Standardsensoren eines Akkus
 
 ## Custom-Batterie-Card
