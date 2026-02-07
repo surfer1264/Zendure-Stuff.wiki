@@ -10,6 +10,7 @@ Laden mit pulsierendem Ladeeefekt (in grün)
 <img height="220" alt="image" src="https://github.com/user-attachments/assets/a30ab0d4-c88c-4e1f-b00e-ab0e2caf2401" />
 
 - 5 Sektoren farblich von rot nach grün
+- Rahmen entspricht Ladezustand (von rot nach grün)
 - Lade-/Entladeleistung
 - Status: "Standby", Ladepfeil Ab, Entladepfeil Auf, "n/a" im obersten Segemnt
 - pulsierender Rahmen um den Akkukörper (rot: Entladen; grün: Laden)
