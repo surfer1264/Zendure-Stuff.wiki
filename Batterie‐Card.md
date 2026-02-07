@@ -17,7 +17,7 @@
 - pulsierender Rahmen um den Akkukörper (rot: Entladen; grün: Laden, orange: Heizen)
 - dynamische Pulsieren, das sich der aktuellen Leistung anpasst
 - Zellspannung (min) und Temperatur
-- Temperatur-Textfarbe: Rot ab 50°C, Orange ab 40°C
+- Temperatur-Textfarbe: Rot ab 50°C oder unter 0°C, Orange ab 35°C
 - Verwendung der Standardsensoren eines Akkus
 - Heizung wird durch oranges Pulsieren und ein Icon im oberen Segment signalisiert.
 - nicht verfügbarer Akku wird ausgegraut
