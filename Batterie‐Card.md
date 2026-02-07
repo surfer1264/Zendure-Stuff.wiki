@@ -32,16 +32,17 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
 - power_sensor: sensor.AKKU_power (Lade- oder Entladepower)
 - min_vol_sensor: sensor.AKKU_min_vol (kleinste Zellspannung)
 - max_vol_sensor: sensor.AKKU_max_vol (größte Zellspannung)
-
+- temp_sensor: sensor.AKKU_max_temp (Temperatur des Akkus)
 
 ```
 type: custom:button-card
 variables:
-  soc_sensor: sensor.[AKKU_SN]_soc_level
-  state_sensor: sensor.[AKKU_SN]_state
-  power_sensor: sensor.[AKKU_SN]_power
-  min_vol_sensor: sensor.[AKKU_SN]_min_vol
-  max_vol_sensor: sensor.[AKKU_SN]_max_vol
+  soc_sensor: sensor.[AKKU]_soc_level
+  state_sensor: sensor.[AKKU]_state
+  power_sensor: sensor.[AKKU]_power
+  min_vol_sensor: sensor.[AKKU]_min_vol
+  max_vol_sensor: sensor.[AKKU]_max_vol
+  temp_sensor: sensor.[AKKU]_max_temp
   label_name: AB2000
 entity: "[[[ return variables.soc_sensor ]]]"
 show_name: false
@@ -100,11 +101,13 @@ custom_fields:
     [[[
       const minS = states[variables.min_vol_sensor];
       const maxS = states[variables.max_vol_sensor];
-      const isOff = !minS || minS.state === 'unavailable' || !maxS || maxS.state === 'unavailable';
+      const tmpS = states[variables.temp_sensor];
+      const isOff = !minS || minS.state === 'unavailable' || !tmpS || tmpS.state === 'unavailable';
       const cellCol = isOff ? '#888888' : 'rgba(230,230,230,0.9)';
       if (isOff) return `<span style="color: ${cellCol};">- / -</span>`;
       const fmt = v => parseFloat(v).toFixed(2) + ' V';
-      return `<span style="color: ${cellCol};">${fmt(minS.state)} / ${fmt(maxS.state)}</span>`;
+      const fmt1 = v => parseFloat(v).toFixed(0) + ' °C';
+      return `<span style="color: ${cellCol};">${fmt(minS.state)} / ${fmt1(tmpS.state)}</span>`;
     ]]]
   batt: |
     [[[
@@ -206,5 +209,4 @@ custom_fields:
       const pCol = isOff ? '#888888' : 'rgba(230,230,230,0.9)';
       return `<span style="color: ${pCol}">${pText}</span>`;
     ]]]
-
 ```
