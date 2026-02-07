@@ -13,6 +13,7 @@ Laden mit pulsierendem Ladeeefekt (in grün)
 - Lade-/Entladeleistung
 - Status: "Standby", Ladepfeil Ab, Entladepfeil Auf, "n/a" im obersten Segemnt
 - pulsierender Rahmen um den Akkukörper (rot: Entladen; grün: Laden)
+- Zellspannung (min/max)
 
 ## Custom-Batterie-Card
 
