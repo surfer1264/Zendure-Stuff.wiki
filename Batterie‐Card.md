@@ -33,6 +33,7 @@
 - Sensornamen austauschen/anpassen (Zeile 3 bis 11)
 - Labelnamen vergeben
 - Fertig
+- für mehrere Akkus nebeneinander ist die Querstapel-Card zu benutzen
 
 Es werden nur die Standardsensoren der Z-HA Integration verwendet
 
