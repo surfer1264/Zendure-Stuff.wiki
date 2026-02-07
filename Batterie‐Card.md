@@ -5,7 +5,7 @@
 
 ## Design
 
-**Laden mit pulsierendem Ladeeefekt (in grün)**
+**Laden mit pulsierendem Ladeeefekt (in grün) und Pfeil nach unten**
 
 <img height="222" alt="image" src="https://github.com/user-attachments/assets/1d8c4059-5aa4-4edb-a914-d9903ab7e2ea" />
 
@@ -19,6 +19,7 @@
 - Zellspannung (min) und Temperatur
 - Temperatur-Textfarbe: Rot ab 50°C, Orange ab 40°C
 - Verwendung der Standardsensoren eines Akkus
+. Heizung wird durch oranges Pulsieren und ein Icon im oberen Segment signalisiert.
 
 **Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)**
 
