@@ -238,7 +238,7 @@ custom_fields:
     [[[
       const pS = states[variables.power_sensor];
       const isOff = !pS || ['unavailable', 'unknown'].includes(pS.state);
-      const pText = isOff ? 'offline' : parseFloat(pS.state).toFixed(0) + ' W';
+      const pText = isOff ? '-' : parseFloat(pS.state).toFixed(0) + ' W';
       const pCol = isOff ? '#888888' : 'rgba(230,230,230,0.9)';
       return `<span style="color: ${pCol}">${pText}</span>`;
     ]]]
