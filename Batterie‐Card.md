@@ -20,6 +20,7 @@
 - Temperatur-Textfarbe: Rot ab 50°C, Orange ab 40°C
 - Verwendung der Standardsensoren eines Akkus
 - Heizung wird durch oranges Pulsieren und ein Icon im oberen Segment signalisiert.
+- nicht verfügbarer Akku wird ausgegraut
 
 **Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)**
 
