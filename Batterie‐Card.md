@@ -30,7 +30,7 @@
 
 - Manuelle Card hinzufügen zum Dashboard
 - Code einfügen
-- Sensornamen austauschen/anpassen (Zeile 3 bis 11)
+- **Sensornamen austauschen/anpassen (Zeile 3 bis 11)**
 - Labelnamen vergeben
 - Fertig
 - für mehrere Akkus nebeneinander ist die Querstapel-Card zu benutzen (und dort werden die manuellen Cards hinzugefügt)
