@@ -7,7 +7,8 @@
 
 Laden mit pulsierendem Ladeeefekt (in grün)
 
-<img width="555" height="222" alt="image" src="https://github.com/user-attachments/assets/63f79c01-6c0c-49a3-ab34-d8022ad01905" />
+<img height="222" alt="image" src="https://github.com/user-attachments/assets/1d8c4059-5aa4-4edb-a914-d9903ab7e2ea" />
+
 
 - 5 Sektoren farblich von rot nach grün
 - Rahmen entspricht Ladezustand (von rot nach grün)
