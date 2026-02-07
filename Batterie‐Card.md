@@ -1,6 +1,7 @@
 ## Voraussetzung
 
-HACS Paket: [custom:button-card](https://github.com/custom-cards/button-card)
+- HACS Paket: [custom:button-card](https://github.com/custom-cards/button-card)
+- Z-HA Integration mit allen Sensoren der Zendure Systeme und Akkus
 
 ## Design
 
@@ -10,12 +11,11 @@ Standby
 
 Laden mit pulsierendem Ladeeefekt (in grün)
 
-<img height="221" alt="image" src="https://github.com/user-attachments/assets/bcd27c57-2f52-4738-a87c-309c29654483" />
+<img height="218" alt="image" src="https://github.com/user-attachments/assets/2af98e10-972b-4422-a7c3-981c312de739" />
 
 Entladen mit pulsierendem Entladeeffekt (in rot)
 
 <img height="212" alt="image" src="https://github.com/user-attachments/assets/eac84464-7781-4cf1-b1ee-c43522f614d1" />
-
 
 
 
@@ -26,6 +26,15 @@ Entladen mit pulsierendem Entladeeffekt (in rot)
 - Sensornamen austauschen/anpassen (Zeile 3 bis 8)
 - Labelnamen vergeben
 - Fertig
+
+Es werden nur die Standardsensoren der Z-HA Integration verwendet
+
+- soc_sensor: sensor.AKKU_soc_level (SOC-Level)
+- state_sensor: sensor.AKKU_state (Status Akku: 1=Laden, 2=Entladen, 0= Standby)
+- power_sensor: sensor.AKKU_power (Lade- oder Entladepower)
+- min_vol_sensor: sensor.AKKU_min_vol (kleinste Zellspannung)
+- max_vol_sensor: sensor.AKKU_max_vol (größte Zellspannung
+
 
 ````
 type: custom:button-card
