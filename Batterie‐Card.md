@@ -15,7 +15,7 @@ Laden mit pulsierendem Ladeeefekt (in grün)
 - Status: "Standby", Ladepfeil Ab, Entladepfeil Auf, "n/a" im obersten Segemnt
 - pulsierender Rahmen um den Akkukörper (rot: Entladen; grün: Laden)
 - Zellspannung (min) und Temperatur
-- Verwendung der 5 Standardsensoren eines Akkus
+- Verwendung der 6 Standardsensoren eines Akkus
 
 ## Custom-Batterie-Card
 
