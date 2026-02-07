@@ -33,7 +33,7 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
 - state_sensor: sensor.AKKU_state (Status Akku: 1=Laden, 2=Entladen, 0= Standby)
 - power_sensor: sensor.AKKU_power (Lade- oder Entladepower)
 - min_vol_sensor: sensor.AKKU_min_vol (kleinste Zellspannung)
-- max_vol_sensor: sensor.AKKU_max_vol (größte Zellspannung
+- max_vol_sensor: sensor.AKKU_max_vol (größte Zellspannung)
 
 
 ````
@@ -44,7 +44,7 @@ variables:
   power_sensor: sensor.AKKU_power
   min_vol_sensor: sensor.AKKU_min_vol
   max_vol_sensor: sensor.AKKU_max_vol
-  label_name: L2
+  label_name: A1
 entity: "[[[ return variables.soc_sensor ]]]"
 show_name: false
 theme: liquid glass
