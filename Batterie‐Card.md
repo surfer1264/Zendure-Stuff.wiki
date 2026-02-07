@@ -18,7 +18,7 @@ Laden mit pulsierendem Ladeeefekt (in grün)
 - dynamische Pulsieren, das sich der aktuellen Leistung anpasst
 - Zellspannung (min) und Temperatur
 - Temperatur-Textfarbe: Rot ab 50°C, Orange ab 40°C
-- Verwendung der 6 Standardsensoren eines Akkus
+- Verwendung der Standardsensoren eines Akkus
 
 Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)
 
@@ -29,7 +29,7 @@ Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)
 
 - Manuelle Card hinzufügen zum Dashboard
 - Code einfügen
-- Sensornamen austauschen/anpassen (Zeile 3 bis 8)
+- Sensornamen austauschen/anpassen (Zeile 3 bis 11)
 - Labelnamen vergeben
 - Fertig
 
