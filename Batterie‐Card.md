@@ -37,12 +37,12 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
 ```
 type: custom:button-card
 variables:
-  soc_sensor: sensor.[AKKU]_soc_level
-  state_sensor: sensor.[AKKU]_state
-  power_sensor: sensor.[AKKU]_power
-  min_vol_sensor: sensor.[AKKU]_min_vol
-  max_vol_sensor: sensor.[AKKU]_max_vol
-  temp_sensor: sensor.[AKKU]_max_temp
+  soc_sensor: sensor.[AKKU_SN]_soc_level
+  state_sensor: sensor.[AKKU_SN]_state
+  power_sensor: sensor.[AKKU_SN]_power
+  min_vol_sensor: sensor.[AKKU_SN]_min_vol
+  max_vol_sensor: sensor.[AKKU_SN]_max_vol
+  temp_sensor: sensor.[AKKU_SN]_max_temp
   label_name: AB2000
 entity: "[[[ return variables.soc_sensor ]]]"
 show_name: false
@@ -100,20 +100,28 @@ custom_fields:
   cells: |
     [[[
       const minS = states[variables.min_vol_sensor];
-      const maxS = states[variables.max_vol_sensor];
       const tmpS = states[variables.temp_sensor];
-      const isOff = !minS || minS.state === 'unavailable' || !tmpS || tmpS.state === 'unavailable';
-      const cellCol = isOff ? '#888888' : 'rgba(230,230,230,0.9)';
-      if (isOff) return `<span style="color: ${cellCol};">- / -</span>`;
+      if (!minS || minS.state === 'unavailable' || !tmpS || tmpS.state === 'unavailable') return `<span style="color: #888888;">- / -</span>`;
+      
+      const temp = parseFloat(tmpS.state);
+      // Temperaturfarbe: Rot ab 50°C, Orange ab 40°C
+      const tempCol = temp > 50 ? '#ff5252' : temp > 40 ? '#ff7f00' : 'rgba(230,230,230,0.9)';
+      
       const fmt = v => parseFloat(v).toFixed(2) + ' V';
       const fmt1 = v => parseFloat(v).toFixed(0) + ' °C';
-      return `<span style="color: ${cellCol};">${fmt(minS.state)} / ${fmt1(tmpS.state)}</span>`;
+      return `<span style="color: rgba(230,230,230,0.9);">${fmt(minS.state)} / </span><span style="color: ${tempCol}; font-weight: bold;">${fmt1(tmpS.state)}</span>`;
     ]]]
   batt: |
     [[[
       const sState = states[variables.soc_sensor];
+      const pState = states[variables.power_sensor];
       const isOff = !sState || ['unavailable', 'unknown'].includes(sState.state);
       const socVal = isOff ? 0 : Math.max(0, Math.min(100, parseFloat(sState.state)));
+      
+      // Dynamische Puls-Geschwindigkeit basierend auf Watt
+      const watt = pState ? Math.abs(parseFloat(pState.state)) : 0;
+      let pulseSpeed = watt > 500 ? '0.6s' : watt > 300 ? '1s' : watt > 100 ? '1.8s' : '3s';
+
       const segCount = 5;
       const hPerSeg = 100 / segCount;
       const bColors = ['#ff0000', '#ff7f00', '#ffd600', '#c6ff00', '#00c853'];
@@ -123,20 +131,17 @@ custom_fields:
       let bArrow = 'n/a';
       let bArrowCol = '#888888';
       let animation = 'none';
-      let glowColor = '';
 
       if (!isOff) {
         if (bStatus === '1') { // Laden
           bArrow = '↓'; 
           bArrowCol = '#00e676';
-          glowColor = 'rgba(0, 230, 118, 0.7)';
-          animation = 'batt-pulse-green 2s infinite';
+          animation = `batt-pulse-green ${pulseSpeed} infinite ease-in-out`;
         }
         else if (bStatus === '2') { // Entladen
           bArrow = '↑'; 
           bArrowCol = '#ff5252';
-          glowColor = 'rgba(255, 82, 82, 0.7)';
-          animation = 'batt-pulse-red 2s infinite';
+          animation = `batt-pulse-red ${pulseSpeed} infinite ease-in-out`;
         }
         else { 
           bArrow = 'Standby'; 
@@ -147,14 +152,14 @@ custom_fields:
       let battHtml = `
         <style>
           @keyframes batt-pulse-green {
-            0% { box-shadow: 0px 0px 5px 1px rgba(0, 230, 118, 0.3); }
-            50% { box-shadow: 0px 0px 20px 4px rgba(0, 230, 118, 0.8); }
-            100% { box-shadow: 0px 0px 5px 1px rgba(0, 230, 118, 0.3); }
+            0% { box-shadow: 0px 0px 4px 1px rgba(0, 230, 118, 0.2); }
+            50% { box-shadow: 0px 0px 16px 3px rgba(0, 230, 118, 0.7); }
+            100% { box-shadow: 0px 0px 4px 1px rgba(0, 230, 118, 0.2); }
           }
           @keyframes batt-pulse-red {
-            0% { box-shadow: 0px 0px 5px 1px rgba(255, 82, 82, 0.3); }
-            50% { box-shadow: 0px 0px 20px 4px rgba(255, 82, 82, 0.8); }
-            100% { box-shadow: 0px 0px 5px 1px rgba(255, 82, 82, 0.3); }
+            0% { box-shadow: 0px 0px 4px 1px rgba(255, 82, 82, 0.2); }
+            50% { box-shadow: 0px 0px 16px 3px rgba(255, 82, 82, 0.7); }
+            100% { box-shadow: 0px 0px 4px 1px rgba(255, 82, 82, 0.2); }
           }
         </style>
         <div style="display: flex; flex-direction: column; align-items: center;">
