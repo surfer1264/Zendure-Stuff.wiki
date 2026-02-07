@@ -9,9 +9,10 @@
 
 [Anleitung: Zendure SolarFlow & SuperBase in Home Assistent einbinden](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/)
 
-### Sehr gute Integration für die SF800Pro/SF2400AC
+### Sehr gute Integration für die SF800Pro/SF2400AC / Zendure Smart Flow AI
+Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Systeme in Home Assistant
 
-https://github.com/PalmManiac/zendure-smartflow-ai
+[Zendure Smart Flow AI](https://github.com/PalmManiac/zendure-smartflow-ai)
 
 ### Beste und umfängliche Dokumentation der Zendure-Einbindung und des Anlegens der Sensoren (zmaster42)
 
