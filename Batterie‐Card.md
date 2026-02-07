@@ -1,6 +1,6 @@
 ## Voraussetzung
 
-HACS Paket: custom:button-card
+HACS Paket: [custom:button-card](https://github.com/custom-cards/button-card)
 
 ## Design
 
