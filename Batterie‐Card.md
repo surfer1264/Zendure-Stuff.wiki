@@ -45,7 +45,7 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
 - sensor.AKKU_max_temp (Temperatur des Akkus)
 - binary_sensor.[HUB]_heat_state (on: Heizung an, off: Heizung aus)
 - label_name: AB2000 (Dein Name)
-- max_power: 600 (Lade/Entladeleistung des Akkus, hierüber wird die Geschweindigkeit des Pulsierens gesteuert
+- max_power: 600 (Lade/Entladeleistung, hierüber wird die Geschwindigkeit des Pulsierens gesteuert
 
 ## Code
 
