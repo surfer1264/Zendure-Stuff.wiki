@@ -8,11 +8,11 @@ Standby
 
 <img height="223" alt="image" src="https://github.com/user-attachments/assets/9ed65891-465a-4cf0-9dac-5668a611d39a" />
 
-Laden
+Laden mit pulsierendem Ladeeefekt (in grün)
 
-<img height="223" alt="image" src="https://github.com/user-attachments/assets/8e43ba72-0a6b-425a-a2c2-d96a4e480885" />
+<img height="221" alt="image" src="https://github.com/user-attachments/assets/bcd27c57-2f52-4738-a87c-309c29654483" />
 
-Entladen
+Entladen mit pulsierendem Entladeeffekt (in rot)
 
 <img height="212" alt="image" src="https://github.com/user-attachments/assets/eac84464-7781-4cf1-b1ee-c43522f614d1" />
 
