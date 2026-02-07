@@ -5,7 +5,7 @@
 
 ## Design
 
-Laden mit pulsierendem Ladeeefekt (in grün)
+**Laden mit pulsierendem Ladeeefekt (in grün)**
 
 <img height="222" alt="image" src="https://github.com/user-attachments/assets/1d8c4059-5aa4-4edb-a914-d9903ab7e2ea" />
 
@@ -20,7 +20,7 @@ Laden mit pulsierendem Ladeeefekt (in grün)
 - Temperatur-Textfarbe: Rot ab 50°C, Orange ab 40°C
 - Verwendung der Standardsensoren eines Akkus
 
-Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)
+**Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)**
 
 <img width="542" height="219" alt="image" src="https://github.com/user-attachments/assets/9c6bb43b-e59a-4617-be43-6378ff865a2a" />
 
