@@ -34,15 +34,15 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
 - max_vol_sensor: sensor.AKKU_max_vol (größte Zellspannung)
 
 
-````
+```
 type: custom:button-card
 variables:
-  soc_sensor: sensor.AKKU_soc_level
-  state_sensor: sensor.AKKU_state
-  power_sensor: sensor.AKKU_power
-  min_vol_sensor: sensor.AKKU_min_vol
-  max_vol_sensor: sensor.AKKU_max_vol
-  label_name: A1
+  soc_sensor: sensor.[AKKU_SN]_soc_level
+  state_sensor: sensor.[AKKU_SN]_state
+  power_sensor: sensor.[AKKU_SN]_power
+  min_vol_sensor: sensor.[AKKU_SN]_min_vol
+  max_vol_sensor: sensor.[AKKU_SN]_max_vol
+  label_name: AB2000
 entity: "[[[ return variables.soc_sensor ]]]"
 show_name: false
 theme: liquid glass
@@ -179,7 +179,7 @@ custom_fields:
             top: 2px; 
             left: 50%; 
             transform: translateX(-50%); 
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 900;
             color: ${bArrowCol}; 
             z-index: 2; 
