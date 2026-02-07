@@ -6,6 +6,9 @@ HACS Paket: custom:button-card
 
 <img height="223" alt="image" src="https://github.com/user-attachments/assets/9ed65891-465a-4cf0-9dac-5668a611d39a" />
 
+<img height="223" alt="image" src="https://github.com/user-attachments/assets/8e43ba72-0a6b-425a-a2c2-d96a4e480885" />
+
+
 
 ## Custom-Batterie-Card
 
