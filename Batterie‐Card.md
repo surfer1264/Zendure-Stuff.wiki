@@ -12,18 +12,17 @@
 ### Funktionen
 - 5 Sektoren farblich von rot nach grün
 - Rahmen entspricht Ladezustand (von rot nach grün)
-- Lade-/Entladeleistung, Soc-Level werden als Wert angezeigt
-- Status: "Standby", Ladepfeil Ab, Entladepfeil Auf, "n/a" im obersten Segemnt
-- pulsierender Rahmen um den Akkukörper (rot: Entladen; grün: Laden, orange: Heizen)
+- Anzeige Soc-Level
+- Anzeige Lade-/Entladeleistung (kompakt: wahlweise im ersten Segment oder unterhalb des Akkukörpers)
+- Anzeige Akku-Status: "Standby", ⬇️ , ⬆️ , "n/a" im obersten Segment
+- Anzeige Akku-Status: pulsierender Rahmen um den Akkukörper (rot: Entladen; grün: Laden, orange: Heizen)
 - dynamische Pulsieren, das sich der aktuellen Leistung anpasst (kleine Leistung langsam, große Leistung schnell)
-- Zellspannung (min) und Zellspannung (max) oder Temperatur
-- Temperatur-Textfarbe: rot ab 50°C oder unter 0°C, orange ab 35°C
-- Verwendung der Standardsensoren eines Akkus
-- Verwendung des Heiz-Status (Akku) des Hubs
-- keine Hilfssensoren
-- Heizung wird durch oranges Pulsieren und ein Icon im oberen Segment signalisiert.
+- Anzeige Zellspannung (min) und wahlweise Zellspannung (max) oder Akku-Temperatur
+- Warnung: Temperatur-Textfarbe: rot ab 50°C oder unter 0°C, orange ab 35°C
+- Anzeige Status Akkuheizung: wird durch oranges Pulsieren und ein Icon im oberen Segment signalisiert.
 - nicht verfügbarer Akku wird ausgegraut
 - Schriftgrößen, Aussehen (Breite/Kompaktheit) konfigurierbar
+- Konfigurationsblock 
 
 **Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)**
 
