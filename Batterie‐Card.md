@@ -14,6 +14,7 @@ konfigurierbares Design
 - Schriftgröße
 - freie Platzierung der Lade-/Entladeleistung (2 Optionen), durch Platzierung im oberen Akku-Segment wird die Karte kompakter
 - zusätzlich freie Wahl zwischen Akku-Temperatur oder Max.Vol (zusätzlich zu Min-Vol als Standard)
+- zwei Farbpaletten zur Auswahl
 
 ### Beispiele
 
@@ -121,6 +122,7 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 | **power_inside_battery** | Watt-Anzeige innerhalb der Batterie | true / false |
 | **cells_display_type** | Wert im Fußbereich | vol (Spannung) / temp (Temperatur) |
 | **battery_color_mode** | Farbmodus der Segmente | dynamic (einheitlich) / multi (bunt) |
+| **color_scheme** ocean| Farbpalette für Segmente |ocean / classic|
 
 #### ✍️ Schriftgrößen
 * **font_size_header**: Titel & SoC % (Standard: 16px)
@@ -181,6 +183,7 @@ variables:
   power_inside_battery: true # Poweranzeige im oberen Zellsegement
   cells_display_type: vol # Anzeige der max.Vol (statt Temp)
   battery_color_mode: dynamic # alle Segemente mit gleicher Farbe abhängig von SoC Level
+  color_scheme: ocean
   font_size_header: 16px # große Schrift
   font_size_power: 13px
   font_size_cells: 12px
@@ -208,6 +211,7 @@ variables:
   power_inside_battery: false # Poweranzeige unterhalb des Akkukörpers anzeigen (eigene Zeile)
   cells_display_type: temp # Akkutemp anzeigen statt max.Vol
   battery_color_mode: multi # jedes Segment mit eigener Farbe 
+  color_scheme: classic
   font_size_header: 12px # kleine Schrift
   font_size_power: 10px # kleine Schrift
   font_size_cells: 10px # kleine Schrift
