@@ -118,15 +118,15 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 #### 🎨 Design-Einstellungen
 | Variable | Beschreibung | Optionen |
 | :--- | :--- | :--- |
-| **label_name** | Anzeigename im Kopf der Karte | Text (z.B. AB2000) |
+| **label_name** | Anzeigename im Kopf der Karte | Text (z.B. AB2000), Fettdruck = Default |
 | **max_power** | Referenz für maximale Animationsgeschwindigkeit | Zahl (z.B. 600) |
-| **battery_width** | Breite des Akkukörpers | Pixel (z.B. 65) |
-| **battery_height** | Höhe des Akkukörpers | Pixel (z.B. 100) |
-| **segment_count** | Anzahl Akkusegmente |Anzahl (z.B. 10)|
-| **power_inside_battery** | Watt-Anzeige innerhalb der Batterie | true / false |
-| **cells_display_type** | Wert im Fußbereich | vol (Spannung) / temp (Temperatur) |
-| **battery_color_mode** | Farbmodus der Segmente | dynamic (einheitlich) / multi (bunt) |
-| **color_scheme** ocean| Farbpalette für Segmente |ocean / classic|
+| **battery_width** | Breite des Akkukörpers | Pixel (z.B. **63**) |
+| **battery_height** | Höhe des Akkukörpers | Pixel (z.B. **100**) |
+| **segment_count** | Anzahl Akkusegmente |Anzahl (z.B. **10**)|
+| **power_inside_battery** | Watt-Anzeige innerhalb der Batterie | true / **false**|
+| **cells_display_type** | Wert im Fußbereich | vol (Spannung) / **temp** (Temperatur) |
+| **battery_color_mode** | Farbmodus der Segmente | dynamic (einheitlich) / **multi** (bunt) |
+| **color_scheme** ocean| Farbpalette für Segmente |ocean / **classic**|
 
 #### ✍️ Schriftgrößen
 * **font_size_header**: Titel & SoC % (Standard: 16px)
