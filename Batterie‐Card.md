@@ -25,8 +25,8 @@
 - Warnung: Temperatur-Textfarbe: rot ab 50°C oder unter 0°C, orange ab 35°C
 - Anzeige Status Akkuheizung: wird durch oranges Pulsieren und ein Icon im oberen Segment signalisiert.
 - nicht verfügbarer Akku wird ausgegraut
-- Schriftgrößen, Aussehen (Breite/Kompaktheit) konfigurierbar
-- Konfigurationsblock 
+- **Schriftgrößen, Aussehen (Breite/Kompaktheit) konfigurierbar**
+- **Konfigurationsblock** am  Anfang des Codeblocks und damit **easy to use**
 
 
 ## Einrichtung der Custom-Batterie-Card
