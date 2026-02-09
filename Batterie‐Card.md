@@ -57,7 +57,7 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
   - **true**: Die Ladeleistung wird im obersten Segment neben dem Pfeil angezeigt
   - **false**: Die Ladeleistung wird in eigener Zeile unterhalb des Batteriekörpers angezeigt
 - font_size_header: 16px (Schriftgröße der Headerzeile)
-- font_size_power: 14px (Schriftgröße der ersten Segmentzeile)
+- font_size_power: 14px (Schriftgröße der ersten Segmentzeile und Wattanzeige unterhalb des Akkukörpers)
 - font_size_cells: 12px (Schriftgröße der Zeile, unterhalb des Batteriekörpers) 
 - cells_display_type: 
   - **temp** (Anzeige von Akku-Temperatur) 
