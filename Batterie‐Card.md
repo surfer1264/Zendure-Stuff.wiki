@@ -8,6 +8,7 @@
 konfigurierbares Design
 - Breite
 - dynamische Farbgebung
+- Schriftgröße
 - dynamische Platzierung der Lade-/Enmtladeanzeige
 - Wahl zwischen Temperatur oder Max.Vol
 
