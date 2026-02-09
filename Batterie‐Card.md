@@ -44,6 +44,10 @@ konfigurierbares Design
 
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/66215309-0ee8-4339-ac91-6c37664c8f72" />
 
+**4 auf einen Streich**
+<img width="450"alt="image" src="https://github.com/user-attachments/assets/0367d9a3-e265-4821-981a-195a4ee78668" />
+
+
 **Akkutemperatur zu hoch**
 
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/5f4e16c9-a56b-4719-b416-5fd9a74570e6" />
