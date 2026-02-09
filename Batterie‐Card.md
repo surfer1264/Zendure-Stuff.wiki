@@ -11,6 +11,7 @@ konfigurierbares Design
 - dynamische Platzierung der Lade-/Enmtladeanzeige
 - Wahl zwischen Temperatur oder Max.Vol
 
+### Beispiele
 
 - **Laden mit pulsierendem Ladeeefekt (in grün) und Pfeil nach unten**
 - Wattanzeige unterhalb und Temperatur
