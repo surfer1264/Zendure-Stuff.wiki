@@ -202,3 +202,85 @@ variables:
   font_size_cells: 10px # kleine Schrift
 # Konfiguration Ende```
 
+---
+
+# 🛠 Technische Dokumentation: Custom Battery Card (V2.1)
+
+Diese Dokumentation beschreibt die technische Struktur und die Logik-Module der `custom:button-card` zur Visualisierung von Batteriespeichern in Home Assistant.
+
+## Einleitung
+
+Die Karte basiert auf der **Zendure/EcoFlow Logik** und nutzt JavaScript (JSTemplate) innerhalb von YAML, um Zustände in Echtzeit zu berechnen.
+
+### 🧱 Grid-System
+
+Das Layout wird über ein CSS-Grid gesteuert, das sich dynamisch an die Konfiguration anpasst:
+
+* **Bereich `header**`: Fixiert auf 16px Höhe. Enthält Name und SoC.
+* **Bereich `batt**`: Flexibler Bereich (auto). Beherbergt den SVG-ähnlichen Akkukörper.
+* **Bereich `power**`: Optionaler Bereich (20px), nur sichtbar wenn `power_inside_battery: false`.
+* **Bereich `cells**`: Fußzeile (16px) für technische Parameter.
+
+---
+
+## 2. Variablen-Schnittstelle (API)
+
+Die Steuerung erfolgt über den `variables:`-Block. Dies ermöglicht die Wiederverwendung der Karte für mehrere Akkus durch einfaches Kopieren des Codes und Ändern der Variablen.
+
+| Gruppe | Variable | Typ | Funktion |
+| --- | --- | --- | --- |
+| **Data** | `soc_sensor` | Entity ID | Basis-Entity für den Ladestand |
+|  | `state_sensor` | Entity ID | Status-Flag (Laden/Entladen/Standby) |
+| **Design** | `battery_height` | Integer | Definiert die vertikale Streckung in Pixeln |
+|  | `battery_color_mode` | String | `dynamic` (SoC-abhängig) vs. `multi` (Segment-fest) |
+| **Logic** | `max_power` | Integer | Skalierungswert für die Animations-Frequenz |
+
+---
+
+## 3. Logik-Module
+
+### 🔋 Akku-Visualisierung (`batt: |`)
+
+Der Akkukörper wird nicht über ein Bild, sondern über verschachtelte HTML-Container gerendert:
+
+1. **Batterie-Kopf:** Ein kleiner `div` mit abgerundeten Ecken oben.
+2. **Hauptkörper:** Ein Container mit `border` und `animation` (Box-Shadow-Glow).
+3. **Segmente:** Ein Array mit 5 Elementen (`Array.from({length: 5})`). Jedes Segment berechnet seinen Füllstand (`sFill`) basierend auf dem SoC:
+* 
+
+
+
+### 🏎 Animations-Engine
+
+Die Frequenz des Pulsierens wird dynamisch über die Variable `pulseSpeed` berechnet:
+
+* **Hohe Last (>75% von `max_power`):** 0.6s (sehr schnell)
+* **Mittlere Last (>50%):** 1.0s
+* **Niedrige Last (>25%):** 1.8s
+* **Erhaltung/Standby:** 2.5s - 3.0s
+
+### 🌈 Farb-Logik
+
+Die Karte nutzt ein Array `bColors = ['#ff0000', '#ff7f00', '#ffd600', '#c6ff00', '#00c853']`.
+
+* Im Modus `multi` wird jedem Index `i` fest eine Farbe zugewiesen.
+* Im Modus `dynamic` wird über `Math.min(Math.floor(socVal / 20), 4)` die aktuelle SoC-Farbe auf alle Segmente angewendet.
+
+---
+
+## 4. CSS-Animationen (@keyframes)
+
+Die Karte implementiert drei hardwarebeschleunigte Animationen für visuelles Feedback:
+
+* `batt-pulse-green`: Aktives Laden.
+* `batt-pulse-red`: Aktives Entladen.
+* `batt-pulse-heat`: Heizungsmodus aktiv (priorisiert vor Laden/Entladen).
+
+---
+
+## 5. Wartung & Fehlerbehebung
+
+* **Höhenanpassung:** Die `height` der `card` berechnet sich per JS: `parseInt(variables.battery_height) + 65px`. Bei Überlagerungen im Dashboard sollte dieser Pufferwert geprüft werden.
+* **Icon-Rendering:** Die Symbole für Laden/Entladen nutzen `mdi:chevron-double-up/down`. Die Größe ist auf `20px` fixiert, um Layout-Shifts zu vermeiden.
+
+---
