@@ -4,6 +4,7 @@
 [Zendure Operating System v1.0.0](https://github.com/Zendure/developer-device-data-report)
 
 [ZenSDK](https://github.com/Zendure/zenSDK)
+----
 
 ### offizielle Zendure HA/HACS Integration 2025 (ex-FireSon)
 
@@ -13,11 +14,13 @@
 - [How To Install](https://techgarage.blog/zendure-home-assistant-so-bringst-du-hyper-2000-co-sauber-ins-smart-home/)
 - [Trouble Shooting](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot)
 
+----
 ### Sehr gute (alternative) Integration für die SF800Pro/SF2400AC / Zendure Smart Flow AI
 Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Systeme in Home Assistant
 
 [Zendure Smart Flow AI](https://github.com/PalmManiac/zendure-smartflow-ai)
 
+----
 ### (Alternative Steuerung) Zendure-Solarflow-Local-HomeAssistant
 
 - Zwei SF800Pro, lokale Steuerung, 
@@ -25,17 +28,18 @@ Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Syst
 
 [Zendure-Solarflow-Local-HomeAssistant](https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant)
 
-
+----
 ### Beste und umfängliche Dokumentation der Zendure-Einbindung und des Anlegens der Sensoren (zmaster42)
 
 - Wenn man die offizielle Z-HA-Integration nutzt, dann ist diese Umsetzung nicht mehr erforderlich
 - [SolarFlow in Home Assistant einbinden](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant)
 
+----
 ### Grundlegende Einbindung unter Verwendung der Zendure Schnittstelle in HomeAssistent (automatische Erkennung der  Sensoren)
 
 [Anleitung: Zendure SolarFlow & SuperBase in Home Assistent einbinden](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/)
 
-
+----
 ### Tools & Integrationen (R. Brandstaedter)
 
 [Solarflow Tools and Integrations](https://github.com/reinhard-brandstaedter/solarflow)
