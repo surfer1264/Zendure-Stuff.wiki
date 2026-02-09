@@ -86,36 +86,64 @@ konfigurierbares Design
 
 ### Konfiguration
 
-Es werden nur die Standardsensoren der Z-HA Integration verwendet
+#### 🔋 Dokumentation: Custom Battery Card (AB2000)
 
-**Entitiäten**
+Diese Karte visualisiert einen Batteriespeicher basierend auf der `custom:button-card`. Sie bietet eine dynamische Füllstandsanzeige, Leistungsfluss-Animationen und die Überwachung von Zellspannung sowie Temperatur.
 
-- sensor.AKKU_soc_level (SOC-Level)
-- sensor.AKKU_state (Status Akku: 1=Laden, 2=Entladen, 0= Standby)
-- sensor.AKKU_power (Lade- oder Entladepower)
-- sensor.AKKU_min_vol (kleinste Zellspannung)
-- sensor.AKKU_max_vol (größte Zellspannung)
-- sensor.AKKU_max_temp (Temperatur des Akkus)
-- binary_sensor.[HUB]_heat_state (on: Heizung an, off: Heizung aus)
+#### 🛠 Konfiguration (Variables)
 
-**Aussehen**
+Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht eine schnelle Pflege, ohne den Programmcode der Karte zu verändern.
 
-- label_name: AB2000 (Name, oberste Zeile)
-- max_power: 600 (Lade/Entladeleistung, hierüber wird die Geschwindigkeit des Pulsierens gesteuert, in 4 Stufen)
-- battery_width: 65 (in Pixel, Breite des Akkus justieren)
-- battery_height: 100 (in Pixel)
-- power_inside_battery: true oder false 
-  - **true**: Die Ladeleistung wird im obersten Segment neben dem Pfeil angezeigt
-  - **false**: Die Ladeleistung wird in eigener Zeile unterhalb des Batteriekörpers angezeigt
-- font_size_header: 16px (Schriftgröße der Headerzeile)
-- font_size_power: 14px (Schriftgröße der ersten Segmentzeile und Wattanzeige unterhalb des Akkukörpers)
-- font_size_cells: 12px (Schriftgröße der Zeile, unterhalb des Batteriekörpers) 
-- cells_display_type: 
-  - **temp** (Anzeige von Akku-Temperatur) 
-  - **vol** (Anzeige der volMax)
-- battery_color_mode:
-  - **dynamic** (einheitliche Farbgebung alle Segmente, z.B. bei 90% sind alle Segmente grün)
-  - **multi** (Segmente sind immer aufsteigend von rot nach grün gefärbt)
+#### 📡 Sensoren (Entitäten)
+| Variable | Beschreibung |
+| :--- | :--- |
+| **soc_sensor** | Ladestand in Prozent (%) |
+| **state_sensor** | Status (1=Laden, 2=Entladen, 3=Standby) |
+| **power_sensor** | Aktuelle Leistung in Watt (W) |
+| **min_vol_sensor** | Niedrigste Zellspannung (V) |
+| **max_vol_sensor** | Höchste Zellspannung (V) |
+| **temp_sensor** | Batterietemperatur (°C) |
+| **heat_sensor** | Status der Heizung (on/off) |
+
+#### 🎨 Design-Einstellungen
+| Variable | Beschreibung | Optionen |
+| :--- | :--- | :--- |
+| **label_name** | Anzeigename im Kopf der Karte | Text (z.B. AB2000) |
+| **max_power** | Referenz für maximale Animationsgeschwindigkeit | Zahl (z.B. 600) |
+| **battery_width** | Breite des Akkukörpers | Pixel (z.B. 65) |
+| **battery_height** | Höhe des Akkukörpers | Pixel (z.B. 100) |
+| **power_inside_battery** | Watt-Anzeige innerhalb der Batterie | true / false |
+| **cells_display_type** | Wert im Fußbereich | vol (Spannung) / temp (Temperatur) |
+| **battery_color_mode** | Farbmodus der Segmente | dynamic (einheitlich) / multi (bunt) |
+
+#### ✍️ Schriftgrößen
+* **font_size_header**: Titel & SoC % (Standard: 16px)
+* **font_size_power**: Watt-Anzeige (Standard: 14px)
+* **font_size_cells**: Fußzeile Volt/Temp (Standard: 12px)
+
+---
+
+### ⚡ Logik & Funktionen
+
+#### 1. Farbmodi (`battery_color_mode`)
+* **dynamic**: Alle gefüllten Segmente haben die gleiche Farbe. Die Farbe ändert sich mit dem SoC (Rot bei leerem Akku, Grün bei vollem Akku).
+* **multi**: Jedes Segment hat eine feste Farbe (Stufen: Rot, Orange, Gelb, Hellgrün, Dunkelgrün).
+
+#### 2. Animations-Logik
+Die Karte nutzt einen "Glow-Effekt" (Pulsieren), der signalisiert, dass Energie fließt:
+* **Laden**: Grünes Leuchten, Icon: `mdi:chevron-double-down`.
+* **Entladen**: Rotes Leuchten, Icon: `mdi:chevron-double-up`.
+* **Heizen**: Oranges Leuchten, Icon: `mdi:fire`.
+* **Geschwindigkeit**: Die Pulsfrequenz erhöht sich automatisch, wenn die Leistung (Watt) steigt.
+
+#### 3. Automatische Höhenanpassung
+Die Karte berechnet ihre Gesamthöhe selbstständig: `Akkuhöhe (battery_height) + Puffer (ca. 65px)`. So bleiben die Proportionen immer gewahrt.
+
+---
+
+### 📝 Pflegehinweise
+* **Sensoren**: Beim Austausch von Hardware müssen nur die Sensor-IDs im `variables`-Block angepasst werden.
+* **Icons**: Es werden Standard Material Design Icons (MDI) verwendet.
 
 
 ## Code
