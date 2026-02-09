@@ -19,7 +19,9 @@
 
 **Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)**
 
-<img width="542" height="219" alt="image" src="https://github.com/user-attachments/assets/9c6bb43b-e59a-4617-be43-6378ff865a2a" />
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/fa22bdef-c464-485f-8458-1bcf9b2da3c0" />
+
+
 
 ### Funktionen
 - 5 Sektoren farblich von rot nach grün
