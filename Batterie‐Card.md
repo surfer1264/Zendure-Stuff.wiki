@@ -6,11 +6,12 @@
 ## Design
 
 konfigurierbares Design
-- Breite
-- dynamische Farbgebung
+
+- Breite des Akkurahmens
+- Multi (aber feste) oder einheitliche (aber dynamische) Farbgebung der Segmente
 - Schriftgröße
-- dynamische Platzierung der Lade-/Enmtladeanzeige
-- Wahl zwischen Temperatur oder Max.Vol
+- freie Platzierung der Lade-/Entladeleistung (2 Optionen)
+- zusätzlich freie Wahl zwischen Akku-Temperatur oder Max.Vol (zusätzlich zu Min-Vol als Standard)
 
 ### Beispiele
 
