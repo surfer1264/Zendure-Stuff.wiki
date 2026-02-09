@@ -18,7 +18,7 @@
 - **Laden mit pulsierendem Ladeeefekt (in grün) und Pfeil nach unten**
 - Wattanzeige oberhalb und max.Zellspannung
 
-<img width="450" alt="image" src="https://github.com/user-attachments/assets/1e923ecc-6a74-4819-8643-970c3da13e02" />
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/683bd035-ebac-4951-b3c7-31163013361b" />
 
 - **Entladen mit pulsierendem Ladeeefekt (in rot) und Pfeil nach oben**
 - Wattanzeige oberhalb und Temperatur
