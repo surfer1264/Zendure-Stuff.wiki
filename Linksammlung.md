@@ -45,7 +45,7 @@ Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Syst
 [Solarflow Tools and Integrations](https://github.com/reinhard-brandstaedter/solarflow)
 
 
-## Zendure Systeme lokal anbinden (ohne Cloudzugang, schwippser)
+### Zendure Systeme lokal anbinden (ohne Cloudzugang, schwippser)
 
 [Zendure Solarflow - Daten an lokalen mqtt-Broker senden und in Homeassistant abfragen und steuern](https://github.com/Schwippser/Solarflow-mqtt-HA)
 
