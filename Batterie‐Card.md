@@ -45,7 +45,7 @@
 - Warnung: Temperatur-Textfarbe: rot ab 50°C oder unter 0°C, orange ab 35°C
 - Anzeige Status Akkuheizung: wird durch oranges Pulsieren und ein Icon im oberen Segment signalisiert.
 - nicht verfügbarer Akku wird ausgegraut
-- **Schriftgrößen, Aussehen (Breite/Kompaktheit) konfigurierbar**
+- **Schriftgrößen, Farbdynamik, Aussehen (Breite/Kompaktheit) konfigurierbar**
 - **Konfigurationsblock** am  Anfang des Codeblocks und damit **easy to use**
 
 
@@ -80,6 +80,9 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
 - cells_display_type: 
   - **temp** (Anzeige von Akku-Temperatur) 
   - **vol** (Anzeige der volMax)
+- battery_color_mode:
+  - **dynamic** (einheitliche Farbgebung alle Segmente, z.B. bei 90% sind alle Segmente grün)
+  - **multi** (Segemnte sind immer aufsteigend von rot nach grün gefärbt)
 
 
 ## Code
@@ -105,4 +108,5 @@ Nach der Übernahme ist der Konfigurationsblock, anzupassen
   font_size_power: 14px
   font_size_cells: 12px
   cells_display_type: temp
+  battery_color_mode: dynamic
 # Konfiguration Ende```
