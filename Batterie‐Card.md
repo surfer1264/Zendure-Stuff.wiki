@@ -9,6 +9,9 @@
 
 <img height="222" alt="image" src="https://github.com/user-attachments/assets/1d8c4059-5aa4-4edb-a914-d9903ab7e2ea" />
 
+<img height="222" alt="image" src="https://github.com/user-attachments/assets/2a53b63b-a97e-410f-984d-0cf113af70ab" />
+
+
 **Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)**
 
 <img width="542" height="219" alt="image" src="https://github.com/user-attachments/assets/9c6bb43b-e59a-4617-be43-6378ff865a2a" />
