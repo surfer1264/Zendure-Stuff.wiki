@@ -95,15 +95,15 @@ Diese Karte visualisiert einen Batteriespeicher basierend auf der `custom:button
 Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht eine schnelle Pflege, ohne den Programmcode der Karte zu verändern.
 
 #### 📡 Sensoren (Entitäten)
-| Variable | Beschreibung |
+| Variable | Beschreibung | Zendure Sensor |
 | :--- | :--- |
-| **soc_sensor** | Ladestand in Prozent (%) |
-| **state_sensor** | Status (1=Laden, 2=Entladen, 3=Standby) |
-| **power_sensor** | Aktuelle Leistung in Watt (W) |
-| **min_vol_sensor** | Niedrigste Zellspannung (V) |
-| **max_vol_sensor** | Höchste Zellspannung (V) |
-| **temp_sensor** | Batterietemperatur (°C) |
-| **heat_sensor** | Status der Heizung (on/off) |
+| **soc_sensor** | Ladestand in Prozent (%) | sensor.AKKUSN_soc_level
+| **state_sensor** | Status (1=Laden, 2=Entladen, 3=Standby) | sensor.AKKUSN_state
+| **power_sensor** | Aktuelle Leistung in Watt (W) | sensor.AKKUSN_power
+| **min_vol_sensor** | Niedrigste Zellspannung (V) | AKKUSN_min_vol
+| **max_vol_sensor** | Höchste Zellspannung (V) | AKKUSN_max_vol
+| **temp_sensor** | Batterietemperatur (°C) | sensor.AKKUSN_max_temp
+| **heat_sensor** | Status der Heizung (on/off) | binary_sensor.HUBNAME_heat_state
 
 #### 🎨 Design-Einstellungen
 | Variable | Beschreibung | Optionen |
