@@ -100,8 +100,8 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 | **soc_sensor** | Ladestand in Prozent (%) | sensor.AKKUSN_soc_level
 | **state_sensor** | Status (1=Laden, 2=Entladen, 3=Standby) | sensor.AKKUSN_state
 | **power_sensor** | Aktuelle Leistung in Watt (W) | sensor.AKKUSN_power
-| **min_vol_sensor** | Niedrigste Zellspannung (V) | AKKUSN_min_vol
-| **max_vol_sensor** | Höchste Zellspannung (V) | AKKUSN_max_vol
+| **min_vol_sensor** | Niedrigste Zellspannung (V) | sensor.AKKUSN_min_vol
+| **max_vol_sensor** | Höchste Zellspannung (V) | sensor.AKKUSN_max_vol
 | **temp_sensor** | Batterietemperatur (°C) | sensor.AKKUSN_max_temp
 | **heat_sensor** | Status der Heizung (on/off) | binary_sensor.HUBNAME_heat_state
 
