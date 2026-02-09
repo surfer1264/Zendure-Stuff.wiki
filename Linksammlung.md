@@ -30,6 +30,7 @@ Hyper2000 und SF800Pro
 ### offizielle Zendure HA/HACS Integration 2025 (ex-FireSon)
 
 - Die HomeAssistent Integration ist seit April 2025 am Start und liefert Monitoring und auch Steuerung für alle Zendure-Hubs
+- [Was ist Z-HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HA-Basics)
 - [HA Integration Zendure Power Manager](https://github.com/Zendure/Zendure-HA)
 - [How To Install](https://techgarage.blog/zendure-home-assistant-so-bringst-du-hyper-2000-co-sauber-ins-smart-home/)
 - [Trouble Shooting](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot)
