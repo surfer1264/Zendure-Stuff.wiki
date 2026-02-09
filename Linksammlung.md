@@ -39,7 +39,7 @@ Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Syst
 
 [Anleitung: Zendure SolarFlow & SuperBase in Home Assistent einbinden](https://www.justiot.de/smart-home/anleitung-zendure-solarflow-superbase-in-home-assistent-einbinden/)
 
-----
+
 ### Tools & Integrationen (R. Brandstaedter)
 
 [Solarflow Tools and Integrations](https://github.com/reinhard-brandstaedter/solarflow)
@@ -49,7 +49,7 @@ Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Syst
 
 [Zendure Solarflow - Daten an lokalen mqtt-Broker senden und in Homeassistant abfragen und steuern](https://github.com/Schwippser/Solarflow-mqtt-HA)
 
-
+----
 ## ioBroker
 
 [Zendure Cloud Disconnector](https://github.com/nograx/zendure-cloud-disconnector)
@@ -62,6 +62,7 @@ Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Syst
 
 [ioBroker Adapter zum Steuern und Auslesen des Solarflow Gerätes in Home Assistant nutzen](https://github.com/nograx/ioBroker.zendure-solarflow/wiki/ioBroker-Adapter-zum-Steuern-und-Auslesen-des-Solarflow-Ger%C3%A4tes-in-Home-Assistant-nutzen)
 
+----
 ## Shelly
 
 [Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-3EM-Pro-einbauen)
@@ -72,6 +73,7 @@ Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Syst
 
 [Shelly3EMPro einbauen](https://www.elefacts.de/test-installation_des_shelly_pro_3em_fuer_pv_ueberschussladen_mit_evcc)
 
+----
 ## Akkutechnologien
 
 [Akkutechnologien](https://www.lion-care.com/ueberblick-ueber-wichtige-akku-typen-und-technologien)
