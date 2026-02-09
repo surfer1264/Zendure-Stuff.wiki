@@ -9,6 +9,10 @@
 
 <img height="222" alt="image" src="https://github.com/user-attachments/assets/1d8c4059-5aa4-4edb-a914-d9903ab7e2ea" />
 
+**Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)**
+
+<img width="542" height="219" alt="image" src="https://github.com/user-attachments/assets/9c6bb43b-e59a-4617-be43-6378ff865a2a" />
+
 ### Funktionen
 - 5 Sektoren farblich von rot nach grün
 - Rahmen entspricht Ladezustand (von rot nach grün)
@@ -24,19 +28,14 @@
 - Schriftgrößen, Aussehen (Breite/Kompaktheit) konfigurierbar
 - Konfigurationsblock 
 
-**Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)**
 
-<img width="542" height="219" alt="image" src="https://github.com/user-attachments/assets/9c6bb43b-e59a-4617-be43-6378ff865a2a" />
+## Einrichtung der Custom-Batterie-Card
 
-
-## Custom-Batterie-Card
-
-- Manuelle Card hinzufügen zum Dashboard
+- **Manuelle Card hinzufügen** zum Dashboard
 - Code einfügen
-- Konfiguration (siehe unten)
-- Labelnamen vergeben
+- Konfiguration (siehe unten) vornehmen
 - Fertig
-- für mehrere Akkus nebeneinander ist die Querstapel-Card zu benutzen (und dort werden die manuellen Cards hinzugefügt)
+- für mehrere Akkus nebeneinander ist die Stapel/Querstapel-Card zu benutzen (dort werden die **manuellen Cards** hinzugefügt)
 
 ### Konfiguration
 
@@ -49,7 +48,7 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
 - sensor.AKKU_max_vol (größte Zellspannung)
 - sensor.AKKU_max_temp (Temperatur des Akkus)
 - binary_sensor.[HUB]_heat_state (on: Heizung an, off: Heizung aus)
-- label_name: AB2000 (Dein Name)
+- label_name: AB2000 (Name, oberste Zeile)
 - max_power: 600 (Lade/Entladeleistung, hierüber wird die Geschwindigkeit des Pulsierens gesteuert, in 4 Stufen)
 - battery_width: 65 (in Pixel, Breite des Akkus justieren)
 - power_inside_battery: true oder false 
