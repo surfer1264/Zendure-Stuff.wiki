@@ -27,7 +27,10 @@ konfigurierbares Design
 
 - **Laden mit pulsierendem Ladeeefekt (in grün) und Pfeil nach unten**
 - Wattanzeige oberhalb und max.Zellspannung
-- links: Multi-Farbgebung, rechts: einheitliche Farbgebung
+- **links: multi-Farbgebung, rechts: dynamische Farbgebung**
+- **Multi** bedeutet: jedes Segmente hat immer die gleiche Farbe, jedes Segment aber eine andere.
+- **Dynamik** bedeutet: alle Segemente haben die gleiche Farbe aber in Abhängigkeit vom SoC-Level (dynamisch)
+
 
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/7144762a-548d-4478-affb-ab4e51de991f" />
 
