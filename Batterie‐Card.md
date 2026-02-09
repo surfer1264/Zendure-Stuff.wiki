@@ -9,7 +9,8 @@ konfigurierbares Design
 
 - Breite des Akkurahmens
 - Höhe des Akkurahmens
-- Multi (aber feste) oder einheitliche (aber dynamische) Farbgebung der Segmente
+- Anzahl der Akkusegmente
+- Multi (aber feste) oder einheitliche (aber Dynamische) Farbgebung der Segmente
 - Schriftgröße
 - freie Platzierung der Lade-/Entladeleistung (2 Optionen), durch Platzierung im oberen Akku-Segment wird die Karte kompakter
 - zusätzlich freie Wahl zwischen Akku-Temperatur oder Max.Vol (zusätzlich zu Min-Vol als Standard)
