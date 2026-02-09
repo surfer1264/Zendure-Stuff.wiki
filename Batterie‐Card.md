@@ -283,6 +283,6 @@ Die Karte implementiert drei hardwarebeschleunigte Animationen für visuelles Fe
 ## 5. Wartung & Fehlerbehebung
 
 * **Höhenanpassung:** Die `height` der `card` berechnet sich per JS: `parseInt(variables.battery_height) + 65px`. Bei Überlagerungen im Dashboard sollte dieser Pufferwert geprüft werden.
-* **Icon-Rendering:** Die Symbole für Laden/Entladen nutzen `mdi:chevron-double-up/down`. Die Größe ist auf `20px` fixiert, um Layout-Shifts zu vermeiden.
+* **Icon-Rendering:** Die Symbole für Laden/Entladen nutzen `mdi:chevron-double-up/down`. Die Größe ist auf `15px` fixiert.
 
 ---
