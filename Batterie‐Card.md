@@ -144,3 +144,25 @@ variables:
   font_size_power: 13px
   font_size_cells: 12px
 # Konfiguration Ende```
+
+```
+# Konfiguration Start
+variables:
+  soc_sensor: sensor.AKKUSN_soc_level
+  state_sensor: sensor.AKKUSN_state
+  power_sensor: sensor.AKKUSN_power
+  min_vol_sensor: sensor.AKKUSN_min_vol
+  max_vol_sensor: sensor.AKKUSN_max_vol
+  temp_sensor: sensor.AKKUSN_max_temp
+  heat_sensor: binary_sensor.HUBNAME_heat_state
+  label_name: AB2000
+  max_power: 600
+  battery_width: 50 # schlanker
+  power_inside_battery: false # außerhalb anzeigen 
+  cells_display_type: temp # Akkutemp anzeigen
+  battery_color_mode: multi # jedes Segment mit eigener Farbe 
+  font_size_header: 12px # kleine Schrift
+  font_size_power: 10px # kleine Schrift
+  font_size_cells: 10px # kleine Schrift
+# Konfiguration Ende```
+
