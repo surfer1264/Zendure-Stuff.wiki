@@ -60,8 +60,8 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
 - font_size_power: 14px (Schriftgröße der ersten Segmentzeile)
 - font_size_cells: 12px (Schriftgröße der Zeile, unterhalb des Batteriekörpers) 
 - cells_display_type: 
-  - **temp **(Anzeige von Temperatur) 
-  - **vol **(Anzeige der volMax)
+  - **temp** (Anzeige von Akku-Temperatur) 
+  - **vol** (Anzeige der volMax)
 
 
 ## Code
