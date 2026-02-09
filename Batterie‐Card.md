@@ -51,7 +51,7 @@ konfigurierbares Design
 
 
 ### Funktionen
-- 5 Sektoren farblich von rot nach grün
+- 5 Sektoren farblich von rot nach grün, oder einheitlich je nach Ladezustand
 - Rahmen entspricht Ladezustand (von rot nach grün)
 - Anzeige Soc-Level
 - Anzeige Lade-/Entladeleistung (kompakt: wahlweise im ersten Segment oder unterhalb des Akkukörpers)
