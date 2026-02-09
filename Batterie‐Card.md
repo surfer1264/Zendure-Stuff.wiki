@@ -7,7 +7,8 @@
 
 **Laden mit pulsierendem Ladeeefekt (in grün) und Pfeil nach unten**
 
-<img height="222" alt="image" src="https://github.com/user-attachments/assets/1d8c4059-5aa4-4edb-a914-d9903ab7e2ea" />
+<img height="222" alt="image" src="https://github.com/user-attachments/assets/a0ff64a2-6902-48ff-9611-b0a02f427c2a" />
+
 
 <img height="222" alt="image" src="https://github.com/user-attachments/assets/2a53b63b-a97e-410f-984d-0cf113af70ab" />
 
