@@ -200,11 +200,13 @@ variables:
   font_size_header: 12px # kleine Schrift
   font_size_power: 10px # kleine Schrift
   font_size_cells: 10px # kleine Schrift
-# Konfiguration Ende```
+# Konfiguration Ende
+```
+
 
 ---
 
-# 🛠 Technische Dokumentation: Custom Battery Card (V2.1)
+# 🛠 Technische Dokumentation: Custom Battery Card
 
 Diese Dokumentation beschreibt die technische Struktur und die Logik-Module der `custom:button-card` zur Visualisierung von Batteriespeichern in Home Assistant.
 
