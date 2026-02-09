@@ -95,7 +95,7 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
   - **vol** (Anzeige der volMax)
 - battery_color_mode:
   - **dynamic** (einheitliche Farbgebung alle Segmente, z.B. bei 90% sind alle Segmente grün)
-  - **multi** (Segemnte sind immer aufsteigend von rot nach grün gefärbt)
+  - **multi** (Segmnte sind immer aufsteigend von rot nach grün gefärbt)
 
 
 ## Code
