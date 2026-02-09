@@ -118,8 +118,11 @@ https://github.com/surfer1264/Zendure-Stuff/blob/main/Battery_Card/custom-button
 
 Nach der Übernahme ist der Konfigurationsblock, anzupassen
 
+Hier ein Beispiel:
+
 ```
 # Konfiguration Start
+variables:
   soc_sensor: sensor.AKKUSN_soc_level
   state_sensor: sensor.AKKUSN_state
   power_sensor: sensor.AKKUSN_power
@@ -127,13 +130,13 @@ Nach der Übernahme ist der Konfigurationsblock, anzupassen
   max_vol_sensor: sensor.AKKUSN_max_vol
   temp_sensor: sensor.AKKUSN_max_temp
   heat_sensor: binary_sensor.HUBNAME_heat_state
-  label_name: AB1000S
+  label_name: AB2000
   max_power: 600
-  battery_width: 65
+  battery_width: 63
   power_inside_battery: true
-  font_size_header: 16px
-  font_size_power: 14px
-  font_size_cells: 12px
-  cells_display_type: temp
+  cells_display_type: vol
   battery_color_mode: dynamic
+  font_size_header: 16px
+  font_size_power: 13px
+  font_size_cells: 12px
 # Konfiguration Ende```
