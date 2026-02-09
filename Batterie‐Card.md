@@ -112,6 +112,7 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 | **max_power** | Referenz für maximale Animationsgeschwindigkeit | Zahl (z.B. 600) |
 | **battery_width** | Breite des Akkukörpers | Pixel (z.B. 65) |
 | **battery_height** | Höhe des Akkukörpers | Pixel (z.B. 100) |
+|||Segmente (z.N. 10)|
 | **power_inside_battery** | Watt-Anzeige innerhalb der Batterie | true / false |
 | **cells_display_type** | Wert im Fußbereich | vol (Spannung) / temp (Temperatur) |
 | **battery_color_mode** | Farbmodus der Segmente | dynamic (einheitlich) / multi (bunt) |
