@@ -212,7 +212,7 @@ Diese Dokumentation beschreibt die technische Struktur und die Logik-Module der 
 
 ## Einleitung
 
-Die Karte basiert auf der **Zendure/EcoFlow Logik** und nutzt JavaScript (JSTemplate) innerhalb von YAML, um Zustände in Echtzeit zu berechnen.
+Die Karte nutzt JavaScript (JSTemplate) innerhalb von YAML, um Zustände in Echtzeit zu berechnen.
 
 ### 🧱 Grid-System
 
