@@ -137,7 +137,7 @@ variables:
   label_name: AB2000
   max_power: 600
   battery_width: 70 # besonders breit
-  power_inside_battery: true # Poweanzeige im oberen Zellsegement
+  power_inside_battery: true # Poweranzeige im oberen Zellsegement
   cells_display_type: vol # Anzeige der max.Vol (statt Temp)
   battery_color_mode: dynamic # alle Segemente mit gleicher Farbe abhängig von SoC Level
   font_size_header: 16px # große Schrift
@@ -162,7 +162,7 @@ variables:
   label_name: AB2000
   max_power: 600
   battery_width: 50 # schlanker
-  power_inside_battery: false # außerhalb anzeigen 
+  power_inside_battery: false # Poweranzeige unterhalb des Akkukörpers anzeigen (eigene Zeile)
   cells_display_type: temp # Akkutemp anzeigen statt max.Vol
   battery_color_mode: multi # jedes Segment mit eigener Farbe 
   font_size_header: 12px # kleine Schrift
