@@ -17,6 +17,7 @@ konfigurierbares Design
 
 ### Beispiele
 
+- **Segmentierung**
 <img width="480" height="195" alt="image" src="https://github.com/user-attachments/assets/45234681-4586-4da4-8893-791241d62aa4" />
 
 
