@@ -149,7 +149,7 @@ Die Karte berechnet ihre Gesamthöhe selbstständig: `Akkuhöhe (battery_height)
 
 ## Code
 
-https://github.com/surfer1264/Zendure-Stuff/blob/main/Battery_Card/custom-button-card
+https://github.com/surfer1264/Zendure-Stuff/blob/main/Battery_Card/custom-battery-card
 
 ```
 	type: custom:button-card
