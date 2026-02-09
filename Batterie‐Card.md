@@ -437,7 +437,7 @@ Das Layout wird über ein CSS-Grid gesteuert, das sich dynamisch an die Konfigur
 
 ---
 
-## 2. Variablen-Schnittstelle (API)
+## Variablen-Schnittstelle (API)
 
 Die Steuerung erfolgt über den `variables:`-Block. Dies ermöglicht die Wiederverwendung der Karte für mehrere Akkus durch einfaches Kopieren des Codes und Ändern der Variablen.
 
@@ -451,7 +451,7 @@ Die Steuerung erfolgt über den `variables:`-Block. Dies ermöglicht die Wiederv
 
 ---
 
-## 3. Logik-Module
+## Logik-Module
 
 ### 🔋 Akku-Visualisierung (`batt: |`)
 
@@ -482,7 +482,7 @@ Die Karte nutzt ein Array `bColors = ['#ff0000', '#ff7f00', '#ffd600', '#c6ff00'
 
 ---
 
-## 4. CSS-Animationen (@keyframes)
+## CSS-Animationen (@keyframes)
 
 Die Karte implementiert drei hardwarebeschleunigte Animationen für visuelles Feedback:
 
@@ -492,7 +492,7 @@ Die Karte implementiert drei hardwarebeschleunigte Animationen für visuelles Fe
 
 ---
 
-## 5. Wartung & Fehlerbehebung
+## Wartung & Fehlerbehebung
 
 * **Höhenanpassung:** Die `height` der `card` berechnet sich per JS: `parseInt(variables.battery_height) + 65px`. Bei Überlagerungen im Dashboard sollte dieser Pufferwert geprüft werden.
 * **Icon-Rendering:** Die Symbole für Laden/Entladen nutzen `mdi:chevron-double-up/down`. Die Größe ist auf `15px` fixiert.
