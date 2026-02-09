@@ -93,6 +93,8 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
 - label_name: AB2000 (Name, oberste Zeile)
 - max_power: 600 (Lade/Entladeleistung, hierüber wird die Geschwindigkeit des Pulsierens gesteuert, in 4 Stufen)
 - battery_width: 65 (in Pixel, Breite des Akkus justieren)
+
+
 - power_inside_battery: true oder false 
   - **true**: Die Ladeleistung wird im obersten Segment neben dem Pfeil angezeigt
   - **false**: Die Ladeleistung wird in eigener Zeile unterhalb des Batteriekörpers angezeigt
