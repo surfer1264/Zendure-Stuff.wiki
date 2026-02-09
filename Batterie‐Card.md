@@ -5,16 +5,25 @@
 
 ## Design
 
-**Laden mit pulsierendem Ladeeefekt (in grün) und Pfeil nach unten**
+- **Laden mit pulsierendem Ladeeefekt (in grün) und Pfeil nach unten**
+- Wattanzeige unterhalb und Temperatur
 
 <img width ="450" alt="image" src="https://github.com/user-attachments/assets/f5cb67e0-2691-4eb5-b7b1-1884183a7097" />
 
+- **Laden mit pulsierendem Ladeeefekt (in grün) und Pfeil nach unten**
+- Wattanzeige oberhalb und Temperatur
+
 <img width="450" height="199" alt="image" src="https://github.com/user-attachments/assets/ff8924db-cd92-4aa2-b922-74c6892ae299" />
+
+- **Laden mit pulsierendem Ladeeefekt (in grün) und Pfeil nach unten**
+- Wattanzeige oberhalb und max.Zellspannung
 
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/1e923ecc-6a74-4819-8643-970c3da13e02" />
 
-<img width="450" alt="image" src="https://github.com/user-attachments/assets/91abdaaf-befc-476e-b357-16ed65164817" />
+- **Entladen mit pulsierendem Ladeeefekt (in rot) und Pfeil nach oben**
+- Wattanzeige oberhalb und Temperatur
 
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/91abdaaf-befc-476e-b357-16ed65164817" />
 
 
 **Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)**
