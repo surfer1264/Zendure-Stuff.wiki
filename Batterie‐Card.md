@@ -66,6 +66,7 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
 
 https://github.com/surfer1264/Zendure-Stuff/blob/main/Battery_Card/custom-button-card
 
+Nach der Übernahme ist der Konfigurationsblock, anzupassen
 
 ```
 # Konfiguration Start
