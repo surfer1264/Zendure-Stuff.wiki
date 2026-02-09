@@ -122,7 +122,7 @@ https://github.com/surfer1264/Zendure-Stuff/blob/main/Battery_Card/custom-button
 
 Nach der Übernahme ist der Konfigurationsblock, anzupassen
 
-Hier ein Beispiel:
+Beispiel 1:
 
 ```
 # Konfiguration Start
@@ -136,14 +136,18 @@ variables:
   heat_sensor: binary_sensor.HUBNAME_heat_state
   label_name: AB2000
   max_power: 600
-  battery_width: 63
-  power_inside_battery: true
-  cells_display_type: vol
-  battery_color_mode: dynamic
-  font_size_header: 16px
+  battery_width: 70 # besonders breit
+  power_inside_battery: true # Poweanzeige im oberen Zellsegement
+  cells_display_type: vol # Anzeige der max.Vol (statt Temp)
+  battery_color_mode: dynamic # alle Segemente mit gleicher Farbe abhängig von SoC Level
+  font_size_header: 16px # große Schrift
   font_size_power: 13px
   font_size_cells: 12px
-# Konfiguration Ende```
+# Konfiguration Ende
+```
+
+
+Beispiel 2:
 
 ```
 # Konfiguration Start
@@ -159,7 +163,7 @@ variables:
   max_power: 600
   battery_width: 50 # schlanker
   power_inside_battery: false # außerhalb anzeigen 
-  cells_display_type: temp # Akkutemp anzeigen
+  cells_display_type: temp # Akkutemp anzeigen statt max.Vol
   battery_color_mode: multi # jedes Segment mit eigener Farbe 
   font_size_header: 12px # kleine Schrift
   font_size_power: 10px # kleine Schrift
