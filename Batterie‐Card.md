@@ -112,7 +112,7 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 | **max_power** | Referenz für maximale Animationsgeschwindigkeit | Zahl (z.B. 600) |
 | **battery_width** | Breite des Akkukörpers | Pixel (z.B. 65) |
 | **battery_height** | Höhe des Akkukörpers | Pixel (z.B. 100) |
-|||Segmente (z.N. 10)|
+| **segment_count** | Anzahl Akkusegmente |Anzahl (z.N. 10)|
 | **power_inside_battery** | Watt-Anzeige innerhalb der Batterie | true / false |
 | **cells_display_type** | Wert im Fußbereich | vol (Spannung) / temp (Temperatur) |
 | **battery_color_mode** | Farbmodus der Segmente | dynamic (einheitlich) / multi (bunt) |
@@ -169,6 +169,7 @@ variables:
   max_power: 600
   battery_width: 70 # besonders breit
   battery_height: 100
+  segment_count: 6
   power_inside_battery: true # Poweranzeige im oberen Zellsegement
   cells_display_type: vol # Anzeige der max.Vol (statt Temp)
   battery_color_mode: dynamic # alle Segemente mit gleicher Farbe abhängig von SoC Level
@@ -195,6 +196,7 @@ variables:
   max_power: 600
   battery_width: 50 # schlanker
   battery_height: 100
+  segment_count: 10
   power_inside_battery: false # Poweranzeige unterhalb des Akkukörpers anzeigen (eigene Zeile)
   cells_display_type: temp # Akkutemp anzeigen statt max.Vol
   battery_color_mode: multi # jedes Segment mit eigener Farbe 
