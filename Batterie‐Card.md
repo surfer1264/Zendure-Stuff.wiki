@@ -8,6 +8,7 @@
 konfigurierbares Design
 
 - Breite des Akkurahmens
+- Höhe des Akkurahmens
 - Multi (aber feste) oder einheitliche (aber dynamische) Farbgebung der Segmente
 - Schriftgröße
 - freie Platzierung der Lade-/Entladeleistung (2 Optionen), durch Platzierung im oberen Akku-Segment wird die Karte kompakter
@@ -102,6 +103,7 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
 - label_name: AB2000 (Name, oberste Zeile)
 - max_power: 600 (Lade/Entladeleistung, hierüber wird die Geschwindigkeit des Pulsierens gesteuert, in 4 Stufen)
 - battery_width: 65 (in Pixel, Breite des Akkus justieren)
+- battery_height: 100 (in Pixel)
 - power_inside_battery: true oder false 
   - **true**: Die Ladeleistung wird im obersten Segment neben dem Pfeil angezeigt
   - **false**: Die Ladeleistung wird in eigener Zeile unterhalb des Batteriekörpers angezeigt
@@ -137,6 +139,7 @@ variables:
   label_name: AB2000
   max_power: 600
   battery_width: 70 # besonders breit
+  battery_height: 100
   power_inside_battery: true # Poweranzeige im oberen Zellsegement
   cells_display_type: vol # Anzeige der max.Vol (statt Temp)
   battery_color_mode: dynamic # alle Segemente mit gleicher Farbe abhängig von SoC Level
@@ -162,6 +165,7 @@ variables:
   label_name: AB2000
   max_power: 600
   battery_width: 50 # schlanker
+  battery_height: 100
   power_inside_battery: false # Poweranzeige unterhalb des Akkukörpers anzeigen (eigene Zeile)
   cells_display_type: temp # Akkutemp anzeigen statt max.Vol
   battery_color_mode: multi # jedes Segment mit eigener Farbe 
