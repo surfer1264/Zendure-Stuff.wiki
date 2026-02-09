@@ -96,7 +96,7 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 
 #### 📡 Sensoren (Entitäten)
 | Variable | Beschreibung | Zendure Sensor |
-| :--- | :--- |
+| :--- | :--- | :--- |
 | **soc_sensor** | Ladestand in Prozent (%) | sensor.AKKUSN_soc_level
 | **state_sensor** | Status (1=Laden, 2=Entladen, 3=Standby) | sensor.AKKUSN_state
 | **power_sensor** | Aktuelle Leistung in Watt (W) | sensor.AKKUSN_power
