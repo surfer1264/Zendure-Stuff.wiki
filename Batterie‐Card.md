@@ -45,6 +45,7 @@ konfigurierbares Design
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/66215309-0ee8-4339-ac91-6c37664c8f72" />
 
 **4 auf einen Streich**
+
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/76e8d75c-afb7-4e71-b3db-3f2bdbca0558" />
 
 
