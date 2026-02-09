@@ -116,9 +116,9 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 | **heat_sensor** | Status der Heizung (on/off) | binary_sensor.HUBNAME_heat_state
 
 #### 🎨 Design-Einstellungen
-| Variable | Beschreibung | Optionen |
+| Variable | Beschreibung | Optionen; Fettdruck = Default |
 | :--- | :--- | :--- |
-| **label_name** | Anzeigename im Kopf der Karte | Text (z.B. AB2000), Fettdruck = Default |
+| **label_name** | Anzeigename im Kopf der Karte | Text (z.B. AB2000) |
 | **max_power** | Referenz für maximale Animationsgeschwindigkeit | Zahl (z.B. 600) |
 | **battery_width** | Breite des Akkukörpers | Pixel (z.B. **63**) |
 | **battery_height** | Höhe des Akkukörpers | Pixel (z.B. **100**) |
