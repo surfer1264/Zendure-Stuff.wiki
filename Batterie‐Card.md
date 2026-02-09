@@ -83,6 +83,8 @@ konfigurierbares Design
 
 Es werden nur die Standardsensoren der Z-HA Integration verwendet
 
+**Entitiäten**
+
 - sensor.AKKU_soc_level (SOC-Level)
 - sensor.AKKU_state (Status Akku: 1=Laden, 2=Entladen, 0= Standby)
 - sensor.AKKU_power (Lade- oder Entladepower)
@@ -94,6 +96,7 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
 - max_power: 600 (Lade/Entladeleistung, hierüber wird die Geschwindigkeit des Pulsierens gesteuert, in 4 Stufen)
 - battery_width: 65 (in Pixel, Breite des Akkus justieren)
 
+**Aussehen**
 
 - power_inside_battery: true oder false 
   - **true**: Die Ladeleistung wird im obersten Segment neben dem Pfeil angezeigt
