@@ -14,17 +14,25 @@ Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Syst
 
 [Zendure Smart Flow AI](https://github.com/PalmManiac/zendure-smartflow-ai)
 
+### Zendure-Solarflow-Local-HomeAssistant
+
+Hyper2000 und SF800Pro
+
+[Zendure-Solarflow-Local-HomeAssistant](https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant)
+
+
 ### Beste und umfängliche Dokumentation der Zendure-Einbindung und des Anlegens der Sensoren (zmaster42)
 
-[SolarFlow in Home Assistant einbinden](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant)
+- Wenn man die offizielle Z-HA-Integration nutzt, dann ist diese Umsetzung nicht mehr erforderlich
+- [SolarFlow in Home Assistant einbinden](https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistant)
 
 
 ### offizielle Zendure HA/HACS Integration 2025 (ex-FireSon)
-[HA Integration Zendure Power Manager](https://github.com/Zendure/Zendure-HA)
 
-[How To Install](https://techgarage.blog/zendure-home-assistant-so-bringst-du-hyper-2000-co-sauber-ins-smart-home/)
-
-[Trouble Shooting](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot)
+- Die HomeAssistent Integration ist seit April 2025 am Start und liefert Monitoring und auch Steuerung für alle Zendure-Hubs
+- [HA Integration Zendure Power Manager](https://github.com/Zendure/Zendure-HA)
+- [How To Install](https://techgarage.blog/zendure-home-assistant-so-bringst-du-hyper-2000-co-sauber-ins-smart-home/)
+- [Trouble Shooting](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot)
 
 
 ### Tools & Integrationen (R. Brandstaedter)
