@@ -126,20 +126,20 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 | **power_inside_battery** | Watt-Anzeige innerhalb der Batterie | true / **false**|
 | **cells_display_type** | Wert im Fußbereich | vol (Spannung) / **temp** (Temperatur) |
 | **battery_color_mode** | Farbmodus der Segmente | dynamic (einheitlich) / **multi** (bunt) |
-| **color_scheme** ocean| Farbpalette für Segmente |ocean / **classic**|
+| **color_scheme** | Farbpalette für Segmente |ocean / **classic**|
 
 #### ✍️ Schriftgrößen
-* **font_size_header**: Titel & SoC % (Standard: 16px)
-* **font_size_power**: Watt-Anzeige (Standard: 14px)
-* **font_size_cells**: Fußzeile Volt/Temp (Standard: 12px)
+- **font_size_header**: Titel & SoC % (Standard: **16px**)
+- **font_size_power**: Watt-Anzeige (Standard: **14px**)
+- **font_size_cells**: Fußzeile Volt/Temp (Standard: **12px**)
 
 ---
 
 ### ⚡ Logik & Funktionen
 
 #### 1. Farbmodi (`battery_color_mode`)
-* **dynamic**: Alle gefüllten Segmente haben die gleiche Farbe. Die Farbe ändert sich mit dem SoC (Rot bei leerem Akku, Grün bei vollem Akku).
-* **multi**: Jedes Segment hat eine feste Farbe (Stufen: Rot, Orange, Gelb, Hellgrün, Dunkelgrün).
+- **dynamic**: Alle gefüllten Segmente haben die gleiche Farbe. Die Farbe ändert sich mit dem SoC (je nach Farbpalette).
+- **multi**: Jedes Segment hat eine feste Farbe (je nach Farbpalette).
 
 #### 2. Animations-Logik
 Die Karte nutzt einen "Glow-Effekt" (Pulsieren), der signalisiert, dass Energie fließt:
