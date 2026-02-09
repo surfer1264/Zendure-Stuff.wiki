@@ -72,7 +72,7 @@ konfigurierbares Design
 
 ### Funktionen
 - Sektoren farblich abgesetzt je nach gewählter Farbpalette, oder einheitlich je nach Ladezustand (konfigurierbar)
-- Rahmen entspricht Ladezustand (von rot nach grün)
+- Rahmen entspricht Ladezustand (je nach gewählter Farbpalette)
 - Anzeige Soc-Level
 - Anzeige Lade-/Entladeleistung (kompakt: wahlweise im ersten Segment oder unterhalb des Akkukörpers)
 - Anzeige Akku-Status: "Standby", ⬇️ , ⬆️ , "n/a" im obersten Segment
