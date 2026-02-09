@@ -4,8 +4,8 @@
 [Zendure Operating System v1.0.0](https://github.com/Zendure/developer-device-data-report)
 
 [ZenSDK](https://github.com/Zendure/zenSDK)
-----
 
+----
 ### offizielle Zendure HA/HACS Integration 2025 (ex-FireSon)
 
 - Die HomeAssistent Integration ist seit April 2025 am Start und liefert Monitoring und auch Steuerung für alle Zendure-Hubs
