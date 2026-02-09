@@ -45,6 +45,8 @@ konfigurierbares Design
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/66215309-0ee8-4339-ac91-6c37664c8f72" />
 
 **Akkutemperatur zu hoch**
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/5f4e16c9-a56b-4719-b416-5fd9a74570e6" />
+
 
 
 ### Funktionen
