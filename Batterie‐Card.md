@@ -9,18 +9,21 @@
 
 <img height="222" alt="image" src="https://github.com/user-attachments/assets/1d8c4059-5aa4-4edb-a914-d9903ab7e2ea" />
 
-
+### Funktionen
 - 5 Sektoren farblich von rot nach grün
 - Rahmen entspricht Ladezustand (von rot nach grün)
-- Lade-/Entladeleistung, Soc-Level als Wert
+- Lade-/Entladeleistung, Soc-Level werden als Wert angezeigt
 - Status: "Standby", Ladepfeil Ab, Entladepfeil Auf, "n/a" im obersten Segemnt
 - pulsierender Rahmen um den Akkukörper (rot: Entladen; grün: Laden, orange: Heizen)
-- dynamische Pulsieren, das sich der aktuellen Leistung anpasst
-- Zellspannung (min) und Temperatur
-- Temperatur-Textfarbe: Rot ab 50°C oder unter 0°C, Orange ab 35°C
+- dynamische Pulsieren, das sich der aktuellen Leistung anpasst (kleine Leistung langsam, große Leistung schnell)
+- Zellspannung (min) und Zellspannung (max) oder Temperatur
+- Temperatur-Textfarbe: rot ab 50°C oder unter 0°C, orange ab 35°C
 - Verwendung der Standardsensoren eines Akkus
+- Verwendung des Heiz-Status (Akku) des Hubs
+- keine Hilfssensoren
 - Heizung wird durch oranges Pulsieren und ein Icon im oberen Segment signalisiert.
 - nicht verfügbarer Akku wird ausgegraut
+- Schriftgrößen, Aussehen (Breite/Kompaktheit) konfigurierbar
 
 **Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)**
 
@@ -31,10 +34,12 @@
 
 - Manuelle Card hinzufügen zum Dashboard
 - Code einfügen
-- **Sensornamen austauschen/anpassen (Zeile 3 bis 11)**
+- Konfiguration (siehe unten)
 - Labelnamen vergeben
 - Fertig
 - für mehrere Akkus nebeneinander ist die Querstapel-Card zu benutzen (und dort werden die manuellen Cards hinzugefügt)
+
+### Konfiguration
 
 Es werden nur die Standardsensoren der Z-HA Integration verwendet
 
@@ -46,7 +51,18 @@ Es werden nur die Standardsensoren der Z-HA Integration verwendet
 - sensor.AKKU_max_temp (Temperatur des Akkus)
 - binary_sensor.[HUB]_heat_state (on: Heizung an, off: Heizung aus)
 - label_name: AB2000 (Dein Name)
-- max_power: 600 (Lade/Entladeleistung, hierüber wird die Geschwindigkeit des Pulsierens gesteuert, in 4 Stufen,
+- max_power: 600 (Lade/Entladeleistung, hierüber wird die Geschwindigkeit des Pulsierens gesteuert, in 4 Stufen)
+- battery_width: 65 (in Pixel, Breite des Akkus justieren)
+- power_inside_battery: true oder false 
+  - **true**: Die Ladeleistung wird im obersten Segment neben dem Pfeil angezeigt
+  - **false**: Die Ladeleistung wird in eigener Zeile unterhalb des Batteriekörpers angezeigt
+- font_size_header: 16px (Schriftgröße der Headerzeile)
+- font_size_power: 14px (Schriftgröße der ersten Segmentzeile)
+- font_size_cells: 12px (Schriftgröße der Zeile, unterhalb des Batteriekörpers) 
+- cells_display_type: 
+  - **temp **(Anzeige von Temperatur) 
+  - **vol **(Anzeige der volMax)
+
 
 ## Code
 
