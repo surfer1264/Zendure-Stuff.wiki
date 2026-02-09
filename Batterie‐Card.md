@@ -31,6 +31,10 @@
 
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/fa22bdef-c464-485f-8458-1bcf9b2da3c0" />
 
+**die schlanke Variante**
+
+<img width="476" height="222" alt="image" src="https://github.com/user-attachments/assets/66215309-0ee8-4339-ac91-6c37664c8f72" />
+
 
 
 ### Funktionen
