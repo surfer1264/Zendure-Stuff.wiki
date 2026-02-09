@@ -36,9 +36,9 @@ konfigurierbares Design
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/7144762a-548d-4478-affb-ab4e51de991f" />
 
 - **Entladen mit pulsierendem Ladeeefekt (in rot) und Pfeil nach oben**
-- Wattanzeige oberhalb und Temperatur
+- Wattanzeige oberhalb und Temperatur, **10 Segmente**
 
-<img width="450" alt="image" src="https://github.com/user-attachments/assets/91abdaaf-befc-476e-b357-16ed65164817" />
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/5547d2b1-64a2-4afe-8929-4b59255cac87" />
 
 
 **Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)**
