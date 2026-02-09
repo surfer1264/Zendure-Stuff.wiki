@@ -17,8 +17,8 @@ konfigurierbares Design
 
 ### Beispiele
 
-- **Segmentierung**
-<img width="480" height="195" alt="image" src="https://github.com/user-attachments/assets/45234681-4586-4da4-8893-791241d62aa4" />
+- **Segmentierung** (konfigurierbar)
+<img width="450" height="195" alt="image" src="https://github.com/user-attachments/assets/45234681-4586-4da4-8893-791241d62aa4" />
 
 
 - **Laden mit pulsierendem Ladeeefekt (in grün) und Pfeil nach unten**
