@@ -18,6 +18,10 @@ konfigurierbares Design
 
 ### Beispiele
 
+- **Farbpalette** (zwei zur Auswahl)
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/cb71f4d4-9a5c-45a2-b0c4-52dec3a2c709" />
+
+
 - **Segmentierung** (konfigurierbar)
 <img width="450" height="195" alt="image" src="https://github.com/user-attachments/assets/45234681-4586-4da4-8893-791241d62aa4" />
 
@@ -78,7 +82,7 @@ konfigurierbares Design
 - Warnung: Temperatur-Textfarbe: rot ab 50°C oder unter 0°C, orange ab 35°C
 - Anzeige Status Akkuheizung: wird durch oranges Pulsieren und ein Icon im oberen Segment signalisiert.
 - nicht verfügbarer Akku wird ausgegraut
-- **Schriftgrößen, Farbdynamik, Aussehen (Breite/Kompaktheit) konfigurierbar**
+- **Schriftgrößen, Farbdynamik, Farbpalette, Aussehen (Breite/Kompaktheit) konfigurierbar**
 - **Konfigurationsblock** am  Anfang des Codeblocks und damit **easy to use**
 
 
