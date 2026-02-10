@@ -22,7 +22,7 @@ konfigurierbares Design
 
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/7b06d84f-d601-4b33-8810-54572851d04f" />
 
-<img width="450" alt="image" src="https://github.com/user-attachments/assets/8fcadad1-d555-4e1e-b970-1bce0dffe311" />
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/55b5cb21-b0ee-441b-a497-8f6379dbe1d8" />
 
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/950f98f5-4380-42a2-bb80-8a6193680bca" />
 
