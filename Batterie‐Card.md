@@ -241,7 +241,7 @@ Default: max_power = 600
 * **Hohe Last (>75% von `max_power`):** 0.6s (sehr schnell) (>400W)
 * **Mittlere Last (>50%):** 1.0s (>300W)
 * **Niedrige Last (>25%):** 1.8s (>150W)
-* **(>20W)**: 3s
+* **(>20W)**: 2.5s
 * **Erhaltung/Standby:** kein Pulsieren
 
 ### 🌈 Farb-Logik
