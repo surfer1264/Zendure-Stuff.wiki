@@ -91,7 +91,7 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 | **battery_height** | Höhe des Akkukörpers | Pixel (default **110**) |
 | **segment_count** | Anzahl Akkusegmente |Anzahl (default **10**)|
 | **power_inside_battery** | Watt-Anzeige innerhalb der Batterie | true / **false** (default)|
-| **font_color_power** | Farbe der Poweranzeige | white; #e6e6e6 (default]; blue, green, yellow, #ffffff, usw. |
+| **font_color_power** | Farbe der Poweranzeige | white; **#e6e6e6** (default]; blue, green, yellow, #ffffff, usw. |
 | **cells_display_type** | Wert im Fußbereich | vol (Spannung) / **temp** (Temperatur, default) |
 | **battery_color_mode** | Farbmodus der Segmente | dynamic (einheitlich) / **multi** (bunt, default) |
 | **color_scheme** | Farbpalette für Segmente |ocean / desert / **classic** (default)|
@@ -148,6 +148,7 @@ variables:
   battery_height: 100 #Pixel
   segment_count: 1 # nur ein Akkusegment (1 nur sinnvoll mit dynamic color_mode)
   power_inside_battery: true # Poweranzeige im oberen Zellsegement
+  font_color_power: white
   cells_display_type: vol # Anzeige der max.Vol (statt Temp)
   battery_color_mode: dynamic # alle Segemente mit gleicher Farbe abhängig von SoC Level
   color_scheme: ocean
@@ -176,6 +177,7 @@ variables:
   battery_height: 110 # Pixel
   segment_count: 10 # 10 Akkusegmente
   power_inside_battery: false # Poweranzeige unterhalb des Akkukörpers anzeigen (eigene Zeile)
+  font_color_power: yellow
   cells_display_type: temp # Akkutemp anzeigen statt max.Vol
   battery_color_mode: multi # jedes Segment mit eigener Farbe 
   color_scheme: classic
