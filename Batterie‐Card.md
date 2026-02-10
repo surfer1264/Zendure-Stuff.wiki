@@ -266,17 +266,16 @@ Die Karte nutzt ein Array `bColors` (zwei Paletten stehen zur Auswahl):
 
 | Index | Hex (Classic) | Vorschau | | Hex (Ocean) | Vorschau | | Hex (Desert) | Vorschau | | Hex (ioS Neon) | Vorschau |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `#8b0000` | $\Large\color{#8b0000}{\blacksquare}$ | | `#1a237e` | $\Large\color{#1a237e}{\blacksquare}$ | | `#3E2723` | $\Large\color{#3E2723}{\blacksquare}$ | | `#2e1a47` | $\Large\color{#2e1a47}{\blacksquare}$ |
-| 2 | `#ff0000` | $\Large\color{#ff0000}{\blacksquare}$ | | `#283593` | $\Large\color{#283593}{\blacksquare}$ | | `#5D3A1A` | $\Large\color{#5D3A1A}{\blacksquare}$ | | `#4a148c` | $\Large\color{#4a148c}{\blacksquare}$ |
-| 3 | `#ff4500` | $\Large\color{#ff4500}{\blacksquare}$ | | `#0277bd` | $\Large\color{#0277bd}{\blacksquare}$ | | `#704214` | $\Large\color{#704214}{\blacksquare}$ | | `#311b92` | $\Large\color{#311b92}{\blacksquare}$ |
-| 4 | `#ff8c00` | $\Large\color{#ff8c00}{\blacksquare}$ | | `#00838f` | $\Large\color{#00838f}{\blacksquare}$ | | `#8B5A2B` | $\Large\color{#8B5A2B}{\blacksquare}$ | | `#1a237e` | $\Large\color{#1a237e}{\blacksquare}$ |
-| 5 | `#ffd700` | $\Large\color{#ffd700}{\blacksquare}$ | | `#0097a7` | $\Large\color{#0097a7}{\blacksquare}$ | | `#A67B5B` | $\Large\color{#A67B5B}{\blacksquare}$ | | `#0d47a1` | $\Large\color{#0d47a1}{\blacksquare}$ |
-| 6 | `#d4ff00` | $\Large\color{#d4ff00}{\blacksquare}$ | | `#00bfa5` | $\Large\color{#00bfa5}{\blacksquare}$ | | `#C19A6B` | $\Large\color{#C19A6B}{\blacksquare}$ | | `#01579b` | $\Large\color{#01579b}{\blacksquare}$ |
-| 7 | `#99ff00` | $\Large\color{#99ff00}{\blacksquare}$ | | `#00c853` | $\Large\color{#00c853}{\blacksquare}$ | | `#D2B48C` | $\Large\color{#D2B48C}{\blacksquare}$ | | `#006064` | $\Large\color{#006064}{\blacksquare}$ |
-| 8 | `#44ff44` | $\Large\color{#44ff44}{\blacksquare}$ | | `#64dd17` | $\Large\color{#64dd17}{\blacksquare}$ | | `#EEDC9A` | $\Large\color{#EEDC9A}{\blacksquare}$ | | `#00bfa5` | $\Large\color{#00bfa5}{\blacksquare}$ |
-| 9 | `#00cd00` | $\Large\color{#00cd00}{\blacksquare}$ | | `#76ff03` | $\Large\color{#76ff03}{\blacksquare}$ | | `#F4E4BC` | $\Large\color{#F4E4BC}{\blacksquare}$ | | `#00e676` | $\Large\color{#00e676}{\blacksquare}$ |
-| 10 | `#018c01` | $\Large\color{#018c01}{\blacksquare}$ | | `#b2ff59` | $\Large\color{#b2ff59}{\blacksquare}$ | | `#FFF5E1` | $\Large\color{#FFF5E1}{\blacksquare}$ | | `#ccff90` | $\Large\color{#ccff90}{\blacksquare}$ |
-
+| 1 | `#8b0000` | $\Large\color{#8b0000}{\blacksquare}$ | | `#1a237e` | $\Large\color{#1a237e}{\blacksquare}$ | | `#3E2723` | $\Large\color{#3E2723}{\blacksquare}$ | | `#310031` | $\Large\color{#310031}{\blacksquare}$ |
+| 2 | `#ff0000` | $\Large\color{#ff0000}{\blacksquare}$ | | `#283593` | $\Large\color{#283593}{\blacksquare}$ | | `#5D3A1A` | $\Large\color{#5D3A1A}{\blacksquare}$ | | `#4A004A` | $\Large\color{#4A004A}{\blacksquare}$ |
+| 3 | `#ff4500` | $\Large\color{#ff4500}{\blacksquare}$ | | `#0277bd` | $\Large\color{#0277bd}{\blacksquare}$ | | `#704214` | $\Large\color{#704214}{\blacksquare}$ | | `#7B1FA2` | $\Large\color{#7B1FA2}{\blacksquare}$ |
+| 4 | `#ff8c00` | $\Large\color{#ff8c00}{\blacksquare}$ | | `#00838f` | $\Large\color{#00838f}{\blacksquare}$ | | `#8B5A2B` | $\Large\color{#8B5A2B}{\blacksquare}$ | | `#C2185B` | $\Large\color{#C2185B}{\blacksquare}$ |
+| 5 | `#ffd700` | $\Large\color{#ffd700}{\blacksquare}$ | | `#0097a7` | $\Large\color{#0097a7}{\blacksquare}$ | | `#A67B5B` | $\Large\color{#A67B5B}{\blacksquare}$ | | `#F06292` | $\Large\color{#F06292}{\blacksquare}$ |
+| 6 | `#d4ff00` | $\Large\color{#d4ff00}{\blacksquare}$ | | `#00bfa5` | $\Large\color{#00bfa5}{\blacksquare}$ | | `#C19A6B` | $\Large\color{#C19A6B}{\blacksquare}$ | | `#BA68C8` | $\Large\color{#BA68C8}{\blacksquare}$ |
+| 7 | `#99ff00` | $\Large\color{#99ff00}{\blacksquare}$ | | `#00c853` | $\Large\color{#00c853}{\blacksquare}$ | | `#D2B48C` | $\Large\color{#D2B48C}{\blacksquare}$ | | `#4FC3F7` | $\Large\color{#4FC3F7}{\blacksquare}$ |
+| 8 | `#44ff44` | $\Large\color{#44ff44}{\blacksquare}$ | | `#64dd17` | $\Large\color{#64dd17}{\blacksquare}$ | | `#EEDC9A` | $\Large\color{#EEDC9A}{\blacksquare}$ | | `#00BCD4` | $\Large\color{#00BCD4}{\blacksquare}$ |
+| 9 | `#00cd00` | $\Large\color{#00cd00}{\blacksquare}$ | | `#76ff03` | $\Large\color{#76ff03}{\blacksquare}$ | | `#F4E4BC` | $\Large\color{#F4E4BC}{\blacksquare}$ | | `#64FFDA` | $\Large\color{#64FFDA}{\blacksquare}$ |
+| 10 | `#018c01` | $\Large\color{#018c01}{\blacksquare}$ | | `#b2ff59` | $\Large\color{#b2ff59}{\blacksquare}$ | | `#FFF5E1` | $\Large\color{#FFF5E1}{\blacksquare}$ | | `#E0F7FA` | $\Large\color{#E0F7FA}{\blacksquare}$ |
 ---
 
 ## 📝 Pflegehinweise, Wartung & Fehlerbehebung
