@@ -253,24 +253,7 @@ Die Karte nutzt ein Array `bColors` (zwei Paletten stehen zur Auswahl):
 * Im Modus `dynamic` wird über `Math.min(Math.floor(socVal / 20), sgement_count-1)` die aktuelle SoC-Farbe auf alle Segmente angewendet.
 
 ---
-
-## CSS-Animationen (@keyframes)
-
-Die Karte implementiert drei hardwarebeschleunigte Animationen für visuelles Feedback:
-
-* `batt-pulse-green`: Aktives Laden.
-* `batt-pulse-red`: Aktives Entladen.
-* `batt-pulse-heat`: Heizungsmodus aktiv (priorisiert vor Laden/Entladen).
-
----
-
-## Wartung & Fehlerbehebung
-
-* **Höhenanpassung:** Die `height` der `card` berechnet sich per JS: `parseInt(variables.battery_height) + 65px`. Bei Überlagerungen im Dashboard sollte dieser Pufferwert geprüft werden.
-* **Icon-Rendering:** Die Symbole für Laden/Entladen nutzen `mdi:chevron-double-up/down`. Die Größe ist auf `15px` fixiert.
-
----
-# Farbpaletten Übersicht
+### Farbpaletten Übersicht
 
 | Index | Hex (Classic) | Vorschau | | Hex (Ocean) | Vorschau |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -284,3 +267,10 @@ Die Karte implementiert drei hardwarebeschleunigte Animationen für visuelles Fe
 | 8 | `#44ff44` | $\Large\color{#44ff44}{\blacksquare}$ | | `#64dd17` | $\Large\color{#64dd17}{\blacksquare}$ |
 | 9 | `#00cd00` | $\Large\color{#00cd00}{\blacksquare}$ | | `#76ff03` | $\Large\color{#76ff03}{\blacksquare}$ |
 | 10 | `#018c01` | $\Large\color{#018c01}{\blacksquare}$ | | `#b2ff59` | $\Large\color{#b2ff59}{\blacksquare}$ |
+
+---
+
+## Wartung & Fehlerbehebung
+
+* **Höhenanpassung:** Die `height` der `card` berechnet sich per JS: `parseInt(variables.battery_height) + 65px`. Bei Überlagerungen im Dashboard sollte dieser Pufferwert geprüft werden.
+* **Icon-Rendering:** Die Symbole für Laden/Entladen nutzen `mdi:chevron-double-up/down`. Die Größe ist auf `15px` fixiert.
