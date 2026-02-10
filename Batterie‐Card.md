@@ -256,6 +256,7 @@ Die Karte nutzt ein Array `bColors` (zwei Paletten stehen zur Auswahl):
 # Farbpaletten Übersicht
 
 `desert` nur zur Ansicht, leicht austauschbar
+desertPal = ['#FFF5E1', '#F4E4BC', '#EEDC9A', '#D2B48C', '#C19A6B', '#A67B5B', '#8B5A2B', '#704214', '#5D3A1A', '#3E2723']
 
 | Index | Hex (Classic) | Vorschau | | Hex (Ocean) | Vorschau | | Hex (Desert) | Vorschau |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
