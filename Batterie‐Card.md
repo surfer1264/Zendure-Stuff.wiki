@@ -271,6 +271,10 @@ Die Karte nutzt ein Array `bColors` (zwei Paletten stehen zur Auswahl):
 | 10 | `#018c01` | $\Large\color{#018c01}{\blacksquare}$ | | `#b2ff59` | $\Large\color{#b2ff59}{\blacksquare}$ | | `#3E2723` | $\Large\color{#3E2723}{\blacksquare}$ |
 ---
 
+reverse:
+
+const desertPal  = ['#3E2723', '#5D3A1A', '#704214', '#8B5A2B', '#A67B5B', '#C19A6B', '#D2B48C', '#EEDC9A', '#F4E4BC', '#FFF5E1'];
+
 ## 📝 Pflegehinweise, Wartung & Fehlerbehebung
 
 * **Höhenanpassung:** Die `height` der `card` berechnet sich per JS: `parseInt(variables.battery_height) + 65px`. Bei Überlagerungen im Dashboard sollte dieser Pufferwert geprüft werden.
