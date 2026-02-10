@@ -39,7 +39,8 @@ Achtung: die Werte (z.B. Soc) sind hier nur Testwerte und nicht synchron mit der
 - Rahmen entspricht Ladezustand (je nach gewählter Farbpalette)
 - Anzeige Soc-Level
 - Anzeige Lade-/Entladeleistung (kompakt: wahlweise im ersten Segment oder unterhalb des Akkukörpers)
-- Anzeige Akku-Status: "Standby", ⬇️ , ⬆️ , "n/a" im obersten Segment
+- Anzeige Akku-Status: "Standby",
+![chevron-double-up](https://img.shields.io),  ⬇️ , ⬆️ , "n/a" im obersten Segment
 - Anzeige Akku-Status: pulsierender Rahmen um den Akkukörper (rot: Entladen; grün: Laden, orange: Heizen)
 - dynamische Pulsieren, das sich der aktuellen Leistung anpasst (kleine Leistung langsam, große Leistung schnell)
 - Anzeige Zellspannung (min) und wahlweise Zellspannung (max) oder Akku-Temperatur
