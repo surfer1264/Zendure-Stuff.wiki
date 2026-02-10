@@ -146,7 +146,7 @@ variables:
   max_power: 600
   battery_width: 70 # besonders breit
   battery_height: 100 #Pixel
-  segment_count: 1 # nur ein Akkusegment
+  segment_count: 1 # nur ein Akkusegment (1 nur sinnvoll mit dynamic color_mode)
   power_inside_battery: true # Poweranzeige im oberen Zellsegement
   cells_display_type: vol # Anzeige der max.Vol (statt Temp)
   battery_color_mode: dynamic # alle Segemente mit gleicher Farbe abhängig von SoC Level
@@ -174,7 +174,7 @@ variables:
   max_power: 600
   battery_width: 50 # schlanker
   battery_height: 110 # Pixel
-  segment_count: 10 # 1ß Akkusegmente
+  segment_count: 10 # 10 Akkusegmente
   power_inside_battery: false # Poweranzeige unterhalb des Akkukörpers anzeigen (eigene Zeile)
   cells_display_type: temp # Akkutemp anzeigen statt max.Vol
   battery_color_mode: multi # jedes Segment mit eigener Farbe 
