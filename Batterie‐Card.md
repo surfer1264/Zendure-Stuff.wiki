@@ -255,6 +255,8 @@ Die Karte nutzt ein Array `bColors` (zwei Paletten stehen zur Auswahl):
 
 # Farbpaletten Übersicht
 
+`desert` nur zur Ansicht, leicht austauschbar
+
 | Index | Hex (Classic) | Vorschau | | Hex (Ocean) | Vorschau | | Hex (Desert) | Vorschau |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | `#8b0000` | $\Large\color{#8b0000}{\blacksquare}$ | | `#1a237e` | $\Large\color{#1a237e}{\blacksquare}$ | | `#FFF5E1` | $\Large\color{#FFF5E1}{\blacksquare}$ |
