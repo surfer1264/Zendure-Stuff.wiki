@@ -253,7 +253,7 @@ Die Karte nutzt ein Array `bColors` (zwei Paletten stehen zur Auswahl):
 * Im Modus `dynamic` wird über `Math.min(Math.floor(socVal / 20), sgement_count-1)` die aktuelle SoC-Farbe auf alle Segmente angewendet.
 
 ---
-### Farbpaletten Übersicht
+### 🌈 Farbpaletten Übersicht
 
 | Index | Hex (Classic) | Vorschau | | Hex (Ocean) | Vorschau |
 | :--- | :--- | :--- | :--- | :--- | :--- |
