@@ -92,7 +92,7 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 | **power_inside_battery** | Watt-Anzeige innerhalb der Batterie | true / **false** (default)|
 | **cells_display_type** | Wert im Fußbereich | vol (Spannung) / **temp** (Temperatur, default) |
 | **battery_color_mode** | Farbmodus der Segmente | dynamic (einheitlich) / **multi** (bunt, default) |
-| **color_scheme** | Farbpalette für Segmente |ocean / **classic** (default)|
+| **color_scheme** | Farbpalette für Segmente |ocean / desert / **classic** (default)|
 
 #### ✍️ Schriftgrößen
 - **font_size_header**: Titel & SoC % (Standard: **16px**)
@@ -108,8 +108,9 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 - **multi**: Jedes Segment hat eine feste Farbe (je nach Farbpalette).
 
 #### Farbpaletten (`color_scheme`)
-- **classic**
+- **classic** (default)
 - **ocean**
+- **desert**
 
 #### Animations-Logik
 Die Karte nutzt einen "Glow-Effekt" (Pulsieren), der signalisiert, dass Energie fließt:
@@ -246,6 +247,7 @@ Default: max_power = 600
 Die Karte nutzt ein Array `bColors` (zwei Paletten stehen zur Auswahl):
 - classicPal = ['#8b0000', '#ff0000', '#ff4500', '#ff8c00', '#ffd700', '#d4ff00', '#99ff00', '#44ff44', '#00cd00', '#018c01'];
 - oceanPal = ['#1a237e', '#283593', '#0277bd', '#00838f', '#0097a7', '#00bfa5', '#00c853', '#64dd17', '#76ff03', '#b2ff59'];
+- desertPal = ['#FFF5E1', '#F4E4BC', '#EEDC9A', '#D2B48C', '#C19A6B', '#A67B5B', '#8B5A2B', '#704214', '#5D3A1A', '#3E2723']
 
 * Im Modus `multi` wird jedem Index `i` fest eine Farbe zugewiesen.
 * Im Modus `dynamic` wird über `Math.min(Math.floor(socVal / 20), sgement_count-1)` die aktuelle SoC-Farbe auf alle Segmente angewendet.
@@ -254,9 +256,6 @@ Die Karte nutzt ein Array `bColors` (zwei Paletten stehen zur Auswahl):
 ### 🌈 Farbpaletten Übersicht
 
 # Farbpaletten Übersicht
-
-`desert` nur zur Ansicht, leicht austauschbar
-desertPal = ['#FFF5E1', '#F4E4BC', '#EEDC9A', '#D2B48C', '#C19A6B', '#A67B5B', '#8B5A2B', '#704214', '#5D3A1A', '#3E2723']
 
 | Index | Hex (Classic) | Vorschau | | Hex (Ocean) | Vorschau | | Hex (Desert) | Vorschau |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
