@@ -202,7 +202,7 @@ Das Layout wird über ein CSS-Grid gesteuert, das sich dynamisch an die Konfigur
 
 ---
 
-## Variablen-Schnittstelle (API)
+### Steuerung über Variablen-Schnittstelle
 
 Die Steuerung erfolgt über den `variables:`-Block. Dies ermöglicht die Wiederverwendung der Karte für mehrere Akkus durch einfaches Kopieren des Codes und Ändern der Variablen.
 
