@@ -18,68 +18,15 @@ konfigurierbares Design
 
 ### Beispiele
 
-<img width="489" height="184" alt="image" src="https://github.com/user-attachments/assets/f66e0e91-bf39-4684-be4c-c89162bc4968" />
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/f66e0e91-bf39-4684-be4c-c89162bc4968" />
 
-<img width="489" height="185" alt="image" src="https://github.com/user-attachments/assets/7b06d84f-d601-4b33-8810-54572851d04f" />
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/7b06d84f-d601-4b33-8810-54572851d04f" />
 
-<img width="492" height="208" alt="image" src="https://github.com/user-attachments/assets/8fcadad1-d555-4e1e-b970-1bce0dffe311" />
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/8fcadad1-d555-4e1e-b970-1bce0dffe311" />
 
-<img width="486" height="228" alt="image" src="https://github.com/user-attachments/assets/031fa2f7-eff1-4bed-99e5-28f553a8895f" />
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/031fa2f7-eff1-4bed-99e5-28f553a8895f" />
 
-<img width="491" height="232" alt="image" src="https://github.com/user-attachments/assets/ce59af2a-afa6-4a03-a28e-f0d7820c799c" />
-
-
-
-- **Farbpalette** (zwei zur Auswahl)
-<img width="450" alt="image" src="https://github.com/user-attachments/assets/cb71f4d4-9a5c-45a2-b0c4-52dec3a2c709" />
-
-
-- **Segmentierung** (konfigurierbar)
-<img width="450" height="195" alt="image" src="https://github.com/user-attachments/assets/45234681-4586-4da4-8893-791241d62aa4" />
-
-
-- **Laden mit pulsierendem Ladeeefekt (in grün) und Pfeil nach unten**
-- Wattanzeige unterhalb und Temperatur
-
-<img width ="450" alt="image" src="https://github.com/user-attachments/assets/f5cb67e0-2691-4eb5-b7b1-1884183a7097" />
-
-- **Laden mit pulsierendem Ladeeefekt (in grün) und Pfeil nach unten**
-- Wattanzeige oberhalb und Temperatur
-
-<img width="450" height="199" alt="image" src="https://github.com/user-attachments/assets/ff8924db-cd92-4aa2-b922-74c6892ae299" />
-
-- **Laden mit pulsierendem Ladeeefekt (in grün) und Pfeil nach unten**
-- Wattanzeige oberhalb und max.Zellspannung
-- **links: multi-Farbgebung, rechts: dynamische Farbgebung**
-- **Multi** bedeutet: jedes Segmente hat immer die gleiche Farbe, jedes Segment aber eine andere.
-- **Dynamik** bedeutet: alle Segemente haben die gleiche Farbe aber in Abhängigkeit vom SoC-Level (dynamisch)
-
-
-<img width="450" alt="image" src="https://github.com/user-attachments/assets/7144762a-548d-4478-affb-ab4e51de991f" />
-
-- **Entladen mit pulsierendem Ladeeefekt (in rot) und Pfeil nach oben**
-- Wattanzeige unterhalb, Temperatur, **10 Segmente**
-
-<img width="450" alt="image" src="https://github.com/user-attachments/assets/5547d2b1-64a2-4afe-8929-4b59255cac87" />
-
-
-**Akku wird gerade beheizt (pulsierend orange mit Feuer Icon)**
-
-<img width="450" alt="image" src="https://github.com/user-attachments/assets/fa22bdef-c464-485f-8458-1bcf9b2da3c0" />
-
-**die schlanke Variante**
-
-<img width="450" alt="image" src="https://github.com/user-attachments/assets/66215309-0ee8-4339-ac91-6c37664c8f72" />
-
-**4 auf einen Streich**
-
-<img width="450" alt="image" src="https://github.com/user-attachments/assets/76e8d75c-afb7-4e71-b3db-3f2bdbca0558" />
-
-
-**Akkutemperatur zu hoch**
-
-<img width="450" alt="image" src="https://github.com/user-attachments/assets/5f4e16c9-a56b-4719-b416-5fd9a74570e6" />
-
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/ce59af2a-afa6-4a03-a28e-f0d7820c799c" />
 
 
 ### Funktionen
