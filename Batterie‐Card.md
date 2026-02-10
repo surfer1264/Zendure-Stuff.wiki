@@ -107,6 +107,10 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 - **dynamic**: Alle gefüllten Segmente haben die gleiche Farbe. Die Farbe ändert sich mit dem SoC (je nach Farbpalette).
 - **multi**: Jedes Segment hat eine feste Farbe (je nach Farbpalette).
 
+#### Farbpaletten (`color_scheme`)
+- **classic**
+- **ocean**
+
 #### Animations-Logik
 Die Karte nutzt einen "Glow-Effekt" (Pulsieren), der signalisiert, dass Energie fließt:
 * **Laden**: Grünes Leuchten, Icon: `mdi:chevron-double-down`.
