@@ -64,8 +64,6 @@ https://github.com/surfer1264/Zendure-Stuff/blob/main/Battery_Card/custom-batter
 
 ### Konfiguration
 
-#### 🔋 Dokumentation: Custom Battery Card 
-
 Diese Karte visualisiert einen Batteriespeicher basierend auf der `custom:button-card`. Sie bietet eine dynamische Füllstandsanzeige, Leistungsfluss-Animationen und die Überwachung von Zellspannung sowie Temperatur.
 
 #### 🛠 Konfiguration (Variables)
