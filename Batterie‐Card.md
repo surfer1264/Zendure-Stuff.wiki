@@ -18,6 +18,10 @@ konfigurierbares Design
 
 ### Beispiele
 
+Achtung: die Werte (z.B. Soc) sind hier nur Testwerte und nicht synchron mit der Anzeige
+
+<img width="450" alt="image" src="https://github.com/user-attachments/assets/5802203d-bd87-4c6a-8b54-7eef1d3aa980" />
+
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/f66e0e91-bf39-4684-be4c-c89162bc4968" />
 
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/7b06d84f-d601-4b33-8810-54572851d04f" />
