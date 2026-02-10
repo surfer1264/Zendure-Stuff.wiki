@@ -266,12 +266,10 @@ Die Karte nutzt ein Array `bColors` (zwei Paletten stehen zur Auswahl):
 
 ---
 
-## Wartung & Fehlerbehebung
+## 📝 Pflegehinweise, Wartung & Fehlerbehebung
 
 * **Höhenanpassung:** Die `height` der `card` berechnet sich per JS: `parseInt(variables.battery_height) + 65px`. Bei Überlagerungen im Dashboard sollte dieser Pufferwert geprüft werden.
 * **Icon-Rendering:** Die Symbole für Laden/Entladen nutzen `mdi:chevron-double-up/down`. Die Größe ist auf `15px` fixiert.
-
-## 📝 Pflegehinweise
 
 * **Sensoren**: Beim Austausch von Hardware müssen nur die Sensor-IDs im `variables`-Block angepasst werden.
 * **Icons**: Es werden Standard Material Design Icons (MDI) verwendet.
