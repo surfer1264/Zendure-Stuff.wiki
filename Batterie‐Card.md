@@ -18,6 +18,18 @@ konfigurierbares Design
 
 ### Beispiele
 
+<img width="489" height="184" alt="image" src="https://github.com/user-attachments/assets/f66e0e91-bf39-4684-be4c-c89162bc4968" />
+
+<img width="489" height="185" alt="image" src="https://github.com/user-attachments/assets/7b06d84f-d601-4b33-8810-54572851d04f" />
+
+<img width="492" height="208" alt="image" src="https://github.com/user-attachments/assets/8fcadad1-d555-4e1e-b970-1bce0dffe311" />
+
+<img width="486" height="228" alt="image" src="https://github.com/user-attachments/assets/031fa2f7-eff1-4bed-99e5-28f553a8895f" />
+
+<img width="491" height="232" alt="image" src="https://github.com/user-attachments/assets/ce59af2a-afa6-4a03-a28e-f0d7820c799c" />
+
+
+
 - **Farbpalette** (zwei zur Auswahl)
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/cb71f4d4-9a5c-45a2-b0c4-52dec3a2c709" />
 
