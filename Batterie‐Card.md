@@ -255,6 +255,7 @@ Die Karte nutzt ein Array `bColors` (zwei Paletten stehen zur Auswahl):
 - classicPal = ['#8b0000', '#ff0000', '#ff4500', '#ff8c00', '#ffd700', '#d4ff00', '#99ff00', '#44ff44', '#00cd00', '#018c01'];
 - oceanPal = ['#1a237e', '#283593', '#0277bd', '#00838f', '#0097a7', '#00bfa5', '#00c853', '#64dd17', '#76ff03', '#b2ff59'];
 - desertPal = ['#3E2723', '#5D3A1A', '#704214', '#8B5A2B', '#A67B5B', '#C19A6B', '#D2B48C', '#EEDC9A', '#F4E4BC', '#FFF5E1'];
+- iosPal = ['#310031', '#4A004A', '#7B1FA2', '#C2185B', '#F06292', '#BA68C8', '#4FC3F7', '#00BCD4', '#64FFDA', '#E0F7FA'];
 
 * Im Modus `multi` wird jedem Index `i` fest eine Farbe zugewiesen.
 * Im Modus `dynamic` wird über `Math.min(Math.floor(socVal / 20), sgement_count-1)` die aktuelle SoC-Farbe auf alle Segmente angewendet.
