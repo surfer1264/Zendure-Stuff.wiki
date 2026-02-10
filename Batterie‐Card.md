@@ -270,9 +270,17 @@ Die Karte implementiert drei hardwarebeschleunigte Animationen für visuelles Fe
 * **Icon-Rendering:** Die Symbole für Laden/Entladen nutzen `mdi:chevron-double-up/down`. Die Größe ist auf `15px` fixiert.
 
 ---
+# Farbpaletten Übersicht
 
-| Farbe | Hex | Beispiel |
-| :--- | :--- | :--- |
-| Rot | `#FF0000` | <span style="background-color: #FF0000; color: #FF0000; border: 1px solid #000;">&nbsp;&nbsp;&nbsp;&nbsp;</span> |
-| Grün | `#00FF00` | <span style="background-color: #00FF00; color: #00FF00; border: 1px solid #000;">&nbsp;&nbsp;&nbsp;&nbsp;</span> |
-| Blau | `#0000FF` | <span style="background-color: #0000FF; color: #0000FF; border: 1px solid #000;">&nbsp;&nbsp;&nbsp;&nbsp;</span> |
+| Index | Hex (Classic) | Vorschau | | Hex (Ocean) | Vorschau |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `#8b0000` | $\Large\color{#8b0000}{\blacksquare}$ | | `#1a237e` | $\Large\color{#1a237e}{\blacksquare}$ |
+| 2 | `#ff0000` | $\Large\color{#ff0000}{\blacksquare}$ | | `#283593` | $\Large\color{#283593}{\blacksquare}$ |
+| 3 | `#ff4500` | $\Large\color{#ff4500}{\blacksquare}$ | | `#0277bd` | $\Large\color{#0277bd}{\blacksquare}$ |
+| 4 | `#ff8c00` | $\Large\color{#ff8c00}{\blacksquare}$ | | `#00838f` | $\Large\color{#00838f}{\blacksquare}$ |
+| 5 | `#ffd700` | $\Large\color{#ffd700}{\blacksquare}$ | | `#0097a7` | $\Large\color{#0097a7}{\blacksquare}$ |
+| 6 | `#d4ff00` | $\Large\color{#d4ff00}{\blacksquare}$ | | `#00bfa5` | $\Large\color{#00bfa5}{\blacksquare}$ |
+| 7 | `#99ff00` | $\Large\color{#99ff00}{\blacksquare}$ | | `#00c853` | $\Large\color{#00c853}{\blacksquare}$ |
+| 8 | `#44ff44` | $\Large\color{#44ff44}{\blacksquare}$ | | `#64dd17` | $\Large\color{#64dd17}{\blacksquare}$ |
+| 9 | `#00cd00` | $\Large\color{#00cd00}{\blacksquare}$ | | `#76ff03` | $\Large\color{#76ff03}{\blacksquare}$ |
+| 10 | `#018c01` | $\Large\color{#018c01}{\blacksquare}$ | | `#b2ff59` | $\Large\color{#b2ff59}{\blacksquare}$ |
