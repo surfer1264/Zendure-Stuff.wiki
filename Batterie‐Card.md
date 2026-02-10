@@ -251,7 +251,7 @@ Default: max_power = 600
 
 ### 🌈 Farb-Logik
 
-Die Karte nutzt ein Array `bColors` (vier Paletten stehen zur Auswahl):
+Die Karte nutzt ein Array `bColors` (vier Paletten stehen zur Auswahl). **Baut Euch Eure eigene Palette !**
 
 ```
       // Farbpalette START
