@@ -229,9 +229,7 @@ Der Akkukörper wird nicht über ein Bild, sondern über verschachtelte HTML-Con
 
 1. **Batterie-Kopf:** Ein kleiner `div` mit abgerundeten Ecken oben.
 2. **Hauptkörper:** Ein Container mit `border` und `animation` (Box-Shadow-Glow).
-3. **Segmente:** Ein Array mit 5 Elementen (`Array.from({length: 5})`). Jedes Segment berechnet seinen Füllstand (`sFill`) basierend auf dem SoC:
-* 
-
+3. **Segmente:** Ein Array mit 5 Elementen (`Array.from({length: 5})`). Jedes Segment berechnet seinen Füllstand (`sFill`) basierend auf dem SoC.
 
 
 ### 🏎 Animations-Engine
