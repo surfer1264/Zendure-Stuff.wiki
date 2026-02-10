@@ -270,3 +270,9 @@ Die Karte implementiert drei hardwarebeschleunigte Animationen für visuelles Fe
 * **Icon-Rendering:** Die Symbole für Laden/Entladen nutzen `mdi:chevron-double-up/down`. Die Größe ist auf `15px` fixiert.
 
 ---
+
+| Farbe | Hex | Beispiel |
+| :--- | :--- | :--- |
+| Rot | `#FF0000` | <span style="background-color: #FF0000; color: #FF0000; border: 1px solid #000;">&nbsp;&nbsp;&nbsp;&nbsp;</span> |
+| Grün | `#00FF00` | <span style="background-color: #00FF00; color: #00FF00; border: 1px solid #000;">&nbsp;&nbsp;&nbsp;&nbsp;</span> |
+| Blau | `#0000FF` | <span style="background-color: #0000FF; color: #0000FF; border: 1px solid #000;">&nbsp;&nbsp;&nbsp;&nbsp;</span> |
