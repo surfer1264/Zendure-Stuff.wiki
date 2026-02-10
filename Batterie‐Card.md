@@ -236,10 +236,12 @@ Der Akkukörper wird nicht über ein Bild, sondern über verschachtelte HTML-Con
 
 Die Frequenz des Pulsierens wird dynamisch über die Variable `pulseSpeed` berechnet:
 
-* **Hohe Last (>75% von `max_power`):** 0.6s (sehr schnell)
-* **Mittlere Last (>50%):** 1.0s
-* **Niedrige Last (>25%):** 1.8s
-* **Erhaltung/Standby:** 2.5s - 3.0s
+Default: max_power = 600
+
+* **Hohe Last (>75% von `max_power`):** 0.6s (sehr schnell) (>400W)
+* **Mittlere Last (>50%):** 1.0s (>300W)
+* **Niedrige Last (>25%):** 1.8s (>150W)
+* **Erhaltung/Standby:** 2.5s - 3.0s 
 
 ### 🌈 Farb-Logik
 
