@@ -15,7 +15,7 @@ konfigurierbares Design
 - Schriftfarbe
 - freie Platzierung der Lade-/Entladeleistung (2 Optionen), durch Platzierung im oberen Akku-Segment wird die Karte kompakter
 - zusätzlich freie Wahl zwischen Akku-Temperatur oder Max.Vol (zusätzlich zu Min-Vol als Standard)
-- drei Farbpaletten zur Auswahl (classic, ocean, desert)
+- vier Farbpaletten zur Auswahl (classic, ocean, desert, ios)
 
 ### Beispiele
 
@@ -94,7 +94,7 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 | **font_color_power** | Farbe der Poweranzeige | white; **#e6e6e6** (default]; lightblue, green, yellow, #ffffff, usw., use [FarbCodes](https://austingil.com/css-named-colors/) |
 | **cells_display_type** | Wert im Fußbereich | vol (min.Vol, Spannung) / **temp** (Temperatur, default) |
 | **battery_color_mode** | Farbmodus der Segmente | dynamic (einheitlich) / **multi** (bunt, default) |
-| **color_scheme** | Farbpalette für Segmente |ocean / desert / **classic** (default)|
+| **color_scheme** | Farbpalette für Segmente |ios / ocean / desert / **classic** (default)|
 
 #### ✍️ Schriftgrößen
 - **font_size_header**: Titel & SoC % (Standard: **16px**)
@@ -113,6 +113,7 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 - **classic** (default)
 - **ocean**
 - **desert**
+- **ios** für das "ios-dark-mode-blue-red"-Background Theme 
 
 Je nach Palette und bei Einstellung `power_inside_battery: true` kann die Wattanzeige mit der Defaultfarbe nicht gut sichtbar sein. Daher wählt mit `font_color_power` die richtige Farbe aus den [FarbCodes](https://austingil.com/css-named-colors/) aus. Default ist **#e6e6e6** $\Large\color{#e6e6e6}{\blacksquare}$
 
