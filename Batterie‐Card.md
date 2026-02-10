@@ -91,7 +91,7 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 | **battery_height** | Höhe des Akkukörpers | Pixel (default **110**) |
 | **segment_count** | Anzahl Akkusegmente |Anzahl (default **10**)|
 | **power_inside_battery** | Watt-Anzeige innerhalb der Batterie | true / **false** (default)|
-| **font_color_power** | Farbe der Poweranzeige | white; **#e6e6e6** (default]; lightblue, green, yellow, #ffffff, usw., Use [FarbCodes](https://austingil.com/css-named-colors/) |
+| **font_color_power** | Farbe der Poweranzeige | white; **#e6e6e6** (default]; lightblue, green, yellow, #ffffff, usw., use [FarbCodes](https://austingil.com/css-named-colors/) |
 | **cells_display_type** | Wert im Fußbereich | vol (min.Vol, Spannung) / **temp** (Temperatur, default) |
 | **battery_color_mode** | Farbmodus der Segmente | dynamic (einheitlich) / **multi** (bunt, default) |
 | **color_scheme** | Farbpalette für Segmente |ocean / desert / **classic** (default)|
@@ -113,6 +113,8 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 - **classic** (default)
 - **ocean**
 - **desert**
+
+Je nach Palette und bei Einstellung `power_inside_battery: true` kann die Wattanzeige mit der Defaultfarbe nicht gut sichtbar sein. Daher wählt mit `font_color_power` die richtige Farbe aus den [FarbCodes](https://austingil.com/css-named-colors/) aus. Default ist **#e6e6e6** $\Large\color{#e6e6e6}{\blacksquare}$
 
 #### Animations-Logik
 Die Karte nutzt einen "Glow-Effekt" (Pulsieren), der signalisiert, dass Energie fließt:
@@ -251,7 +253,7 @@ Default: max_power = 600
 Die Karte nutzt ein Array `bColors` (zwei Paletten stehen zur Auswahl):
 - classicPal = ['#8b0000', '#ff0000', '#ff4500', '#ff8c00', '#ffd700', '#d4ff00', '#99ff00', '#44ff44', '#00cd00', '#018c01'];
 - oceanPal = ['#1a237e', '#283593', '#0277bd', '#00838f', '#0097a7', '#00bfa5', '#00c853', '#64dd17', '#76ff03', '#b2ff59'];
-- desertPal = ['#FFF5E1', '#F4E4BC', '#EEDC9A', '#D2B48C', '#C19A6B', '#A67B5B', '#8B5A2B', '#704214', '#5D3A1A', '#3E2723']
+- desertPal = ['#3E2723', '#5D3A1A', '#704214', '#8B5A2B', '#A67B5B', '#C19A6B', '#D2B48C', '#EEDC9A', '#F4E4BC', '#FFF5E1'];
 
 * Im Modus `multi` wird jedem Index `i` fest eine Farbe zugewiesen.
 * Im Modus `dynamic` wird über `Math.min(Math.floor(socVal / 20), sgement_count-1)` die aktuelle SoC-Farbe auf alle Segmente angewendet.
@@ -274,10 +276,6 @@ Die Karte nutzt ein Array `bColors` (zwei Paletten stehen zur Auswahl):
 | 9 | `#00cd00` | $\Large\color{#00cd00}{\blacksquare}$ | | `#76ff03` | $\Large\color{#76ff03}{\blacksquare}$ | | `#5D3A1A` | $\Large\color{#5D3A1A}{\blacksquare}$ |
 | 10 | `#018c01` | $\Large\color{#018c01}{\blacksquare}$ | | `#b2ff59` | $\Large\color{#b2ff59}{\blacksquare}$ | | `#3E2723` | $\Large\color{#3E2723}{\blacksquare}$ |
 ---
-
-reverse:
-
-const desertPal  = ['#3E2723', '#5D3A1A', '#704214', '#8B5A2B', '#A67B5B', '#C19A6B', '#D2B48C', '#EEDC9A', '#F4E4BC', '#FFF5E1'];
 
 ## 📝 Pflegehinweise, Wartung & Fehlerbehebung
 
