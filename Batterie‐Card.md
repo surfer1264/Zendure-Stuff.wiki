@@ -94,6 +94,11 @@ konfigurierbares Design
 - Fertig
 - für mehrere Akkus nebeneinander ist die Stapel/Querstapel-Card zu benutzen (dort werden die **manuellen Cards** hinzugefügt)
 
+### Code
+
+https://github.com/surfer1264/Zendure-Stuff/blob/main/Battery_Card/custom-battery-card
+
+
 ### Konfiguration
 
 #### 🔋 Dokumentation: Custom Battery Card 
@@ -137,18 +142,18 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 
 ### ⚡ Logik & Funktionen
 
-#### 1. Farbmodi (`battery_color_mode`)
+#### Farbmodi (`battery_color_mode`)
 - **dynamic**: Alle gefüllten Segmente haben die gleiche Farbe. Die Farbe ändert sich mit dem SoC (je nach Farbpalette).
 - **multi**: Jedes Segment hat eine feste Farbe (je nach Farbpalette).
 
-#### 2. Animations-Logik
+#### Animations-Logik
 Die Karte nutzt einen "Glow-Effekt" (Pulsieren), der signalisiert, dass Energie fließt:
 * **Laden**: Grünes Leuchten, Icon: `mdi:chevron-double-down`.
 * **Entladen**: Rotes Leuchten, Icon: `mdi:chevron-double-up`.
 * **Heizen**: Oranges Leuchten, Icon: `mdi:fire`.
 * **Geschwindigkeit**: Die Pulsfrequenz erhöht sich automatisch, wenn die Leistung (Watt) steigt.
 
-#### 3. Automatische Höhenanpassung
+#### Automatische Höhenanpassung
 Die Karte berechnet ihre Gesamthöhe selbstständig: `Akkuhöhe (battery_height) + Puffer (ca. 65px)`. So bleiben die Proportionen immer gewahrt.
 
 ---
@@ -156,11 +161,6 @@ Die Karte berechnet ihre Gesamthöhe selbstständig: `Akkuhöhe (battery_height)
 ### 📝 Pflegehinweise
 * **Sensoren**: Beim Austausch von Hardware müssen nur die Sensor-IDs im `variables`-Block angepasst werden.
 * **Icons**: Es werden Standard Material Design Icons (MDI) verwendet.
-
-
-## Code
-
-https://github.com/surfer1264/Zendure-Stuff/blob/main/Battery_Card/custom-battery-card
 
 
 ## Beispiele
