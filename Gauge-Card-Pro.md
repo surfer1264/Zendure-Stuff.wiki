@@ -18,7 +18,7 @@ Anbei zwei Beispiele:
 
 ### Voraussetzung
 
-HACS-Paket: Gute Card Pro
+HACS-Paket: [Gauge Card Pro](https://github.com/benjamin-dcs/gauge-card-pro/blob/main/README.md)
 
 ## Nutzung
 
