@@ -22,7 +22,7 @@ HACS-Paket: Gute Card Pro
 
 - Verwendet nur Entitäten der Z-HA Integration
 - Icon links oben als Template ausgeführt 
-= Batterieleistung (mittlere Zeile) als Template ausgeführt
+- Batterieleistung (mittlere Zeile) als Template ausgeführt
 
 
 
