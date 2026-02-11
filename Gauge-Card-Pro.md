@@ -11,8 +11,8 @@ HACS-Paket: Gute Card Pro
 
 ###Beispiel1
 
-‘’‘
 
+```
 type: custom:gauge-card-pro
 segments:
   - pos: 2.6
@@ -66,7 +66,8 @@ icons:
           }}
 value_texts:
   primary: "Leistung: {{ states('sensor.co4hlmema800357_power') | round(0) }} W"
-‘’’
+
+```
 
 
 
