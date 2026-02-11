@@ -19,6 +19,14 @@ Anbei zwei Beispiele:
 
 HACS-Paket: Gute Card Pro
 
+## Nutzung
+
+- Code kopieren
+- Sensoren anpassen
+- Gauge Card Pro zu einem Dashboard hinzufügen 
+- in den Code Editor wechseln
+- angepassten Code hinzufügen 
+- testen, anpassen
 
 ### Beispiel1
 
