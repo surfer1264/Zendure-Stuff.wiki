@@ -94,7 +94,7 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 | **font_color_power** | Farbe der Poweranzeige | white; **#e6e6e6** (default]; lightblue, green, yellow, #ffffff, usw., use [FarbCodes](https://austingil.com/css-named-colors/) |
 | **cells_display_type** | Wert im Fußbereich | vol (min.Vol, Spannung) / **temp** (Temperatur, default) |
 | **battery_color_mode** | Farbmodus der Segmente | dynamic (einheitlich) / **multi** (bunt, default) |
-| **color_scheme** | Farbpalette für Segmente |ios / ocean / desert / **classic** (default)|
+| **color_scheme** | Farbpalette für Segmente |azure / ios / ocean / desert / **classic** (default)|
 
 #### ✍️ Schriftgrößen
 - **font_size_header**: Titel & SoC % (Standard: **16px**)
@@ -254,17 +254,19 @@ Default: max_power = 600
 Die Karte nutzt ein Array `bColors` (vier Paletten stehen zur Auswahl). **Baut Euch Eure eigene Palette !**
 
 ```
-      // Farbpalette START
+      // Farbpaletten Start
       const classicPal = ['#8b0000', '#ff0000', '#ff4500', '#ff8c00', '#ffd700', '#d4ff00', '#99ff00', '#44ff44', '#00cd00', '#018c01'];
       const oceanPal = ['#1a237e', '#283593', '#0277bd', '#00838f', '#0097a7', '#00bfa5', '#00c853', '#64dd17', '#76ff03', '#b2ff59'];
       const desertPal = ['#3E2723', '#5D3A1A', '#704214', '#8B5A2B', '#A67B5B', '#C19A6B', '#D2B48C', '#EEDC9A', '#F4E4BC', '#FFF5E1'];
       const iosPal = ['#310031', '#4A004A', '#7B1FA2', '#C2185B', '#F06292', '#BA68C8', '#4FC3F7', '#00BCD4', '#64FFDA', '#E0F7FA'];
+      const azurePal = ['#001a33', '#003366', '#004d99', '#0066cc', '#0080ff', '#3399ff', '#66b2ff', '#99ccff', '#cce5ff', '#e6f2ff']
       const bColors = variables.color_scheme === 'ocean' ? oceanPal : 
                 variables.color_scheme === 'desert' ? desertPal : 
                 variables.color_scheme === 'ios' ? iosPal : 
+                variables.color_scheme === 'azure' ? azurePal : 
                 classicPal;
       const hPerSeg = 100 / segCount;
-      // Farbpalette ENDE
+      // Farbpaletten Ende
 ```
 
 * Im Modus `multi` wird jedem Index `i` fest eine Farbe zugewiesen.
