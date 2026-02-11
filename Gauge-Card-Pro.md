@@ -89,7 +89,8 @@ value_texts:
 
 ### Beispiel2
 
-- Ladezustandsicon links oben, farblich abhängig vom Status selbst, Transfer des numerischen Status in einen Strungwert, Ausführung als Template
+- Ladezustandsicon links oben, farblich abhängig vom Status selbst, Transfer des numerischen Status in einen Stringwert, Ausführung als Template
+- verwendet nur Sensoren der Z-HA Integration und den P1 Sensor
 
 ```
 
