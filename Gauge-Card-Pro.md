@@ -8,7 +8,65 @@
 
 HACS-Paket: Gute Card Pro
 
+
 ###Beispiel1
+
+‘’‘
+
+type: custom:gauge-card-pro
+segments:
+  - pos: 2.6
+    color: red
+  - pos: 3.1
+    color: rgb(255, 255, 0)
+  - pos: 3.2
+    color: var(--green-color)
+needle: true
+gradient: true
+gradient_resolution: medium
+entity: sensor.co4hlmema800357_max_vol
+entity2: sensor.co4hlmema800357_min_vol
+max: 3.65
+min: 2.6
+titles:
+  primary: AB2000
+inner:
+  min: 2.6
+  max: 3.65
+  mode: on_main
+grid_options:
+  columns: 6
+  rows: auto
+primary_value_text_tap_action:
+  action: more-info
+secondary_value_text_tap_action:
+  action: more-info
+round: full
+setpoint:
+  type: number
+  value: 3.2
+  label: true
+  color: white
+icon_right_tap_action:
+  action: more-info
+icons:
+  right:
+    type: battery
+    value: sensor.co4hlmema800357_soc_level
+    hide_label: false
+  left:
+    type: template
+    value: |2
+          {{
+            { 
+              "icon": "mdi:thermometer-alert",
+              "color": "orange",
+              "label":(states('sensor.co4hlmema800357_max_temp') | int ) | string + " °C"
+            }
+          }}
+value_texts:
+  primary: "Leistung: {{ states('sensor.co4hlmema800357_power') | round(0) }} W"
+‘’’
 
 
 
