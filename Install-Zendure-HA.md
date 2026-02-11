@@ -1,7 +1,7 @@
 **INFO**
 - ab HA Core 2026.2.0 funktioniert nur Z-HA ab Version 1.2.5
 
-**Entferne alte Installation unbedingt**
+**Entferne alte Installation unbedingt** ansonsten überspringe diesen Step
 * Es wird dringend empfohlen alte Installationen zu entfernen, falls solche bei Euch laufen (insbesondere sehr alte Stände)
 * Einstellungen => Geräte & Dienste
 
