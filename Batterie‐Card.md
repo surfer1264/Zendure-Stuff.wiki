@@ -15,7 +15,7 @@ konfigurierbares Design
 - Schriftfarbe
 - freie Platzierung der Lade-/Entladeleistung (2 Optionen), durch Platzierung im oberen Akku-Segment wird die Karte kompakter
 - zusätzlich freie Wahl zwischen Akku-Temperatur oder Max.Vol (zusätzlich zu Min-Vol als Standard)
-- vier Farbpaletten zur Auswahl (classic, ocean, desert, ios)
+- fünf Farbpaletten zur Auswahl (classic, ocean, desert, ios, azure)
 
 ### Beispiele
 
