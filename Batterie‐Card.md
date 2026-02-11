@@ -91,7 +91,7 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 | **battery_height** | Höhe des Akkukörpers | Pixel (default **110**) |
 | **segment_count** | Anzahl Akkusegmente |Anzahl (default **10**)|
 | **power_inside_battery** | Watt-Anzeige innerhalb der Batterie | true / **false** (default)|
-| **font_color_power** | Farbe der Poweranzeige | white; **#e6e6e6** (default]; lightblue, green, yellow, #ffffff, usw., use [FarbCodes](https://austingil.com/css-named-colors/) |
+| **font_color_power** | Farbe der Poweranzeige | white; null entspricht **#e6e6e6** (default]; lightblue, green, yellow, #ffffff, usw., use [FarbCodes](https://austingil.com/css-named-colors/) |
 | **cells_display_type** | Wert im Fußbereich | vol (min.Vol, Spannung) / **temp** (Temperatur, default) |
 | **battery_color_mode** | Farbmodus der Segmente | dynamic (einheitlich) / **multi** (bunt, default) |
 | **color_scheme** | Farbpalette für Segmente |azure / ios / ocean / desert / **classic** (default)|
