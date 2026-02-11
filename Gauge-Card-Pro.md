@@ -5,6 +5,8 @@
 - UI konfigurierbar
 - aber flexibel mit Templateprogrammierung erweiterbar.
 
+Während die UI Konfiguration ganz easy ist, ist die Nutzung und Einbindung von Templates vielleicht gewöhnungsbedürftig.
+
 Anbei zwei Beispiele:
 
 
@@ -87,6 +89,72 @@ value_texts:
 
 ### Beispiel2
 
+- Ladezustandsicon links oben, farblich abhängig vom Status selbst, Transfer des numerischen Status in einen Strungwert, Ausführung als Template
+
 ```
+
+type: custom:gauge-card-pro
+needle: true
+segments:
+  - pos: -500
+    color: green
+  - pos: 0
+    color: blue
+  - pos: 4000
+    color: red
+gradient: true
+titles:
+  secondary: Akku Laden/Entladen
+  primary_font_size: 14x
+  secondary_font_size: 10px
+  primary: Smartmeter
+max: 4000
+hide_background: false
+entity2: sensor.solarherwegh_bat_in_out
+inner:
+  mode: needle
+  segments:
+    - pos: -650
+      color: green
+    - pos: 0
+      color: white
+    - pos: 650
+      color: red
+  gradient: true
+  max: 650
+  min: -650
+  gradient_resolution: medium
+  setpoint:
+    type: number
+    value: 0
+grid_options:
+  columns: 12
+  rows: auto
+secondary_value_text_tap_action:
+  action: more-info
+primary_value_text_tap_action:
+  action: more-info
+entity: sensor.shellypro3em_power_actual_total
+min: -500
+setpoint:
+  type: number
+  value: 0
+gradient_resolution: auto
+icon_right_tap_action:
+  action: more-info
+icons:
+  right:
+    type: battery
+    value: sensor.solarherwegh_electric_level
+    hide_label: false
+  left:
+    type: template
+    value: >-
+      {% set s = states('sensor.solarherwegh_pack_state') | int %} {% set status
+      = {1: 'Laden', 2: 'Entladen', 0: 'Standby'} %} {% set icons = {1:
+      'mdi:battery-plus', 2: 'mdi:battery-minus', 0: 'mdi:battery'} %} {{
+      {"label": status.get(s, 'Unbekannt'), "icon": icons.get(s, 'mdi:help'),
+      "color": ("green" if s == 1 else ("red" if s == 2 else "grey"))} | tojson
+      }}
 
 ```
