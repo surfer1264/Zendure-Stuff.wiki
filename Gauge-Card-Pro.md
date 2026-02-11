@@ -3,7 +3,8 @@
 …mausert sich zu einem eleganten und vielfältigen Anzeigeinstrument 
 
 - UI konfigurierbar
-- aber flexibel mit Templateprogrammierung erweiterbar.
+- aber flexibel mit **Templateprogrammierung** erweiterbar.
+
 
 Während die UI Konfiguration ganz easy ist, ist die Nutzung und Einbindung von Templates vielleicht gewöhnungsbedürftig.
 
