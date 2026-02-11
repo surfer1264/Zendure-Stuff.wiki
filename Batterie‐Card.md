@@ -114,6 +114,7 @@ Alle Einstellungen werden im Block `variables` vorgenommen. Dies ermöglicht ein
 - **ocean**
 - **desert**
 - **ios** für das "ios-dark-mode-blue-red"-Background Theme 
+- **azure**
 
 Je nach Palette und bei Einstellung `power_inside_battery: true` kann die Wattanzeige mit der Defaultfarbe nicht gut sichtbar sein. Daher wählt mit `font_color_power` die richtige Farbe aus den [FarbCodes](https://austingil.com/css-named-colors/) aus. Default ist **#e6e6e6** $\Large\color{#e6e6e6}{\blacksquare}$
 
