@@ -1,3 +1,12 @@
+# Gauge Card Pro
+
+…mausert sich zu einem eleganten und vielfältigen Anzeigeinstrument 
+
+- UI konfigurierbar
+- aber flexibel mit Templateprogrammierung erweiterbar.
+
+Anbei zwei Beispiele:
+
 
 |Beschreibung|Bild|
 |---|---|
@@ -10,6 +19,8 @@ HACS-Paket: Gute Card Pro
 
 
 ### Beispiel1
+
+Verwendet nur Entitäten der Z-HA Integration
 
 
 ```
@@ -24,8 +35,8 @@ segments:
 needle: true
 gradient: true
 gradient_resolution: medium
-entity: sensor.co4hlmema800357_max_vol
-entity2: sensor.co4hlmema800357_min_vol
+entity: sensor.co4hlmema111111_max_vol
+entity2: sensor.co4hlmema111111_min_vol
 max: 3.65
 min: 2.6
 titles:
@@ -52,7 +63,7 @@ icon_right_tap_action:
 icons:
   right:
     type: battery
-    value: sensor.co4hlmema800357_soc_level
+    value: sensor.co4hlmema111111_soc_level
     hide_label: false
   left:
     type: template
@@ -61,14 +72,18 @@ icons:
             { 
               "icon": "mdi:thermometer-alert",
               "color": "orange",
-              "label":(states('sensor.co4hlmema800357_max_temp') | int ) | string + " °C"
+              "label":(states('sensor.co4hlmema111111_max_temp') | int ) | string + " °C"
             }
           }}
 value_texts:
-  primary: "Leistung: {{ states('sensor.co4hlmema800357_power') | round(0) }} W"
+  primary: "Leistung: {{ states('sensor.co4hlmema111111_power') | round(0) }} W"
 
 ```
 
 
 
 ### Beispiel2
+
+```
+
+```
