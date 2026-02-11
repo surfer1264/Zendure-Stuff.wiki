@@ -6,7 +6,7 @@
 - aber flexibel mit **Templateprogrammierung** erweiterbar.
 
 
-Während die UI Konfiguration ganz easy ist, ist die Nutzung und Einbindung von Templates vielleicht gewöhnungsbedürftig.
+Während die UI Konfiguration ganz easy ist, ist die Nutzung und Einbindung von Templates vielleicht gewöhnungsbedürftig, macht aber die große Flexibilität aus.
 
 Anbei zwei Beispiele:
 
