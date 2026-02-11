@@ -276,12 +276,15 @@ Die Karte nutzt ein Array `bColors` (vier Paletten stehen zur Auswahl). **Baut E
 ### 🌈 Farbpaletten Übersicht
 
 `azure`, `ocean`
+
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/589c8191-7c18-4a3a-9462-e670c39d3096" />
 
 `ios `, `desert`
+
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/2b23cd5e-f5c9-4d68-8d13-0357b5013122" />
 
 `classic`, `offline`
+
 <img width="450" alt="image" src="https://github.com/user-attachments/assets/a8d45708-b77b-4ee3-b3ee-b6e665e594a0" />
 
 
