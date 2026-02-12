@@ -36,6 +36,8 @@
   * [Effizienz darstellen](https://github.com/surfer1264/Zendure-Stuff/wiki/Effizienz)
   * [Batterie-Card für HA Dashboard](https://github.com/surfer1264/Zendure-Stuff/wiki/Batterie‐Card)
   * [Nutzung Gauge Card Pro](https://github.com/surfer1264/Zendure-Stuff/wiki/Gauge-Card-Pro)
+  * [LED-Leiste nach SoC Level Steuern](https://github.com/surfer1264/Zendure-Stuff/wiki/Lichtleiste-nach-SoC-Level-steuern)
+
 * [Warum HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Warum-HA)
   * [Visualisierung HA vs. ioBroker](https://github.com/surfer1264/Zendure-Stuff/wiki/Home-Assistent-oder-iobroker-%E2%80%90-Schwerpunkt-Visualisierung)
   * [Home Assistent installieren](https://github.com/surfer1264/Zendure-Stuff/wiki/HA-installieren)
