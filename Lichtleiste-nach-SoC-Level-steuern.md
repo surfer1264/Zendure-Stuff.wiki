@@ -1,17 +1,22 @@
 
-- Node-Red Code als Flow importieren
-- Sensoren gemäß eigener Lichtleiste anpassen
-- Verwendung findet hier eine [Govee H607C](https://eu.govee.com/de-de/products/govee-floor-lamp-2)
-- [Govee Integration](https://github.com/lasswellt/govee-homeassistant)
-- Die einzelnen Segmente der Lampe werden gemäß Ladezustand aktiviert von tiefrot bis Dunkelgrün
-  - '#8b0000', // 1: Tiefrot (Kritisch)
-  - '#ff0000', // 2: Rot
-  - '#ff8c00', // 3: Dunkelorange
-  - '#ffd700', // 4: Gelb
-  - '#d4ff00', // 5: Gelb-Grün
-  - '#44ff44', // 6: Hellgrün
-  - '#00cd00', // 7: Grün
-  - '#018c01'  // 8: Dunkelgrün (Voll/Vollgeladen)
+- Node-Red Code als Flow importieren </br>
+- Sensoren gemäß eigener Lichtleiste anpassen </br>
+- Verwendung findet hier eine [Govee H607C](https://eu.govee.com/de-de/products/govee-floor-lamp-2) </br>
+- [Govee Integration](https://github.com/lasswellt/govee-homeassistant) </br>
+- Die einzelnen Segmente der Lampe werden gemäß Ladezustand aktiviert von tiefrot bis Dunkelgrün </br>
+  - '#8b0000', // 1: Tiefrot (Kritisch) </br>
+  - '#ff0000', // 2: Rot</br>
+  - '#ff8c00', // 3: Dunkelorange</br>
+  - '#ffd700', // 4: Gelb</br>
+  - '#d4ff00', // 5: Gelb-Grün</br>
+  - '#44ff44', // 6: Hellgrün</br>
+  - '#00cd00', // 7: Grün</br>
+  - '#018c01'  // 8: Dunkelgrün (Voll/Vollgeladen)</br>
+
+|100%|50%|
+|---|---|
+|<img height="500" alt="image" src="https://github.com/user-attachments/assets/6e6f4d14-5781-4bb5-9d5c-aea8ffe8e3c2" />|<img height="500" alt="image" src="https://github.com/user-attachments/assets/20b86e5c-1c0a-47ed-a953-2c372264f38f" />|
+
 
 
 Anbei der Node-Red-Code
