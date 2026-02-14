@@ -20,6 +20,8 @@ Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Syst
 
 [Zendure Smart Flow AI](https://github.com/PalmManiac/zendure-smartflow-ai)
 
+
+
 ----
 ### (Alternative Steuerung) Zendure-Solarflow-Local-HomeAssistant
 
@@ -27,6 +29,8 @@ Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Syst
 - komplett als Automatisierung in Yaml-Code (siehe https://forum.zendure.com/d/22230)
 
 [Zendure-Solarflow-Local-HomeAssistant](https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant)
+
+https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant
 
 ----
 ### Beste und umfängliche Dokumentation der Zendure-Einbindung und des Anlegens der Sensoren (zmaster42)
