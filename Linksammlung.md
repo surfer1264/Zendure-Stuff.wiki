@@ -26,9 +26,7 @@ Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Syst
 ### (Alternative Steuerung) Zendure-Solarflow-Local-HomeAssistant
 
 - Zwei SF800Pro, lokale Steuerung, 
-
-local control for the Zendure SolarFlow system (optimized for Hyper 2000 and 800 Pro models).
-
+- local control for the Zendure SolarFlow system (optimized for Hyper 2000 and 800 Pro models).
 - komplett als Automatisierung in Yaml-Code (siehe https://forum.zendure.com/d/22230)
 
 [Zendure-Solarflow-Local-HomeAssistant](https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant)
