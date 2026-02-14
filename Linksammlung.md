@@ -18,8 +18,7 @@
 ### Sehr gute (alternative) Integration für die SF800Pro/SF2400AC / Zendure Smart Flow AI
 Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Systeme in Home Assistant
 
-[battery Smart Flow AI](https://github.com/PalmManiac/battery-smartflow-ai)
-
+[Battery Smart Flow AI](https://github.com/PalmManiac/battery-smartflow-ai)
 
 
 ----
