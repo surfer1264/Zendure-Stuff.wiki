@@ -20,6 +20,8 @@ Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Syst
 
 [Zendure Smart Flow AI](https://github.com/PalmManiac/zendure-smartflow-ai)
 
+https://github.com/PalmManiac/battery-smartflow-ai
+
 
 
 ----
