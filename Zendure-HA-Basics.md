@@ -90,6 +90,8 @@ Die Hubs haben keinen Zugang zur Cloud mehr, die Zendure App verliert Ihre Funkt
 
 **Achtung**: Das ist eine Expertenfunktion, man sollte hier wissen was man tut. Meint: hinreichend gute Erfahrung mit den Betriebsmodus des Hub, hinreichend Erfahrung im Betrieb von Home Assistent. 
 
+**Achtung**: HA muss Bluetooth sein.
+
 
 
 # Meine Nutzung
