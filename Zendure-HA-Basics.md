@@ -1,4 +1,4 @@
-Zendure HA ist die *offizielle* Home Assistent Integration von Zendure
+Zendure HA ist die *offizielle* unterstützte Home Assistent Integration von Zendure
 
 Viele haben diese bereits im Einsatz.
 Manche starten ihr Abenteuer mit Home Assistent wegen Z-HA.
