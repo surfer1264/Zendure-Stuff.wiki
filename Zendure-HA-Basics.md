@@ -53,7 +53,7 @@ Eine *Sicherungsgruppe max. 800W* steht z.B. für die klassische Anbindung eines
 
 https://github.com/Zendure/Zendure-HA/wiki/Fuse-Group
 
-2. Wenn Z-HA Steuerungs- und Regelungsfunktionen übernehmen soll, dann müssen solche Funktionen wie HEMS & Co (Smart CT, etc.) deaktiviert werden. Das wird oft vergessen.
+2. Wenn Z-HA Steuerungs- und Regelungsfunktionen übernehmen soll, dann müssen solche Funktionen wie HEMS & Co (Smart CT, etc.), OpenDTU…. deaktiviert werden. Das wird oft vergessen.
 
 
 Keine Stolperfalle aber Pflicht für die Regelung: ein Smartmeter Eurer Wahl, der über Sensoren im HA verfügt. 
