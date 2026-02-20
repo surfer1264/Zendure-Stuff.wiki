@@ -133,7 +133,7 @@ inner:
   gradient: true
   max: 650
   min: -650
-  gradient_resolution: medium
+  gradient_resolution: 100
   setpoint:
     type: number
     value: 0
@@ -159,12 +159,26 @@ icons:
     hide_label: false
   left:
     type: template
-    value: >-
-      {% set s = states('sensor.solarherwegh_pack_state') | int %} {% set status
-      = {1: 'Laden', 2: 'Entladen', 0: 'Standby'} %} {% set icons = {1:
-      'mdi:battery-plus', 2: 'mdi:battery-minus', 0: 'mdi:battery'} %} {{
-      {"label": status.get(s, 'Unbekannt'), "icon": icons.get(s, 'mdi:help'),
-      "color": ("green" if s == 1 else ("red" if s == 2 else "grey"))} | tojson
-      }}
+    value: >
+      {% set s = states('sensor.solarherwegh_pack_state') | int %}
+
+      {% set is_heating = is_state('binary_sensor.solarherwegh_heat_state',
+      'on') %}
+
+
+      {% if is_heating %}
+        {# Wenn geheizt wird, überschreiben wir alles andere #}
+        {{ {"label": "Heizen", "icon": "mdi:fire", "color": "orange"} | tojson }}
+      {% else %}
+        {# Normaler Batterie-Status, wenn NICHT geheizt wird #}
+        {% set status = {1: 'Laden', 2: 'Entladen', 0: 'Standby'} %}
+        {% set icons = {1: 'mdi:battery-plus', 2: 'mdi:battery-minus', 0: 'mdi:battery'} %}
+        
+        {{ {
+          "label": status.get(s, 'Unbekannt'),
+          "icon": icons.get(s, 'mdi:help'),
+          "color": ("green" if s == 1 else ("red" if s == 2 else "grey"))
+        } | tojson }}
+      {% endif %}
 
 ```
