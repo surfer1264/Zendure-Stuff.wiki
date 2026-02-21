@@ -6,14 +6,6 @@
 
 * [Betriebsmodelle mit Z-HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Betriebsmodelle)
 
-* [Monitoring / Hub Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
-  * [Meine mqtt.yaml](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)
-  * [Das Daten Nullen-Problem](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-für-Zendure)
-    * [Energiewerte für HA-Dashboard](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure#anlegen-der-integralsensoren)
-    * [outputhome Nullen](https://github.com/surfer1264/Zendure-Stuff/wiki/Spezialbehandlung-Nullen-von-OutputHomePower)
-    * [Weitere Sensoren](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)   
-  * [Übersicht der verwendeten Sensoren ](https://github.com/surfer1264/Zendure-Stuff/wiki/%C3%9Cbersicht-der-Sensoren-in-meiner-HA-Konfiguration)
-
 * Zellspannungen überwachen
   * [Zellspannungen mit HA überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
   * [Zellspannungen mit Shelly überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
@@ -37,6 +29,13 @@
   * [Nutzung Gauge Card Pro](https://github.com/surfer1264/Zendure-Stuff/wiki/Gauge-Card-Pro)
   * [LED-Leiste nach SoC Level Steuern](https://github.com/surfer1264/Zendure-Stuff/wiki/Lichtleiste-nach-SoC-Level-steuern)
 
+* [Monitoring / Hub Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
+  * [Meine mqtt.yaml](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)
+  * [Das Daten Nullen-Problem](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-für-Zendure)
+    * [Energiewerte für HA-Dashboard](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure#anlegen-der-integralsensoren)
+    * [outputhome Nullen](https://github.com/surfer1264/Zendure-Stuff/wiki/Spezialbehandlung-Nullen-von-OutputHomePower)
+    * [Weitere Sensoren](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)   
+  * [Übersicht der verwendeten Sensoren ](https://github.com/surfer1264/Zendure-Stuff/wiki/%C3%9Cbersicht-der-Sensoren-in-meiner-HA-Konfiguration)
 
 * [Links rund um das Thema](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
 
