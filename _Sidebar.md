@@ -14,12 +14,11 @@
     * [Weitere Sensoren](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)   
   * [Übersicht der verwendeten Sensoren ](https://github.com/surfer1264/Zendure-Stuff/wiki/%C3%9Cbersicht-der-Sensoren-in-meiner-HA-Konfiguration)
 
-* [Zellspannungen mit HA überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
-  
-* [Zellspannungen mit Shelly überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
-  * [Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-3EM-Pro-einbauen)
-
-* [Zellspannungen mit MQTT-Explorer überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/MQTT-Explorer-an-Zendure-anbinden)
+* Zellspannungen überwachen
+  * [Zellspannungen mit HA überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
+  * [Zellspannungen mit Shelly überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
+    * [Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-3EM-Pro-einbauen)
+  * [Zellspannungen mit MQTT-Explorer überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/MQTT-Explorer-an-Zendure-anbinden)
 
 * [meine HA Regelung, Kurzvorstellung](https://github.com/surfer1264/Zendure-Stuff/wiki/Regeln-mit-HomeAssistent)
   * [Reglerfunktion](https://github.com/surfer1264/Zendure-Stuff/wiki/Reglerfunktion)
