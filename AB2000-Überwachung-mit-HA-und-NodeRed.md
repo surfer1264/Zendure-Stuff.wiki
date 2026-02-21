@@ -1,4 +1,3 @@
-# Monitoring des Zendure Hubs aufbauen
 ## Ziel und Motivation
 LiFePO-Akkus sollten regelmäßig kalibriert werden. Dies bedeutet ein Zellabgleich ist herbeizuführen durch das Laden der Akkus auf 100%.
 Es gibt in den Zendure Systemen (SF1200/SF2000) keinen Mechanismus, der dies automatisch organisiert.
