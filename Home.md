@@ -1,6 +1,6 @@
 Welcome to the Zendure-Stuff
 
-Ich stelle hier mein(e) Projekt vor, mit dem ich eine Überwachung realisiert habe (HomeAssistent).
+Ich stelle hier mein(e) Projekt(e) vor mit HomeAssistent.
 
 **Beschreibungen:**
 * [Monitoring / Hub Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
