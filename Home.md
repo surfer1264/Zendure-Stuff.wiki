@@ -17,6 +17,7 @@ Meine Anlage:
 * APSystem EZ1 (vorher Hoymiles HMS8002T)
 * Shelly 3EM
 * zwei 370W Panels
+* ein 500W Panel
 * diverse ShellyPlugs erste und zweite Generation
 * Steuerung über HA Green
 
