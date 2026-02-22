@@ -84,3 +84,8 @@ https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant
 
 ### OpenDTUOnBattery
 [OpenDTU](https://github.com/hoylabs/OpenDTU-OnBattery/wiki)
+
+
+## Effizienz
+
+https://forum.zendure.com/d/22017
