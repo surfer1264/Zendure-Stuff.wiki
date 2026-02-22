@@ -89,3 +89,5 @@ https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant
 ## Effizienz
 
 https://forum.zendure.com/d/22017
+
+https://github.com/HenryMoec/Wirkungsgradermittlung-Zendure-Ger-te
