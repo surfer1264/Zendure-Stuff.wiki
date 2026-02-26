@@ -137,7 +137,7 @@ Folgende Sensoren sind hilfreich, aber nicht unbedingt erforderlich.
 8. Alle Entwicklerhinweise zu Anpassungen lesen und umsetzen.
 9. Testen, Testen, Testen
 
-### Dashboard einrichten
+### Beispiel-Dashboard laden und einrichten
 [Dashboard laden und einfügen](https://github.com/surfer1264/Zendure-Stuff/blob/main/dashboard_regelung)
 Den Code könnt Ihr über die Edit-Ansicht im HA (siehe Bild) einfügen. Legt dafür bitte ein nagelneues Dashboard an.
 
