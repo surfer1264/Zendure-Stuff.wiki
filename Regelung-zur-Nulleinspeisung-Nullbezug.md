@@ -33,6 +33,7 @@ Ich stelle bereit:
 
 **Ansonsten gilt: Selbst ist der Mann oder die Frau 😀**
 
+[Crashkurs NodeRed](https://github.com/surfer1264/Zendure_and_NodeRed)
 
 # Installation
 ## Vorbereitung
