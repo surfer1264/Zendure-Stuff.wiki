@@ -77,41 +77,43 @@ Die folgende yaml-Definition wird entweder direkt in die `configuration.yaml` au
 [Download](https://github.com/surfer1264/Zendure-Stuff/blob/main/yaml/P1_Sensor_externer_Sollwert)
 
 ```yaml
-trigger:
-  - platform: state
-    entity_id: sensor.shellypro3em_power_actual_total
-    for:
-      seconds: 3
 
-sensor:
-  - name: "P1-Sensor Virtuell"
-    unique_id: shellypro3em_p1_virtual_power
-    unit_of_measurement: "W"
-    device_class: power
-    state_class: measurement
-    state: >
-      {% set soll = states('input_number.regler_sollwert') | float(0) %}
+template:
+  - trigger:
+      - platform: state
+        entity_id: sensor.shellypro3em_power_actual_total
+        for:
+          seconds: 3
 
-      {% if trigger.from_state is none or trigger.to_state is none %}
-        0
-      {% else %}
-        {% set null_hyst = 10 %}
-        {% set sprung = 30 %}
-        {% set alpha = 0.2 %}
+    sensor:
+      - name: "P1-Sensor Virtuell"
+        unique_id: shellypro3em_p1_virtual_power
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        state: >
+          {% set soll = states('input_number.regler_sollwert') | float(0) %}
 
-        {% set ist = trigger.to_state.state | float(0) %}
-        {% set neu = ist - soll %}
-        {% set alt = this.state | float(0) %}
-        {% set diff = neu - alt %}
+          {% if trigger.from_state is none or trigger.to_state is none %}
+            0
+          {% else %}
+            {% set null_hyst = 10 %}
+            {% set sprung = 30 %}
+            {% set alpha = 0.2 %}
 
-        {% if -null_hyst < neu < null_hyst %}
-          0
-        {% elif diff | abs >= sprung %}
-          {{ neu | round(1) }}
-        {% else %}
-          {{ (alt + alpha * diff) | round(1) }}
-        {% endif %}
-      {% endif %}
+            {% set ist = trigger.to_state.state | float(0) %}
+            {% set neu = ist - soll %}
+            {% set alt = this.state | float(0) %}
+            {% set diff = neu - alt %}
+
+            {% if -null_hyst < neu < null_hyst %}
+              0
+            {% elif diff | abs >= sprung %}
+              {{ neu | round(1) }}
+            {% else %}
+              {{ (alt + alpha * diff) | round(1) }}
+            {% endif %}
+          {% endif %}
 
 ```
 
