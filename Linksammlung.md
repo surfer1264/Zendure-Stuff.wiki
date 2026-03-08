@@ -77,6 +77,8 @@ https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant
 
 [Shelly3EMPro einbauen](https://www.elefacts.de/test-installation_des_shelly_pro_3em_fuer_pv_ueberschussladen_mit_evcc)
 
+[Zendure 800 Pro mit Shellyscripting Steuern](https://github.com/tost11/zendure-shelly-tools/blob/main/README.md) 
+
 ----
 ## Akkutechnologien
 
