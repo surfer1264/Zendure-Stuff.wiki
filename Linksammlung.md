@@ -80,6 +80,7 @@ https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant
 [Zendure 800 Pro mit Shellyscripting Steuern](https://github.com/tost11/zendure-shelly-tools/blob/main/README.md) 
 
 [Zellspannungen überwachen mit Shelly Script](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
+
 ----
 ## Akkutechnologien
 
