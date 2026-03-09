@@ -5,7 +5,7 @@
 Friendly name (German) |Attribute | Example Value | Data Type | Description|
 |-- |-- | -- | -- | -- |
 Ladezustand | socLevel | 19% | int | Battery charge level
-Gesundheitszustand | soh | 99,6% |int | State of Health
+Gesundheitszustand | soh | 99,6% |int | State of Health, wei relevant der ist, weiß keiner 
 Status |state | Laden  | int | 0: Standby, 1: Charging, 2: Discharging
 Leistung | power | 34W | int | Battery pack power (charge/discharge direction depends on state)
 Höchste Zelltemperatur | maxTemp | 21,0 C | int | Maximum battery temperature (maxTemp)
