@@ -12,7 +12,7 @@
 - [Was ist Z-HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HA-Basics)
 - [HA Integration Zendure Power Manager](https://github.com/Zendure/Zendure-HA)
 - [How To Install](https://techgarage.blog/zendure-home-assistant-so-bringst-du-hyper-2000-co-sauber-ins-smart-home/)
-- [Trouble Shooting](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot)
+- [Trouble Shooting](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot-&-Mini-Anleitung)
 
 ----
 ### Sehr gute (alternative) Integration für die SF800Pro/SF2400AC / Zendure Smart Flow AI
