@@ -16,11 +16,13 @@
 
 ✅ Wenn `minVol `unter einen Schwellwert fällt, wird eine Nachricht an einen Messenger geschickt.
 
+✅ Sendet zum Sonnenaufgang +45MIn und zum Sonnenaufgang eine Zustandsmeldung an einen Messenger
+
 ✅ Alle nötigen Konfigurationsparameter sind im Script einstellbar.
 
 ✅ Benachrichtigungen für „Akku voll“ und „Zelle unter 3 V“ funktionieren hier mit **Signal** (aber anpassbar für **Whatsapp**, **Telegram**)
 
-✅ Die Schwellwerte für die Benachrichtigungen der zu überwachenden Werte sind als Variablen definiert und können im Script oben angepasst werden 
+✅ Die Schwellwerte für die Benachrichtigungen der zu überwachenden Werte sind als Variablen definiert und können im Script angepasst werden 
 
 
 ## Was muss ich tun? (Kurzfassung)
