@@ -134,13 +134,14 @@ Wenn Ihr einen anderen Messenger nutzt, schaut auf [Callmebot](https://www.callm
 
 Das Script ist noch zu konfigurieren:
 
+1️⃣ 
 **Daten aus Schritt 1:**
 
 Den `Appkey` im Script für "MyAppKey" einsetzen.
 
 	// MQTT-Topic deines BMS oder Gateways:
 	let mqttTopic   = "MYAppKEY/#";
-
+2️⃣ 
 **Daten aus Schritt 3:**
 
 `API-Key` und `Phone-String` in den entsprechenden zwei Zeilen ersetzen (beispielhaft hier für Signal)
@@ -163,7 +164,7 @@ Dies ist der Aufruf für Signal. der url-Aufbau/Aufruf für die anderen Messenge
 				  "&apikey=" + signalKey +
 				  "&text=" + text;
 
-
+3️⃣ 
 **Schwellwerte**
 
 Stellt Euch die Schwellwerte entsprechend ein. 
@@ -175,6 +176,8 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 	let minVoltWarn  = 3.0;              // Volt, Unterspannungsgrenze, kleiner als...!!!
 	let minVoltReset = 3.1;              // Volt, Erholungsgrenze zum Zurücksetzen der Warnung
 
+4️⃣ 
+** Signalisierung aktivieren/deaktivieren
 Falls Ihr die Signalisierung nicht nutzen wollt, müsst Ihr folgenden Parameter auf `false` setzen.
 
 	// Signalsteuerung:
@@ -183,6 +186,7 @@ Falls Ihr die Signalisierung nicht nutzen wollt, müsst Ihr folgenden Parameter 
 
 ⚠️ Benutzt die Schwellwerte zum Testen, ihr könnt sie auf andere Werte setzen, um zu schauen, ob alles funktioniert. DO IT.
 
+5️⃣ 
 **Achtung: Struktur einer Messengernachricht**
 
 Nur relevant, wenn ihr was ändert!
