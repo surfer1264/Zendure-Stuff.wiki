@@ -177,7 +177,8 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 	let minVoltReset = 3.1;              // Volt, Erholungsgrenze zum Zurücksetzen der Warnung
 
 4️⃣ 
-** Signalisierung aktivieren/deaktivieren
+**Signalisierung aktivieren/deaktivieren**
+
 Falls Ihr die Signalisierung nicht nutzen wollt, müsst Ihr folgenden Parameter auf `false` setzen.
 
 	// Signalsteuerung:
