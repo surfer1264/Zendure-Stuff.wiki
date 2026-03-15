@@ -24,6 +24,10 @@
 
 ✅ Die Schwellwerte für die Benachrichtigungen der zu überwachenden Werte sind als Variablen definiert und können im Script angepasst werden 
 
+## Systeme
+- SF1200
+- SF2000
+- Hyper
 
 ## Was muss ich tun? (Kurzfassung)
 
