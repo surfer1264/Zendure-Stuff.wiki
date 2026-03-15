@@ -16,7 +16,7 @@
 
 ✅ Wenn `minVol `unter einen Schwellwert fällt, wird eine Nachricht an einen Messenger geschickt. 
 
-✅ Sendet zum Sonnenaufgang `+Offse`t und zum Sonnenaufgang `+Offset` eine Zustandsmeldung an einen Messenger.  (`minVol`, `soclevel`)
+✅ Sendet zum Sonnenaufgang `+Offset` und zum Sonnenaufgang `+Offset` eine Zustandsmeldung an einen Messenger.  (`minVol`, `soclevel`)
 
 ✅ Alle nötigen Konfigurationsparameter sind im Script einstellbar.
 
