@@ -123,12 +123,12 @@ Wenn Ihr einen anderen Messenger nutzt, schaut auf [Callmebot](https://www.callm
 **IMMER** den aktuellen Code verwenden, es gibt 4 Varianten 
 
 - SF1200/2000: 
-  - [ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt)
-  - [mit Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Status)
+  - [nur Warnung, ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt)
+  - [Warnung- und Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Status)
 
 - Hyper: (Überwachung der Gerätetemperatur des Hyper ist ontop dabei)
-  - [ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Hyper_Temp)
-  - [mit Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Volt_Akku_Hyper_Temp_Status)
+  - [nur Warnung, ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Hyper_Temp)
+  - [Warnung- und Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Volt_Akku_Hyper_Temp_Status)
 
 ### Konfiguration
 
