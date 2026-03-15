@@ -14,9 +14,9 @@
 
 ✅ Wenn der `electriclevel `des Systems größer 99% erreicht, wird eine Nachricht an einen Messenger geschickt.
 
-✅ Wenn `minVol `unter einen Schwellwert fällt, wird eine Nachricht an einen Messenger geschickt.
+✅ Wenn `minVol `unter einen Schwellwert fällt, wird eine Nachricht an einen Messenger geschickt. 
 
-✅ Sendet zum Sonnenaufgang +45MIn und zum Sonnenaufgang eine Zustandsmeldung an einen Messenger
+✅ Sendet zum Sonnenaufgang +45MIn und zum Sonnenaufgang eine Zustandsmeldung an einen Messenger.  (`minVol`, `soclevel`)
 
 ✅ Alle nötigen Konfigurationsparameter sind im Script einstellbar.
 
