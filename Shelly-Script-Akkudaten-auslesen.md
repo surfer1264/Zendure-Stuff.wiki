@@ -32,6 +32,10 @@
 
 
 ## 1. Voraussetzung (Zugangsdaten)
+
+**Achtung:** Hast du bereits Deinen APPKey und APPSecret, dann kannst DU diesen Schritt überspringen:
+
+
 Im Shelly Device muss eine MQTT Verbindung zum Zendure Server hergestellt werden. 
 
 - [fertiges Script für Shelly zum Abfragen der Credentials](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/GetSecretfromZendure), (⚠️ die Shelly Devices sollen direkt im WLAN/LAN hängen, nicht versteckt hinter irgendwelchen Power—LAN Repeatern, das ist eine häufige Fehlerquelle beim Request der Credentials).
@@ -110,9 +114,15 @@ Wenn Ihr einen anderen Messenger nutzt, schaut auf [Callmebot](https://www.callm
 
 ## 4. Das Shelly Script — Der AkkuWatchDog
 
-**IMMER** den aktuellen Code verwenden: [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt)
+**IMMER** den aktuellen Code verwenden, es gibt 4 Varianten 
 
-Alternative für Hyper (Überwachung der Gerätetemperatur des Hyper ist ontop dabei): [HIER](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Hyper_Temp)
+- SF1200/2000: 
+  - [ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt)
+  - [mit Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Status)
+
+- Hyper: (Überwachung der Gerätetemperatur des Hyper ist ontop dabei)
+  - [ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Hyper_Temp)
+  - [mit Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Volt_Akku_Hyper_Temp_Status)
 
 ### Konfiguration
 
