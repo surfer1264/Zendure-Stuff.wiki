@@ -175,8 +175,8 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 	let entladeReset = 95;               // Prozent, ab wann erneute Vollmeldung erlaubt ist
 	let minVoltWarn  = 3.0;              // Volt, Unterspannungsgrenze, kleiner als...!!!
 	let minVoltReset = 3.1;              // Volt, Erholungsgrenze zum Zurücksetzen der Warnung
-        let sunriseOffset = 0;               // Minuten (negativ = davor, positiv = danach)
-        let sunsetOffset  = 0;               // Minuten
+	let sunriseOffset = 0;               // Minuten (negativ = davor, positiv = danach)
+	let sunsetOffset  = 0;               // Minuten
 
 
 4️⃣
