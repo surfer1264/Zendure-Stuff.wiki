@@ -180,11 +180,11 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 
 
 4️⃣
-**Signalisierung aktivieren/deaktivieren**
+**Messaging aktivieren/deaktivieren**
 
-Falls Ihr die Signalisierung nicht nutzen wollt, müsst Ihr folgenden Parameter auf `false` setzen.
+Falls Ihr die Signalisierung über Messages nicht nutzen wollt, müsst Ihr folgenden Parameter auf `false` setzen.
 
-	// Signalsteuerung:
+	// Messagesteuerung:
 	let useSignal = true;                // Signal-Benachrichtigungen aktivieren/deaktivieren
 
 ⚠️ Benutzt die Schwellwerte zum Testen, ihr könnt sie auf andere Werte setzen, um zu schauen, ob alles funktioniert. DO IT.
