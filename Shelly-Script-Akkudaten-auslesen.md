@@ -16,7 +16,7 @@
 
 ✅ Wenn `minVol `unter einen Schwellwert fällt, wird eine Nachricht an einen Messenger geschickt. 
 
-✅ Sendet zum Sonnenaufgang +45MIn und zum Sonnenaufgang eine Zustandsmeldung an einen Messenger.  (`minVol`, `soclevel`)
+✅ Sendet zum Sonnenaufgang +Offset und zum Sonnenaufgang +Offset eine Zustandsmeldung an einen Messenger.  (`minVol`, `soclevel`)
 
 ✅ Alle nötigen Konfigurationsparameter sind im Script einstellbar.
 
@@ -175,6 +175,9 @@ Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wi
 	let entladeReset = 95;               // Prozent, ab wann erneute Vollmeldung erlaubt ist
 	let minVoltWarn  = 3.0;              // Volt, Unterspannungsgrenze, kleiner als...!!!
 	let minVoltReset = 3.1;              // Volt, Erholungsgrenze zum Zurücksetzen der Warnung
+        let sunriseOffset = 0;               // Minuten (negativ = davor, positiv = danach)
+        let sunsetOffset  = 0;               // Minuten
+
 
 4️⃣
 **Signalisierung aktivieren/deaktivieren**
@@ -184,8 +187,8 @@ Falls Ihr die Signalisierung nicht nutzen wollt, müsst Ihr folgenden Parameter 
 	// Signalsteuerung:
 	let useSignal = true;                // Signal-Benachrichtigungen aktivieren/deaktivieren
 
-
 ⚠️ Benutzt die Schwellwerte zum Testen, ihr könnt sie auf andere Werte setzen, um zu schauen, ob alles funktioniert. DO IT.
+
 
 5️⃣ 
 **Achtung: Struktur einer Messengernachricht**
