@@ -84,7 +84,7 @@ Mit diesen Daten richtet man dann auf dem Shelly-Device zunächst eine MQTT-Verb
 
 <img height="600" alt="image" src="https://github.com/user-attachments/assets/694b05b0-878e-4629-9544-9c73f905a521" />
 
-Nach SAVE und REBOOT
+Nach SAVE und REBOOT sollte da Device is connected stehen. 
 
 <img height="600" alt="image" src="https://github.com/user-attachments/assets/255fb4f4-63c7-46a2-9ad2-6f9367f73576" />
 
