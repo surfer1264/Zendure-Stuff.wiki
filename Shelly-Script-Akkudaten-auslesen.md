@@ -80,7 +80,7 @@ Daten gut speichern!
 
 ## 2. Verbindung einrichten (Shelly Device)
 
-Mit diesen Daten richtet man dann mit dem Shelly-Device zunächst eine MQTT-Verbindung ein. Achtet auf korrekte Schreibweise von `Serveradresse `und `AppKey `und `AppSecret`
+Mit diesen Daten richtet man dann auf dem Shelly-Device zunächst eine MQTT-Verbindung ein. Achtet auf korrekte Schreibweise von `Serveradresse `und `AppKey `und `AppSecret`
 
 <img height="600" alt="image" src="https://github.com/user-attachments/assets/694b05b0-878e-4629-9544-9c73f905a521" />
 
