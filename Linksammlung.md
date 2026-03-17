@@ -89,9 +89,14 @@ https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant
 ### OpenDTUOnBattery
 [OpenDTU](https://github.com/hoylabs/OpenDTU-OnBattery/wiki)
 
-
+——-
 ## Effizienz
 
 https://forum.zendure.com/d/22017
 
 https://github.com/HenryMoec/Wirkungsgradermittlung-Zendure-Ger-te
+
+
+## VDE Vorgaben für Balkonkraftwerke 
+
+https://reduco.ai/blog/solar/vde-4105-balkonkraftwerk-2026
