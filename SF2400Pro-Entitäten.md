@@ -1,4 +1,4 @@
-# SF2400
+# SF2400Pro
 WORK IN PROGRESS
 
 ## Battery Pack Data Properties provided by SF2400Pro Integration
@@ -14,31 +14,39 @@ Höchste Zellspannung | hochste_zellspannung | 3,25V | int | Maximum cell voltag
 Niedrigste Zellspannung | niedrigste_zellspannung | 3,24V | int | Minimum cell voltage, stored in units of 0.01V. The conversion formula to actual voltage: minVol / 100.0 (Unit: V)
 BMS Firmware | bms_firmware | unbekannt | ? | Software Version BMS
 ? | packtype | 500 | ? |unbekannt
-Strom | strom | -0,10A | | charge or discharge current
+Strom | strom | -0,10A | ? | charge or discharge current
 
 
-## Read Only attributes provided by SF1200 integration
+## Read Only attributes provided by SF2400 integration
 
 |Friendly Name (German)|Example Value|Attribute|Description|
 |---|---|---|---|
-|Akku entladen|0,09 kWh|aggr_discharge_total|amount discharged energy|
-|Akku geladen| 0,02 kWh|aggr_charge_total|amount charged energy|
+|?|accouplingstate|57344|
+|AC Status|ac_status|1| 0: Stopped, 1: Grid-connected operation, 2: Charging operation
+|AC GridoffPower| aggrgridoffpower| 0,00 kwh | kumulierte Energie an der offGrid Steckdose
+|AI State| aistate | 0 | unbekannt
+|Akku entladen|0,09 kWh|akku_entladen|amount discharged energy|
+|Akku geladen| 0,02 kWh|akku_geladen|amount charged energy|
+|Ausgangsleistung| ausgangsleistung| 110W| output power to home electricity|
+|batcaltime|batcaltime|0| unbekannt
+|Batterieanzahl|batterieanzahl|1|Anzahl der am Hub angeschlossenen Batterien, incl. der internen
+|Batterie Ausgangsleistung| 0 W|batterieausgangsleistung|battery pack input power (discharging)|
+|Batterie Eingangsleistung| 58 W|batterieeingangsleistung|power to battery pack (charging)|
+|Batterieheizung| Aus|batterieheizung|0: Aus, 1: Ein|
+|Batterieladezustand| 23 %|batterieladezustand_soc|average battery pack charge level|
+|Batterieleistung|batterieleistung|31W|battery power (negative=charge, or positive=discharge)
+|Batteriespannung|batteriespannung|50V|voltage level|
+|Batteriestatus|batteriestatus|Entladen|1:Laden (Charge), 2:Entladen (Discharge), 0:Ruhezustand (Standby) |
+|bindstate|bindstate|0|unbekannt|
+|Bypass| Aus|bypass|"0": "Aus", "1": "An"|
 |Solar-Energie erzeugt| 0,07 kWh|aggr_solar_total|amount of produced solar energy|
 |Home Einspeisung total| 165 kwh|aggr_output_home_total|amount of energy provided to home|
-|Ausgangsleistung| 9 W|output_home_power|output power to home electricity|
-|Batterieanzahl| 2|pack_num|number of battery packs|
-|Batterie Ausgangsleistung| 0 W|pack_input_power|battery pack input power (discharging)|
-|Batterie Eingangsleistung| 58 W|output_pack_power|output power to battery pack (charging)|
-|Batterieladezustand| 23 %|electric_level|average battery pack charge level|
 |blueOta| 1|blue_ota|?|
-|Bypass| Aus|pass|"0": "Aus", "1": "An", "2": "Automatisch An"|
 |Energieplan | keiner| auto_model|"0": "Keiner", "6": "Akkuprioritätsmodus", "7": "Terminmodus", "8": "Intelligenter Abgleichmodus", "9": "Smart-CT-Modus", "10": "Strompreis"|
 |Hardware Version| not provided|masterhaer_version|?|
 |Hauptschalter| Ein|master_switch|?|
-|Heizung| Aus|heat_state|0: Aus, 1: Ein|
 |HEMS-Status| Aus|hems_state|?, SF1200 is not supported by HEMS |
 |Hub-Status| Output stoppen und ausschalten|hub_state|What happens if lower loading limit is reached; 1: Output stoppen und Abschalten (Stop and switch off; 0:  Output stoppen und in Standby gehen (Stop and Standby|
-|HubStatus| Laden|pack_state|1:Laden (Charge), 2:Entladen (Discharge), 0:Ruhezustand (Standby) |
 |inputMode| 0|input_mode|?|
 |Master Firmware| v2.0.48|master_soft_version|Master Firmware Hub1200|
 |Netzeingangsleistung| 0 W| grid_power |?|
