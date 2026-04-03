@@ -19,21 +19,21 @@ Strom | strom | -0,10A | ? | charge or discharge current
 
 ## Read Only attributes provided by SF2400 integration
 
-|Friendly Name (German)|Example Value|Attribute|Description|
+|Friendly Name (German)|Attribute|Example Value|Description|
 |---|---|---|---|
 |?|accouplingstate|57344|
 |AC Status|ac_status|1| 0: Stopped, 1: Grid-connected operation, 2: Charging operation
 |AC GridoffPower| aggrgridoffpower| 0,00 kwh | kumulierte Energie an der offGrid Steckdose
 |AI State| aistate | 0 | unbekannt
-|Akku entladen|0,09 kWh|akku_entladen|amount discharged energy|
-|Akku geladen| 0,02 kWh|akku_geladen|amount charged energy|
+|Akku entladen|akku_entladen|0,09 kWh|amount discharged energy|
+|Akku geladen| akku_geladen|0,02 kWh|amount charged energy|
 |Ausgangsleistung| ausgangsleistung| 110W| output power to home electricity|
 |batcaltime|batcaltime|0| unbekannt
 |Batterieanzahl|batterieanzahl|1|Anzahl der am Hub angeschlossenen Batterien, incl. der internen
-|Batterie Ausgangsleistung| 0 W|batterieausgangsleistung|battery pack input power (discharging)|
-|Batterie Eingangsleistung| 58 W|batterieeingangsleistung|power to battery pack (charging)|
-|Batterieheizung| Aus|batterieheizung|0: Aus, 1: Ein|
-|Batterieladezustand| 23 %|batterieladezustand_soc|average battery pack charge level|
+|Batterie Ausgangsleistung| batterieausgangsleistung|0 W|battery pack input power (discharging)|
+|Batterie Eingangsleistung| batterieeingangsleistung|58 W|power to battery pack (charging)|
+|Batterieheizung|batterieheizung|Aus|0: Aus, 1: Ein|
+|Batterieladezustand|batterieladezustand_soc| 23 %|average battery pack charge level|
 |Batterieleistung|batterieleistung|31W|battery power (negative=charge, or positive=discharge)
 |Batteriespannung|batteriespannung|50V|voltage level|
 |Batteriestatus|batteriestatus|Entladen|1:Laden (Charge), 2:Entladen (Discharge), 0:Ruhezustand (Standby) |
