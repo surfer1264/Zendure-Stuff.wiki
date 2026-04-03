@@ -12,8 +12,9 @@ Höchste Zelltemperatur | hochste_zelltemperatur | 21,0 C | int | Maximum batter
 Gesamtspannung | gesamtspannung | 50,10V | int | Total voltage
 Höchste Zellspannung | hochste_zellspannung | 3,25V | int | Maximum cell voltage, stored in units of 0.01V. The conversion formula to actual voltage: maxVol / 100.0 (Unit: V)
 Niedrigste Zellspannung | niedrigste_zellspannung | 3,24V | int | Minimum cell voltage, stored in units of 0.01V. The conversion formula to actual voltage: minVol / 100.0 (Unit: V)
-BMS Firmware | bms_firmware | unbekannt |  | Software Version BMS
- | packtype | 500 ||unbekannt
+BMS Firmware | bms_firmware | unbekannt | ? | Software Version BMS
+? | packtype | 500 | ? |unbekannt
+Strom | strom | -0,10A | | charge or discharge current
 
 
 ## Read Only attributes provided by SF1200 integration
