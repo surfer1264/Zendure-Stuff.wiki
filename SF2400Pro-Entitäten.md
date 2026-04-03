@@ -38,7 +38,7 @@ Strom | strom | -0,10A | ? | charge or discharge current
 |Batteriespannung|batteriespannung|50V|voltage level|
 |Batteriestatus|batteriestatus|Entladen|1:Laden (Charge), 2:Entladen (Discharge), 0:Ruhezustand (Standby) |
 |bindstate|bindstate|0|unbekannt|
-|Bypass| Aus|bypass|"0": "Aus", "1": "An"|
+|Bypass|bypass| Aus|"0": "Aus", "1": "An"|
 |Solar-Energie erzeugt| 0,07 kWh|aggr_solar_total|amount of produced solar energy|
 |Home Einspeisung total| 165 kwh|aggr_output_home_total|amount of energy provided to home|
 |blueOta| 1|blue_ota|?|
