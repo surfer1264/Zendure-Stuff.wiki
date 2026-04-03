@@ -81,7 +81,14 @@ Ich steuere mit meinem eigenen in NodeRed programmierten Regelwerk genau diesen 
 
 ### Smartes Laden / Entladen
 
-Dazu kann ich nichts sagen, ich habe nur einen SF1200
+- Smartes Entladen
+
+wie „Smart“, jedoch Überschuss-Laden deaktiviert 
+
+- Smartes Laden
+
+wie „Smart“, jedoch ohne Null-Einspeisung/0-W-System und nur mit Überschuss-Laden aktiv
+
 
 # Cloud versus Local
 
