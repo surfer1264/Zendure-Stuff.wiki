@@ -4,6 +4,8 @@
   * [Visualisierung HA vs. ioBroker](https://github.com/surfer1264/Zendure-Stuff/wiki/Home-Assistent-oder-iobroker-%E2%80%90-Schwerpunkt-Visualisierung)
   * [Home Assistent installieren](https://github.com/surfer1264/Zendure-Stuff/wiki/HA-installieren)
 
+* [Statistik](https://github.com/surfer1264/Zendure-Stuff/wiki/Statistik-‐-Zendure-‐-Shelly-‐-Home-Assistent-‐-im-Vergleich)
+
 * Zellspannungen überwachen
   * [Zellspannungen mit HA überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
   * [Zellspannungen mit Shelly überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
