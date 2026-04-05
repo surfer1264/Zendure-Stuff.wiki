@@ -4,8 +4,8 @@ Für viele wichtig, aber mindestens informativ: Was liefert meine Anlage eigentl
 
 Drei Varianten im Vergleich:
 
--Zendure-App-Statistik
--Shelly-App-Statistik
+- Zendure-App-Statistik
+- Shelly-App-Statistik
 - Home Assistent Statistik
 
 ### Zendure-App
