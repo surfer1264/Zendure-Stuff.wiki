@@ -27,9 +27,9 @@ Drei Varianten im Vergleich:
 
 Viele haben Shelly-Devices im Einsatz
 
-ein Shelly3EM(Pro) im Hausanschluss
+ein **Shelly3EM(Pro)** im Hausanschluss
 
-wenn man sich dann noch Shelly1PM (Gen3/4) hinter dem Hub/Wechselrichter gönnt...
+wenn man sich dann noch **Shelly1PM (Gen3/4)** hinter dem Hub/Wechselrichter gönnt...
 
 ... dann kann eine Statistik auch so aussehen, wie im folgenden Bild:
 
