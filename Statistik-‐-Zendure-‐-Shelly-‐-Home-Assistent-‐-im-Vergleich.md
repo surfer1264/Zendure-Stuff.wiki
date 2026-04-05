@@ -15,6 +15,7 @@ Drei Varianten im Vergleich:
 - nicht übertragbar bei Gerätewechsel
 - nicht downloadbar
 - kein Gesamtüberblick bezüglich Haushalt
+- alte Welt (vor HEMS) und neue Welt (HEMS) auch nich getrennt.
 - abhängig von Stabilität der Zendure Cloud
 - extra Monatsstatistik und Jahresstatistik (manchmal verzögert, weil sie erst erstellt werden muss)
 - leider hin und wieder unerklärliche Ausfälle
