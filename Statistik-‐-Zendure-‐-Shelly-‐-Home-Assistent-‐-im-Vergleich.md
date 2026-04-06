@@ -80,6 +80,7 @@ Alle folgenden Darstellungen entstehen NUR durch Konfiguration des Energie-Dashb
 - Kosten: Everhome CloudBox 200€
 - supportet sehr viele Hersteller und Integrationen (auch Shelly, auch Zendure)
 - großes Ökosystem (160 Hersteller)
+- Stärke: Einfachheit
 - Cloud based
 
 <img width="200" alt="image" src="https://github.com/user-attachments/assets/c2eb3735-f2d4-4d60-86e4-645edb3fc7eb" />
