@@ -6,8 +6,8 @@ Drei Varianten im Vergleich:
 
 - Zendure-App-Statistik
 - Shelly-App-Statistik
-- Everhome App
 - Home Assistent Statistik
+- Everhome App
 
 ### Zendure-App
 
