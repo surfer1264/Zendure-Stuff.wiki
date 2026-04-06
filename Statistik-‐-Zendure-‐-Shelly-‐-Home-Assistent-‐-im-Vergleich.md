@@ -79,8 +79,8 @@ Alle folgenden Darstellungen entstehen NUR durch Konfiguration des Energie-Dashb
 - großes Ökosystem (160 Hersteller)
 - cloudbasiert (im Gegensatz zu Home Assistenz)
 
-<img width="300" alt="image" src="https://github.com/user-attachments/assets/c2eb3735-f2d4-4d60-86e4-645edb3fc7eb" />
-<img width="300" alt="image" src="https://github.com/user-attachments/assets/dd0ae683-c5bf-4e72-88f1-01c5f237e5b8" />
-<img width="300" alt="image" src="https://github.com/user-attachments/assets/964408d0-cef3-4cd2-ad7f-4b09a4220c50" />
+<img width="200" alt="image" src="https://github.com/user-attachments/assets/c2eb3735-f2d4-4d60-86e4-645edb3fc7eb" />
+<img width="200" alt="image" src="https://github.com/user-attachments/assets/dd0ae683-c5bf-4e72-88f1-01c5f237e5b8" />
+<img width="200" alt="image" src="https://github.com/user-attachments/assets/964408d0-cef3-4cd2-ad7f-4b09a4220c50" />
 
 
