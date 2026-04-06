@@ -4,10 +4,10 @@ Für viele wichtig, aber mindestens informativ: Was liefert meine Anlage eigentl
 
 Drei Varianten im Vergleich:
 
-- Zendure-App-Statistik
-- Shelly-App-Statistik
-- Home Assistent Statistik
-- Everhome App
+- Zendure-App-Statistik (nur Cloud based)
+- Shelly-App-Statistik (nur Cloud based)
+- Home Assistent Statistik (immer alles lokal)
+- Everhome App (nur Cloud based)
 
 ### Zendure-App
 
@@ -21,6 +21,7 @@ Drei Varianten im Vergleich:
 - extra Monatsstatistik und Jahresstatistik (manchmal verzögert, weil sie erst erstellt werden muss)
 - leider hin und wieder unerklärliche Ausfälle
 - Kosten: zusätzlich keine, die Zendure App ist kostenfrei nutzbar
+- Cloud based
 
 
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/54eceea3-d070-44b2-913b-531232617745" />
@@ -41,10 +42,11 @@ wenn man sich dann noch **Shelly1PM (Gen3/4)** hinter dem Hub/Wechselrichter gö
 - Energieverteilung a uch im Detail sichtbar und gut konfigurierbar
 - Daten bleiben auch erhalten bei Gerätewechsel
 - ganz unabhängig von der Zendure Cloud
-- nur Geräte der Shelly-Welt
+- nur Geräte der Shelly-Welt, Zendure Hub kann integriert werden
 - Zendure Hub einbindbar in die Statistik
 - Tages, Monats, Jahresstatistik immer on the fly aktuell
 - Kosten: zusätzlich keine, die Shelly App ist kostenfrei nutzbar
+- Cloud based
 
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/950262c5-f1a0-4245-92a8-79ef6ef3f3a0" />
 
@@ -64,6 +66,7 @@ liefert ein Energie-Dashboard, dass nur zu konfigurieren ist und alle notwendige
 - Kosten: kommt drauf an: KEINE, wenn HW vorhanden, HA kann virtualisiert auf jeder HW laufen, Beispiel: HA-Green (Einstieg): 140€
 - größtes Ökosystem (2500 Hersteller), es gibt nix was es nicht gibt
 - Open Source
+- alle Daten liegen lokal, Daten werden lokal von den Devices abgerufen
 
 Alle folgenden Darstellungen entstehen NUR durch Konfiguration des Energie-Dashboards.
 
@@ -77,7 +80,7 @@ Alle folgenden Darstellungen entstehen NUR durch Konfiguration des Energie-Dashb
 - Kosten: Everhome CloudBox 200€
 - supportet sehr viele Hersteller und Integrationen (auch Shelly, auch Zendure)
 - großes Ökosystem (160 Hersteller)
-- cloudbasiert (im Gegensatz zu Home Assistenz)
+- Cloud based
 
 <img width="200" alt="image" src="https://github.com/user-attachments/assets/c2eb3735-f2d4-4d60-86e4-645edb3fc7eb" />
 <img width="200" alt="image" src="https://github.com/user-attachments/assets/dd0ae683-c5bf-4e72-88f1-01c5f237e5b8" />
