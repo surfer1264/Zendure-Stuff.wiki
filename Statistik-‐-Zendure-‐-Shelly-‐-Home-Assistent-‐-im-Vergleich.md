@@ -1,4 +1,4 @@
-## Drei Varianten einer Statistik
+## Vier Varianten einer Statistik
 
 Für viele wichtig, aber mindestens informativ: Was liefert meine Anlage eigentlich genau?
 
@@ -6,6 +6,7 @@ Drei Varianten im Vergleich:
 
 - Zendure-App-Statistik
 - Shelly-App-Statistik
+- Everhome App
 - Home Assistent Statistik
 
 ### Zendure-App
@@ -19,6 +20,7 @@ Drei Varianten im Vergleich:
 - abhängig von Stabilität der Zendure Cloud
 - extra Monatsstatistik und Jahresstatistik (manchmal verzögert, weil sie erst erstellt werden muss)
 - leider hin und wieder unerklärliche Ausfälle
+- Kosten: zusätzlich keine, die Zendure App ist kostenfrei nutzbar
 
 
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/54eceea3-d070-44b2-913b-531232617745" />
@@ -42,6 +44,7 @@ wenn man sich dann noch **Shelly1PM (Gen3/4)** hinter dem Hub/Wechselrichter gö
 - nur Geräte der Shelly-Welt
 - Zendure Hub einbindbar in die Statistik
 - Tages, Monats, Jahresstatistik immer on the fly aktuell
+- Kosten: zusätzlich keine, die Shelly App ist kostenfrei nutzbar
 
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/950262c5-f1a0-4245-92a8-79ef6ef3f3a0" />
 
@@ -58,6 +61,9 @@ liefert ein Energie-Dashboard, dass nur zu konfigurieren ist und alle notwendige
 - abhängig von der Verfügbarkeit der Datenlieferungen (bei lokalem Betrieb => 100% zuverlässig, Datenlieferung von der ZendureCloud bei mir zu 99% zuverlässig)
 - Viele Details der Energieverteilung können sichtbar gemacht werden
 - Tages, Monats, Jahresstatistik immer on the fly aktuell
+- Kosten: kommt drauf an: KEINE, wenn HW vorhanden, HA kann virtualisiert auf jeder HW laufen, Beispiel: HA-Green (Einstieg): 140€
+- größtes Ökosystem (2500 Hersteller), es gibt nix was es nicht gibt
+- Open Source
 
 Alle folgenden Darstellungen entstehen NUR durch Konfiguration des Energie-Dashboards.
 
@@ -66,4 +72,15 @@ Alle folgenden Darstellungen entstehen NUR durch Konfiguration des Energie-Dashb
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/f4084df8-9385-4a5a-831b-76ecb3cfdba3" />
 
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/b2c68ab7-b92c-4409-91bc-808712727b9f" />
+
+### Everhome App
+- Kosten: Everhome CloudBox 200€
+- supportet sehr viele Hersteller und Integrationen (auch Shelly, auch Zendure)
+- großes Ökosystem (160 Hersteller)
+- cloudbasiert (im Gegensatz zu Home Assistenz)
+
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/c2eb3735-f2d4-4d60-86e4-645edb3fc7eb" />
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/dd0ae683-c5bf-4e72-88f1-01c5f237e5b8" />
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/964408d0-cef3-4cd2-ad7f-4b09a4220c50" />
+
 
