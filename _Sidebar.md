@@ -28,7 +28,7 @@
   * [Effizienz darstellen](https://github.com/surfer1264/Zendure-Stuff/wiki/Effizienz)
   * [Batterie-Card für HA Dashboard](https://github.com/surfer1264/Zendure-Stuff/wiki/Batterie‐Card)
   * [Nutzung Gauge Card Pro](https://github.com/surfer1264/Zendure-Stuff/wiki/Gauge-Card-Pro)
-  * [LED-Leiste nach SoC Level Steuern](https://github.com/surfer1264/Zendure-Stuff/wiki/Lichtleiste-nach-SoC-Level-steuern)
+  * [Leistungsverteilung](https://github.com/surfer1264/Zendure-Stuff/wiki/Leistungsverteilung-mit-Z‐HA)
 
 * [Monitoring / Hub Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
   * [Meine mqtt.yaml](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)
