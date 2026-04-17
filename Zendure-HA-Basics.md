@@ -94,6 +94,7 @@ wie „Smart“, jedoch ohne Null-Einspeisung/0-W-System und nur mit Überschuss
 
 Z-HA ist geeignet die Hubs lokal zu betreiben
 
+
 ## MQTT basiert
 
 SF1200, SF2000, Hyper,
