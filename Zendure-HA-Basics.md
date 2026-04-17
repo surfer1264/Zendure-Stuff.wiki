@@ -92,12 +92,23 @@ wie „Smart“, jedoch ohne Null-Einspeisung/0-W-System und nur mit Überschuss
 
 # Cloud versus Local
 
-Z-HA ist geeignet die Hubs lokal zu betreiben.
+Z-HA ist geeignet die Hubs lokal zu betreiben
+
+## MQTT basiert
+
+SF1200, SF2000, Hyper,
+
 Die Hubs haben keinen Zugang zur Cloud mehr, die Zendure App verliert Ihre Funktion, die Hubs sind in vollständiger Kontrolle von Z-HA. Mann kann zwischen Cloud und Local wechseln.
 
 **Achtung**: Das ist eine Expertenfunktion, man sollte hier wissen was man tut. Meint: hinreichend gute Erfahrung mit den Betriebsmodus des Hub, hinreichend Erfahrung im Betrieb von Home Assistent. 
 
 **Achtung**: HA muss Bluetooth sein.
+
+## zenSDK basiert
+
+Alle System ab SF800 und neuer.
+
+Hier erfolgt in ZHA die Umschaltung, sehr einfach und sicher. MQTT und Bluetooth ist nicht erforderlich.
 
 
 
