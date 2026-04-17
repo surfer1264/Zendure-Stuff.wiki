@@ -18,7 +18,7 @@ Der Anspruch ist sehr vielfältig
 - Monitoring Plattform (Nur Lesen aller Daten)
 - Hubs steuern/konfigurieren (Entladegrenzen einstellen, etc.)
 - komplette Regelung übernehmen
-- Regelung aller Hubs eines Haushaltes unter Berücksichtigung der untersch. Akkukonfigurationen
+- Regelung aller Hubs (von SF1200 bis SF2400Pro) eines Haushaltes unter Berücksichtigung der untersch. Akkukonfigurationen
 
 https://github.com/Zendure/Zendure-HA/wiki/Power-distribution-strategy
 
