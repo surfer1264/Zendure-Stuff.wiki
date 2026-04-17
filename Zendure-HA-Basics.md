@@ -109,7 +109,7 @@ Die Hubs haben keinen Zugang zur Cloud mehr, die Zendure App verliert Ihre Funkt
 
 Alle System ab SF800 und neuer.
 
-Hier erfolgt in ZHA die Umschaltung, sehr einfach und sicher. MQTT und Bluetooth ist nicht erforderlich.
+Hier erfolgt in ZHA die Umschaltung, sehr einfach und sicher. MQTT und Bluetooth ist nicht erforderlich. Die App kann weiter benutzt werden.
 
 
 
