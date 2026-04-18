@@ -10,7 +10,7 @@ Beispiel: Hub mit maximaler Ausgangsleistung von 800W
 
 **Erster Hub startet** – `manager.py:549` – sobald der Setpoint `> 50 W` (`POWER_START`) liegt. Der Hub wird mit exakt diesem Setpoint angesteuert, begrenzt durch sein `discharge_limit (800W)`.
 
-**Zweiter Hub startet** – `manager.py:549,571,574` – zwei Bedingungen müssen gleichzeitig erfüllt sein: der Setpoint übersteigt `discharge_optimal × 2` (bei Divisor 4 = 400 W), (on top: wenn der SOC-Abstand zwischen den Hubs mindestens 3 Prozentpunkte beträgt startet auch Hub2 und Hub1 wird abgeschaltet, siehe nächster Punkt). Gestartet wird mit `POWER_START = 50 W`.
+**Zweiter Hub startet** – `manager.py:549,571,574` – zwei Bedingungen sind relevant sein: der Setpoint übersteigt `discharge_optimal × 2` (bei Divisor 4 = 400 W), (on top: wenn der SOC-Abstand zwischen den Hubs mindestens 3 Prozentpunkte beträgt startet auch Hub2 und Hub1 wird abgeschaltet, siehe nächster Punkt). Gestartet wird mit `POWER_START = 50 W`.
 
 **Hub wird abgeschaltet** – `manager.py:566-568` – nur der Hub mit dem niedrigsten SOC (i=0) wird überwacht. Liegt seine zugewiesene Leistung unter `discharge_start × 1.5 (120W)`, akkumuliert `pwr_low` mit jedem Update. Erreicht `pwr_low` den Wert von `discharge_optimal (200W)`, wird dieser Hub auf 0 gesetzt.
 
