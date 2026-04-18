@@ -115,7 +115,10 @@ Hier erfolgt in ZHA die Umschaltung, sehr einfach und sicher. MQTT und Bluetooth
 
 ## Dashboard
 
-<img width="900" alt="image" src="https://github.com/user-attachments/assets/b7d5a9e4-449e-4513-932d-cc3f38cc94c5" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/7c5cef85-cc5f-4d17-a32c-32fde8065e11" />
+
+
+
 
 
 
