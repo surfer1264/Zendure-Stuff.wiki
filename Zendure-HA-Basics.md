@@ -113,11 +113,6 @@ Hier erfolgt in ZHA die Umschaltung, sehr einfach und sicher. MQTT und Bluetooth
 
 
 
-# Meine Nutzung
-
-- Monitor
-- Grundlage meines eigenen [Regelframeworks](https://github.com/surfer1264/Zendure-Stuff/wiki/Regeln-mit-HomeAssistent)
-- Cloudmodus
 
 
 
