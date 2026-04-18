@@ -1,3 +1,5 @@
+Die Dokumentation basiert auf Z-HA 1.2.5
+
 Der **Setpoint** beschreibt immer: "Wie viel Leistung wird insgesamt noch gebraucht" – unabhängig davon was die Hubs bereits leisten.
 
 # Überblick:
