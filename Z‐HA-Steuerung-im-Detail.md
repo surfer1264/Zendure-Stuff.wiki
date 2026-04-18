@@ -24,3 +24,9 @@ Beispiel: Hub mit maximaler Ausgangsleistung von 800W
 
 
 **Hysterese/Deadzone** – es gibt keine explizite Deadzone, aber drei Mechanismen wirken zusammen als Schwingschutz: der P1-Stddev-Filter ignoriert kleine Schwankungen, die Zeitsperre (`TIMEZERO = 4 s`, `TIMEFAST = 2,2 s`) erzwingt eine Mindestpause zwischen Eingriffen, und `pwr_low` verhindert sofortiges Abschalten bei kurzen Leistungsdellen. Der stärkste Schutz gegen Pendeln ist die `charge_time`-Sperre beim Wechsel von Entladen auf Laden – dort greift eine Sperre von bis zu 60 Sekunden.
+
+# Zwei Konfigurationen im Vergleich
+
+<img width="1440" height="2304" alt="image" src="https://github.com/user-attachments/assets/96758849-21c5-4529-94ed-a35eb266bac5" />
+
+
