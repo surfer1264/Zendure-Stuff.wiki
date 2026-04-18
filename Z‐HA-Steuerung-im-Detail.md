@@ -27,6 +27,6 @@ Beispiel: Hub mit maximaler Ausgangsleistung von 800W
 
 # Zwei Konfigurationen im Vergleich
 
-<img height="2304" alt="image" src="https://github.com/user-attachments/assets/96758849-21c5-4529-94ed-a35eb266bac5" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/96758849-21c5-4529-94ed-a35eb266bac5" />
 
 
