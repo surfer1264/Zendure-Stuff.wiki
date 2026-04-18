@@ -32,7 +32,7 @@ Beispiel: Hub mit maximaler Ausgangsleistung von 800W
 Schematische Darstellung
 
 - Konfiguration entspricht der aktuellen Standardkonfiguration (1.2.5)
-- Konfiguration basiert auf einer Anpassung von Z-HA `manager.py` [Effizienzanpassung 9(https://github.com/surfer1264/Zendure-SF2400Pro/wiki/Z‐HA-Effizienz)
+- Konfiguration basiert auf einer Anpassung von Z-HA `manager.py` [Effizienzanpassung](https://github.com/surfer1264/Zendure-SF2400Pro/wiki/Z‐HA-Effizienz)
 
 
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/96758849-21c5-4529-94ed-a35eb266bac5" />
