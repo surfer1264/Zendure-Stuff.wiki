@@ -62,6 +62,8 @@ https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant
 
 [Zendure Solarflow adapter for ioBroker](https://www.iobroker.net/#en/adapters/adapterref/iobroker.zendure-solarflow/README.md)
 
+[ioBroker Implementierung für SF1600 AC+/2400 AC+](https://github.com/Felliglanz/ioBroker.zendure-automation)
+
 ### ioBroker meets HomeAssistent
 
 [ioBroker Adapter zum Steuern und Auslesen des Solarflow Gerätes in Home Assistant nutzen](https://github.com/nograx/ioBroker.zendure-solarflow/wiki/ioBroker-Adapter-zum-Steuern-und-Auslesen-des-Solarflow-Ger%C3%A4tes-in-Home-Assistant-nutzen)
