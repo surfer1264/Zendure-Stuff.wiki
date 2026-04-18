@@ -31,8 +31,8 @@ Beispiel: Hub mit maximaler Ausgangsleistung von 800W
 
 Schematische Darstellung
 
-- Konfiguration entspricht der aktuellen Standardkonfiguration (1.2.5), Das jeweilige Leistungslimit wird zur Laufzeit vom jeweiligen Hub ermittelt, die vorliegende Darstellung verwendet 800W als Beispielwert (klassisches BKW)
-- Konfiguration basiert auf einer Anpassung von Z-HA `manager.py` [Effizienzanpassung](https://github.com/surfer1264/Zendure-SF2400Pro/wiki/Z‐HA-Effizienz)
+- **Konfiguration A** entspricht der aktuellen Standardkonfiguration (1.2.5), Das jeweilige Leistungslimit wird zur Laufzeit vom jeweiligen Hub ermittelt, die vorliegende Darstellung verwendet 800W als Beispielwert (klassisches BKW)
+- **Konfiguration B** basiert auf einer Anpassung von Z-HA `manager.py` gemäß [Effizienzanpassung](https://github.com/surfer1264/Zendure-SF2400Pro/wiki/Z‐HA-Effizienz)
 
 
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/96758849-21c5-4529-94ed-a35eb266bac5" />
