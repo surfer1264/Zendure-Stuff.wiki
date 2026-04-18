@@ -8,7 +8,7 @@ Der **Setpoint** beschreibt immer: "Wie viel Leistung wird insgesamt noch gebrau
 
 Beispiel: Hub mit maximaler Ausgangsleistung von 800W
 
-**Erster Hub startet** – `manager.py:549` – sobald der Setpoint `> 50 W` (`POWER_START`) liegt. Der Hub wird mit exakt diesem Setpoint angesteuert, begrenzt durch sein `discharge_limit (800W)`.
+**Erster Hub startet** – `manager.py:549` – sobald der Setpoint `> 50 W` (`POWER_START`) liegt. Der Hub wird mit exakt diesem Setpoint angesteuert, begrenzt durch sein `discharge_limit (800W)`. Abgeleitet wird `discharge_optimal (200w)`
 
 **Zweiter Hub startet** – `manager.py:549,571,574` – zwei Bedingungen sind relevant: 1️⃣ der Setpoint übersteigt `discharge_optimal × 2` (bei Divisor 4 = 400 W), (2️⃣  wenn der SOC-Abstand zwischen den Hubs mindestens 3 Prozentpunkte beträgt startet auch Hub2 und Hub1 wird abgeschaltet, siehe nächster Punkt). Gestartet wird mit `POWER_START = 50 W`.
 
