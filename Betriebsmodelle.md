@@ -19,4 +19,6 @@
 
 ### Betrieb mit Home Assistent, installierter Z-HA-Integration ohne Zendure Cloud (Sonderbetrieb über Wechselrichter)
 
+- eine Alternative, die so nur mit SF1200/2000 möglich ist, ist die Implementierung einer Wechselrichtersteuerung
+
 <img width="1200" alt="image" src="https://github.com/user-attachments/assets/08e3d72a-e844-45f4-83c7-07e249e3e735" />
