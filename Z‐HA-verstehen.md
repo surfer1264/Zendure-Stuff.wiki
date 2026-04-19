@@ -1,18 +1,26 @@
+## Übersicht/Einstieg
+
 Übersicht / Einführung / Voraussetzungen / Grundlagen
 * [Z-HA Grundlagen](https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HA-Basics)
 
 Übersicht: Wie sieht eine Infrastruktur aus eingebettet in HomeAssistent 
 * [Betriebsmodelle mit Z-HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Betriebsmodelle)
 
-Installieren von Z-HA, Hürden
+-----
+## Installieren von Z-HA, Hürden
 * [Zendure-HA installieren](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA)
 
-Home-Assistent-Hacks und Lösungsvarianten
+-----
+## Home-Assistent-Hacks und Lösungsvarianten
 
 ein virtueller P!-Sensor hilft Einfluss auf das Regelverhalten von Z-HA zu nehmen
 * [virtueller P1 Sensor](https://github.com/surfer1264/Zendure-Stuff/wiki/Virtueller-P1‐Sensor)
 
-  * [Entitäten des SF1200 der Zendure HA Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200_Entity_der_Zendure_HA_Integration)
+Wie lässt sich das Zusammenspiel der Hubs unter dem Dach von Z-HA effizienter gestalten 
+* [Entladeeffizien/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Entlade-Effizienz-steigern)
+
+-----
+## Visualisierung
 
 Visualisierung: Akkuleistung, eine hoch konfigurierrbare Akku-Card
 * [Batterie-Card für HA Dashboard](https://github.com/surfer1264/Zendure-Stuff/wiki/Batterie‐Card)
@@ -20,9 +28,16 @@ Visualisierung: Akkuleistung, eine hoch konfigurierrbare Akku-Card
 Visualisierung: Wie setzt man die GaugeCardPro effizient ein
 * [Nutzung Gauge Card Pro](https://github.com/surfer1264/Zendure-Stuff/wiki/Gauge-Card-Pro)
 
-Dokumentation: 
+-----
+## Detail Dokumentation:
+
+Wie funktioniert grundlegend die Leistungsverteilung in Z-HA (allgemein)
 * [Leistungsverteilung](https://github.com/surfer1264/Zendure-Stuff/wiki/Leistungsverteilung-mit-Z‐HA)
 
+Wie funktioniert grundlegend die Leistungsverteilung in Z-HA (spezifisch, Tech)
+* [Regelwerksdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Steuerung-im-Detail)
 
-  * [Regelwerksdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Steuerung-im-Detail)
-  * [Entladeeffizien/KInfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Entlade-Effizienz-steigern)
+
+* [Entitäten des SF1200 der Zendure HA Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200_Entity_der_Zendure_HA_Integration)
+
+* [Entladeeffizien/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Entlade-Effizienz-steigern)
