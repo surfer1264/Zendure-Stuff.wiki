@@ -8,8 +8,12 @@
 
 -----
 ## Installieren von Z-HA, Hürden
+
+Tipps und Tricks zur Installation
 * [Zendure-HA installieren](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA)
 
+Das Trouble-Shooting Guide von KieftC
+* [Trouble Shooting](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot-&-Mini-Anleitung)
 -----
 ## Home-Assistent-Hacks und Lösungsvarianten
 
@@ -27,14 +31,13 @@ Integration von SF2400Pro in Z-HA 1.2.5 (analog möglich für SF1600AC+ und SF24
 
 Visualisierung: Akkuleistung, eine hoch konfigurierrbare Akku-Card
 * [Batterie-Card für HA Dashboard](https://github.com/surfer1264/Zendure-Stuff/wiki/Batterie‐Card)
-* <img width="250" alt="image" src="https://github.com/user-attachments/assets/5802203d-bd87-4c6a-8b54-7eef1d3aa980" />
 
 Visualisierung: Wie setzt man die GaugeCardPro effizient ein
 * [Nutzung Gauge Card Pro](https://github.com/surfer1264/Zendure-Stuff/wiki/Gauge-Card-Pro)
-* <img width="250" alt="image" src="https://github.com/user-attachments/assets/ca80c8ae-b2eb-4e27-b3e3-c86878fe8bf2" />
 
 4 Varianten einer Statistik
 * [Statistik](https://github.com/surfer1264/Zendure-Stuff/wiki/Statistik-‐-Zendure-‐-Shelly-‐-Home-Assistent-‐-im-Vergleich)
+
 -----
 ## Detail Dokumentation:
 
@@ -44,11 +47,14 @@ Wie funktioniert die Leistungsverteilung in Z-HA (**allgemein**)
 Wie funktioniert die Leistungsverteilung in Z-HA (**spezifisch**, more tech-related)
 * [Regelwerksdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Steuerung-im-Detail)
 
+-----
+## Sonstiges
+
 Die Entitäten des SF1200 in HA
 * [Entitäten des SF1200 der Zendure HA Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200_Entity_der_Zendure_HA_Integration)
 
------
-## Externe Dokumentation
-
-* [Trouble Shooting](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot-&-Mini-Anleitung)
+Die Entitäten der Hubs
 * [Entitäten Auflistung der Hubs in HA](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-Entitäten-Auflistung)
+
+Hier ist Z-HA zuHause
+* [Zendure-HA](https://github.com/Zendure/Zendure-HA)
