@@ -70,9 +70,6 @@ Vorteile dieses Ansatzes
 ## YAML-Definition
 
 
-![](https://forum.zendure.com/assets/files/2026-04-19/1776627585-762961-image.png)
-
-
 Bei der Übernahme der Definition achtet auf die Sensornamen, die ggf. im Script zu korrigieren sind, benutzt wird aktuell:
 - `sensor.shellypro3em_power_actual_total` (steht für den P1-Sensor/hier Shelly3EMPro)
 - `input_number.regler_sollwert` (steht für die Helfer-Entität, die vorher anzulegen und mit einem Wert zu initialisieren ist )
