@@ -37,7 +37,9 @@ Wie funktioniert grundlegend die Leistungsverteilung in Z-HA (allgemein)
 Wie funktioniert grundlegend die Leistungsverteilung in Z-HA (spezifisch, Tech)
 * [Regelwerksdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Steuerung-im-Detail)
 
-
+Die Entitäten des SF1200 in HA
 * [Entitäten des SF1200 der Zendure HA Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/SF1200_Entity_der_Zendure_HA_Integration)
 
-* [Entladeeffizien/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Entlade-Effizienz-steigern)
+-----
+## Externe Dokumentation
+
