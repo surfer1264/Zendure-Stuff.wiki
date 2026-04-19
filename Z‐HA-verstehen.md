@@ -20,7 +20,7 @@ Wie lässt sich das Zusammenspiel der Hubs unter dem Dach von Z-HA effizienter g
 * [Entladeeffizien/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Entlade-Effizienz-steigern)
 
 Integration von SF2400Pro in Z-HA 1.2.5 (analog möglich für SF1600AC+ und SF2400AC+)
-[Integration von SF2400Pro in Z-HA 1.2.5](https://github.com/surfer1264/Zendure-SF2400Pro/wiki/Z‐HA-Hack)
+* [Integration von SF2400Pro in Z-HA 1.2.5](https://github.com/surfer1264/Zendure-SF2400Pro/wiki/Z‐HA-Hack)
 
 -----
 ## Visualisierung
