@@ -37,10 +37,10 @@ Visualisierung: Wie setzt man die GaugeCardPro effizient ein
 -----
 ## Detail Dokumentation:
 
-Wie funktioniert grundlegend die Leistungsverteilung in Z-HA (allgemein)
+Wie funktioniert die Leistungsverteilung in Z-HA (**allgemein**)
 * [Leistungsverteilung](https://github.com/surfer1264/Zendure-Stuff/wiki/Leistungsverteilung-mit-Z‐HA)
 
-Wie funktioniert grundlegend die Leistungsverteilung in Z-HA (spezifisch, Tech)
+Wie funktioniert die Leistungsverteilung in Z-HA (**spezifisch**, more tech-related)
 * [Regelwerksdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Steuerung-im-Detail)
 
 Die Entitäten des SF1200 in HA
