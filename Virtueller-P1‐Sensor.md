@@ -3,7 +3,7 @@
 ## Problem
 1️⃣ Mit Nutzung der Z-HA Integration kann kein Sollwert vorgegeben werden. Z-HA optimiert grundsätzlich auf NULL.
 
-Es gibt Gründe hiervon abzuweichen und das flexibler zu gestalten. Die Lösung ist einen Template-Sensor zu definieren, als Ableitung des echten P1-Sensors, der in Z-HA hinterlegt wird.
+Es gibt Gründe hiervon abzuweichen und das flexibler zu gestalten. Die Lösung ist einen Template-Sensor zu definieren, als Ableitung des **echten P1-Sensors**, der in Z-HA hinterlegt wird.
 
 2️⃣ Der P1 Sensor kann starken Schwankungen unterliegen und die Regelung "herausfordern".
 
@@ -35,7 +35,7 @@ Regelgröße = Istleistung − Sollwert
 ## Eigenschaften
 
 - **Dynamischer Sollwert** über `input_number` Diese input_number ist als Helfer anzulegen in HA.
-- **Hysterese** zur Schwingungsunterdrückung
+- **Hysterese** zur Schwingungsunterdrückung (Helfer: `input_number.regler_hysterese`)
 - **Sprungdetektion** für schnelle Reaktion bei großen Änderungen
 - **Glättung** zur Beruhigung des Regelverhaltens bei kleinen Änderungen
 - Geeignet für Energie-, PV- und Leistungsregelungen
@@ -48,7 +48,8 @@ Regelgröße = Istleistung − Sollwert
 2. Sollwert wird aus `input_number.regler_sollwert` gelesen.
 3. Differenz `Ist − Soll` wird berechnet
 4. Filterlogik (siehe Grafik unten) bestimmt den Wert des virtuellen Sensors
-5. Die Regelung arbeitet immer auf **virtuelle 0 W**
+5. Eine Hysterese unterdrückt Rauschen `input_number.regler_hysterese`
+6. Die Regelung arbeitet immer auf **virtuelle 0 W**
 
 ---
 
@@ -71,6 +72,7 @@ Vorteile dieses Ansatzes
 Bei der Übernahme der Definition achtet auf die Sensornamen, die ggf. im Script zu korrigieren sind, benutzt wird aktuell:
 - `sensor.shellypro3em_power_actual_total` (steht für den P1-Sensor/hier Shelly3EMPro)
 - `input_number.regler_sollwert` (steht für die Helfer-Entität, die vorher anzulegen und mit einem Wert zu initialisieren ist )
+- `input_number.regler_hysterese` (steht für die Helfer-Entität, die vorher anzulegen und mit einem Wert zu initialisieren ist )
 
 Die folgende yaml-Definition wird 
 - entweder direkt in die `configuration.yaml` aufgenommen hinter den Bereich `template:` 
