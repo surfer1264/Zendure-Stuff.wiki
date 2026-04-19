@@ -19,7 +19,7 @@ Das Trouble-Shooting Guide von KieftC
 * [Trouble Shooting](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot-&-Mini-Anleitung)
 
 -----
-## Home-Assistent-Hacks und Lösungsvarianten
+## Home-Assistent-Hacks und Lösungs-Anpassungen
 
 ein virtueller P1-Sensor hilft Einfluss auf das Regelverhalten von Z-HA zu nehmen
 * [virtueller P1 Sensor](https://github.com/surfer1264/Zendure-Stuff/wiki/Virtueller-P1‐Sensor)
