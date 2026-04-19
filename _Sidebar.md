@@ -19,7 +19,7 @@
   * [Installation, Details](https://github.com/surfer1264/Zendure-Stuff/wiki/Installationshinweise-zur-HA‐Regelung)
   * [Lademanagement mit HA optimieren](https://github.com/surfer1264/Zendure-Stuff/wiki/Lademanagement-mit-HA)
 
-* [Z-HA Verstehen 9(https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-verstehen)
+* [Z-HA Verstehen](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-verstehen)
 * [Z-HA Grundlagen](https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HA-Basics)
 
   * [Zendure-HA installieren](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA)
