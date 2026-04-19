@@ -21,7 +21,7 @@ Das Trouble-Shooting Guide von KieftC
 -----
 ## Home-Assistent-Hacks und Lösungsvarianten
 
-ein virtueller P!-Sensor hilft Einfluss auf das Regelverhalten von Z-HA zu nehmen
+ein virtueller P1-Sensor hilft Einfluss auf das Regelverhalten von Z-HA zu nehmen
 * [virtueller P1 Sensor](https://github.com/surfer1264/Zendure-Stuff/wiki/Virtueller-P1‐Sensor)
 
 Wie lässt sich das Zusammenspiel der Hubs unter dem Dach von Z-HA effizienter gestalten (nur relevant, wenn mehr als ein Hub betrieben wird) 
