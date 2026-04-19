@@ -27,6 +27,7 @@ Integration von SF2400Pro in Z-HA 1.2.5 (analog möglich für SF1600AC+ und SF24
 
 Visualisierung: Akkuleistung, eine hoch konfigurierrbare Akku-Card
 * [Batterie-Card für HA Dashboard](https://github.com/surfer1264/Zendure-Stuff/wiki/Batterie‐Card)
+* <img width="250" alt="image" src="https://github.com/user-attachments/assets/5802203d-bd87-4c6a-8b54-7eef1d3aa980" />
 
 Visualisierung: Wie setzt man die GaugeCardPro effizient ein
 * [Nutzung Gauge Card Pro](https://github.com/surfer1264/Zendure-Stuff/wiki/Gauge-Card-Pro)
