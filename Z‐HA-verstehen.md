@@ -56,5 +56,5 @@ Die Entitäten des SF1200 in HA
 Die Entitäten der Hubs
 * [Entitäten Auflistung der Hubs in HA](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-Entitäten-Auflistung)
 
-Hier ist Z-HA zuHause
+Hier ist Z-HA zu Hause
 * [Zendure-HA](https://github.com/Zendure/Zendure-HA)
