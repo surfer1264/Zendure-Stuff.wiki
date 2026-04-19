@@ -17,6 +17,7 @@ Tipps und Tricks zur Installation von Zendure-HA
 
 Das Trouble-Shooting Guide von KieftC
 * [Trouble Shooting](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot-&-Mini-Anleitung)
+
 -----
 ## Home-Assistent-Hacks und Lösungsvarianten
 
