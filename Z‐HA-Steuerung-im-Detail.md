@@ -1,6 +1,7 @@
 Die Dokumentation basiert auf Z-HA 1.2.5
+Der Kern der Regelung befindet sich in `Manager.py`
 
-Der **Setpoint** beschreibt immer: "Wie viel Leistung wird insgesamt noch gebraucht" – unabhängig davon was die Hubs bereits leisten.
+Der Begriff **Setpoint** beschreibt immer: "Wie viel Leistung wird insgesamt noch gebraucht" – unabhängig davon was die Hubs bereits leisten.
 
 # Überblick:
 
