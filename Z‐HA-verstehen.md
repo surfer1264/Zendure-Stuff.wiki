@@ -50,4 +50,4 @@ Die Entitäten des SF1200 in HA
 ## Externe Dokumentation
 
 * [Trouble Shooting](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot-&-Mini-Anleitung)
-
+* [Entitäten Auflistung der Hubs in HA](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-Entitäten-Auflistung)
