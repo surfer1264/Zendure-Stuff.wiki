@@ -33,7 +33,8 @@ Visualisierung: Wie setzt man die GaugeCardPro effizient ein
 * [Nutzung Gauge Card Pro](https://github.com/surfer1264/Zendure-Stuff/wiki/Gauge-Card-Pro)
 * <img width="250" alt="image" src="https://github.com/user-attachments/assets/ca80c8ae-b2eb-4e27-b3e3-c86878fe8bf2" />
 
-
+4 Varianten einer Statistik
+* [Statistik](https://github.com/surfer1264/Zendure-Stuff/wiki/Statistik-‐-Zendure-‐-Shelly-‐-Home-Assistent-‐-im-Vergleich)
 -----
 ## Detail Dokumentation:
 
