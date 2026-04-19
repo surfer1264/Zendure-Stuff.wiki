@@ -6,7 +6,7 @@
 ### Betrieb mit Home Assistent, installierter Z-HA-Integration ohne Zendure Cloud
 
 
-<img width="1200" alt="image" src="https://github.com/user-attachments/assets/a85b4b11-7850-444b-8b55-b5ce0cd63795" />
+<img width="1200" alt="image" src="https://github.com/user-attachments/assets/5f6a0b9f-227b-4b70-8c15-609e97934681" />
 
 
 
