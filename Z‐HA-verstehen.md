@@ -16,10 +16,10 @@
 ein virtueller P!-Sensor hilft Einfluss auf das Regelverhalten von Z-HA zu nehmen
 * [virtueller P1 Sensor](https://github.com/surfer1264/Zendure-Stuff/wiki/Virtueller-P1‐Sensor)
 
-Wie lässt sich das Zusammenspiel der Hubs unter dem Dach von Z-HA effizienter gestalten 
-* [Entladeeffizien/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Entlade-Effizienz-steigern)
+Wie lässt sich das Zusammenspiel der Hubs unter dem Dach von Z-HA effizienter gestalten (nur relevant, wenn mehr als ein Hub betrieben wird) 
+* [Entladeeffizienz/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Entlade-Effizienz-steigern)
 
-Integration von SF2400Pro in Z-HA 1.2.5 (analog möglich für SF1600AC+ und SF2400AC+)
+Integration von SF2400Pro in Z-HA 1.2.5 (analog möglich für SF1600AC+ und SF2400AC+, da diese Generationen von 1.2.5 nicht nicht nativ unterstützt werden)
 * [Integration von SF2400Pro in Z-HA 1.2.5](https://github.com/surfer1264/Zendure-SF2400Pro/wiki/Z‐HA-Hack)
 
 -----
