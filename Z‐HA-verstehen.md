@@ -10,7 +10,7 @@
 ## Installieren von Z-HA, Hürden
 
 Die Basis-HA installieren
-[HomeAssistent](https://www.home-assistant.io/installation/)
+* [HomeAssistent](https://www.home-assistant.io/installation/)
 
 Tipps und Tricks zur Installation von Zendure-HA
 * [Zendure-HA installieren](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA)
