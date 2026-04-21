@@ -34,7 +34,7 @@ Regelgröße = Istleistung − Sollwert
 
 ## Eigenschaften
 
-- **Dynamischer Sollwert** über `input_number` Diese input_number ist als Helfer anzulegen in HA.
+- **Dynamischer Sollwert** . (Helfer: `input_number.regler_sollwert`)
 - **Hysterese** zur Schwingungsunterdrückung (Helfer: `input_number.regler_hysterese`)
 - **Sprungdetektion** für schnelle Reaktion bei großen Änderungen
 - **Glättung** zur Beruhigung des Regelverhaltens bei kleinen Änderungen
