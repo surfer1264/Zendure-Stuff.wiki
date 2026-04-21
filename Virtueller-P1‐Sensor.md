@@ -57,7 +57,7 @@ Regelgröße = Istleistung − Sollwert
 
 Vorteile dieses Ansatzes
 
-✔ Regelung in Z-HA mit konfigurierbarem Sollwert nutzbar
+✔ **Regelung in Z-HA mit konfigurierbarem Sollwert nutzbar**
 
 ✔ Ruhiges Regelverhalten
 
