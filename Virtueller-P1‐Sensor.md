@@ -71,9 +71,9 @@ Vorteile dieses Ansatzes
 
 
 Bei der Übernahme der Definition achtet auf die Sensornamen, die ggf. im Script zu korrigieren sind, benutzt wird aktuell:
-- `sensor.shellypro3em_power_actual_total` (steht für den P1-Sensor/hier Shelly3EMPro)
-- `input_number.regler_sollwert` (steht für die Helfer-Entität, die vorher anzulegen und mit einem Wert zu initialisieren ist )
-- `input_number.regler_hysterese` (steht für die Helfer-Entität, die vorher anzulegen und mit einem Wert zu initialisieren ist )
+- `sensor.shellypro3em_power_actual_total` (steht für den P1-Sensor/hier Shelly3EMPro), ersetzt hier den Powersensor Eures Smartmeters.
+- `input_number.regler_sollwert` (steht für die Helfer-Entität, die vorher exakt so anzulegen und mit einem Wert zu initialisieren ist )
+- `input_number.regler_hysterese` (steht für die Helfer-Entität, die vorher exakt so anzulegen und mit einem Wert zu initialisieren ist )
 
 Die folgende yaml-Definition wird 
 - entweder direkt in die `configuration.yaml` aufgenommen hinter den Bereich `template:` 
