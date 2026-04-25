@@ -69,7 +69,7 @@ Vorteile dieses Ansatzes
 
 ## Umsetzung und YAML-Definition
 
-Bei der Übernahme der Definition achtet auf die Sensornamen, die ggf. im Script zu korrigieren sind, benutzt wird aktuell:
+Bei der Übernahme der Definition **achtet auf die Sensornamen**, die ggf. im Script zu korrigieren sind, benutzt wird aktuell:
 - `sensor.shellypro3em_power_actual_total` (steht für den P1-Sensor/hier Shelly3EMPro), ersetzt hier den Powersensor Eures Smartmeters.
 - `input_number.regler_sollwert` (steht für die Helfer-Entität, die vorher exakt so anzulegen und mit einem Wert zu initialisieren ist )
 - Die Helfer dienen dazu dem Sollwert und die Hysterese von außen einstellbar zu machen. 
