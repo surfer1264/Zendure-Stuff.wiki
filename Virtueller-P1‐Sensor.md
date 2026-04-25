@@ -75,6 +75,13 @@ Bei der Übernahme der Definition achtet auf die Sensornamen, die ggf. im Script
 - `input_number.regler_sollwert` (steht für die Helfer-Entität, die vorher exakt so anzulegen und mit einem Wert zu initialisieren ist )
 - `input_number.regler_hysterese` (steht für die Helfer-Entität, die vorher exakt so anzulegen und mit einem Wert zu initialisieren ist )
 
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/7ee60dc2-8cf2-4088-a2d3-89e19d8fca48" />
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/e9fc0eb6-ec49-4757-8857-439cbab8001f" />
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/344a67f6-aed2-40a8-acd7-3134058be26a" />
+
+Helfer legt man an über Einstellungen => Dienste/Geräte => Helfer 
+
+
 Die folgende yaml-Definition wird 
 - entweder direkt in die `configuration.yaml` aufgenommen hinter den Bereich `template:` 
 - oder als `template.yaml` abgelegt und mit einem template-include-Statement in die `configuration.yaml` integriert. `template: !include_dir_merge_list templates/` (Ich nutze diesen Weg)
