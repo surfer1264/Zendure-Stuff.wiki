@@ -67,8 +67,7 @@ Vorteile dieses Ansatzes
 
 ---
 
-## YAML-Definition
-
+## Umsetzung und YAML-Definition
 
 Bei der Übernahme der Definition achtet auf die Sensornamen, die ggf. im Script zu korrigieren sind, benutzt wird aktuell:
 - `sensor.shellypro3em_power_actual_total` (steht für den P1-Sensor/hier Shelly3EMPro), ersetzt hier den Powersensor Eures Smartmeters.
