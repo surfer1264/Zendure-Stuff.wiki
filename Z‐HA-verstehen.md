@@ -12,6 +12,9 @@
 Die Basis-HA installieren
 * [HomeAssistent](https://www.home-assistant.io/installation/)
 
+HACS installieren
+* [HACS](https://www.simon42.com/hacs-installieren-home-assistant/#was-ist-mit-dem-update-auf-hacs-20)
+
 Tipps und Tricks zur Installation von Zendure-HA
 * [Zendure-HA installieren](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-Zendure-HA)
 
@@ -22,6 +25,7 @@ Das Trouble-Shooting Guide von KieftC
 ## Home-Assistent-und Z-HA-Hacks und Lösungs-Anpassungen
 
 ein virtueller P1-Sensor hilft Einfluss auf das Regelverhalten von Z-HA zu nehmen
+
 * [virtueller P1 Sensor](https://github.com/surfer1264/Zendure-Stuff/wiki/Virtueller-P1‐Sensor)
 
 Wie lässt sich das Zusammenspiel der Hubs unter dem Dach von Z-HA effizienter gestalten (nur relevant, wenn mehr als ein Hub betrieben wird) 
