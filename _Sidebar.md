@@ -32,6 +32,7 @@
   * [Leistungsverteilung](https://github.com/surfer1264/Zendure-Stuff/wiki/Leistungsverteilung-mit-Z‐HA)
   * [Regelwerksdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Steuerung-im-Detail)
   * [Entladeeffizien/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Entlade-Effizienz-steigern)
+  * [P1 Regeler konfigurierbarer machen](https://github.com/surfer1264/Zendure-Stuff/wiki/P1-Sensor-in-Z‐HA-konfigurierbar-machen)
 
 * [Monitoring / Hub Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
   * [Meine mqtt.yaml](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)
