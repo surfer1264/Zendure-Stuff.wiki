@@ -12,6 +12,7 @@ Dieser bietet eine Select-Feld mit allen gültigen und verfügbaren Power-Sensor
 1️⃣ Ergänze (ca. Zeile 101 hinter `self.power...`)
 
         self.power = ZendureSensor(self, "power", None, "W", "power", "measurement", 0)
+
         # NEU Leeres Select – wird gleich mit Sensoren befüllt
         self.p1meter = ZendureRestoreSelect(self, "p1_meter", {0: "sensor.power_actual"},self.update_p1meter_entity)
 
