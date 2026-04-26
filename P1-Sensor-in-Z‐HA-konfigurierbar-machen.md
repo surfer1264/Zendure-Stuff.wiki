@@ -31,7 +31,7 @@ Durch einige wenige Anpassungen kann der P1-Sensor in der Zendure-Manager-Seite 
             self.p1meter._attr_current_option = p1
         self.update_p1meter(p1)
 
-3️⃣ Ergänze (ca. ab Zeile 269 hinter function `async def update_operation...`)
+3️⃣ Ergänze Funktion `async def update_p1meter_entity`  (ca. ab Zeile 269 hinter function `async def update_operation...`)
 
     # NEU 
     async def update_p1meter_entity(self, entity: ZendureSelect, _value: Any) -> None:
