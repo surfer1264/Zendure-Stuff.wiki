@@ -1,6 +1,6 @@
 Treffe Deine Entscheidung.
 
-Beide Systeme sind perfekte Systeme für die Heimautomatisierung.
+Beide Systeme sind **perfekte **Systeme für die Heimautomatisierung.
 
 # 🧭 Vergleich: Visualisierung Home Assistant vs. ioBroker
 
