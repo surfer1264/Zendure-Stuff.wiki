@@ -2,6 +2,9 @@ Problem,: Der P1 Sensor wird bei Installation von Z-HA einmalig konfiguriert, er
 
 Durch einige wenige Anpassungen kann der P1-Sensor in der Zendure-Manager-Seite sichtbar und editierbar gemacht werden.
 
+Es existiert nach dem Update eine neuer Select-Sensor: `select.zendure_manager_p1_meter`.
+Dieser bietet eine Select-Feld mit allen gültigen und verfügbaren Power-Sensoren der HA-Instanz an und kann in jedes Dashboard integriert werden.
+
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/169e99d0-b864-4695-b8e0-a3fdc96437a6" />
 
 ## Lösung: Anpassung manager.py
