@@ -1,3 +1,8 @@
+## Was ist HomeAssistent
+
+[Intro](https://github.com/surfer1264/Zendure-Stuff/wiki/Warum-HA)
+
+
 ## Übersicht/Einstieg
 
 Übersicht / Einführung / Voraussetzungen / Grundlagen
