@@ -1,4 +1,4 @@
-## Was ist HomeAssistent
+## Warum HomeAssistent
 
 [Intro](https://github.com/surfer1264/Zendure-Stuff/wiki/Warum-HA)
 
