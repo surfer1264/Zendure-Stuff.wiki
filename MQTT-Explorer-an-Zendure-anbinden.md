@@ -4,7 +4,7 @@ Quelle: https://github.com/z-master42/solarflow/wiki/Einbindung-in-Home-Assistan
 
 ### Vorbereitung
 
-Voraussetzung zur Nutzung ist ein Account bei Zendure (den ja jeder dadurch haben sollte, bei Registrierung des Hubs). Für den Abruf der MQTT-Daten des eigenen SolarFlow benötigt man einen `appKey `und ein `appSecret`. Um diese beiden Werte zu erhalten, benötigt ihr, neben der `Emailadresse `mit der ihr euch bei Zendure registriert habt, die `Seriennummer` eures PV-Hubs.
+Voraussetzung zur Nutzung ist ein Account bei Zendure (den ja jeder haben sollte, bei Registrierung des Hubs). Für den Abruf der MQTT-Daten des eigenen SolarFlow benötigt man einen `appKey `und ein `appSecret`. Um diese beiden Werte zu erhalten, benötigt ihr, neben der `Emailadresse `mit der ihr euch bei Zendure registriert habt, die `Seriennummer` eures PV-Hubs.
 
 ### Vorgehen auf einem Microsoft Betriebssystem
 
