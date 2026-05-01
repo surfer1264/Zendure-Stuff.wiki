@@ -122,6 +122,9 @@ Wenn Ihr einen anderen Messenger nutzt, schaut auf [Callmebot](https://www.callm
 
 **IMMER** den aktuellen Code verwenden, es gibt 4 Varianten 
 
+- für alle zenSDK Hubs (ab SF800 aufwärts)
+  - [Warnung- und Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zenSDKWatchDog) 
+
 - SF1200/2000: 
   - [nur Warnung, ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt)
   - [Warnung- und Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Status)
