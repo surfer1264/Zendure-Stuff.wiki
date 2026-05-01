@@ -1,4 +1,4 @@
-# 🔋 AkkuWatchDog — MQTT Akku-Überwachungsskript
+# 🔋 AkkuWatchDog — Shelly Akku-Überwachungsskript
 
 ## ⚠️ Warnhinweis
 
