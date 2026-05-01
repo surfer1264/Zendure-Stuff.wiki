@@ -123,7 +123,7 @@ Wenn Ihr einen anderen Messenger nutzt, schaut auf [Callmebot](https://www.callm
 
 ## 4. Das Shelly Script — Der AkkuWatchDog
 
-**IMMER** den aktuellen Code verwenden, es gibt 4 Varianten 
+**IMMER** den aktuellen Code verwenden, es gibt Varianten 
 
 - für alle zenSDK Hubs (ab SF800 aufwärts)
   - [Warnung- und Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zenSDKWatchDog) 
@@ -143,14 +143,14 @@ Das Script ist noch zu konfigurieren:
 1️⃣ 
 **Daten aus Schritt 1:**
 
-Nur relevant für SF1200/2000 und Hyper
+🅰️ Nur relevant für SF1200/2000 und Hyper
 
 Den `Appkey` im Script für "MyAppKey" einsetzen.
 
 	// MQTT-Topic deines BMS oder Gateways:
 	let mqttTopic   = "MYAppKEY/#";
 
-relevant für alle zenSDK Geräte (ab 2025, SF800 bis SF2400Pro)
+🅱️ relevant für alle zenSDK Geräte (ab 2025, SF800 bis SF2400Pro): die IP Adresse Eures Hubs eingeben.
 
        url: "http://192.168.178.143/properties/report", // Change your IP HERE 
 
