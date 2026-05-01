@@ -241,4 +241,10 @@ Rufe die Shelly-Cloud-Umgebung auf und folge den Anweisungen entsprechend der Bi
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/4cf57245-f1e7-4b2b-bd77-070d5bdc1326" />
 
 
+## Insight
 
+http://192.YYY.XXX.ZZZ/properties/report liefert für einen SF2400Pro
+
+```
+{"timestamp":1777649723,"messageId":157,"sn":"EEEEEEEEEEEEEE","version":2,"product":"solarFlow2400Pro","properties":{"heatState":0,"packInputPower":0,"outputPackPower":0,"outputHomePower":0,"remainOutTime":59940,"packState":0,"electricLevel":100,"gridInputPower":0,"solarInputPower":0,"solarPower1":0,"solarPower2":0,"solarPower3":0,"solarPower4":0,"pass":0,"reverseState":0,"socStatus":0,"hyperTmp":2991,"gridOffPower":0,"dcStatus":0,"pvStatus":0,"acStatus":0,"dataReady":1,"gridState":1,"BatVolt":5095,"socLimit":1,"faultLevel":0,"acCouplingState":57344,"offGridState":0,"dryNodeState":1,"writeRsp":0,"acMode":1,"inputLimit":50,"outputLimit":0,"socSet":1000,"minSoc":200,"gridStandard":0,"gridReverse":2,"inverseMaxPower":1200,"lampSwitch":1,"gridOffMode":2,"IOTState":2,"Fanmode":0,"Fanspeed":0,"bindstate":0,"factoryModeState":0,"OTAState":0,"LCNState":0,"oldMode":0,"VoltWakeup":0,"ts":1777649146,"tsZone":14,"smartMode":1,"chargeMaxLimit":2400,"phaseSwitch":1,"batCalTime":0,"packNum":1,"rssi":-57,"is_error":0},"packData":[{"sn":"JO2A00000000000","packType":500,"socLevel":100,"state":0,"power":0,"maxTemp":3001,"totalVol":5090,"batcur":0,"maxVol":343,"minVol":336,"softVersion":4352}]}
+```
