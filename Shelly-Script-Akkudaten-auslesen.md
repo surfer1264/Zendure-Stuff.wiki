@@ -25,9 +25,9 @@
 ✅ Die Schwellwerte für die Benachrichtigungen der zu überwachenden Werte sind als Variablen definiert und können im Script angepasst werden 
 
 ## Systeme
-- SF1200
-- SF2000
+- SF1200/SF2000
 - Hyper
+- alle ZenSDK-Devices (ab 2025, z.B. SF800, SF2400Pro, usw.)
 
 ## Was muss ich tun? (Kurzfassung)
 
@@ -39,8 +39,8 @@
 
 ## 1. Voraussetzung (Zugangsdaten)
 
-**Achtung:** Hast du bereits Deinen `APPKey` und `APPSecret`, dann kannst DU diesen Schritt überspringen:
-
+**Achtung1:** Hast du bereits Deinen `APPKey` und `APPSecret`, dann kannst DU diesen Schritt überspringen:
+**Achtung2:** Nur relevant für SF1200/2000 und Hyper, alle ZenSDK Geräte werden lokal angesprochen!
 
 Im Shelly Device muss eine MQTT Verbindung zum Zendure Server hergestellt werden. Dafür braucht man die Zugangsdaten.
 
@@ -79,6 +79,8 @@ Dieses Script ladet Ihr nun in die Script Engine des Shelly Devices und startet 
 Daten gut speichern!
 
 ## 2. Verbindung einrichten (Shelly Device)
+
+**Achtung2:** Nur relevant für SF1200/2000 und Hyper, alle ZenSDK Geräte werden lokal angesprochen!
 
 Mit diesen Daten richtet man dann auf dem Shelly-Device zunächst eine MQTT-Verbindung ein. Achtet auf korrekte Schreibweise von `Serveradresse `und `AppKey `und `AppSecret`
 
@@ -140,10 +142,17 @@ Das Script ist noch zu konfigurieren:
 1️⃣ 
 **Daten aus Schritt 1:**
 
+Nur relevant für SF1200/2000 und Hyper
+
 Den `Appkey` im Script für "MyAppKey" einsetzen.
 
 	// MQTT-Topic deines BMS oder Gateways:
 	let mqttTopic   = "MYAppKEY/#";
+
+relevant für alle zenSDK Geräte (ab 2025, SF800 bis SF2400Pro)
+
+       url: "http://192.168.178.143/properties/report", // Change your IP HERE 
+
 2️⃣ 
 **Daten aus Schritt 3:**
 
