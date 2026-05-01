@@ -41,7 +41,7 @@
 
 **Achtung1:** Hast du bereits Deinen `APPKey` und `APPSecret`, dann kannst DU diesen Schritt überspringen:
 
-**Achtung2:** Nur relevant für SF1200/2000 und Hyper, alle ZenSDK Geräte werden lokal angesprochen!
+**Achtung2:** Nur relevant für SF1200/2000 und Hyper, alle ZenSDK Geräte werden lokal angesprochen! Gehe direkt zu 3
 
 Im Shelly Device muss eine MQTT Verbindung zum Zendure Server hergestellt werden. Dafür braucht man die Zugangsdaten.
 
@@ -81,7 +81,7 @@ Daten gut speichern!
 
 ## 2. Verbindung einrichten (Shelly Device)
 
-**Achtung2:** Nur relevant für SF1200/2000 und Hyper, alle ZenSDK Geräte werden lokal angesprochen!
+**Achtung:** Nur relevant für SF1200/2000 und Hyper, alle ZenSDK Geräte werden lokal angesprochen! Gehe direkt zu 3
 
 Mit diesen Daten richtet man dann auf dem Shelly-Device zunächst eine MQTT-Verbindung ein. Achtet auf korrekte Schreibweise von `Serveradresse `und `AppKey `und `AppSecret`
 
