@@ -12,11 +12,11 @@
 ## Was macht der AkkuWatchDog?
 ✅ Das Script liest einige Akkudaten der am Solarflow angeschlossenen Akkus aus. (`minVol`, `maxVol`,`soclevel`, `temperatur`). Es werden alle Akkus automatisch gefunden. (Temperatur des Hypers auch dabei) 
 
-✅ Wenn der `electriclevel `des Systems größer 99% erreicht, wird eine Nachricht an einen Messenger geschickt.
+✅ **WARNUNG:** Wenn der `electriclevel `des Systems größer 99% erreicht, wird eine Nachricht an einen Messenger geschickt.
 
-✅ Wenn `minVol `unter einen Schwellwert fällt, wird eine Nachricht an einen Messenger geschickt. 
+✅ **WARNUNG:** Wenn `minVol `unter einen Schwellwert fällt, wird eine Nachricht an einen Messenger geschickt. 
 
-✅ Sendet zum Sonnenaufgang `+Offset` und zum Sonnenaufgang `+Offset` eine Zustandsmeldung an einen Messenger.  (`minVol`, `soclevel`)
+✅ **STATUS:** Sendet zum Sonnenaufgang `+Offset` und zum Sonnenaufgang `+Offset` eine Zustandsmeldung an einen Messenger.  (`minVol`, `soclevel`)
 
 ✅ Alle nötigen Konfigurationsparameter sind im Script einstellbar.
 
