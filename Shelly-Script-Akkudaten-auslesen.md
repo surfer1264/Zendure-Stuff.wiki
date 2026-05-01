@@ -27,7 +27,7 @@
 ## Systeme
 - SF1200/SF2000
 - Hyper
-- alle ZenSDK-Devices (ab 2025, z.B. SF800, SF2400Pro, usw.)
+- **NEU:** alle ZenSDK-Devices (ab 2025, z.B. SF800, SF2400Pro, usw.)
 
 ## Was muss ich tun? (Kurzfassung)
 
