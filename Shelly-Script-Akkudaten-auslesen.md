@@ -94,7 +94,7 @@ Nach SAVE und REBOOT sollte da Device is connected stehen.
 
 ## 3. Messenger Deiner Wahl anbinden 
 
-**Achtung:** Wer kein Messaging möchte, kann das im AkkuWatchDog deaktivieren und diesen Punkt hier überspringen.
+**Achtung:** Wer kein Messaging möchte, kann das im AkkuWatchDog deaktivieren und diesen Punkt hier überspringen. Gehe direkt yu Punkt 4
 
 Über [Callmebot](https://www.callmebot.com) organisiert man sich einen kostenfreien API-Key für den Messenger seiner Wahl
 
