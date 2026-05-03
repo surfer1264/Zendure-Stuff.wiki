@@ -31,11 +31,11 @@
 
 ## Was muss ich tun? (Kurzfassung)
 
-- Besorge Dir den Zugang zu den Serverdiensten von Zendure mit Script
-- Richte mit diesen Zugangsdaten eine Verbindung in einem Shelly Device ein!
-- Richte eine Verbindung zu einem Messenger Dienst ein [Callmebot](https://www.callmebot.com) (optional)
+- 1️⃣ Besorge Dir den Zugang zu den Serverdiensten von Zendure mit Script
+- 2️⃣ Richte mit diesen Zugangsdaten eine Verbindung in einem Shelly Device ein!
+- 3️⃣ Richte eine Verbindung zu einem Messenger Dienst ein [Callmebot](https://www.callmebot.com) (optional)
   - ohne einen Messenger Dienst werden die Daten nur auf der Shelly Konsole ausgegeben 
-- Richte nun das **WatchDog-Script** ein.
+- 4️⃣ Richte nun das **WatchDog-Script** ein.
 
 
 ## 1. Voraussetzung (Zugangsdaten)
