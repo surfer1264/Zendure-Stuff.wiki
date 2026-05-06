@@ -15,9 +15,10 @@
 
 ## Was muss ich tun? (Kurzfassung)
 
-- 1️⃣ Richte eine Verbindung zu einem Messenger Dienst ein [Callmebot](https://www.callmebot.com) (optional)
+1️⃣ Richte eine Verbindung zu einem Messenger Dienst ein [Callmebot](https://www.callmebot.com) (optional)
   - ohne einen Messenger Dienst werden die Daten nur auf der Shelly Konsole ausgegeben 
-- 2️⃣ Richte nun das **HubMonitor-Script** ein.
+
+2️⃣ Richte nun das **HubMonitor-Script** ein.
 
 
 ## 1. Messenger Deiner Wahl anbinden 
@@ -46,7 +47,7 @@ _Info: die Phone-ID, die zurückkommt ist ggf. eine eindeutige 🆔, die so auss
 Wenn Ihr einen anderen Messenger nutzt, schaut auf [Callmebot](https://www.callmebot.com) nach.
 
 
-## 4. Das Shelly Script — Der AkkuWatchDog
+## 2. Das Shelly Script — Der AkkuWatchDog
 
 **IMMER** den aktuellen Code verwenden, es gibt Varianten 
 
@@ -93,6 +94,21 @@ Falls Ihr die Signalisierung über Messages nicht nutzen wollt, müsst Ihr folge
 
 	// Messagesteuerung:
 	let useSignal = true;                // Signal-Benachrichtigungen aktivieren/deaktivieren
+
+4️⃣ 
+**Polling Intervall**
+
+Alle 60 Sekunden werden die Daten in die Shelly Konsole geschrieben. Das Intervall kann hier angepasst werden (in Millisekunden)
+
+       pollIntervalMs: 60000 // alle 60Sekunden werden die Werte in die Konsole geschrieben 
+
+
+5️⃣ 
+**Messenger Sende Intervall**
+
+Alle 60 Minuten wird eine NAchricht an Signal oder Co. gesendet (wenn zugelassen und eingerichtet). Das Intervall kann hier angepasst werden (in Minuten )
+
+         let signalIntervalMin = 60;  // Signal höchstens alle 60 Minuten
 
 
 
