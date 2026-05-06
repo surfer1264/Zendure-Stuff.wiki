@@ -51,29 +51,19 @@ Wenn Ihr einen anderen Messenger nutzt, schaut auf [Callmebot](https://www.callm
 **IMMER** den aktuellen Code verwenden, es gibt Varianten 
 
 - für alle zenSDK Hubs (ab SF800 aufwärts)
-  - [HubMonitor]() 
+  - [HubMonitor](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/HubControl) 
 
 
 ### Konfiguration
 
 Das Script ist noch zu konfigurieren:
 
-1️⃣ 
-**Daten aus Schritt 1:**
-
-🅰️ Nur relevant für SF1200/2000 und Hyper
-
-Den `Appkey` im Script für "MyAppKey" einsetzen.
-
-	// MQTT-Topic deines BMS oder Gateways:
-	let mqttTopic   = "MYAppKEY/#";
-
-🅱️ relevant für alle zenSDK Geräte (ab 2025, SF800 bis SF2400Pro): die IP Adresse Eures Hubs eingeben.
+1️⃣  relevant für alle zenSDK Geräte (ab 2025, SF800 bis SF2400Pro): die IP Adresse Eures Hubs eingeben.
 
        url: "http://192.168.178.143/properties/report", // Change your IP HERE 
 
-2️⃣ 
-**Daten aus Schritt 3:**
+2️⃣  
+**Daten aus Schritt 1:**
 
 `API-Key` und `Phone-String` in den entsprechenden zwei Zeilen ersetzen (beispielhaft hier für Signal)
 
@@ -95,54 +85,14 @@ Dies ist der Aufruf für Signal. der url-Aufbau/Aufruf für die anderen Messenge
 				  "&apikey=" + signalKey +
 				  "&text=" + text;
 
+
 3️⃣ 
-**Schwellwerte**
-
-Stellt Euch die Schwellwerte entsprechend ein. 
-Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wird so lange keine Meldung mehr geschickt bis der jeweilige RESET-Wert wieder über-/unterschritten wird.
-
-	// Schwellwerte:
-	let vollSchwelle = 99;               // Prozent, ab wann Akku als „voll“ gilt, größer als....!!!
-	let entladeReset = 95;               // Prozent, ab wann erneute Vollmeldung erlaubt ist
-	let minVoltWarn  = 3.0;              // Volt, Unterspannungsgrenze, kleiner als...!!!
-	let minVoltReset = 3.1;              // Volt, Erholungsgrenze zum Zurücksetzen der Warnung
- 	// Statusmeldungen zum Sunrise, Sundown mit Offset
-	let sunriseOffset = -5;              // Minuten (negativ = davor, positiv = danach)
-	let sunsetOffset  = 10;              // Minuten
-
-
-4️⃣
 **Messaging aktivieren/deaktivieren**
 
 Falls Ihr die Signalisierung über Messages nicht nutzen wollt, müsst Ihr folgenden Parameter auf `false` setzen.
 
 	// Messagesteuerung:
 	let useSignal = true;                // Signal-Benachrichtigungen aktivieren/deaktivieren
-
-⚠️ Benutzt die Schwellwerte zum Testen, ihr könnt sie auf andere Werte setzen, um zu schauen, ob alles funktioniert. DO IT.
-
-
-5️⃣ 
-**Achtung: Struktur einer Messengernachricht**
-
-Nur relevant, wenn ihr was ändert!
-
-Wenn Ihr selber Nachrichten für Euren Messenger kreiert, dann achtet daher auf EINFACHE Texte: 
-
-Shelly bricht den Request ggf. stillschweigend ab (gibt keinen HTTP-Fehler, weil der Aufruf formal gültig ist, aber der Server die Anfrage verwirft).
-
-
-[Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script) - in einer seiner ersten Fassungen
-
-## Script starten
-
-Nach dem Scriptstart seht Ihr in der Konsole erste Daten.
-
-**Achtung:** Die Datenbereitstellung kann dauern, erst Recht bei mehreren Akkus. Gebt dem Script also Zeit
-
-<img width="607" alt="image" src="https://github.com/user-attachments/assets/559c51ed-a4e4-4fc1-822e-216fce850da6" />
-
-
 
 
 
