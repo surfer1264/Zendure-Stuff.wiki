@@ -8,6 +8,7 @@
 
 * Zellspannungen überwachen
   * [Zellspannungen mit HA überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
+  * [HubMonitor](https://github.com/surfer1264/Zendure-Stuff/wiki/HubMonitor)
   * [Zellspannungen mit Shelly überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
     * [Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-3EM-Pro-einbauen)
   * [Zellspannungen mit MQTT-Explorer überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/MQTT-Explorer-an-Zendure-anbinden)
