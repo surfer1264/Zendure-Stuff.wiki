@@ -49,8 +49,6 @@ Wenn Ihr einen anderen Messenger nutzt, schaut auf [Callmebot](https://www.callm
 
 ## 2. Das Shelly Script — Der HubMonitor
 
-**IMMER** den aktuellen Code verwenden, es gibt Varianten 
-
 - für alle zenSDK Hubs (ab SF800 aufwärts)
   - [HubMonitor](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/HubControl) 
 
