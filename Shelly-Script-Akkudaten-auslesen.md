@@ -244,6 +244,8 @@ Rufe die Shelly-Cloud-Umgebung auf und folge den Anweisungen entsprechend der Bi
 
 ## Insight
 
+HTTP://192.168.178.143/properties/report
+
 http://192.YYY.XXX.ZZZ/properties/report liefert für einen SF2400Pro
 
 ```
