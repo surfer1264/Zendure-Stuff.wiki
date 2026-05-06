@@ -47,7 +47,7 @@ _Info: die Phone-ID, die zurückkommt ist ggf. eine eindeutige 🆔, die so auss
 Wenn Ihr einen anderen Messenger nutzt, schaut auf [Callmebot](https://www.callmebot.com) nach.
 
 
-## 2. Das Shelly Script — Der AkkuWatchDog
+## 2. Das Shelly Script — Der HubMonitor
 
 **IMMER** den aktuellen Code verwenden, es gibt Varianten 
 
