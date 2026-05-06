@@ -5,7 +5,7 @@
 
 ✅ alle 60 Sekunden erfolgt eine Ausgabe auf der Shelly Konsole (konfigurierbar)
 
-✅ alle 60 Minuten wird eine Nachricht an einen Messenger Deiner Wahl geschickt, funktioniert hier mit **Signal** (aber anpassbar für **Whatsapp**, **Telegram**)
+✅ alle 60 Minuten (konfigurierbar) wird eine Nachricht an einen Messenger Deiner Wahl geschickt, funktioniert hier mit **Signal** (aber anpassbar für **Whatsapp**, **Telegram**)
 
 ✅ Alle nötigen Konfigurationsparameter sind im Script einstellbar.
 
