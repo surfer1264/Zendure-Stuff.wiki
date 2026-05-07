@@ -22,6 +22,13 @@ Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Syst
 
 
 ----
+
+### (Alternative Steuerung) Lightweight local EMS controller for Zendure Solarflow (Open Source)
+
+[ems](https://github.com/basecubedev/ems-solarflow-api-control)
+
+----
+
 ### (Alternative Steuerung) Zendure-Solarflow-Local-HomeAssistant
 
 - Zwei SF800Pro, lokale Steuerung, 
