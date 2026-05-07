@@ -25,6 +25,8 @@ Intelligente, preis-, PV- und lastbasierte Steuerung für Zendure SolarFlow Syst
 
 ### (Alternative Steuerung) Lightweight local EMS controller for Zendure Solarflow (Open Source)
 
+A lightweight local EMS (Energy Management System) for Zendure Solarflow devices.
+
 [ems](https://github.com/basecubedev/ems-solarflow-api-control)
 
 ----
