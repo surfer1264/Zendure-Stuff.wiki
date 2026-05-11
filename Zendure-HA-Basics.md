@@ -20,6 +20,10 @@ Der Anspruch ist sehr vielfältig
 - komplette Regelung übernehmen
 - Regelung aller Hubs (von SF1200 bis SF2400Pro) eines Haushaltes unter Berücksichtigung der untersch. Akkukonfigurationen
 
+https://github.com/surfer1264/Zendure-Stuff/wiki/Leistungsverteilung-mit-Z%E2%80%90HA
+
+Und
+
 https://github.com/Zendure/Zendure-HA/wiki/Power-distribution-strategy
 
 
