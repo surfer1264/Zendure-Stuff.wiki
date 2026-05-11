@@ -60,7 +60,7 @@ https://github.com/Zendure/Zendure-HA/wiki/Fuse-Group
 2. Wenn Z-HA Steuerungs- und Regelungsfunktionen übernehmen soll, dann müssen solche Funktionen wie HEMS & Co (Smart CT, etc.), OpenDTU…. **deaktiviert** werden. Das wird oft vergessen.
 
 
-Keine Stolperfalle aber Pflicht für die Regelung: ein Smartmeter Eurer Wahl, der über Sensoren im HA verfügt. 
+Keine Stolperfalle aber Pflicht für die Regelung: ein Smartmeter Eurer Wahl, der über Sensoren im HA verfügt. ZHA fragt eingangs nach einem P1 Sensor. Das ist der relevante Powersensor Eures Smartmeters, an dem sich die Regelung orientiert.
 
 
 ## Zendure Manager 
