@@ -103,15 +103,15 @@ Z-HA ist geeignet die Hubs lokal zu betreiben
 
 SF1200, SF2000, Hyper,
 
-Die Hubs haben keinen Zugang zur Cloud mehr, die Zendure App verliert Ihre Funktion, die Hubs sind in vollständiger Kontrolle von Z-HA. Mann kann zwischen Cloud und Local wechseln.
+Die Hubs haben keinen Zugang zur Cloud mehr, die Zendure App verliert Ihre Funktion, die Hubs sind in vollständiger Kontrolle von Z-HA. Man kann zwischen Cloud und Local wechseln.
 
 **Achtung**: Das ist eine Expertenfunktion, man sollte hier wissen was man tut. Meint: hinreichend gute Erfahrung mit den Betriebsmodus des Hub, hinreichend Erfahrung im Betrieb von Home Assistent. 
 
-**Achtung**: HA muss Bluetooth sein.
+**Achtung**: HA muss Bluetooth-fähig sein.
 
 ## zenSDK basiert
 
-Alle System ab SF800 und neuer.
+Alle System ab SF800 und neuer bis SF2400Pro
 
 Hier erfolgt in ZHA die Umschaltung, sehr einfach und sicher. MQTT und Bluetooth ist nicht erforderlich. Die App kann weiter benutzt werden.
 
