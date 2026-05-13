@@ -1,4 +1,4 @@
-**Problem**: Der P1 Sensor wird bei Installation von Z-HA einmalig konfiguriert, er lässt sich zwar nachträglich anpassen , erforderte oft Neustart der Integration. Schon gar nicht geht das mal so on the fly. 
+**Problem**: Der P1 Sensor wird bei Installation von Z-HA einmalig konfiguriert, er lässt sich zwar nachträglich anpassen , erforderte oft Neustart der Integration( war früher so). Aber schon gar nicht geht das mal **so on the fly**. 
 
 Durch einige wenige **Anpassungen an Z-HA-Code** kann der P1-Sensor in der Zendure-Manager-Seite **sichtbar und editierbar** gemacht werden.
 
