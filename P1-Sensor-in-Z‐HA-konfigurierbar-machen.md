@@ -7,6 +7,8 @@ Dieser bietet ein Select-Feld mit allen gültigen und verfügbaren Power-Sensore
 
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/169e99d0-b864-4695-b8e0-a3fdc96437a6" />
 
+**Achtung**: Anpassung bezieht sich auf Release 1.2.5
+
 ## Lösung: Anpassung manager.py
 
 1️⃣ Ergänze (ca. Zeile 101 hinter `self.power...`)
