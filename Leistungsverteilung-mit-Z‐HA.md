@@ -1,23 +1,12 @@
 
-Das Problem der Leistumgsverteilung und Nutzung mit HEMS über mehrere Anlagen ist bekannt , verärgert, frustriert ...
+Das Problem der Leistugsverteilung und Nutzung mit HEMS über mehrere Anlagen ist bekannt , verärgert, frustriert ...
 
 Eindrucksvoll hier auch beschrieben, und auch nichts Neues: 
 
 https://forum.zendure.com/d/24599/2
 
 -----
-Ich zitiere hier nur aus der Doku eines sehr aktiven Benutzers und Supporters von Z-HA ( KieftC)
-
-**Zendure Manager - Smart - Strategie der Leistungsverteilung (bei mehr als einem Gerät)**
-
-- Verwendet ein Gerät so lange wie möglich und wechselt nicht zu häufig zwischen den Geräten.
-- Für die Verteilung wird der relative SOC für alle Geräte berechnet => kWh * (electricLevel-minsoc). Dieser SOC wird in Schritten von 0,5 kWh berechnet, um häufiges Umschalten zu vermeiden. Wenn ein Gerät den SOC-Min-Grenzwert erreicht hat, wird es nicht mehr für die Verteilung verwendet.
-- Zum Entladen der Geräte wird in der Reihenfolge des größten relativen SOC gearbeitet. Zum Laden der Geräte wird in der Reihenfolge des kleinsten relativen SOC gearbeitet.
-- Auf diese Weise bleibt die maximale „Spitzenleistung“ so lange wie möglich verfügbar.
-
------
-
-Z-HA verfolgt eine intelligente Strategie der Leistungsverteilung, die sie sich an den folgenden drei Beispielen ablesen lässt.
+Z-HA verfolgt eine **intelligente Strategie der Leistungsverteilung**, die sie sich an den folgenden drei Beispielen ablesen lässt.
 
 Ein SF1200 und ein SF2400 Pro teilen sich artig die Arbeit. Alt und Neu in bester Harmonie.
 
