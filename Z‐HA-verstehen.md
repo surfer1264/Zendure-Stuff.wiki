@@ -17,6 +17,9 @@
 Die Basis-HA installieren
 * [HomeAssistent](https://www.home-assistant.io/installation/)
 
+Einstiegs-HW
+[HA-Green](https://support.nabucasa.com/hc/en-us/categories/24638797677853)
+
 HACS installieren
 * [HACS](https://www.simon42.com/hacs-installieren-home-assistant/#was-ist-mit-dem-update-auf-hacs-20)
 
