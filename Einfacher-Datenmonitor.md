@@ -18,8 +18,7 @@ Das Script erfüllt zwei Aufgaben gleichzeitig in einem einzigen Prozess:
    und einen Leistungsverlauf (Solar, Ausgang, Ladestand) als Diagramm darstellt.
 
 Der Clou: Das Dashboard holt seine Daten vom Python-Server, **nicht** direkt
-vom Gerät. Dadurch gibt es keine CORS-Probleme im Browser, und mehrere Geräte
-im Netzwerk können dasselbe Dashboard aufrufen.
+vom Gerät.
 
 Produktname, Seriennummer und Version werden dynamisch aus dem Report
 übernommen und in der Oberfläche angezeigt.
