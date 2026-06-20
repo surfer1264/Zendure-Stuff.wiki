@@ -1,0 +1,162 @@
+# Zendure SF240Pro – Logger & Web-Dashboard
+
+Ein schlankes Python-Tool, das die Daten einer Zendure SolarFlow (SF240Pro /
+solarFlow2400Pro) regelmäßig abfragt, dauerhaft aufzeichnet und in einem
+Live-Dashboard im Browser darstellt.
+
+---
+
+## Was macht das Script
+
+Das Script erfüllt zwei Aufgaben gleichzeitig in einem einzigen Prozess:
+
+1. **Datenaufzeichnung (Logger):** Es ruft im eingestellten Intervall den
+   Report-Endpunkt des Geräts ab und speichert die Werte parallel in einer
+   CSV-Datei (für Excel & Co.) und einer SQLite-Datenbank (für Auswertungen
+   und den Verlauf).
+2. **Live-Dashboard (Webserver):** Es stellt unter `http://localhost:8080`
+   eine Weboberfläche bereit, die die aktuellen Geräte- und Akkudaten anzeigt
+   und einen Leistungsverlauf (Solar, Ausgang, Ladestand) als Diagramm darstellt.
+
+Der Clou: Das Dashboard holt seine Daten vom Python-Server, **nicht** direkt
+vom Gerät. Dadurch gibt es keine CORS-Probleme im Browser, und mehrere Geräte
+im Netzwerk können dasselbe Dashboard aufrufen.
+
+Produktname, Seriennummer und Version werden dynamisch aus dem Report
+übernommen und in der Oberfläche angezeigt.
+
+---
+
+## Voraussetzungen
+
+- **Python 3.7 oder neuer** (geprüft mit aktuellen 3.x-Versionen).
+- **Keine externen Pakete** – es wird ausschließlich die Python-Standard-
+  bibliothek verwendet (`http.server`, `sqlite3`, `urllib`, `json`, `csv`).
+- Das Diagramm im Dashboard nutzt Chart.js, das per CDN nachgeladen wird.
+  Dafür braucht der **Browser** (nicht der Python-Server) eine Internet-
+  verbindung. Ohne Internet funktionieren Logging und Live-Werte trotzdem,
+  nur das Verlaufsdiagramm bleibt leer.
+- Die Zendure muss im selben Netzwerk erreichbar sein und ihren Report unter
+  `http://<GERÄTE-IP>/properties/report` als JSON ausliefern.
+
+---
+
+## Konfiguration
+
+Alle Einstellungen stehen als Konstanten oben im Script und können dort
+direkt angepasst werden:
+
+| Konstante       | Standardwert                                  | Bedeutung                                              |
+|-----------------|-----------------------------------------------|--------------------------------------------------------|
+| `DEVICE_URL`    | `http://192.168.178.143/properties/report`    | Adresse des Report-Endpunkts der Zendure               |
+| `POLL_INTERVAL` | `30`                                          | Abstand zwischen zwei Abfragen in Sekunden             |
+| `WEB_PORT`      | `8080`                                         | Port, unter dem das Dashboard erreichbar ist           |
+| `CSV_FILE`      | `zendure_log.csv`                              | Dateiname / Pfad der CSV-Logdatei                      |
+| `DB_FILE`       | `zendure_log.db`                               | Dateiname / Pfad der SQLite-Datenbank                  |
+| `PROPS`         | Liste der Geräte-Properties                    | Welche Werte aus dem Report geloggt werden             |
+
+**Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deiner Zendure ein.
+
+Möchtest du weitere Werte aufzeichnen, ergänze einfach den passenden Feldnamen
+in der Liste `PROPS`. Beim nächsten Start wird die Spalte automatisch angelegt.
+
+---
+
+## Start
+
+Im Verzeichnis des Scripts ausführen:
+
+```bash
+python3 zendure_dashboard.py
+```
+
+Danach im Browser öffnen:
+
+```
+http://localhost:8080
+```
+
+Auf der Konsole erscheint bei jeder Abfrage eine Statuszeile, z. B.:
+
+```
+Logging http://192.168.178.143/properties/report alle 30s -> zendure_log.csv + zendure_log.db
+Dashboard:  http://localhost:8080
+14:32:10  SoC=20%  Solar=0W  Out=0W
+```
+
+Beenden mit `Strg + C`.
+
+> **Tipp:** Soll das Dashboard von anderen Geräten im Netzwerk erreichbar sein,
+> nutze die IP des PCs, auf dem das Script läuft, z. B. `http://192.168.178.50:8080`.
+> Der Server lauscht bereits auf allen Schnittstellen (`0.0.0.0`).
+
+---
+
+## Erzeugte Daten
+
+Das Script legt im Arbeitsverzeichnis zwei Dateien an, die fortlaufend
+ergänzt werden:
+
+### 1. CSV-Datei (`zendure_log.csv`)
+
+Eine Zeile pro Abfrage. Erste Spalten sind Zeitstempel (`ts` als Unix-Zeit,
+`dt` als lesbare Zeit), danach folgen alle Werte aus `PROPS`. Ideal zum
+Öffnen in Excel, LibreOffice oder zur schnellen Sichtprüfung.
+
+### 2. SQLite-Datenbank (`zendure_log.db`)
+
+Enthält zwei Tabellen:
+
+- **`device`** – ein Datensatz pro Abfrage mit den Geräte-Properties
+  (Ladestand, Solarleistung, Ausgangsleistung, Temperatur, Spannung usw.).
+- **`packs`** – ein Datensatz **je Akku-Pack** pro Abfrage. Da mehrere Packs
+  möglich sind, werden hier Seriennummer, Ladestand, Leistung, Temperatur und
+  Zellspannungen (`minVol` / `maxVol`) jedes einzelnen Packs gespeichert.
+
+Beispiel-Abfrage der letzten 10 Geräte-Datensätze:
+
+```bash
+sqlite3 zendure_log.db "SELECT dt, electricLevel, solarInputPower, outputHomePower FROM device ORDER BY ts DESC LIMIT 10;"
+```
+
+### Hinweise zur Skalierung der Werte
+
+Einige Rohwerte aus dem Report sind skaliert. Das Dashboard rechnet sie bereits
+um; in CSV/DB stehen sie als **Rohwerte**:
+
+| Feld                          | Rohwert | Bedeutung           |
+|-------------------------------|---------|---------------------|
+| `hyperTmp`, `maxTemp`         | ×100    | 3041 → 30,41 °C     |
+| `BatVolt`, `totalVol`         | ×100    | 4876 → 48,76 V      |
+| `socSet`, `minSoc`            | ×10     | 1000 → 100 %        |
+| `remainOutTime`              | Sekunden| 59940 → 16,65 h     |
+| `electricLevel`, `socLevel`   | Prozent | direkt in %         |
+| `minVol`, `maxVol`            | Millivolt | Zellspannung      |
+
+---
+
+## Dashboard im Überblick
+
+Das Dashboard aktualisiert die Live-Werte alle 5 Sekunden (Daten stammen aus
+dem letzten Poll des Servers) und lädt den Verlauf einmal pro Minute neu.
+
+Angezeigt werden:
+
+- **Geräte-Kacheln:** Ladestand, Solar ein, Ausgang Haus, Akku laden,
+  Akku entladen, Netz ein, Temperatur, Batteriespannung, Restlaufzeit, WLAN-Signal.
+- **Leistungsverlauf:** Solarleistung, Ausgangsleistung und Ladestand als Linien­diagramm.
+- **Akku-Packs:** je Pack eine Karte mit Ladestand, Leistung, Spannung,
+  Maximaltemperatur sowie min./max. Zellspannung und der Zelldifferenz
+  (nützlich für die Beurteilung der Akku-Balance).
+
+---
+
+## Endpunkte des Webservers
+
+Falls du die Daten in andere Tools einbinden willst:
+
+| Pfad        | Inhalt                                                        |
+|-------------|--------------------------------------------------------------|
+| `/`         | Das Dashboard (HTML)                                          |
+| `/data`     | Letzter abgerufener Report als JSON (inkl. Zeitstempel)       |
+| `/history`  | Bis zu 200 letzte Verlaufspunkte (Zeit, SoC, Solar, Ausgang) |
