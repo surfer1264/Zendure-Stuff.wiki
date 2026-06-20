@@ -1,7 +1,6 @@
-# Zendure SF240Pro – Logger & Web-Dashboard
+# Zendure Hub – Logger / Monitor & Web-Dashboard
 
-Ein schlankes Python-Tool, das die Daten einer Zendure SolarFlow (SF240Pro /
-solarFlow2400Pro) regelmäßig abfragt, dauerhaft aufzeichnet und in einem
+Ein schlankes Python-Tool, das die Daten eines Zendure SolarFlow regelmäßig abfragt, dauerhaft aufzeichnet und in einem
 Live-Dashboard im Browser darstellt.
 
 ---
