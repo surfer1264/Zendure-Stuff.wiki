@@ -12,6 +12,7 @@
   * [Zellspannungen mit Shelly überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
     * [Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-3EM-Pro-einbauen)
   * [Zellspannungen mit MQTT-Explorer überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/MQTT-Explorer-an-Zendure-anbinden)
+  * [Simple Monitor](https://github.com/surfer1264/Zendure-Stuff/wiki/Einfacher-Datenmonitor)
 
 * [meine HA Regelung, Kurzvorstellung](https://github.com/surfer1264/Zendure-Stuff/wiki/Regeln-mit-HomeAssistent)
   * [Reglerfunktion](https://github.com/surfer1264/Zendure-Stuff/wiki/Reglerfunktion)
