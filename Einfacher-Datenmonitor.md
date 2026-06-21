@@ -147,6 +147,8 @@ Angezeigt werden:
   Maximaltemperatur sowie min./max. Zellspannung und der Zelldifferenz
   (nützlich für die Beurteilung der Akku-Balance).
 
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/b82ac5ae-bd8b-446e-a6f6-0996e5bc57b1" />
+
 ---
 
 ## Endpunkte des Webservers
