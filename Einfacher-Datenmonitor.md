@@ -164,3 +164,7 @@ Falls du die Daten in andere Tools einbinden willst:
 | `/`         | Das Dashboard (HTML)                                          |
 | `/data`     | Letzter abgerufener Report als JSON (inkl. Zeitstempel)       |
 | `/history`  | Bis zu 200 letzte Verlaufspunkte (Zeit, SoC, Solar, Ausgang) |
+
+## Hinweise
+
+Das Script loggt exakt EIN Gerät (Hub)
