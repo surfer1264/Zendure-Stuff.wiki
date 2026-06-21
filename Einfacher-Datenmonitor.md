@@ -30,7 +30,7 @@ Produktname, Seriennummer und Version werden dynamisch aus dem Report
 ## Voraussetzungen
 
 - **Python 3.7 oder neuer** (geprüft mit aktuellen 3.x-Versionen).
-- https://bodo-schoenfeld.de/installation-von-python-unter-windows-11/
+  - https://www.python.org/downloads/
 - **Keine externen Pakete** – es wird ausschließlich die Python-Standard-
   bibliothek verwendet (`http.server`, `sqlite3`, `urllib`, `json`, `csv`).
 - Das Diagramm im Dashboard nutzt Chart.js, das per CDN nachgeladen wird.
