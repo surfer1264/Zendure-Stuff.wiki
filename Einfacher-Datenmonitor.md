@@ -30,6 +30,7 @@ Produktname, Seriennummer und Version werden dynamisch aus dem Report
 ## Voraussetzungen
 
 - **Python 3.7 oder neuer** (geprüft mit aktuellen 3.x-Versionen).
+- https://bodo-schoenfeld.de/installation-von-python-unter-windows-11/
 - **Keine externen Pakete** – es wird ausschließlich die Python-Standard-
   bibliothek verwendet (`http.server`, `sqlite3`, `urllib`, `json`, `csv`).
 - Das Diagramm im Dashboard nutzt Chart.js, das per CDN nachgeladen wird.
@@ -118,6 +119,8 @@ Beispiel-Abfrage der letzten 10 Geräte-Datensätze:
 ```bash
 sqlite3 zendure_log.db "SELECT dt, electricLevel, solarInputPower, outputHomePower FROM device ORDER BY ts DESC LIMIT 10;"
 ```
+
+https://sqlitebrowser.org/
 
 ### Hinweise zur Skalierung der Werte
 
