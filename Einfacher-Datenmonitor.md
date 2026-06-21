@@ -37,7 +37,7 @@ Produktname, Seriennummer und Version werden dynamisch aus dem Report
   Dafür braucht der **Browser** (nicht der Python-Server) eine Internet-
   verbindung. Ohne Internet funktionieren Logging und Live-Werte trotzdem,
   nur das Verlaufsdiagramm bleibt leer.
-- Die Zendure muss im selben Netzwerk erreichbar sein und ihren Report unter
+- Der Zendure-Hub muss im selben Netzwerk erreichbar sein und ihren Report unter
   `http://<GERÄTE-IP>/properties/report` als JSON ausliefern.
   - nur zenSDK-fähige Geräte (nicht für Hyper, SF1200 und SF2000)
 
@@ -50,7 +50,7 @@ direkt angepasst werden:
 
 | Konstante       | Standardwert                                  | Bedeutung                                              |
 |-----------------|-----------------------------------------------|--------------------------------------------------------|
-| `DEVICE_URL`    | `http://192.168.178.143/properties/report`    | Adresse des Report-Endpunkts der Zendure               |
+| `DEVICE_URL`    | `http://192.168.178.143/properties/report`    | Adresse des Report-Endpunkts des Hubs               |
 | `POLL_INTERVAL` | `30`                                          | Abstand zwischen zwei Abfragen in Sekunden             |
 | `WEB_PORT`      | `8080`                                         | Port, unter dem das Dashboard erreichbar ist           |
 | `CSV_FILE`      | `zendure_log.csv`                              | Dateiname / Pfad der Geräte-CSV-Logdatei               |
