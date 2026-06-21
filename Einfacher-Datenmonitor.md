@@ -167,8 +167,17 @@ Einige **Rohwerte** im Report sind umgewandelt. In der CSV/DB stehen immer die *
 
 ## Dashboard im Überblick
 
-Das Dashboard aktualisiert die Live-Werte alle 5 Sekunden (Daten stammen aus
-dem letzten Poll des Servers) und lädt den Verlauf einmal pro Minute neu.
+Das Dashboard aktualisiert die Live-Werte alle 5 Sekunden (Daten stammen aus dem letzten Poll des Servers) und lädt den Verlauf einmal pro Minute neu.
+Das Dashboard-Diagramm zeigt die letzten 200 Datenpunkte aus der device-Tabelle. Wie viel Zeit das abdeckt, hängt direkt an deinem POLL_INTERVAL:
+Bei den Standard-30 Sekunden sind 200 Punkte ≈ 200 × 30 s = 6000 s ≈ 100 Minuten (gut 1,5 Stunden). Bei 60 s Intervall wären es ≈ 3,3 Stunden.
+
+**Wichtige Details zum Zusammenspiel:**
+
+Die Live-Kacheln oben (SoC, Solar usw.) aktualisieren sich alle 5 s (Zeile 317), zeigen aber nur den aktuellen Wert — keine Zeitachse.
+Das Verlaufsdiagramm wird alle 60 s neu geladen und holt dann wieder die letzten 200 Punkte. Es ist also ein gleitendes Fenster: Die ältesten Punkte fallen hinten raus, sobald neue dazukommen.
+**Wichtig zur Abgrenzung:** 
+
+Das LIMIT 200 betrifft nur die Anzeige im Diagramm. In der DB und CSV bleiben alle Datenpunkte dauerhaft erhalten — es wird nichts gelöscht. Du verlierst also keine Historie, sie wird nur nicht komplett im Live-Chart dargestellt.
 
 Angezeigt werden:
 
