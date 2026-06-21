@@ -124,8 +124,7 @@ https://sqlitebrowser.org/
 
 ### Hinweise zur Skalierung der Werte
 
-Einige Rohwerte aus dem Report sind skaliert. Das Dashboard rechnet sie bereits
-um; in CSV/DB stehen sie als **Rohwerte**:
+Einige Rohwerte im Report sind berechnet. In CSV/DB stehen sie als **Rohwerte**:
 
 | Feld                          | Rohwert | Bedeutung           |
 |-------------------------------|---------|---------------------|
