@@ -124,7 +124,7 @@ um; in CSV/DB stehen sie als **Rohwerte**:
 
 | Feld                          | Rohwert | Bedeutung           |
 |-------------------------------|---------|---------------------|
-| `hyperTmp`, `maxTemp`         | ×100    | 3041 → 30,41 °C     |
+| `hyperTmp`, `maxTemp`         | (value − 2731) / 10    | (3041 - 2731) / 10 → 31 °C     |
 | `BatVolt`, `totalVol`         | ×100    | 4876 → 48,76 V      |
 | `socSet`, `minSoc`            | ×10     | 1000 → 100 %        |
 | `remainOutTime`              | Sekunden| 59940 → 16,65 h     |
