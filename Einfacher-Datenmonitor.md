@@ -170,11 +170,13 @@ Einige **Rohwerte** im Report sind umgewandelt. In der CSV/DB stehen immer die *
 Das Dashboard aktualisiert die Live-Werte alle 5 Sekunden (Daten stammen aus dem letzten Poll des Servers) und lädt den Verlauf einmal pro Minute neu.
 Das Dashboard-Diagramm zeigt die letzten 200 Datenpunkte aus der device-Tabelle. Wie viel Zeit das abdeckt, hängt direkt an deinem POLL_INTERVAL:
 Bei den Standard-30 Sekunden sind 200 Punkte ≈ 200 × 30 s = 6000 s ≈ 100 Minuten (gut 1,5 Stunden). Bei 60 s Intervall wären es ≈ 3,3 Stunden.
+Die einzelnen Linien können ein- und ausgeblendet werden durch Klick auf den jeweiligen Legendeneintrag
 
 **Wichtige Details zum Zusammenspiel:**
 
 Die Live-Kacheln oben (SoC, Solar usw.) aktualisieren sich alle 5s, zeigen aber nur den aktuellen Wert — keine Zeitachse.
 Das Verlaufsdiagramm wird alle 60 s neu geladen und holt dann wieder die letzten 200 Punkte. Es ist also ein gleitendes Fenster: Die ältesten Punkte fallen hinten raus, sobald neue dazukommen.
+
 **Wichtig zur Abgrenzung:** 
 
 Das LIMIT 200 betrifft nur die Anzeige im Diagramm. In der DB und CSV bleiben alle Datenpunkte dauerhaft erhalten — es wird nichts gelöscht. Du verlierst also keine Historie, sie wird nur nicht komplett im Live-Chart dargestellt.
@@ -183,7 +185,7 @@ Angezeigt werden:
 
 - **Geräte-Kacheln:** Ladestand, Solar ein, Ausgang Haus, Akku laden,
   Akku entladen, Netz ein, Temperatur, Batteriespannung, Restlaufzeit, WLAN-Signal.
-- **Leistungsverlauf:** Solarleistung, Ausgangsleistung und Ladestand als Linien­diagramm.
+- **Leistungsverlauf:** Solarleistung, Ausgangsleistung und Ladestand, Akku laden und Akku entladen jeweils als Linien­diagramm.
 - **Akku-Packs:** je Pack eine Karte mit Ladestand, Leistung, Spannung,
   Maximaltemperatur sowie min./max. Zellspannung und der Zelldifferenz
   (nützlich für die Beurteilung der Akku-Balance).
