@@ -17,12 +17,13 @@ Das Script erfüllt zwei Aufgaben gleichzeitig in einem einzigen Prozess:
    eine Weboberfläche bereit, die die aktuellen Geräte- und Akkudaten anzeigt
    und einen Leistungsverlauf (Solar, Ausgang, Ladestand) als Diagramm darstellt.
 
-Der Clou: Das Dashboard holt seine Daten vom Python-Server, **nicht** direkt
+**Der Clou**: Das Dashboard holt seine Daten vom Python-Server, **nicht** direkt
 vom Gerät.
 
 Produktname, Seriennummer und Version werden dynamisch aus dem Report
 übernommen und in der Oberfläche angezeigt.
 
+[Das Script zum Download](https://github.com/surfer1264/Zendure-Stuff/tree/main/simplemon)
 ---
 
 ## Voraussetzungen
