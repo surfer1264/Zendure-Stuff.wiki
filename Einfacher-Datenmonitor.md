@@ -39,6 +39,7 @@ Produktname, Seriennummer und Version werden dynamisch aus dem Report
   nur das Verlaufsdiagramm bleibt leer.
 - Die Zendure muss im selben Netzwerk erreichbar sein und ihren Report unter
   `http://<GERÄTE-IP>/properties/report` als JSON ausliefern.
+  - nur zenSDK-fähige Geräte (nicht für Hyper, SF1200 und SF2000)
 
 ---
 
