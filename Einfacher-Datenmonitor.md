@@ -122,9 +122,9 @@ sqlite3 zendure_log.db "SELECT dt, electricLevel, solarInputPower, outputHomePow
 
 https://sqlitebrowser.org/
 
-### Hinweise zur Skalierung der Werte
+### Hinweise zu einigen Werten
 
-Einige Rohwerte im Report sind berechnet. In CSV/DB stehen sie als **Rohwerte**:
+Einige **Rohwerte** im Report sind umgewandelt. In der CSV/DB stehen immer die **Rohwerte**:
 
 | Feld                          | Rohwert | Bedeutung           |
 |-------------------------------|---------|---------------------|
