@@ -64,6 +64,11 @@ direkt angepasst werden:
 Möchtest du weitere Werte aufzeichnen, ergänze einfach den passenden Feldnamen
 in der Liste `PROPS`. Beim nächsten Start wird die Spalte automatisch angelegt.
 
+Nicht alle Hubs liefern gleiche Entitäten. Vorliegendes Script orientiert sich am SF2400Pro.
+
+Ein fehlender Wert landet in CSV als "" und in der DB als NULL
+Wird nachträglich ein `PROPS `hinzugefügt, muss die DB_File vor Restart des Scriptes gelöscht werden!
+
 ---
 
 ## Start
