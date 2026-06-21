@@ -131,10 +131,10 @@ Einige **Rohwerte** im Report sind umgewandelt. In der CSV/DB stehen immer die *
 |-------------------------------|---------|---------------------|
 | `hyperTmp`, `maxTemp`         | 3041   | (3041 - 2731) / 10 → 31 °C     |
 | `BatVolt`, `totalVol`         | 4876    | 4876 → 48,76 V      |
-| `socSet`, `minSoc`            | 980    | 980 → 98 %        |
+| `socSet`, `minSoc`            | 150    | 150 → 15 %        |
 | `remainOutTime`              | Sekunden| 59940 → 16,65 h     |
 | `electricLevel`, `socLevel`   | Prozent | direkt in %         |
-| `minVol`, `maxVol`            | 325 | 3,25 V      |
+| `minVol`, `maxVol`            | 325 | 325 → 3,25 V       |
 
 ---
 
