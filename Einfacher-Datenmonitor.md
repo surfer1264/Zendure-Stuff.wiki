@@ -129,12 +129,12 @@ Einige **Rohwerte** im Report sind umgewandelt. In der CSV/DB stehen immer die *
 
 | Feld                          | Rohwert | Bedeutung           |
 |-------------------------------|---------|---------------------|
-| `hyperTmp`, `maxTemp`         | (value − 2731) / 10    | (3041 - 2731) / 10 → 31 °C     |
-| `BatVolt`, `totalVol`         | ×100    | 4876 → 48,76 V      |
-| `socSet`, `minSoc`            | ×10     | 1000 → 100 %        |
+| `hyperTmp`, `maxTemp`         | 3041   | (3041 - 2731) / 10 → 31 °C     |
+| `BatVolt`, `totalVol`         | 4876    | 4876 → 48,76 V      |
+| `socSet`, `minSoc`            | 980    | 980 → 98 %        |
 | `remainOutTime`              | Sekunden| 59940 → 16,65 h     |
 | `electricLevel`, `socLevel`   | Prozent | direkt in %         |
-| `minVol`, `maxVol`            | Millivolt | Zellspannung      |
+| `minVol`, `maxVol`            | 325 | 3,25 V      |
 
 ---
 
