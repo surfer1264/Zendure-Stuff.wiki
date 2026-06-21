@@ -173,7 +173,7 @@ Bei den Standard-30 Sekunden sind 200 Punkte ≈ 200 × 30 s = 6000 s ≈ 100 Mi
 
 **Wichtige Details zum Zusammenspiel:**
 
-Die Live-Kacheln oben (SoC, Solar usw.) aktualisieren sich alle 5 s (Zeile 317), zeigen aber nur den aktuellen Wert — keine Zeitachse.
+Die Live-Kacheln oben (SoC, Solar usw.) aktualisieren sich alle 5s, zeigen aber nur den aktuellen Wert — keine Zeitachse.
 Das Verlaufsdiagramm wird alle 60 s neu geladen und holt dann wieder die letzten 200 Punkte. Es ist also ein gleitendes Fenster: Die ältesten Punkte fallen hinten raus, sobald neue dazukommen.
 **Wichtig zur Abgrenzung:** 
 
