@@ -96,16 +96,23 @@ Beenden mit `Strg + C`.
 
 ## Erzeugte Daten
 
-Das Script legt im Arbeitsverzeichnis zwei Dateien an, die fortlaufend
+Das Script legt im Arbeitsverzeichnis drei Dateien an, die fortlaufend
 ergänzt werden:
 
-### 1. CSV-Datei (`zendure_log.csv`)
+### 1. Geräte-CSV (`zendure_log.csv`)
 
 Eine Zeile pro Abfrage. Erste Spalten sind Zeitstempel (`ts` als Unix-Zeit,
 `dt` als lesbare Zeit), danach folgen alle Werte aus `PROPS`. Ideal zum
 Öffnen in Excel, LibreOffice oder zur schnellen Sichtprüfung.
 
-### 2. SQLite-Datenbank (`zendure_log.db`)
+### 2. Akku-CSV (`zendure_packs.csv`)
+
+Eine Zeile **pro Akku-Pack** pro Abfrage. Erste Spalten sind `ts`, `dt` und
+`packIndex` (0, 1, 2 … bei mehreren Packs), danach die Pack-Felder: `sn`,
+`socLevel`, `state`, `power`, `maxTemp`, `totalVol`, `batcur`, `maxVol`,
+`minVol`. Bei zwei Packs entstehen also pro Abfrage zwei Zeilen.
+
+### 3. SQLite-Datenbank (`zendure_log.db`)
 
 Enthält zwei Tabellen:
 
