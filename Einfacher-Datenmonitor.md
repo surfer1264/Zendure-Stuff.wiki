@@ -61,13 +61,26 @@ direkt angepasst werden:
 
 **Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deiner Zendure ein.
 
-Möchtest du weitere Werte aufzeichnen, ergänze einfach den passenden Feldnamen
-in der Liste `PROPS`. Beim nächsten Start wird die Spalte automatisch angelegt.
+### Weitere Werte aufzeichnen
 
-Nicht alle Hubs liefern gleiche Entitäten. Vorliegendes Script orientiert sich am SF2400Pro.
+Möchtest du zusätzliche Geräte-Werte loggen, ergänze einfach den passenden
+Feldnamen in der Liste `PROPS`. Für zusätzliche Akku-Werte ergänze ihn in
+`PACK_FIELDS` (bei nicht-numerischen oder Integer-Feldern zusätzlich den Typ
+in `PACK_TYPES`).
 
-Ein fehlender Wert landet in CSV als "" und in der DB als NULL
-Wird nachträglich ein `PROPS `hinzugefügt, muss die DB_File vor Restart des Scriptes gelöscht werden!
+Beim nächsten Start passiert dann automatisch:
+
+- CSV: Eine neue Datei bekommt den erweiterten Header; eine bestehende CSV
+  wird unverändert weitergeführt (neue Spalten erscheinen erst in einer frisch
+  angelegten Datei).
+- Datenbank: Fehlende Spalten werden **automatisch per Migration ergänzt**
+  (`ALTER TABLE`). Du musst die bestehende `zendure_log.db` also **nicht**
+  löschen – die Historie bleibt erhalten, alte Zeilen haben in der neuen
+  Spalte `NULL`. Jede ergänzte Spalte wird auf der Konsole gemeldet.
+
+Das Entfernen eines Feldes aus den Listen ist ebenfalls unkritisch: Die Spalte
+bleibt in der DB bestehen (wird nur nicht mehr befüllt), weil die Inserts die
+Spalten namentlich ansprechen.
 
 ---
 
