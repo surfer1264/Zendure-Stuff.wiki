@@ -53,9 +53,11 @@ direkt angepasst werden:
 | `DEVICE_URL`    | `http://192.168.178.143/properties/report`    | Adresse des Report-Endpunkts der Zendure               |
 | `POLL_INTERVAL` | `30`                                          | Abstand zwischen zwei Abfragen in Sekunden             |
 | `WEB_PORT`      | `8080`                                         | Port, unter dem das Dashboard erreichbar ist           |
-| `CSV_FILE`      | `zendure_log.csv`                              | Dateiname / Pfad der CSV-Logdatei                      |
+| `CSV_FILE`      | `zendure_log.csv`                              | Dateiname / Pfad der Geräte-CSV-Logdatei               |
+| `PACK_CSV_FILE` | `zendure_packs.csv`                            | Dateiname / Pfad der Akku-CSV (eine Zeile pro Pack)    |
 | `DB_FILE`       | `zendure_log.db`                               | Dateiname / Pfad der SQLite-Datenbank                  |
 | `PROPS`         | Liste der Geräte-Properties                    | Welche Werte aus dem Report geloggt werden             |
+
 
 **Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deiner Zendure ein.
 
