@@ -97,7 +97,7 @@ Ergänze
 
 ## manager.py
 
-Ersetze Zeile 594 (hier auskommentiert dargestellt) mit Folgezeile
+Ersetze Zeile 594 (hier auskommentiert dargestellt, ## self.pwr_low ....) mit Folgezeile
 ```
             # make sure we have devices in optimal working range
             if len(self.discharge) > 1 and i == 0 and d.state != DeviceState.SOCFULL:
@@ -106,7 +106,7 @@ Ersetze Zeile 594 (hier auskommentiert dargestellt) mit Folgezeile
                 pwr = 0 if self.pwr_low > d.discharge_optimal else pwr
 ```
 
-Ersetze Zeile 118 (hier auskommentiert dargestellt) mit Folgezeile
+Ersetze Zeile 118 (hier auskommentiert dargestellt, # device.discharge_optimal.....) mit Folgezeile
 ```
                 # create the device and mqtt server
                 device = init(self.hass, deviceId, prodModel, dev)
