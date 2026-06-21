@@ -82,7 +82,7 @@ Das Entfernen eines Feldes aus den Listen ist ebenfalls unkritisch: Die Spalte
 bleibt in der DB bestehen (wird nur nicht mehr befüllt), weil die Inserts die
 Spalten namentlich ansprechen.
 
-### Aktuell im Script
+### vom Gerät aufgezeichnet
 
     PROPS = [
         "electricLevel", "packInputPower", "outputPackPower", "outputHomePower",
@@ -91,6 +91,12 @@ Spalten namentlich ansprechen.
         "hyperTmp", "BatVolt", "outputLimit", "inputLimit", "socSet",
         "minSoc", "acMode", "rssi", "is_error",
     ]
+
+### vom Akku aufgezeichnet
+
+    PACK_FIELDS = ["sn", "socLevel", "state", "power", "maxTemp",
+                   "totalVol", "batcur", "maxVol", "minVol"]
+
 
 ---
 
