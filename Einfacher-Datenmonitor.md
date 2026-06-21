@@ -82,6 +82,16 @@ Das Entfernen eines Feldes aus den Listen ist ebenfalls unkritisch: Die Spalte
 bleibt in der DB bestehen (wird nur nicht mehr befüllt), weil die Inserts die
 Spalten namentlich ansprechen.
 
+### Aktuell im Script
+
+    PROPS = [
+        "electricLevel", "packInputPower", "outputPackPower", "outputHomePower",
+        "gridInputPower", "solarInputPower", "solarPower1", "solarPower2",
+        "solarPower3", "solarPower4", "remainOutTime", "packState",
+        "hyperTmp", "BatVolt", "outputLimit", "inputLimit", "socSet",
+        "minSoc", "acMode", "rssi", "is_error",
+    ]
+
 ---
 
 ## Start
