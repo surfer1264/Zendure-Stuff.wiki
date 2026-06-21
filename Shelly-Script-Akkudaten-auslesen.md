@@ -40,9 +40,9 @@
 
 ## 1. Voraussetzung (Zugangsdaten)
 
-**Achtung1:** Hast du bereits Deinen `APPKey` und `APPSecret`, dann kannst DU diesen Schritt überspringen:
+**Achtung1:** Hast du bereits Deinen `APPKey` und `APPSecret`, dann kannst Du diesen Schritt überspringen! Gehe direkt zu 2.
 
-**Achtung2:** Nur relevant für SF1200/2000 und Hyper, alle ZenSDK Geräte werden lokal angesprochen! Gehe direkt zu 3
+**Achtung2:** Nur relevant für SF1200/2000 und Hyper, alle ZenSDK Geräte werden lokal angesprochen! Gehe direkt zu 3.
 
 Im Shelly Device muss eine MQTT Verbindung zum Zendure Server hergestellt werden. Dafür braucht man die Zugangsdaten.
 
