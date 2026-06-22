@@ -50,7 +50,7 @@ direkt angepasst werden:
 
 | Konstante       | Standardwert                                  | Bedeutung                                              |
 |-----------------|-----------------------------------------------|--------------------------------------------------------|
-| `DEVICE_URL`    | `http://192.168.178.143/properties/report`    | Adresse des Report-Endpunkts des Hubs               |
+| `DEVICE_URL`    | `http://IP_des_HUB/properties/report`         | Adresse des Report-Endpunkts des Hubs, ÄNDERN!         |
 | `POLL_INTERVAL` | `30`                                          | Abstand zwischen zwei Abfragen in Sekunden             |
 | `WEB_PORT`      | `8080`                                         | Port, unter dem das Dashboard erreichbar ist           |
 | `CSV_FILE`      | `zendure_log.csv`                              | Dateiname / Pfad der Geräte-CSV-Logdatei               |
@@ -67,6 +67,8 @@ Möchtest du zusätzliche Geräte-Werte loggen, ergänze einfach den passenden
 Feldnamen in der Liste `PROPS`. Für zusätzliche Akku-Werte ergänze ihn in
 `PACK_FIELDS` (bei nicht-numerischen oder Integer-Feldern zusätzlich den Typ
 in `PACK_TYPES`).
+
+Wenn DU wissen willst, welche Daten Dein Hub liefert, dann gebe im Browser ein: `http://IP_des_HUB/properties/report`
 
 Beim nächsten Start passiert dann automatisch:
 
