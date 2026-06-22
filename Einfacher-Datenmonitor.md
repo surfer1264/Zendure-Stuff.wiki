@@ -91,7 +91,7 @@ Aktuell im Script hinterlegt:
     PROPS = [
         "electricLevel", "packInputPower", "outputPackPower", "outputHomePower",
         "gridInputPower", "solarInputPower", "solarPower1", "solarPower2",
-        "solarPower3", "solarPower4", "remainOutTime", "packState",
+        "solarPower3", "solarPower4", "packState",
         "hyperTmp", "BatVolt", "outputLimit", "inputLimit", "socSet",
         "minSoc", "acMode", "rssi", "is_error",
     ]
@@ -179,7 +179,7 @@ In der CSV/DB stehen immer die **Rohwerte**:
 
 | Feld                          | Rohwert | Bedeutung           |
 |-------------------------------|---------|---------------------|
-| `hyperTmp`, `maxTemp`         | 3041   | (3041 - 2731) / 10 → 31 °C     |
+| `hyperTmp`, `maxTemp`         | bereits umgewandelt   | (3041 - 2731) / 10 → gerundet auf 31 °C     |
 | `BatVolt`, `totalVol`         | 4876    | 4876 → 48,76 V      |
 | `socSet`, `minSoc`            | 150    | 150 → 15 %        |
 | `remainOutTime`              | Sekunden| 59940 → 16,65 h     |
