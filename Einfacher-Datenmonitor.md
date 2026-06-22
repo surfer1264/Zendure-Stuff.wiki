@@ -203,8 +203,10 @@ https://sqlitebrowser.org/
 
 ### Hinweise zu einigen Werten
 
-Der Hub liefert einige Rohwerte, die noch nicht im Zielformat sind. Diese werden für die Anzeige umgewandelt.
-In der CSV/DB stehen immer die **Rohwerte**:
+Die meisten Werte werden als **Rohwerte** in CSV/DB gespeichert; das Dashboard
+rechnet sie für die Anzeige um. **Ausnahme:** Die Temperaturen werden bereits
+**vor dem Speichern** in ganze Grad Celsius umgewandelt.
+
 
 | Feld                          | Rohwert | Bedeutung           |
 |-------------------------------|---------|---------------------|
