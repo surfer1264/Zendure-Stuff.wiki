@@ -59,7 +59,7 @@ direkt angepasst werden:
 | `PROPS`         | Liste der Geräte-Properties                    | Welche Werte aus dem Report geloggt werden             |
 
 
-**Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deiner Zendure ein.
+**Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deines Zendure Solarflow ein.
 
 ### Weitere Werte aufzeichnen
 
