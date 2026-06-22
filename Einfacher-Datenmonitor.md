@@ -13,7 +13,7 @@ Das Script erfüllt zwei Aufgaben gleichzeitig in einem einzigen Prozess:
    Report-Endpunkt des Geräts ab und speichert die Werte parallel in einer
    CSV-Datei (für Excel & Co.) und einer SQLite-Datenbank (für Auswertungen
    und den Verlauf).
-2. **Live-Dashboard (Webserver):** Es stellt unter `http://localhost:8080`
+2. **Live-Dashboard (Webserver):** Es stellt unter `http://localhost:8095`
    eine Weboberfläche bereit, die die aktuellen Geräte- und Akkudaten anzeigt
    und einen Leistungsverlauf (Solar, Ausgang, Ladestand) als Diagramm darstellt.
 
@@ -52,7 +52,7 @@ direkt angepasst werden:
 |-----------------|-----------------------------------------------|--------------------------------------------------------|
 | `DEVICE_URL`    | `http://192.168.178.143/properties/report`    | Adresse des Report-Endpunkts der Zendure               |
 | `POLL_INTERVAL` | `30`                                          | Abstand zwischen zwei Abfragen in Sekunden             |
-| `WEB_PORT`      | `8080`                                         | Port, unter dem das Dashboard erreichbar ist           |
+| `WEB_PORT`      | `8095`                                         | Port, unter dem das Dashboard erreichbar ist           |
 | `CSV_FILE`      | `zendure_log.csv`                              | Dateiname / Pfad der Geräte-CSV-Logdatei               |
 | `PACK_CSV_FILE` | `zendure_packs.csv`                            | Dateiname / Pfad der Akku-CSV (eine Zeile pro Pack)    |
 | `DB_FILE`       | `zendure_log.db`                               | Dateiname / Pfad der SQLite-Datenbank                  |
@@ -125,21 +125,21 @@ python3 zendure_dashboard.py
 Danach im Browser öffnen:
 
 ```
-http://localhost:8080
+http://localhost:8095
 ```
 
 Auf der Konsole erscheint bei jeder Abfrage eine Statuszeile, z. B.:
 
 ```
 Logging http://192.168.178.143/properties/report alle 30s -> zendure_log.csv + zendure_log.db
-Dashboard:  http://localhost:8080
+Dashboard:  http://localhost:8095
 14:32:10  SoC=20%  Solar=0W  Out=0W
 ```
 
 Beenden mit `Strg + C`.
 
 > **Tipp:** Soll das Dashboard von anderen Geräten im Netzwerk erreichbar sein,
-> nutze die IP des PCs, auf dem das Script läuft, z. B. `http://192.168.178.50:8080`.
+> nutze die IP des PCs, auf dem das Script läuft, z. B. `http://192.168.178.50:8095`.
 > Der Server lauscht bereits auf allen Schnittstellen (`0.0.0.0`).
 
 ---
