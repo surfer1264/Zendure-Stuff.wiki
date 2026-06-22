@@ -223,4 +223,4 @@ Falls du die Daten in andere Tools einbinden willst:
 
 ## Hinweise
 
-Das Script loggt exakt EIN Gerät (Hub)
+Das Script loggt exakt EIN Gerät (Hub) mit seinem Akkustapel
