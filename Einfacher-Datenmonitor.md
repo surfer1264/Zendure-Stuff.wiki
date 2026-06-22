@@ -50,13 +50,21 @@ direkt angepasst werden:
 
 | Konstante       | Standardwert                                  | Bedeutung                                              |
 |-----------------|-----------------------------------------------|--------------------------------------------------------|
-| `DEVICE_URL`    | `http://IP_des_HUB/properties/report`         | Adresse des Report-Endpunkts des Hubs, ÄNDERN!         |
+| `DEVICE_URL`    | `http://192.168.178.143/properties/report`    | Adresse des Report-Endpunkts der Zendure               |
 | `POLL_INTERVAL` | `30`                                          | Abstand zwischen zwei Abfragen in Sekunden             |
 | `WEB_PORT`      | `8080`                                         | Port, unter dem das Dashboard erreichbar ist           |
 | `CSV_FILE`      | `zendure_log.csv`                              | Dateiname / Pfad der Geräte-CSV-Logdatei               |
 | `PACK_CSV_FILE` | `zendure_packs.csv`                            | Dateiname / Pfad der Akku-CSV (eine Zeile pro Pack)    |
 | `DB_FILE`       | `zendure_log.db`                               | Dateiname / Pfad der SQLite-Datenbank                  |
-| `PROPS`         | Liste der Geräte-Properties                    | Welche Werte aus dem Report geloggt werden             |
+| `PROPS`         | Liste der Geräte-Properties                    | Welche Geräte-Werte aus dem Report geloggt werden      |
+| `PACK_FIELDS`   | Liste der Akku-Felder                          | Welche Werte je Akku-Pack geloggt werden               |
+| `PACK_TYPES`    | Typ-Zuordnung der Akku-Felder                  | SQLite-Spaltentyp je Pack-Feld (Standard: REAL)        |
+| `USE_SIGNAL`    | `False`                                        | Master-Schalter für Signal-Benachrichtigungen          |
+| `SIGNAL_PHONE`  | `+49170XXXXXXX`                                | Eigene Signal-Nummer (für CallMeBot)                   |
+| `SIGNAL_KEY`    | `DEIN_API_KEY`                                 | CallMeBot API-Key                                      |
+| `TEMP_WARN` / `TEMP_RESET`     | `45.0` / `30.0`               | Temperaturgrenze °C / Rücksetzgrenze                   |
+| `MIN_VOLT_WARN` / `MIN_VOLT_RESET` | `2.9` / `3.1`             | Zell-Unterspannungsgrenze V / Erholungsgrenze          |
+| `VOLL_SCHWELLE` / `ENTLADE_RESET`  | `99` / `90`               | „Akku voll"-Schwelle % / erneute Meldung erlaubt ab    |
 
 
 **Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deines Zendure Solarflow ein.
