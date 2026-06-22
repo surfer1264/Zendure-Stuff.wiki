@@ -68,7 +68,7 @@ Feldnamen in der Liste `PROPS`. Für zusätzliche Akku-Werte ergänze ihn in
 `PACK_FIELDS` (bei nicht-numerischen oder Integer-Feldern zusätzlich den Typ
 in `PACK_TYPES`).
 
-Wenn DU wissen willst, welche Daten Dein Hub liefert, dann gebe im Browser ein: `http://IP_des_HUB/properties/report`
+Wenn Du wissen willst, welche Daten Dein Hub liefert, dann gebe im Browser ein: `http://IP_des_HUB/properties/report`
 
 Beim nächsten Start passiert dann automatisch:
 
