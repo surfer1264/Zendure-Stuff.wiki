@@ -86,6 +86,8 @@ Spalten namentlich ansprechen.
 
 ### vom Gerät aufgezeichnet
 
+Aktuell im Script hinterlegt:
+
     PROPS = [
         "electricLevel", "packInputPower", "outputPackPower", "outputHomePower",
         "gridInputPower", "solarInputPower", "solarPower1", "solarPower2",
@@ -95,6 +97,8 @@ Spalten namentlich ansprechen.
     ]
 
 ### vom Akku aufgezeichnet
+
+Aktuell im Script hinterlegt:
 
     PACK_FIELDS = ["sn", "socLevel", "state", "power", "maxTemp",
                    "totalVol", "batcur", "maxVol", "minVol"]
