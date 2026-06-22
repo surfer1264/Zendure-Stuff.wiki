@@ -168,7 +168,8 @@ https://sqlitebrowser.org/
 
 ### Hinweise zu einigen Werten
 
-Einige **Rohwerte** im Report sind umgewandelt. In der CSV/DB stehen immer die **Rohwerte**:
+Der Hub liefert einige Rohwerte, die noch nicht im Zielformat sind. Diese werden für die Anzeige umgewandelt.
+In der CSV/DB stehen immer die **Rohwerte**:
 
 | Feld                          | Rohwert | Bedeutung           |
 |-------------------------------|---------|---------------------|
