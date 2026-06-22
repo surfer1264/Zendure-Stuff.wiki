@@ -172,7 +172,7 @@ Einige **Rohwerte** im Report sind umgewandelt. In der CSV/DB stehen immer die *
 
 | Feld                          | Rohwert | Bedeutung           |
 |-------------------------------|---------|---------------------|
-| `hyperTmp`, `maxTemp`         | 3041   | (3041 - 2731) / 10 → 31 °C     |
+| `hyperTmp`, `maxTemp`         | ganze Grad Celsius   | umgewandelt nach (3041 - 2731) / 10C, gerundet     |
 | `BatVolt`, `totalVol`         | 4876    | 4876 → 48,76 V      |
 | `socSet`, `minSoc`            | 150    | 150 → 15 %        |
 | `remainOutTime`              | Sekunden| 59940 → 16,65 h     |
