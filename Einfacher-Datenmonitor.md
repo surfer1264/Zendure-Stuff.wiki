@@ -16,6 +16,7 @@ Das Script erfüllt zwei Aufgaben gleichzeitig in einem einzigen Prozess:
 2. **Live-Dashboard (Webserver):** Es stellt unter `http://localhost:8095`
    eine Weboberfläche bereit, die die aktuellen Geräte- und Akkudaten anzeigt
    und einen Leistungsverlauf (Solar, Ausgang, Ladestand) als Diagramm darstellt.
+3. Benachrichtigungen (Signal via CallMeBot)
 
 **Der Clou**: Das Dashboard holt seine Daten vom Python-Server, **nicht** direkt
 vom Gerät.
@@ -67,7 +68,7 @@ direkt angepasst werden:
 | `VOLL_SCHWELLE` / `ENTLADE_RESET`  | `99` / `90`               | „Akku voll"-Schwelle % / erneute Meldung erlaubt ab    |
 
 
-**Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deines Zendure Solarflow ein.
+**Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deines Zendure Solarflow ein. Damit kann man schon starten, mehr braucht man erstmal nicht. 
 
 ### Weitere Werte aufzeichnen
 
