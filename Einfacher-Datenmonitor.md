@@ -57,6 +57,8 @@ direkt angepasst werden:
 | `CSV_FILE`      | `zendure_log.csv`                              | Dateiname / Pfad der Geräte-CSV-Logdatei               |
 | `PACK_CSV_FILE` | `zendure_packs.csv`                            | Dateiname / Pfad der Akku-CSV (eine Zeile pro Pack)    |
 | `DB_FILE`       | `zendure_log.db`                               | Dateiname / Pfad der SQLite-Datenbank                  |
+| `RETENTION_DAYS`| `7`                                            | Gleitender DB-Bestand: ältere Zeilen werden gelöscht (CSV bleibt unbegrenzt) |
+| `MAX_POINTS`    | `600`                                          | Obergrenze der im Chart angezeigten Datenpunkte        |
 | `PROPS`         | Liste der Geräte-Properties                    | Welche Geräte-Werte aus dem Report geloggt werden      |
 | `PACK_FIELDS`   | Liste der Akku-Felder                          | Welche Werte je Akku-Pack geloggt werden               |
 | `PACK_TYPES`    | Typ-Zuordnung der Akku-Felder                  | SQLite-Spaltentyp je Pack-Feld (Standard: REAL)        |
@@ -194,6 +196,13 @@ Enthält zwei Tabellen:
   möglich sind, werden hier Seriennummer, Ladestand, Leistung, Temperatur und
   Zellspannungen (`minVol` / `maxVol`) jedes einzelnen Packs gespeichert.
 
+Die DB hält nur einen **gleitenden Bestand** der letzten `RETENTION_DAYS` Tage
+vor (Standard 7). Ältere Zeilen werden beim Start und danach einmal täglich
+automatisch gelöscht, damit die Datenbank nicht unbegrenzt wächst und das
+Dashboard schnell bleibt. Die **CSV-Dateien sind davon ausgenommen** und dienen
+als vollständiges Langzeit-Archiv.
+
+
 Beispiel-Abfrage der letzten 10 Geräte-Datensätze:
 
 ```bash
@@ -208,44 +217,38 @@ Die meisten Werte werden als **Rohwerte** in CSV/DB gespeichert; das Dashboard
 rechnet sie für die Anzeige um. **Ausnahme:** Die Temperaturen werden bereits
 **vor dem Speichern** in ganze Grad Celsius umgewandelt.
 
-
-| Feld                          | Rohwert | Bedeutung           |
-|-------------------------------|---------|---------------------|
-| `hyperTmp`, `maxTemp`         | bereits umgewandelt   | (3041 - 2731) / 10 → gerundet auf 31 °C     |
-| `BatVolt`, `totalVol`         | 4876    | 4876 → 48,76 V      |
-| `socSet`, `minSoc`            | 150    | 150 → 15 %        |
-| `remainOutTime`              | Sekunden| 59940 → 16,65 h     |
-| `electricLevel`, `socLevel`   | Prozent | direkt in %         |
-| `minVol`, `maxVol`            | 325 | 325 → 3,25 V       |
-
+| Feld                          | In CSV/DB gespeichert | Umrechnung / Bedeutung        |
+|-------------------------------|-----------------------|-------------------------------|
+| `hyperTmp`, `maxTemp`         | **ganze °C**          | bereits umgewandelt: (roh − 2731) / 10, gerundet → z. B. 31 °C |
+| `BatVolt`, `totalVol`         | Rohwert ×100          | 4876 → 48,76 V                |
+| `socSet`, `minSoc`            | Rohwert ×10           | 1000 → 100 %                  |
+| `electricLevel`, `socLevel`   | Prozent               | direkt in %                   |
+| `minVol`, `maxVol`            | Millivolt             | Zellspannung                  |
 ---
 
 ## Dashboard im Überblick
 
-Das Dashboard aktualisiert die Live-Werte alle 5 Sekunden (Daten stammen aus dem letzten Poll des Servers) und lädt den Verlauf einmal pro Minute neu.
-Das Dashboard-Diagramm zeigt die letzten 200 Datenpunkte aus der device-Tabelle. Wie viel Zeit das abdeckt, hängt direkt an deinem POLL_INTERVAL:
-Bei den Standard-30 Sekunden sind 200 Punkte ≈ 200 × 30 s = 6000 s ≈ 100 Minuten (gut 1,5 Stunden). Bei 60 s Intervall wären es ≈ 3,3 Stunden.
-Die einzelnen Linien können ein- und ausgeblendet werden durch Klick auf den jeweiligen Legendeneintrag
-
-**Wichtige Details zum Zusammenspiel:**
-
-Die Live-Kacheln oben (SoC, Solar usw.) aktualisieren sich alle 5s, zeigen aber nur den aktuellen Wert — keine Zeitachse.
-Das Verlaufsdiagramm wird alle 60 s neu geladen und holt dann wieder die letzten 200 Punkte. Es ist also ein gleitendes Fenster: Die ältesten Punkte fallen hinten raus, sobald neue dazukommen.
-
-**Wichtig zur Abgrenzung:** 
-
-Das LIMIT 200 betrifft nur die Anzeige im Diagramm. In der DB und CSV bleiben alle Datenpunkte dauerhaft erhalten — es wird nichts gelöscht. Du verlierst also keine Historie, sie wird nur nicht komplett im Live-Chart dargestellt.
+Das Dashboard aktualisiert die Live-Werte alle 5 Sekunden (Daten stammen aus
+dem letzten Poll des Servers) und lädt den Verlauf einmal pro Minute neu.
 
 Angezeigt werden:
 
 - **Geräte-Kacheln:** Ladestand, Solar ein, Ausgang Haus, Akku laden,
-  Akku entladen, Netz ein, Temperatur, Batteriespannung, Restlaufzeit, WLAN-Signal.
-- **Leistungsverlauf:** Solarleistung, Ausgangsleistung und Ladestand, Akku laden und Akku entladen jeweils als Linien­diagramm.
+  Akku entladen, Netz ein, Temperatur, Batteriespannung, WLAN-Signal.
+- **Leistungsverlauf:** Solar, Ausgang Haus, Akku laden (positiv) und Akku
+  entladen (negativ, nach unten) als Watt-Linien sowie der Ladestand (SoC) auf
+  einer zweiten Achse. Über die Schalter **200 / 400 / 600** rechts oben wählst
+  du, wie viele der jüngsten Messpunkte angezeigt werden (Start: 200). Einzelne
+  Linien lassen sich per Klick auf die Legende aus- und einblenden.
 - **Akku-Packs:** je Pack eine Karte mit Ladestand, Leistung, Spannung,
   Maximaltemperatur sowie min./max. Zellspannung und der Zelldifferenz
   (nützlich für die Beurteilung der Akku-Balance).
 
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/55344f5e-407e-43e8-980e-0a672bd40ddf" />
+---
+
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/cc208606-47a0-4f22-9ba3-9d0be4300ce8" />
+
 
 ---
 
