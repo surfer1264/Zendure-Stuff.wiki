@@ -13,8 +13,8 @@ Anbei zwei Beispiele:
 
 |Beschreibung|Bild|
 |---|---|
-|- minVol und maxVol mit weißem Zeiger in der Analogskala von 2,6 bis 3,6V mit Farbübergang, <br> - Markierung 3,2V in der Skala <br>- links oben Icon Temperatur mit Wert (Template)<br>- rechts oben SoC-Level <br>- Anzeige minVol als Text <br>- Anzeige Leistung ( Template) <br>- Bezeichnung   |<img width="250" alt="image" src="https://github.com/user-attachments/assets/84b03bbe-8ee5-439d-a4a0-7eff3ec3a6c8" />|
-|- obere Skala: P1 Sensor mit rotem Marker für Nullpunkt <br>- untere Skala Batterieein-/ausgangsleistung mit rotem Marker für Nullpunkt <br> - Batterieleistung als Dezimalwert <br>- P1 Sensorwert als Dezimalwert <br>- links oben Batterie-Status: grün Laden, rot: Entladen (Template), orange: Heizen <br>- rechts oben SoCLevel  |<img width="400" alt="image" src="https://github.com/user-attachments/assets/69ba3d62-62af-470e-a89a-080c08888349" />|
+|**Beispiel1**<br> - minVol und maxVol mit weißem Zeiger in der Analogskala von 2,6 bis 3,6V mit Farbübergang, <br> - Markierung 3,2V in der Skala <br>- links oben Icon Temperatur mit Wert (Template)<br>- rechts oben SoC-Level <br>- Anzeige minVol als Text <br>- Anzeige Leistung ( Template) <br>- Bezeichnung   |<img width="250" alt="image" src="https://github.com/user-attachments/assets/84b03bbe-8ee5-439d-a4a0-7eff3ec3a6c8" />|
+|**Beispiel2**<br>- obere Skala: P1 Sensor mit rotem Marker für Nullpunkt <br>- untere Skala Batterieein-/ausgangsleistung mit rotem Marker für Nullpunkt <br> - Batterieleistung als Dezimalwert <br>- P1 Sensorwert als Dezimalwert <br>- links oben Batterie-Status: grün Laden, rot: Entladen (Template), orange: Heizen <br>- rechts oben SoCLevel  |<img width="400" alt="image" src="https://github.com/user-attachments/assets/69ba3d62-62af-470e-a89a-080c08888349" />|
 
 ### Voraussetzung
 
@@ -22,8 +22,8 @@ HACS-Paket: [Gauge Card Pro](https://github.com/benjamin-dcs/gauge-card-pro/blob
 
 ## Nutzung
 
-- Code kopieren
-- Sensoren anpassen
+- Code zu Beispielen kopieren 
+- Sensornamen anpassen!!
 - Gauge Card Pro zu einem Dashboard hinzufügen 
 - in den Code Editor wechseln
 - angepassten Code hinzufügen 
