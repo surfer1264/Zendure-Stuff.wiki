@@ -5,8 +5,13 @@
 Entladelogik für zwei parallele Speicher mit getrennten Fuse-Groups.
 Parameter: <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, <code>DISCHARGE_START_FACTOR = 2</code>. (siehe <code>const.py</code>)
 
-- um so größer <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, um so schneller werden die Hubs zusammengeschaltet
-- um so größer <code>DISCHARGE_START_FACTOR = 2</code>, um so später ein Hub wird abgeschaltet
+- um so größer <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, um so schneller werden die Hubs zusammengeschaltet (Standard im Original => 4)
+- um so größer <code>DISCHARGE_START_FACTOR = 2</code>, um so später ein Hub wird abgeschaltet (Standard im Original => 1,5)
+
+Was bewirken diese beiden Parameter für den SF1200
+- pwr_max = 800W
+- doptimal = 800 W / 3 = 266W (Optimalbetrieb , Wert sollte größer sein)
+- Stopp Schwelle = 800 W / 10 * 2 = 160W
 
 <hr>
 <h2>1. Die Beispiel Konstellation</h2>
