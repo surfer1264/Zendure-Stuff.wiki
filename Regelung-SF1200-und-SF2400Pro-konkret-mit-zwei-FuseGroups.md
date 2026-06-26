@@ -3,7 +3,11 @@
 <!--StartFragment--><html><head></head><body><h1>Zendure Lastaufteilung — SF2400 Pro + SF1200</h1>
 <p><strong>Wann startet und stoppt ein Hub?</strong>
 Entladelogik für zwei parallele Speicher mit getrennten Fuse-Groups.
-Parameter: <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, <code>DISCHARGE_START_FACTOR = 2</code>.</p>
+Parameter: <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, <code>DISCHARGE_START_FACTOR = 2</code>. (siehe <code>const.py</code>)
+
+- um so größer <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, um so schneller werden die Hubs zusammengeschaltet
+- um so größer <code>DISCHARGE_START_FACTOR = 2</code>, um so später ein Hub wird abgeschaltet
+
 <hr>
 <h2>1. Die Beispiel Konstellation</h2>
 <p>Zwei Geräte, jedes in einer eigenen Fuse-Group. Die Fuse-Group ist die elektrische Obergrenze (Sicherung/Verkabelung); sie deckelt die nutzbare Leistung <em>unterhalb</em> dessen, was die Hardware könnte.</p>
