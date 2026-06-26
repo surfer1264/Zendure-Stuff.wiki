@@ -5,10 +5,10 @@
 Entladelogik für zwei parallele Speicher mit getrennten Fuse-Groups.
 Parameter: <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, <code>DISCHARGE_START_FACTOR = 2</code>.</p>
 <hr>
-<h2>1. Die Konstellation</h2>
+<h2>1. Die Beispiel Konstellation</h2>
 <p>Zwei Geräte, jedes in einer eigenen Fuse-Group. Die Fuse-Group ist die elektrische Obergrenze (Sicherung/Verkabelung); sie deckelt die nutzbare Leistung <em>unterhalb</em> dessen, was die Hardware könnte.</p>
 
-Gerät | Hardware-Max | Fuse-Group | Kapazität | pwr_max (effektiv)
+Gerät | Hardware-Max | Fuse-Group | Akku-Kapazität | pwr_max (effektiv)
 -- | -- | -- | -- | --
 SF2400 Pro | 2400 W | 1200 W | 2,4 kWh | 1200 W
 SF1200 | 800 W | 800 W | 2,88 kWh | 800 W
