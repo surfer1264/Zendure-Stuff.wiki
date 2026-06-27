@@ -1,12 +1,15 @@
 # Zendure Lastaufteilung — SF2400 Pro + SF1200
 
 **Wann startet und stoppt ein Hub?**
-Entladelogik für zwei parallele Speicher mit getrennten Fuse-Groups.
-Parameter: `DISCHARGE_OPTIMAL_DIVISOR = 3`, `DISCHARGE_START_FACTOR = 2`. siehe `const.py`
+Entladelogik für zwei parallele Speicher mit getrennten Fuse-Groups. 
+
+Zwei Parameter spielen eine Rolle, die im Ursprung nicht konfigurierrbar sind, ich aber durch einen Fix konfigurierbar gemacht habe (über die **const.py**). Mit diesen Parametern werden Schwellwerte zum Zusammenschalten oder Abschalten von Hubs ermittelt.
+
+Parameter: `DISCHARGE_OPTIMAL_DIVISOR = 3` (DIV), `DISCHARGE_START_FACTOR = 2` (FACTOR). siehe `const.py`
 
 - um so größer **DIV** <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, um so schneller werden die Hubs zusammengeschaltet (Standard im Original => 4)
 - um so größer **FACTOR** <code>DISCHARGE_START_FACTOR = 2</code>, um so später ein Hub wird abgeschaltet (Standard im Original => 1,5)
-- Achtung: um so enger die beiden Parameter zusammenrücken, um so wahrscheinlicher wird ein EIN/AUS-Pendeln eines Gerätes
+- **Achtung**: um so enger die beiden Parameter zusammenrücken, um so wahrscheinlicher wird ein EIN/AUS-Pendeln eines Gerätes
 
 ---
 
@@ -37,13 +40,6 @@ Beim SF800 Pro bleiebn **800 W**.
 # Schwellen werden aus pwr_max abgeleitet (vorsichtige Deckelung)
 dstart   = min(discharge_start,   pwr_max // 10)
 doptimal = min(discharge_optimal, pwr_max // DIV)
-Der Regler prüft pro Takt nur **ein** Gerät auf Abschaltung: das mit dem **niedrigsten Ladestand** (im Code `i == 0`). Für dieses Gerät gelten zwei abgeleitete Größen — vorsichtig auf `pwr_max` gedeckelt:
-
-
-# Abschalt-Schwelle und Akkumulator
-Schwelle = dstart * FACTOR
-wenn Anteil < Schwelle:   pwr_low += (Schwelle - Anteil)
-wenn pwr_low > doptimal:  Gerät -> 0 W   (Stopp)
 ```
 
 Mit `DIV = 3` und `FACTOR = 2` ergeben sich die Schwellen je nachdem, welches Gerät gerade das schwächste ist:
@@ -53,7 +49,13 @@ Mit `DIV = 3` und `FACTOR = 2` ergeben sich die Schwellen je nachdem, welches Ge
 | **SF2400 Pro** schwächer | min(240, 120) = 120 | **240 W** | min(800, 400) = 400 |
 | **SF1200** schwächer | min(80, 80) = 80 | **160 W** | min(266, 266) = 266 |
 
-> **Kernregel:** Bekommt das schwächste Gerät *mehr* als seine Stopp-Schwelle zugeteilt, läuft es stabil. Bekommt es dauerhaft *weniger*, füllt sich der Zähler `pwr_low`, bis das Gerät abgeschaltet und seine Last auf das andere verlagert wird.
+
+```python
+# Abschalt-Schwelle und Akkumulator
+Schwelle = dstart * FACTOR
+wenn Anteil < Schwelle:   pwr_low += (Schwelle - Anteil)
+wenn pwr_low > doptimal:  Gerät -> 0 W   (Stopp)
+```
 
 ---
 
