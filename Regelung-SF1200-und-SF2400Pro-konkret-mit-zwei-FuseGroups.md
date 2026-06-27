@@ -3,12 +3,12 @@
 **Wann startet und stoppt ein Hub?**
 Entladelogik für zwei parallele Speicher mit getrennten Fuse-Groups. 
 
-Zwei Parameter spielen eine Rolle, die im Ursprung nicht konfigurierrbar sind, ich aber durch einen [Fix konfigurierbar](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Entlade-Effizienz-steigern) gemacht habe (über die **const.py**). Mit diesen Parametern werden Schwellwerte zum Zusammenschalten oder Abschalten von Hubs ermittelt.
+Zwei Parameter spielen eine Rolle, die im Ursprung nicht konfigurierrbar sind, ich aber durch einen [Fix konfigurierbar](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Entlade-Effizienz-steigern) gemacht habe (über die **const.py**). Mit diesen Parametern werden Schwellwerte zum Zusammenschalten oder Abschalten von Hubs ermittelt. IM Originalcode sind diese Parameter fixe Werte im Code,
 
 Parameter: `DISCHARGE_OPTIMAL_DIVISOR = 3` (DIV), `DISCHARGE_START_FACTOR = 2` (FACTOR). siehe `const.py`
 
-- um so größer **DIV** <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, um so schneller werden die Hubs zusammengeschaltet (Standard im Original => 4)
-- um so größer **FACTOR** <code>DISCHARGE_START_FACTOR = 2</code>, um so später ein Hub wird abgeschaltet (Standard im Original => 1,5)
+- um so größer **DIV** <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, um so schneller werden die Hubs zusammengeschaltet (Standard im **Original => 4**)
+- um so größer **FACTOR** <code>DISCHARGE_START_FACTOR = 2</code>, um so später ein Hub wird abgeschaltet (Standard im **Original => 1,5**)
 - **Achtung**: um so enger die beiden Parameter zusammenrücken, um so wahrscheinlicher wird ein EIN/AUS-Pendeln eines Gerätes
 
 ---
