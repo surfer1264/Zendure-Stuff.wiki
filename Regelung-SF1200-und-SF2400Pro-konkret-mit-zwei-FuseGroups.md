@@ -22,7 +22,7 @@ Zwei Geräte, jedes in einer eigenen Fuse-Group. Die Fuse-Group ist die elektris
 | **SF2400 Pro** | 2400 W | 1200 W | 2,4 kWh | **1200 W** |
 | **SF1200** | 800 W | 800 W | 2,88 kWh | **800 W** |
 
-Beide Geräte sitzen in getrennten Fuse-Groups mit je einem Gerät. Die max. verfügbare Leistung **pwr_max** wird abgeleitet aus HW und FuseGroup (auch das eine kleiner Fix, den ich vorgenommen habe, die FuseGroup spielte vorher keine Rolle):
+Beide Geräte sitzen in getrennten Fuse-Groups mit je einem Gerät. Die max. verfügbare Leistung **pwr_max** wird abgeleitet aus HW und FuseGroup (auch das ist ein kleiner Fix, den ich vorgenommen habe, die FuseGroup spielte vorher keine Rolle):
 
 ```
 pwr_max = min(Fuse-Group, Hardware-Limit)
