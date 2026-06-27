@@ -67,6 +67,7 @@ wenn pwr_low > doptimal:  Gerät -> 0 W   (Stopp)
 - Wenn der SF1200 das schwächste Gerät ist gilt die Abschaltschwelle: 160W
 - Wenn der SF2400 das schwächste Gerät ist gilt die Abschaltschwelle: 240W
 
+Der Stopp erfolgt über einen speziellen `pwr_low`-Mechanismus. Der Hub wird nicht exakt bei Unterschreiten der Schwelle abgeschaltet, sondern die Differenzwerte zu Schwelle werden aufkumuliert bis `doptimal `erreicht ist. EIn zu schnelles und versehentliches Abschalten wird damit unterbunden.
 
 ---
 
