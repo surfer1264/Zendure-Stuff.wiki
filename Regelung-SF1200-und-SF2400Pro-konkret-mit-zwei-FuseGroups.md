@@ -29,7 +29,7 @@ pwr_max = min(Fuse-Group, Hardware-Limit)
 
 Beim SF2400 Pro also **1200 W statt 2400 W**.
 
-Beim SF800 Pro bleiebn **800 W**.
+Beim SF800 Pro bleiben **800 W**.
 
 ---
 
