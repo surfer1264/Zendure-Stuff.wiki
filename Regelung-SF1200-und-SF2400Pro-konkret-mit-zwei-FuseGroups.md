@@ -43,10 +43,10 @@ doptimal =   pwr_max // DIV
 
 Mit `DIV = 3` und `FACTOR = 2` ergeben sich die Schwellen je nachdem, welches Gerät gerade das schwächste ist:
 
-| Geprüftes Gerät | `dstart` | **Stopp-Schwelle** <br>(Nutzung von FACTOR) | `doptimal`<br>(Nutzung von DIV) |
-|---|---|---|---|
-| **SF2400 Pro** | min(240, 120) = 120 | 240 W| min(800, 400) = 400 |
-| **SF1200** | min(80, 80) = 80 | 160 W | min(266, 266) = 266 |
+| Gerät |`pwr_max` | `dstart` | **Stopp-Schwelle** <br>(Nutzung von FACTOR) | `doptimal`<br>(Nutzung von DIV) |
+|---|---|---|---|---|
+| **SF2400 Pro** | 1200W|min(240, 120) = 120 | 240 W| min(800, 400) = 400 |
+| **SF1200** | 800W|min(80, 80) = 80 | 160 W | min(266, 266) = 266 |
 
 
 **Wann startet der zweite Hub?**
