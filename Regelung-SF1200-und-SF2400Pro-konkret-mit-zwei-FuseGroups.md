@@ -4,8 +4,8 @@
 Entladelogik für zwei parallele Speicher mit getrennten Fuse-Groups.
 Parameter: `DISCHARGE_OPTIMAL_DIVISOR = 3`, `DISCHARGE_START_FACTOR = 2`. siehe `const.py`
 
-- um so größer <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, um so schneller werden die Hubs zusammengeschaltet (Standard im Original => 4)
-- um so größer <code>DISCHARGE_START_FACTOR = 2</code>, um so später ein Hub wird abgeschaltet (Standard im Original => 1,5)
+- um so größer **DIV** <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, um so schneller werden die Hubs zusammengeschaltet (Standard im Original => 4)
+- um so größer **FACTOR** <code>DISCHARGE_START_FACTOR = 2</code>, um so später ein Hub wird abgeschaltet (Standard im Original => 1,5)
 - Achtung: um so enger die beiden Parameter zusammenrücken, um so wahrscheinlicher wird ein EIN/AUS-Pendeln eines Gerätes
 
 ---
@@ -27,25 +27,18 @@ pwr_max = min(Fuse-Group, Hardware-Limit)
 
 Beim SF2400 Pro also **1200 W statt 2400 W**.
 
+Beim SF800 Pro bleiebn **800 W**.
+
 ---
 
-Aus den Fuse-Grouo Werten werden zwei Schwellwerte abgeleitet, 
-
-```
-# Schwellen werden aus pwr_max abgeleitet (vorsichtige Deckelung)
-dstart   = min(discharge_start,   pwr_max // 10) , Abschaltschwelle
-doptimal = min(discharge_optimal, pwr_max // DIV), Grundlage für den Start eines zweiten Hubs 
-
-```
-
 ## 2. Die zwei Schwellen, die alles steuern
-
-Der Regler prüft pro Takt nur **ein** Gerät auf Abschaltung: das mit dem **niedrigsten Ladestand** (im Code `i == 0`). Für dieses Gerät gelten zwei abgeleitete Größen — vorsichtig auf `pwr_max` gedeckelt:
 
 ```python
 # Schwellen werden aus pwr_max abgeleitet (vorsichtige Deckelung)
 dstart   = min(discharge_start,   pwr_max // 10)
 doptimal = min(discharge_optimal, pwr_max // DIV)
+Der Regler prüft pro Takt nur **ein** Gerät auf Abschaltung: das mit dem **niedrigsten Ladestand** (im Code `i == 0`). Für dieses Gerät gelten zwei abgeleitete Größen — vorsichtig auf `pwr_max` gedeckelt:
+
 
 # Abschalt-Schwelle und Akkumulator
 Schwelle = dstart * FACTOR
@@ -55,7 +48,7 @@ wenn pwr_low > doptimal:  Gerät -> 0 W   (Stopp)
 
 Mit `DIV = 3` und `FACTOR = 2` ergeben sich die Schwellen je nachdem, welches Gerät gerade das schwächste ist:
 
-| Geprüftes Gerät | `dstart` | **Stopp-Schwelle** | `doptimal` |
+| Geprüftes Gerät | `dstart` | **Stopp-Schwelle** (Nutzung von FACTOR) | `doptimal` (Nutzung von DIV) |
 |---|---|---|---|
 | **SF2400 Pro** schwächer | min(240, 120) = 120 | **240 W** | min(800, 400) = 400 |
 | **SF1200** schwächer | min(80, 80) = 80 | **160 W** | min(266, 266) = 266 |
