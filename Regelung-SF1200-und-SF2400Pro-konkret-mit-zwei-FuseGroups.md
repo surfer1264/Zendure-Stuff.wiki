@@ -7,8 +7,10 @@ Zwei Parameter spielen eine Rolle, die im Ursprung nicht konfigurierrbar sind, i
 
 Parameter: `DISCHARGE_OPTIMAL_DIVISOR = 3` (DIV), `DISCHARGE_START_FACTOR = 2` (FACTOR). siehe `const.py`
 
-- um so kleiner**DIV** <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, um so schneller werden die Hubs zusammengeschaltet (Standard im **Original => 4**)
-- um so größer **FACTOR** <code>DISCHARGE_START_FACTOR = 2</code>, um so später ein Hub wird abgeschaltet (Standard im **Original => 1,5**)
+- um so kleiner**DIV** <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, um so später werden die Hubs zusammengeschaltet (Standard im **Original => 4**)
+- um so größer **FACTOR** <code>DISCHARGE_START_FACTOR = 2</code>, um so schneller/früher wird ein Hub abgeschaltet (Standard im **Original => 1,5**)
+
+Beide Parameter bestimmen im welchen Lastbereich Hubs allein oder zusammen laufen und haben damit Einfluss auf die Effizienz
 
 ---
 
