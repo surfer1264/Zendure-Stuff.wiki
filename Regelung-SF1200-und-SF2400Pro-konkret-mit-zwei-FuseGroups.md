@@ -52,6 +52,7 @@ Mit `DIV = 3` und `FACTOR = 2` ergeben sich die Schwellen je nachdem, welches Ge
 
 Beide Hubs werden zusammengeschaltet, wenn das doppelte von **doptimal** vom schwächsten Gerät erreicht ist: Hier also **266W * 2 =532W**.
 
+### Wann stoppt der zweite Hub?
 
 ```python
 # Abschalt-Schwelle und Akkumulator
@@ -60,7 +61,6 @@ wenn Anteil < Schwelle:   pwr_low += (Schwelle - Anteil)
 wenn pwr_low > doptimal:  Gerät -> 0 W   (Stopp)
 ```
 
-### Wann stoppt der zweite Hub?
 
 - Wenn der SF1200 das schwächste Gerät (niedrigste SoC) ist gilt die Abschaltschwelle: 160W
 - Wenn der SF2400 das schwächste Gerät (niedrigste SoC) ist gilt die Abschaltschwelle: 240W
