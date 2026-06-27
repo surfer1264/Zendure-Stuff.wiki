@@ -19,6 +19,14 @@ Gerät | Hardware-Max | Fuse-Group | Akku-Kapazität | pwr_max (effektiv)
 SF2400 Pro | 2400 W | 1200 W | 2,4 kWh | 1200 W
 SF1200 | 800 W | 800 W | 2,88 kWh | 800 W
 
+Aus den Fuse-Grouo Werten werden zwei Schwellwerte abgeleitet, 
+
+```python
+# Schwellen werden aus pwr_max abgeleitet (vorsichtige Deckelung)
+dstart   = min(discharge_start,   pwr_max // 10) , Abschaltschwelle
+doptimal = min(discharge_optimal, pwr_max // DIV), Grundlage für den Start eines zweiten Hubs 
+
+
 
 <blockquote>
 <p><strong>Faustregel für diese Konstellation:</strong> Unter rund 480 W Gesamtlast (Anteil je &lt; 240 W) wird ein Gerät stillgelegt und das andere trägt allein — das ist gewollt und effizient. Ab ~540 W laufen beide stabil parallel.</p>
