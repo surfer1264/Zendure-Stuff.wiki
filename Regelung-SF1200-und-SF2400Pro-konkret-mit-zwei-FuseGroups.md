@@ -50,7 +50,7 @@ Mit `DIV = 3` und `FACTOR = 2` ergeben sich die Schwellen je nachdem, welches Ge
 
 ### Wann startet der zweite Hub?
 
-Beide Hubs werden zusammengeschaltet, wenn das doppelte von **doptimal** vom schwächsten Gerät erreicht ist: Hier also **532W**.
+Beide Hubs werden zusammengeschaltet, wenn das doppelte von **doptimal** vom schwächsten Gerät erreicht ist: Hier also **266W * 2 =532W**.
 
 
 ```python
@@ -62,8 +62,8 @@ wenn pwr_low > doptimal:  Gerät -> 0 W   (Stopp)
 
 ### Wann stoppt der zweite Hub?
 
-- Wenn der SF1200 das schwächste Gerät ist gilt die Abschaltschwelle: 160W
-- Wenn der SF2400 das schwächste Gerät ist gilt die Abschaltschwelle: 240W
+- Wenn der SF1200 das schwächste Gerät (niedrigste SoC) ist gilt die Abschaltschwelle: 160W
+- Wenn der SF2400 das schwächste Gerät (niedrigste SoC) ist gilt die Abschaltschwelle: 240W
 
 Der Stopp erfolgt über einen speziellen `pwr_low`-Mechanismus. Der Hub wird nicht exakt bei Unterschreiten der Schwelle abgeschaltet, sondern die Differenzwerte zu Schwelle werden aufkumuliert bis `doptimal` erreicht ist. Ein zu schnelles und versehentliches Abschalten wird damit unterbunden.
 
