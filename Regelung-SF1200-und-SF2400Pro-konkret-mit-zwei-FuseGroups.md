@@ -14,7 +14,6 @@ Parameter: `DISCHARGE_OPTIMAL_DIVISOR = 3` (DIV), `DISCHARGE_START_FACTOR = 2` (
 ---
 
 ## 1. Die Beispiel-Konstellation
-Ich habe mit Claude die verschiedenen Szenarien rechnen lassen.
 Zwei Geräte, jedes in einer eigenen Fuse-Group. Die Fuse-Group ist die elektrische Obergrenze (Sicherung/Verkabelung); sie deckelt die nutzbare Leistung *unterhalb* dessen, was die Hardware könnte.
 
 | Gerät | Hardware-Max | Fuse-Group | Kapazität | `pwr_max` (effektiv) |
