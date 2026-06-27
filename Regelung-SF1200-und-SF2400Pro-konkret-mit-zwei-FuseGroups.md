@@ -42,7 +42,7 @@ dstart   =   pwr_max // 10
 doptimal =   pwr_max // DIV
 ```
 
-Mit `DIV = 3` und `FACTOR = 2` ergeben sich die Schwellen je nachdem, welches Gerät gerade das schwächste ist:
+Mit `DIV = 3` und `FACTOR = 2` ergeben sich folgende Schwellen:
 
 | Gerät |`pwr_max` | `dstart` | **Stopp-Schwelle** <br>(Nutzung von FACTOR) | `doptimal`<br>(Nutzung von DIV) |
 |---|---|---|---|---|
