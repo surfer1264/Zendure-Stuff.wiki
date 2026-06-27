@@ -38,8 +38,8 @@ Beim SF800 Pro bleiebn **800 W**.
 
 ```python
 # Schwellen werden aus pwr_max abgeleitet (vorsichtige Deckelung)
-dstart   = min(discharge_start,   pwr_max // 10)
-doptimal = min(discharge_optimal, pwr_max // DIV)
+dstart   =   pwr_max // 10
+doptimal =   pwr_max // DIV
 ```
 
 Mit `DIV = 3` und `FACTOR = 2` ergeben sich die Schwellen je nachdem, welches Gerät gerade das schwächste ist:
