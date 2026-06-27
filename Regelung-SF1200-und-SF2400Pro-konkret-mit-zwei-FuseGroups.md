@@ -1,7 +1,7 @@
 # Zendure Lastaufteilung — SF2400 Pro + SF1200
 
 **Wann startet und stoppt ein Hub?**
-Entladelogik für zwei parallele Speicher mit getrennten Fuse-Groups. 
+Wie funktioniert die Entladelogik für zwei parallele Speicher mit getrennten Fuse-Groups. Anhand des folgenden Beispiels zeige ich die Funktionsweise mit praktischen Zahlen.
 
 Zwei Parameter spielen eine Rolle, die im Ursprung nicht konfigurierrbar sind, ich aber durch einen [Fix konfigurierbar](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Entlade-Effizienz-steigern) gemacht habe (über die **const.py**). Mit diesen Parametern werden Schwellwerte zum Zusammenschalten oder Abschalten von Hubs ermittelt. IM Originalcode sind diese Parameter fixe Werte im Code,
 
@@ -52,7 +52,7 @@ Mit `DIV = 3` und `FACTOR = 2` ergeben sich folgende Schwellen:
 
 ### Wann startet der zweite Hub?
 
-Beide Hubs werden zusammengeschaltet, wenn das doppelte von **doptimal** vom schwächsten Gerät erreicht ist: Hier also **266W * 2 =532W**.
+Beide Hubs werden zusammengeschaltet, wenn das **doppelte** von **doptimal** vom schwächsten Gerät erreicht ist: Hier also **266W * 2 =532 W**.
 
 ### Wann stoppt der zweite Hub?
 
