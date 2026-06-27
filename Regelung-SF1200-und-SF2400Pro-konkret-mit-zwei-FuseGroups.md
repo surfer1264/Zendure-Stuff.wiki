@@ -44,7 +44,7 @@ doptimal = min(discharge_optimal, pwr_max // DIV)
 
 Mit `DIV = 3` und `FACTOR = 2` ergeben sich die Schwellen je nachdem, welches Gerät gerade das schwächste ist:
 
-| Geprüftes Gerät | `dstart` | **Stopp-Schwelle** (Nutzung von FACTOR) | `doptimal` (Nutzung von DIV) |
+| Geprüftes Gerät | `dstart` | **Stopp-Schwelle** <br>(Nutzung von FACTOR) | `doptimal`<br>(Nutzung von DIV) |
 |---|---|---|---|
 | **SF2400 Pro** schwächer | min(240, 120) = 120 | **240 W** | min(800, 400) = 400 |
 | **SF1200** schwächer | min(80, 80) = 80 | **160 W** | min(266, 266) = 266 |
