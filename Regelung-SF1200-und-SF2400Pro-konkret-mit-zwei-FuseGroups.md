@@ -26,6 +26,7 @@ Aus den Fuse-Grouo Werten werden zwei Schwellwerte abgeleitet,
 dstart   = min(discharge_start,   pwr_max // 10) , Abschaltschwelle
 doptimal = min(discharge_optimal, pwr_max // DIV), Grundlage für den Start eines zweiten Hubs 
 
+```
 
 
 <blockquote>
