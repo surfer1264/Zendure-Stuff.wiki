@@ -1,43 +1,42 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Zendure Lastaufteilung — SF2400 Pro + SF1200</h1>
-<p><strong>Wann startet und stoppt ein Hub?</strong>
+# Zendure Lastaufteilung — SF2400 Pro + SF1200
+
+**Wann startet und stoppt ein Hub?**
 Entladelogik für zwei parallele Speicher mit getrennten Fuse-Groups.
-Parameter: <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, <code>DISCHARGE_START_FACTOR = 2</code>. (siehe <code>const.py</code>)
+Parameter: `DISCHARGE_OPTIMAL_DIVISOR = 3`, `DISCHARGE_START_FACTOR = 2`. siehe `const.py`
 
 - um so größer <code>DISCHARGE_OPTIMAL_DIVISOR = 3</code>, um so schneller werden die Hubs zusammengeschaltet (Standard im Original => 4)
 - um so größer <code>DISCHARGE_START_FACTOR = 2</code>, um so später ein Hub wird abgeschaltet (Standard im Original => 1,5)
+- Achtung: um so enger die beiden Parameter zusammenrücken, um so wahrscheinlicher wird ein EIN/AUS-Pendeln eines Gerätes
 
+---
 
-<hr>
-<h2>1. Die Beispiel Konstellation</h2>
+## 1. Die Beispiel-Konstellation
 Ich habe mit Claude die verschiedenen Szenarien rechnen lassen.
-<p>Zwei Geräte, jedes in einer eigenen Fuse-Group. Die Fuse-Group ist die elektrische Obergrenze (Sicherung/Verkabelung); sie deckelt die nutzbare Leistung <em>unterhalb</em> dessen, was die Hardware könnte.</p>
+Zwei Geräte, jedes in einer eigenen Fuse-Group. Die Fuse-Group ist die elektrische Obergrenze (Sicherung/Verkabelung); sie deckelt die nutzbare Leistung *unterhalb* dessen, was die Hardware könnte.
 
-Gerät | Hardware-Max | Fuse-Group | Akku-Kapazität | pwr_max (effektiv)
--- | -- | -- | -- | --
-SF2400 Pro | 2400 W | 1200 W | 2,4 kWh | 1200 W
-SF1200 | 800 W | 800 W | 2,88 kWh | 800 W
+| Gerät | Hardware-Max | Fuse-Group | Kapazität | `pwr_max` (effektiv) |
+|---|---|---|---|---|
+| **SF2400 Pro** | 2400 W | 1200 W | 2,4 kWh | **1200 W** |
+| **SF1200** | 800 W | 800 W | 2,88 kWh | **800 W** |
+
+Beide Geräte sitzen in getrennten Fuse-Groups mit je einem Gerät. Damit gilt im Code:
+
+```
+pwr_max = min(Fuse-Group, Hardware-Limit)
+```
+
+Beim SF2400 Pro also **1200 W statt 2400 W**.
+
+---
 
 Aus den Fuse-Grouo Werten werden zwei Schwellwerte abgeleitet, 
 
-```python
+```
 # Schwellen werden aus pwr_max abgeleitet (vorsichtige Deckelung)
 dstart   = min(discharge_start,   pwr_max // 10) , Abschaltschwelle
 doptimal = min(discharge_optimal, pwr_max // DIV), Grundlage für den Start eines zweiten Hubs 
 
 ```
-
-
-<blockquote>
-<p><strong>Faustregel für diese Konstellation:</strong> Unter rund 480 W Gesamtlast (Anteil je &lt; 240 W) wird ein Gerät stillgelegt und das andere trägt allein — das ist gewollt und effizient. Ab ~540 W laufen beide stabil parallel.</p>
-<p>Der frühere Pendel-Effekt entsteht nur, wenn die Stopp-Schwelle fälschlich aus dem <strong>Hardware-Limit</strong> (2400 W → 480 W Schwelle) statt aus der <strong>Fuse-Group</strong> (1200 W → 240 W Schwelle) berechnet wird. Genau das behebt die vorsichtige <code>pwr_max</code>-Deckelung in <code>manager.py</code>.</p>
-</blockquote>
-<hr>
-<p><em>Quelle: Entladelogik <code>manager.py / power_discharge</code>. Alle Werte aus exakter Nachrechnung der Verteilschleife. Die Aufteilung folgt dem Gewicht <code>pwr_max × SoC</code>; reale SoC-Werte können die Anteile leicht verschieben, ändern aber nichts an der Start/Stopp-Logik.</em></p></body></html><!--EndFragment-->
-</body>
-</html>
-
 
 ## 2. Die zwei Schwellen, die alles steuern
 
