@@ -16,7 +16,7 @@ Das Script erfüllt zwei Aufgaben gleichzeitig in einem einzigen Prozess:
 2. **Live-Dashboard (Webserver):** Es stellt unter `http://localhost:8095`
    eine Weboberfläche bereit, die die aktuellen Geräte- und Akkudaten anzeigt
    und einen Leistungsverlauf (Solar, Ausgang, Ladestand) als Diagramm darstellt.
-3. **Benachrichtigungen** (Signal via CallMeBot)
+3. Optional: **Benachrichtigungen** (Signal via CallMeBot)
 
 **Der Clou**: Das Dashboard holt seine Daten vom Python-Server, **nicht** direkt
 vom Gerät.
