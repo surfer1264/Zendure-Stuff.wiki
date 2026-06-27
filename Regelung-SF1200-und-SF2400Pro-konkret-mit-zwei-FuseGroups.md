@@ -36,7 +36,7 @@ Beim SF800 Pro bleiebn **800 W**.
 ## 2. Die zwei Schwellen, die alles steuern
 
 ```python
-# Schwellen werden aus pwr_max abgeleitet (vorsichtige Deckelung)
+# Schwellen werden aus pwr_max abgeleitet 
 dstart   =   pwr_max // 10
 doptimal =   pwr_max // DIV
 ```
