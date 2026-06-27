@@ -49,6 +49,8 @@ Mit `DIV = 3` und `FACTOR = 2` ergeben sich die Schwellen je nachdem, welches Ge
 | **SF2400 Pro** schwächer | min(240, 120) = 120 | **240 W** | min(800, 400) = 400 |
 | **SF1200** schwächer | min(80, 80) = 80 | **160 W** | min(266, 266) = 266 |
 
+Beide Hubs werden zusammengeschaltet, wenn das doppelte von **doptimal** vom schwächsten Gerät erreicht ist: Hier also 532W.
+
 
 ```python
 # Abschalt-Schwelle und Akkumulator
@@ -56,6 +58,9 @@ Schwelle = dstart * FACTOR
 wenn Anteil < Schwelle:   pwr_low += (Schwelle - Anteil)
 wenn pwr_low > doptimal:  Gerät -> 0 W   (Stopp)
 ```
+- Wenn der SF1200 das schwächste Gerät ist gilt die Abschaltschwelle: 160W
+- Wenn der SF2400 das schwächste Gerät ist gilt die Abschaltschwelle: 240W
+
 
 ---
 
