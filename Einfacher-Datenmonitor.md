@@ -50,7 +50,7 @@ direkt angepasst werden:
 
 | Konstante       | Standardwert                                  | Bedeutung                                              |
 |-----------------|-----------------------------------------------|--------------------------------------------------------|
-| `DEVICE_URL`    | `http://192.168.178.143/properties/report`    | Adresse des Report-Endpunkts des Hubs               |
+| `DEVICE_URL`    | `http://IP_des_HUB/properties/report`         | Adresse des Report-Endpunkts des Hubs, ÄNDERN!         |
 | `POLL_INTERVAL` | `30`                                          | Abstand zwischen zwei Abfragen in Sekunden             |
 | `WEB_PORT`      | `8080`                                         | Port, unter dem das Dashboard erreichbar ist           |
 | `CSV_FILE`      | `zendure_log.csv`                              | Dateiname / Pfad der Geräte-CSV-Logdatei               |
@@ -59,7 +59,7 @@ direkt angepasst werden:
 | `PROPS`         | Liste der Geräte-Properties                    | Welche Werte aus dem Report geloggt werden             |
 
 
-**Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deiner Zendure ein.
+**Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deines Zendure Solarflow ein.
 
 ### Weitere Werte aufzeichnen
 
@@ -67,6 +67,8 @@ Möchtest du zusätzliche Geräte-Werte loggen, ergänze einfach den passenden
 Feldnamen in der Liste `PROPS`. Für zusätzliche Akku-Werte ergänze ihn in
 `PACK_FIELDS` (bei nicht-numerischen oder Integer-Feldern zusätzlich den Typ
 in `PACK_TYPES`).
+
+Wenn Du wissen willst, welche Daten Dein Hub liefert, dann gebe im Browser ein: `http://IP_des_HUB/properties/report`
 
 Beim nächsten Start passiert dann automatisch:
 
@@ -84,6 +86,8 @@ Spalten namentlich ansprechen.
 
 ### vom Gerät aufgezeichnet
 
+Aktuell im Script hinterlegt:
+
     PROPS = [
         "electricLevel", "packInputPower", "outputPackPower", "outputHomePower",
         "gridInputPower", "solarInputPower", "solarPower1", "solarPower2",
@@ -93,6 +97,8 @@ Spalten namentlich ansprechen.
     ]
 
 ### vom Akku aufgezeichnet
+
+Aktuell im Script hinterlegt:
 
     PACK_FIELDS = ["sn", "socLevel", "state", "power", "maxTemp",
                    "totalVol", "batcur", "maxVol", "minVol"]
@@ -168,7 +174,8 @@ https://sqlitebrowser.org/
 
 ### Hinweise zu einigen Werten
 
-Einige **Rohwerte** im Report sind umgewandelt. In der CSV/DB stehen immer die **Rohwerte**:
+Der Hub liefert einige Rohwerte, die noch nicht im Zielformat sind. Diese werden für die Anzeige umgewandelt.
+In der CSV/DB stehen immer die **Rohwerte**:
 
 | Feld                          | Rohwert | Bedeutung           |
 |-------------------------------|---------|---------------------|
@@ -222,4 +229,4 @@ Falls du die Daten in andere Tools einbinden willst:
 
 ## Hinweise
 
-Das Script loggt exakt EIN Gerät (Hub)
+Das Script loggt exakt EIN Gerät (Hub) mit seinem Akkustapel
