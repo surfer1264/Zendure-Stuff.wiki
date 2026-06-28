@@ -24,7 +24,7 @@ vom Gerät.
 Produktname, Seriennummer und Version werden dynamisch aus dem Report
 übernommen und in der Oberfläche angezeigt.
 
-[Das Script zum Download](https://github.com/surfer1264/Zendure-Stuff/blob/main/simplemon/zendure_dashboard)
+[Das Script zum Download](https://github.com/surfer1264/Zendure-Stuff/blob/main/simplemon/zendure_dashboard.py)
 
 ---
 
@@ -245,7 +245,11 @@ Angezeigt werden:
 - **Akku-Packs:** je Pack eine Karte mit Ladestand, Leistung, Spannung,
   Maximaltemperatur sowie min./max. Zellspannung und der Zelldifferenz
   (nützlich für die Beurteilung der Akku-Balance).
-
+- **Zellspannungen je Pack (Verlauf):** für jeden erkannten Akku-Pack ein
+  eigenes Liniendiagramm mit der niedrigsten und höchsten Zellspannung über die
+  Zeit. Die Diagramme werden dynamisch erzeugt – bei mehreren Packs erscheint
+  je Pack ein Diagramm. Hinweis: Das Gerät liefert nur min/max je Pack, nicht
+  die Spannung jeder einzelnen Zelle.
 ---
 
 
@@ -263,6 +267,7 @@ Falls du die Daten in andere Tools einbinden willst:
 | `/`         | Das Dashboard (HTML)                                          |
 | `/data`     | Letzter abgerufener Report als JSON (inkl. Zeitstempel)       |
 | `/history`  | Bis zu 200 letzte Verlaufspunkte (Zeit, SoC, Solar, Ausgang) |
+| `/packhistory?n=N` | min/max-Zellspannungsverlauf je Pack, gruppiert nach Seriennummer; N wie bei `/history` |
 
 ## Hinweise
 
