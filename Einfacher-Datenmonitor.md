@@ -13,9 +13,10 @@ Das Script erfüllt zwei Aufgaben gleichzeitig in einem einzigen Prozess:
    Report-Endpunkt des Geräts ab und speichert die Werte parallel in einer
    CSV-Datei (für Excel & Co.) und einer SQLite-Datenbank (für Auswertungen
    und den Verlauf).
-2. **Live-Dashboard (Webserver):** Es stellt unter `http://localhost:8080`
+2. **Live-Dashboard (Webserver):** Es stellt unter `http://localhost:8095`
    eine Weboberfläche bereit, die die aktuellen Geräte- und Akkudaten anzeigt
    und einen Leistungsverlauf (Solar, Ausgang, Ladestand) als Diagramm darstellt.
+3. Optional: **Benachrichtigungen** (Signal via CallMeBot)
 
 **Der Clou**: Das Dashboard holt seine Daten vom Python-Server, **nicht** direkt
 vom Gerät.
@@ -50,16 +51,26 @@ direkt angepasst werden:
 
 | Konstante       | Standardwert                                  | Bedeutung                                              |
 |-----------------|-----------------------------------------------|--------------------------------------------------------|
-| `DEVICE_URL`    | `http://IP_des_HUB/properties/report`         | Adresse des Report-Endpunkts des Hubs, ÄNDERN!         |
+| `DEVICE_URL`    | `http://192.168.178.143/properties/report`    | Adresse des Report-Endpunkts der Zendure               |
 | `POLL_INTERVAL` | `30`                                          | Abstand zwischen zwei Abfragen in Sekunden             |
-| `WEB_PORT`      | `8080`                                         | Port, unter dem das Dashboard erreichbar ist           |
+| `WEB_PORT`      | `8095`                                         | Port, unter dem das Dashboard erreichbar ist           |
 | `CSV_FILE`      | `zendure_log.csv`                              | Dateiname / Pfad der Geräte-CSV-Logdatei               |
 | `PACK_CSV_FILE` | `zendure_packs.csv`                            | Dateiname / Pfad der Akku-CSV (eine Zeile pro Pack)    |
 | `DB_FILE`       | `zendure_log.db`                               | Dateiname / Pfad der SQLite-Datenbank                  |
-| `PROPS`         | Liste der Geräte-Properties                    | Welche Werte aus dem Report geloggt werden             |
+| `RETENTION_DAYS`| `7`                                            | Gleitender DB-Bestand: ältere Zeilen werden gelöscht (CSV bleibt unbegrenzt) |
+| `MAX_POINTS`    | `600`                                          | Obergrenze der im Chart angezeigten Datenpunkte        |
+| `PROPS`         | Liste der Geräte-Properties                    | Welche Geräte-Werte aus dem Report geloggt werden      |
+| `PACK_FIELDS`   | Liste der Akku-Felder                          | Welche Werte je Akku-Pack geloggt werden               |
+| `PACK_TYPES`    | Typ-Zuordnung der Akku-Felder                  | SQLite-Spaltentyp je Pack-Feld (Standard: REAL)        |
+| `USE_SIGNAL`    | `False`                                        | Master-Schalter für Signal-Benachrichtigungen          |
+| `SIGNAL_PHONE`  | `+49170XXXXXXX`                                | Eigene Signal-Nummer (für CallMeBot)                   |
+| `SIGNAL_KEY`    | `DEIN_API_KEY`                                 | CallMeBot API-Key                                      |
+| `TEMP_WARN` / `TEMP_RESET`     | `45.0` / `30.0`               | Temperaturgrenze °C / Rücksetzgrenze                   |
+| `MIN_VOLT_WARN` / `MIN_VOLT_RESET` | `2.9` / `3.1`             | Zell-Unterspannungsgrenze V / Erholungsgrenze          |
+| `VOLL_SCHWELLE` / `ENTLADE_RESET`  | `99` / `90`               | „Akku voll"-Schwelle % / erneute Meldung erlaubt ab    |
 
 
-**Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deines Zendure Solarflow ein.
+**Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deines Zendure Solarflow ein. Damit kann man schon starten, mehr braucht man erstmal nicht. 
 
 ### Weitere Werte aufzeichnen
 
@@ -91,7 +102,7 @@ Aktuell im Script hinterlegt:
     PROPS = [
         "electricLevel", "packInputPower", "outputPackPower", "outputHomePower",
         "gridInputPower", "solarInputPower", "solarPower1", "solarPower2",
-        "solarPower3", "solarPower4", "remainOutTime", "packState",
+        "solarPower3", "solarPower4", "packState",
         "hyperTmp", "BatVolt", "outputLimit", "inputLimit", "socSet",
         "minSoc", "acMode", "rssi", "is_error",
     ]
@@ -117,24 +128,45 @@ python3 zendure_dashboard.py
 Danach im Browser öffnen:
 
 ```
-http://localhost:8080
+http://localhost:8095
 ```
 
 Auf der Konsole erscheint bei jeder Abfrage eine Statuszeile, z. B.:
 
 ```
 Logging http://192.168.178.143/properties/report alle 30s -> zendure_log.csv + zendure_log.db
-Dashboard:  http://localhost:8080
+Dashboard:  http://localhost:8095
 14:32:10  SoC=20%  Solar=0W  Out=0W
 ```
 
 Beenden mit `Strg + C`.
 
 > **Tipp:** Soll das Dashboard von anderen Geräten im Netzwerk erreichbar sein,
-> nutze die IP des PCs, auf dem das Script läuft, z. B. `http://192.168.178.50:8080`.
+> nutze die IP des PCs, auf dem das Script läuft, z. B. `http://192.168.178.50:8095`.
 > Der Server lauscht bereits auf allen Schnittstellen (`0.0.0.0`).
 
 ---
+## Benachrichtigungen (Signal via CallMeBot)
+
+Das Script kann bei drei Ereignissen eine Signal-Nachricht senden:
+
+- **Übertemperatur:** Gerätetemperatur über `TEMP_WARN` (Standard 45 °C).
+- **Zell-Unterspannung:** niedrigste Zellspannung eines Packs unter `MIN_VOLT_WARN` (Standard 2,9 V).
+- **Akku voll:** Ladestand erreicht `VOLL_SCHWELLE` (Standard 99 %).
+
+Jede Warnung wird **nur einmal** gesendet und erst dann wieder „scharf gestellt",
+wenn der Wert in den sicheren Bereich zurückkehrt (Hysterese über die
+`*_RESET`-Grenzen). Das verhindert wiederholte Nachrichten, wenn ein Wert um die
+Schwelle pendelt.
+
+**Aktivieren:** `USE_SIGNAL = True` setzen und `SIGNAL_PHONE` sowie `SIGNAL_KEY`
+eintragen. Der API-Key wird einmalig bei CallMeBot eingerichtet (siehe
+`callmebot.com`). Steht `USE_SIGNAL` auf `False`, werden keinerlei Nachrichten
+gesendet – das Logging und Dashboard laufen davon unberührt weiter.
+
+Beim Start wird – sofern aktiviert – eine kurze Testnachricht gesendet, damit du
+siehst, dass der Versand funktioniert.
+
 
 ## Erzeugte Daten
 
@@ -164,6 +196,13 @@ Enthält zwei Tabellen:
   möglich sind, werden hier Seriennummer, Ladestand, Leistung, Temperatur und
   Zellspannungen (`minVol` / `maxVol`) jedes einzelnen Packs gespeichert.
 
+Die DB hält nur einen **gleitenden Bestand** der letzten `RETENTION_DAYS` Tage
+vor (Standard 7). Ältere Zeilen werden beim Start und danach einmal täglich
+automatisch gelöscht, damit die Datenbank nicht unbegrenzt wächst und das
+Dashboard schnell bleibt. Die **CSV-Dateien sind davon ausgenommen** und dienen
+als vollständiges Langzeit-Archiv.
+
+
 Beispiel-Abfrage der letzten 10 Geräte-Datensätze:
 
 ```bash
@@ -174,8 +213,9 @@ https://sqlitebrowser.org/
 
 ### Hinweise zu einigen Werten
 
-Der Hub liefert einige Rohwerte, die noch nicht im Zielformat sind. Diese werden für die Anzeige umgewandelt.
-In der CSV/DB stehen immer die **Rohwerte**:
+Die meisten Werte werden als **Rohwerte** in CSV/DB gespeichert; das Dashboard
+rechnet sie für die Anzeige um. **Ausnahme:** Die Temperaturen werden bereits
+**vor dem Speichern** in ganze Grad Celsius umgewandelt.
 
 | Feld                          | Rohwert | Bedeutung           |
 |-------------------------------|---------|---------------------|
@@ -190,30 +230,27 @@ In der CSV/DB stehen immer die **Rohwerte**:
 
 ## Dashboard im Überblick
 
-Das Dashboard aktualisiert die Live-Werte alle 5 Sekunden (Daten stammen aus dem letzten Poll des Servers) und lädt den Verlauf einmal pro Minute neu.
-Das Dashboard-Diagramm zeigt die letzten 200 Datenpunkte aus der device-Tabelle. Wie viel Zeit das abdeckt, hängt direkt an deinem POLL_INTERVAL:
-Bei den Standard-30 Sekunden sind 200 Punkte ≈ 200 × 30 s = 6000 s ≈ 100 Minuten (gut 1,5 Stunden). Bei 60 s Intervall wären es ≈ 3,3 Stunden.
-Die einzelnen Linien können ein- und ausgeblendet werden durch Klick auf den jeweiligen Legendeneintrag
-
-**Wichtige Details zum Zusammenspiel:**
-
-Die Live-Kacheln oben (SoC, Solar usw.) aktualisieren sich alle 5s, zeigen aber nur den aktuellen Wert — keine Zeitachse.
-Das Verlaufsdiagramm wird alle 60 s neu geladen und holt dann wieder die letzten 200 Punkte. Es ist also ein gleitendes Fenster: Die ältesten Punkte fallen hinten raus, sobald neue dazukommen.
-
-**Wichtig zur Abgrenzung:** 
-
-Das LIMIT 200 betrifft nur die Anzeige im Diagramm. In der DB und CSV bleiben alle Datenpunkte dauerhaft erhalten — es wird nichts gelöscht. Du verlierst also keine Historie, sie wird nur nicht komplett im Live-Chart dargestellt.
+Das Dashboard aktualisiert die Live-Werte alle 5 Sekunden (Daten stammen aus
+dem letzten Poll des Servers) und lädt den Verlauf einmal pro Minute neu.
 
 Angezeigt werden:
 
 - **Geräte-Kacheln:** Ladestand, Solar ein, Ausgang Haus, Akku laden,
-  Akku entladen, Netz ein, Temperatur, Batteriespannung, Restlaufzeit, WLAN-Signal.
-- **Leistungsverlauf:** Solarleistung, Ausgangsleistung und Ladestand, Akku laden und Akku entladen jeweils als Linien­diagramm.
+  Akku entladen, Netz ein, Temperatur, Batteriespannung, WLAN-Signal.
+- **Leistungsverlauf:** Solar, Ausgang Haus, Akku laden (positiv) und Akku
+  entladen (negativ, nach unten) als Watt-Linien sowie der Ladestand (SoC) auf
+  einer zweiten Achse. Über die Schalter **200 / 400 / 600** rechts oben wählst
+  du, wie viele der jüngsten Messpunkte angezeigt werden (Start: 200). Einzelne
+  Linien lassen sich per Klick auf die Legende aus- und einblenden.
 - **Akku-Packs:** je Pack eine Karte mit Ladestand, Leistung, Spannung,
   Maximaltemperatur sowie min./max. Zellspannung und der Zelldifferenz
   (nützlich für die Beurteilung der Akku-Balance).
 
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/ace7fe07-a645-4b67-927c-26e403c558ed" />
+---
+
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/cc208606-47a0-4f22-9ba3-9d0be4300ce8" />
+
 
 ---
 
