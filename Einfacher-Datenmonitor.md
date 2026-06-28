@@ -24,7 +24,7 @@ vom Gerät.
 Produktname, Seriennummer und Version werden dynamisch aus dem Report
 übernommen und in der Oberfläche angezeigt.
 
-[Das Script zum Download](https://github.com/surfer1264/Zendure-Stuff/blob/main/simplemon/zendure_dashboard)
+[Das Script zum Download](https://github.com/surfer1264/Zendure-Stuff/blob/main/simplemon/zendure_dashboard.py)
 
 ---
 
