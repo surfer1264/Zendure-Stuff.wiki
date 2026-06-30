@@ -277,4 +277,5 @@ Falls du die Daten in andere Tools einbinden willst:
 
 ## Hinweise
 
-Das Script loggt exakt EIN Gerät (Hub) mit seinem Akkustapel
+Das Script loggt exakt EIN Gerät (Hub) mit seinem Akkustapel. 
+Für ein weiteres Gerät das Script kopieren, die CSV-Namen anpassen, die Ziel-DB anpassen, IP-Adresse anpassen und starten, wie oben beschrieben.
