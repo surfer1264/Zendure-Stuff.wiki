@@ -46,8 +46,9 @@ Produktname, Seriennummer und Version werden dynamisch aus dem Report
 
 ## Konfiguration
 
-Alle Einstellungen stehen als Konstanten oben im Script und können dort
-direkt angepasst werden:
+**Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deines Zendure Solarflow ein. **Damit kann man schon starten, mehr braucht man erstmal nicht.**
+
+Alle Einstellungen stehen als Konstanten oben im Script und können dort direkt angepasst werden:
 
 | Konstante       | Standardwert                                  | Bedeutung                                              |
 |-----------------|-----------------------------------------------|--------------------------------------------------------|
@@ -69,8 +70,6 @@ direkt angepasst werden:
 | `MIN_VOLT_WARN` / `MIN_VOLT_RESET` | `2.9` / `3.1`             | Zell-Unterspannungsgrenze V / Erholungsgrenze          |
 | `VOLL_SCHWELLE` / `ENTLADE_RESET`  | `99` / `90`               | „Akku voll"-Schwelle % / erneute Meldung erlaubt ab    |
 
-
-**Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deines Zendure Solarflow ein. Damit kann man schon starten, mehr braucht man erstmal nicht. 
 
 ### Weitere Werte aufzeichnen
 
