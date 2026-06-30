@@ -256,6 +256,8 @@ Angezeigt werden:
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/4e43b8c6-088b-4184-abf2-0b0d5b11d4a2" />
 
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/45d3632c-3f60-4d11-8a2d-255fe7282a9e" />
+
 
 
 
