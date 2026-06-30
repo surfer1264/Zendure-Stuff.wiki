@@ -7,7 +7,7 @@ Live-Dashboard im Browser darstellt.
 
 ## Was macht das Script
 
-Das Script erfüllt zwei Aufgaben gleichzeitig in einem einzigen Prozess:
+Das Script erfüllt drei Aufgaben gleichzeitig in einem einzigen Prozess:
 
 1. **Datenaufzeichnung (Logger):** Es ruft im eingestellten Intervall den
    Report-Endpunkt des Geräts ab und speichert die Werte parallel in einer
