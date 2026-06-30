@@ -31,14 +31,15 @@ Produktname, Seriennummer und Version werden dynamisch aus dem Report
 ## Voraussetzungen
 
 - **Python 3.7 oder neuer** (geprüft mit aktuellen 3.x-Versionen).
-  - https://www.python.org/downloads/
+  - z.B. https://www.python.org/downloads/ 
+  - z.B. unter Windows über den Microsoft Store laden
 - **Keine externen Pakete** – es wird ausschließlich die Python-Standard-
   bibliothek verwendet (`http.server`, `sqlite3`, `urllib`, `json`, `csv`).
 - Das Diagramm im Dashboard nutzt Chart.js, das per CDN nachgeladen wird.
   Dafür braucht der **Browser** (nicht der Python-Server) eine Internet-
   verbindung. Ohne Internet funktionieren Logging und Live-Werte trotzdem,
   nur das Verlaufsdiagramm bleibt leer.
-- Der Zendure-Hub muss im selben Netzwerk erreichbar sein und ihren Report unter
+- Der Zendure-Hub muss **im selben Netzwerk** erreichbar sein und ihren Report unter
   `http://<GERÄTE-IP>/properties/report` als JSON ausliefern.
   - nur zenSDK-fähige Geräte (nicht für Hyper, SF1200 und SF2000)
 
