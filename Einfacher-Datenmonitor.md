@@ -7,7 +7,7 @@ Live-Dashboard im Browser darstellt.
 
 ## Was macht das Script
 
-Das Script erfüllt zwei Aufgaben gleichzeitig in einem einzigen Prozess:
+Das Script erfüllt drei Aufgaben gleichzeitig in einem einzigen Prozess:
 
 1. **Datenaufzeichnung (Logger):** Es ruft im eingestellten Intervall den
    Report-Endpunkt des Geräts ab und speichert die Werte parallel in einer
@@ -31,14 +31,15 @@ Produktname, Seriennummer und Version werden dynamisch aus dem Report
 ## Voraussetzungen
 
 - **Python 3.7 oder neuer** (geprüft mit aktuellen 3.x-Versionen).
-  - https://www.python.org/downloads/
+  - z.B. https://www.python.org/downloads/ 
+  - z.B. unter Windows über den Microsoft Store laden
 - **Keine externen Pakete** – es wird ausschließlich die Python-Standard-
   bibliothek verwendet (`http.server`, `sqlite3`, `urllib`, `json`, `csv`).
 - Das Diagramm im Dashboard nutzt Chart.js, das per CDN nachgeladen wird.
   Dafür braucht der **Browser** (nicht der Python-Server) eine Internet-
   verbindung. Ohne Internet funktionieren Logging und Live-Werte trotzdem,
   nur das Verlaufsdiagramm bleibt leer.
-- Der Zendure-Hub muss im selben Netzwerk erreichbar sein und ihren Report unter
+- Der Zendure-Hub muss **im selben Netzwerk** erreichbar sein und ihren Report unter
   `http://<GERÄTE-IP>/properties/report` als JSON ausliefern.
   - nur zenSDK-fähige Geräte (nicht für Hyper, SF1200 und SF2000)
 
@@ -257,6 +258,8 @@ Angezeigt werden:
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/4e43b8c6-088b-4184-abf2-0b0d5b11d4a2" />
 
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/45d3632c-3f60-4d11-8a2d-255fe7282a9e" />
+
 
 
 
@@ -275,4 +278,5 @@ Falls du die Daten in andere Tools einbinden willst:
 
 ## Hinweise
 
-Das Script loggt exakt EIN Gerät (Hub) mit seinem Akkustapel
+Das Script loggt exakt EIN Gerät (Hub) mit seinem Akkustapel. 
+Für ein weiteres Gerät das Script kopieren, die CSV-Namen anpassen, die Ziel-DB anpassen, IP-Adresse anpassen und starten, wie oben beschrieben.
