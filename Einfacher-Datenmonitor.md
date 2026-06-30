@@ -55,6 +55,7 @@ Alle Einstellungen stehen als Konstanten oben im Script und können dort direkt 
 | `DEVICE_URL`    | `http://192.168.178.143/properties/report`    | Adresse des Report-Endpunkts der Zendure               |
 | `POLL_INTERVAL` | `30`                                          | Abstand zwischen zwei Abfragen in Sekunden             |
 | `WEB_PORT`      | `8095`                                         | Port, unter dem das Dashboard erreichbar ist           |
+| `Device Label`  | `Hub`                                         | Kurzer Gerätename im Energiefluss-Diagramm (Mittelknoten) |
 | `CSV_FILE`      | `zendure_log.csv`                              | Dateiname / Pfad der Geräte-CSV-Logdatei               |
 | `PACK_CSV_FILE` | `zendure_packs.csv`                            | Dateiname / Pfad der Akku-CSV (eine Zeile pro Pack)    |
 | `DB_FILE`       | `zendure_log.db`                               | Dateiname / Pfad der SQLite-Datenbank                  |
