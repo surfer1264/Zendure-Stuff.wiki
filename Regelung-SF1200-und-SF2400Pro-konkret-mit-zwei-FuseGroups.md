@@ -30,9 +30,9 @@ Beide Geräte sitzen in getrennten Fuse-Groups mit je einem Gerät. Die max. ver
 pwr_max = min(Fuse-Group, Hardware-Limit)
 ```
 
-Beim SF2400 Pro also **1200 W statt 2400 W**.
+Beim SF2400 Pro also **pwr_max=1200 W statt 2400 W**.
 
-Beim SF800 Pro bleiben **800 W**.
+Beim SF1200 bleiben **800 W**.
 
 ---
 
