@@ -57,7 +57,7 @@ def online(self) -&gt; bool:
 <li><strong>Reaktion der Steuerung:</strong> HEMS-aktiv → <code>connectionStatus = 2</code> → <code>online = False</code> → Gerät wird weder gestartet noch angesteuert. Die Integration überlässt Zendures HEMS die Kontrolle und übernimmt erst nach dem Timeout wieder.</li>
 </ul>
 
-<h2>6. Was der Verbindungsstatus für den SF1200 bedeutet</h2>
+<h2>6. Was der Verbindungsstatus für ein Legacy-Device (z.B. SF1200) bedeutet</h2>
 <p>Die beiden Geräteklassen haben <strong>unterschiedliche <code>connection</code>-Optionen</strong>:</p>
 <ul>
 <li><strong>ZendureLegacy</strong> (SF1200): <code>{0: "cloud", 1: "local"}</code> — kein ZenSDK</li>
