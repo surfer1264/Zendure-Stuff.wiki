@@ -51,4 +51,12 @@ Neben der Rest-SoC-Kapazität spielt auch die Leistungsfähigkeit in der Lastzut
 * der stärkere Hub trägt eine grössere Last
 * der Hub mit der höheren Restkapazität erhält eine höhere Lastzuteilung
 
+## Zu- und Abschaltschwellen
 
+Die Tabelle zeigt (nur) Vertreter der jeweiligen Leistungsklassen
+
+|Hub|pwr_max|Zuschaltschwelle|Abschaltschwelle|
+|---|---|---|---|
+|SF1200|800W|400W|120W|
+|Hyper|1200W|600W|240W|
+|SF2400|2400W|1200W|360W|
