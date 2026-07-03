@@ -27,4 +27,25 @@ Die Grenze liegt bei etwa **360 Watt Gesamtverbrauch**: Darunter wird ein Speich
 
 ## Übersicht Zuschalten
 
-Damit ein zweiter Speicher zugeschaltet wird, muss der Gesamtverbrauch über 600 Watt steigen. Solange das Haus nur 150 oder 300 Watt braucht, bleibt Speicher A also ruhig ausgeschaltet und Speicher B trägt die Last. Es gibt kein nervöses Hin- und Herschalten.
+Damit ein zweiter Speicher zugeschaltet wird, muss der Gesamtverbrauch in diesem Szenario **über 600 Watt** steigen. Solange das Haus nur 150 oder 300 Watt braucht, bleibt Speicher A also ruhig ausgeschaltet und Speicher B trägt die Last. Es gibt kein nervöses Hin- und Herschalten.
+
+## Komplexität der Regelung
+
+Das obige Szenario soll das Grundprinzip nur verdeutlichen. In der Realität sind die Setups viel komplexer und werden von zHA auch berücksichtigt.
+
+alle Mischbetriebe sind möglich:
+* Legacy-Devices (SF1200) und zenSDK-Devices (SF2400Pro)
+* PV-ladefähige HUbs (SF800Pro) und reine AC-ladefähige Hubs (SF2400AC+)
+* 2 Hubs parallel
+* 3 Hubs parallel
+* Hubstapel mit unterschiedl. Akkukonfigurationen
+
+
+
+Die Zuschalt- und Abschaltschwellwerte werden bestimmt von den Hardwaregrenzen der Hubs und werden im Mischbetrieb der Hubs von Z-HA auch berücksichtigt.
+
+Neben der Rest-SoC-Kapazität spielt auch die Leistungsfähigkeit in der Lastzuteilung eine Rolle:
+* der stärkere Hub trägt eine grössere Last
+* der Hub mit der höheren Restkapazität erhält eine höhere Lastzuteilung
+
+
