@@ -80,7 +80,7 @@ def online(self) -&gt; bool:
 <li>sendet daher keine <code>properties/energy</code>-Nachrichten,</li>
 <li>also bleibt <code>hemsState</code> bei ihm dauerhaft <strong>aus</strong>.</li>
 </ul>
-<p>Damit wird der <code>connectionStatus = 2</code>-Zweig (device.py 176-177) beim SF1200 <strong>nie</strong> durchlaufen. Der SF1200 kann also nie durch HEMS auf „nicht steuerbar" gesetzt werden.</p>
+<p>Damit wird der <code>connectionStatus = 2</code>-Zweig (device.py) beim SF1200 <strong>nie</strong> durchlaufen. Der SF1200 kann also nie durch HEMS auf „nicht steuerbar" gesetzt werden.</p>
 <h2>8. Die praktische Konsequenz</h2>
 <p>Für ein Zwei-Geräte-Setup ergibt sich ein <strong>asymmetrisches Verhalten</strong>:</p>
 
@@ -94,7 +94,7 @@ Von HA-Steuerung angesteuert | immer | nur wenn HEMS aus
 
 <p>Das heißt konkret: Falls beim SF2400Pro das Zendure-HEMS aktiv wird (er sendet <code>properties/energy</code>), zieht sich die HA-Integration von <strong>ihm</strong> zurück (<code>online = False</code>), steuert aber den <strong>SF1200 weiterhin normal</strong> weiter.</p>
 <h2>9. Was das für die Verteillogik bedeutet</h2>
-<p>In <code>powerChanged</code> (manager.py 440ff.) werden nur Geräte in die <code>charge</code>/<code>discharge</code>/<code>idle</code>-Listen aufgenommen, die tatsächlich Werte liefern. Ein Gerät, das wegen HEMS <code>online = False</code> ist, wird von der HA-Steuerung nicht angesteuert (device.py 472: <code>if not self.online: ...</code>).</p>
+<p>In <code>powerChanged</code> (manager.py 440ff.) werden nur Geräte in die <code>charge</code>/<code>discharge</code>/<code>idle</code>-Listen aufgenommen, die tatsächlich Werte liefern. Ein Gerät, das wegen HEMS <code>online = False</code> ist, wird von der HA-Steuerung nicht angesteuert (device.py: <code>if not self.online: ...</code>).</p>
 <p>Wenn also ein SF2400Pro ins HEMS wechselt:</p>
 <ul>
 <li>Er regelt sich selbst über Zendures HEMS.</li>
