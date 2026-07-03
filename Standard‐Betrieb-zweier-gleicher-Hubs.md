@@ -68,28 +68,3 @@ Die Tabelle zeigt (nur) Vertreter der jeweiligen Leistungsklassen
 |SF2400|2400W|1200W|360W|
 
 
-## Ein komplexeres Beispiel
-
-**ein Hyper und zwei SF800Pro**
-
-<ol>
-<li><strong>idle-Start</strong> (Zeile 607): sortiert nach SoC <strong>absteigend</strong> (<code>reverse=True</code>) → das Gerät mit dem <strong>höchsten</strong> SoC wird zuerst zugeschaltet.</li>
-<li><strong>discharge-Verteilung</strong> (Zeile 580): sortiert nach SoC <strong>aufsteigend</strong> → das schwächste Gerät ist <code>i==0</code> (relevant für die Hysterese).</li>
-</ol>
-<p>Bei <strong>gleichem SoC</strong> ist die Reihenfolge durch den stabilen Sort nicht eindeutig festgelegt — sie hängt von der Einfüge-Reihenfolge in die Listen ab. Das ist ein wichtiger Vorbehalt. Lass mich die vollständige dynamische Zuschaltung simulieren, ausgehend von einem Gerät.Jetzt habe ich alles. Lass mich noch die Leistungsaufteilung (nicht nur die Zuschaltung) für einen typischen Fall zeigen, damit das Bild vollständig ist.Hier ist die vollständige Analyse für deine Konstellation (1× Hyper 1200 W, 2× SF800 Pro je 800 W, gleicher SoC, DIV=4).</p>
-<h2>Geräteparameter</h2>
-
-Gerät | pwr_max | discharge_optimal (÷4) | discharge_start
--- | -- | -- | --
-Hyper | 1200 | 300 | 120
-SF800a | 800 | 200 | 80
-SF800b | 800 | 200 | 80
-
-
-<p>Der Hyper trägt also immer 3/7 der Last, jeder SF800 je 2/7. Die maximale Gesamtentladeleistung ist <strong>2800 W</strong> (Summe aller <code>pwr_max</code>).</p>
-<h2>Zusammengefasst</h2>
-<ul>
-<li><strong>2. Gerät zu</strong> bei ~400–600 W Gesamtlast, <strong>3. Gerät zu</strong> bei ~800–1000 W — die genaue Schwelle hängt bei gleichem SoC von der (nicht deterministischen) Startreihenfolge ab.</li>
-<li><strong>Aufteilung</strong> immer im Verhältnis 3:2:2 (Hyper:SF800:SF800), solange alle laufen und gleichen SoC haben.</li>
-<li><strong>Maximal 2800 W</strong> zusammen.</li>
-</ul>
