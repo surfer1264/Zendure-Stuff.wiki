@@ -2,7 +2,7 @@
 <body>
 
 <h2>1. Der Verbindungsstatus (<code>connectionStatus</code>)</h2>
-<p>Definiert in <code>device.py</code>, gesetzt durch die Methode <code>setStatus()</code> (Zeile 168-187). Es gibt <strong>acht</strong> Zustände, in Prioritätsreihenfolge geprüft:</p>
+<p>Definiert in <code>device.py</code>, gesetzt durch die Methode <code>setStatus()</code> (Zeile 168-187). Es gibt <strong>acht</strong> Zustände, :</p>
 
 Wert | Bedeutung | Bedingung
 -- | -- | --
