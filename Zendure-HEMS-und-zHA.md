@@ -21,7 +21,7 @@ def online(self) -&gt; bool:
     return self.connectionStatus.asInt &gt;= SmartMode.CONNECTED
 </code></pre>
 <p>Ein Gerät mit Status 0, 1, 2 oder 3 ist also <strong>nicht</strong> <code>online</code> — und das hat direkte Folgen für die Steuerung.</p>
-<h2>2. Ja, es gibt einen HEMS-Status (<code>hemsState</code>)</h2>
+<h2>2. HEMS-Status (<code>hemsState</code>)</h2>
 <p>Ein binärer Sensor (<code>device.py</code> Zeile 138). Der Lebenszyklus:</p>
 <p><strong>Gesetzt (an):</strong> Wenn eine MQTT-Nachricht auf dem Topic <code>properties/energy</code> eintrifft (<code>device.py</code> Zeile 336-338):</p>
 <pre><code class="language-python">case "properties/energy":
