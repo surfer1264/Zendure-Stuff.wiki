@@ -30,7 +30,7 @@ Annahme: Beide Hubs laufen. Was passiert in folgende 4 Lastszenarien:
 | 600 W | 288 W | 312 W | beide laufen |
 | 1200 W | 577 W | 623 W | beide laufen |
 
-Die Abschaltgrenze liegt bei etwa **180 Watt Gesamtverbrauch**: Darunter wird ein Speicher nach einem spezifischen Prozedere stillgelegt. 
+Die Abschaltgrenze liegt bei etwa **180 Watt eines Hubs**: Darunter wird ein Speicher nach einem spezifischen Prozedere stillgelegt. 
 
 ## Übersicht Zuschalten
 
