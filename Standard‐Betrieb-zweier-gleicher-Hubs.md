@@ -1,6 +1,6 @@
-# Wie sich zwei SF2400-Speicher die Last beim Entladen teilen
+# Wie sich zwei Hyper-Speicher die Last beim Entladen teilen
 
-**Eine Anlage:** Zwei SF2400-Speicher, beide auf 1200 Watt begrenzt (Fuse-Group 1200). Einstellung: „späte Aufteilung" (DIV = 4).
+**Eine Anlage:** Zwei Hyper-Speicher, beide auf 1200 Watt begrenzt (Fuse-Group 1200). 
 
 **Die Ladestände unterscheiden sich leicht:** Speicher A ist zu 65 % voll, Speicher B zu 70 %.
 
