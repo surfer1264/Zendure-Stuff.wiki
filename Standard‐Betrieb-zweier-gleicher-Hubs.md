@@ -8,7 +8,7 @@ Beispiel:
 
 ## Die drei Grundregeln
 
-Das System versucht ständig, den Stromverbrauch des Hauses zu decken, ohne Strom aus dem Netz zu ziehen. Dabei folgt es zwei einfachen Prinzipien:
+Das System versucht ständig, den Stromverbrauch des Hauses zu decken, ohne Strom aus dem Netz zu ziehen. Dabei folgt es einfachen Prinzipien:
 
 **Erstens — der vollere Speicher trägt mehr.** Weil Speicher B (70 %) etwas voller ist als Speicher A (65 %), bekommt B immer einen etwas größeren Anteil der Last. Das System gleicht so die Ladestände langsam an.
 
