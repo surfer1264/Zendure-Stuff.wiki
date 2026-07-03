@@ -1,0 +1,26 @@
+# Wie sich zwei SF2400-Speicher die Last beim Entladen teilen
+
+**Deine Anlage:** Zwei SF2400-Speicher, beide auf 1200 Watt begrenzt (Fuse-Group 1200). Einstellung: „späte Aufteilung" (DIV = 4).
+
+**Die Ladestände unterscheiden sich leicht:** Speicher A ist zu 65 % voll, Speicher B zu 70 %.
+
+## Die zwei Grundregeln in Alltagssprache
+
+Das System versucht ständig, den Stromverbrauch deines Hauses aus den Batterien zu decken, ohne Strom aus dem Netz zu ziehen. Dabei folgt es zwei einfachen Prinzipien:
+
+**Erstens — der vollere Speicher trägt mehr.** Weil Speicher B (70 %) etwas voller ist als Speicher A (65 %), bekommt B immer einen etwas größeren Anteil der Last. Das System gleicht so die Ladestände langsam an.
+
+**Zweitens — sehr kleine Anteile lohnen sich nicht.** Fällt der Anteil des schwächeren Speichers dauerhaft unter etwa **180 Watt**, wird dieser Speicher abgeschaltet, und der andere übernimmt die gesamte Last allein.
+
+Das System prüft immer nur den Speicher mit dem **niedrigeren** Ladestand — in deinem Fall Speicher A (65 %).
+
+## Übersicht
+
+| Gesamtverbrauch | Speicher A (65 %) | Speicher B (70 %) | Ergebnis |
+|---|---|---|---|
+| 150 W | schaltet ab | 150 W | B trägt allein |
+| 300 W | schaltet ab | 300 W | B trägt allein |
+| 600 W | 288 W | 312 W | beide laufen |
+| 1200 W | 577 W | 623 W | beide laufen |
+
+Die Grenze liegt bei etwa **360 Watt Gesamtverbrauch**: Darunter wird ein Speicher stillgelegt, darüber laufen beide zusammen.
