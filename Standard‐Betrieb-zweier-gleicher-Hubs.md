@@ -42,7 +42,7 @@ Fällt Speicher B unter 62% wird auf Speicher A umgeschaltet. Speicher A trägt 
 
 Das obige Szenario soll das Grundprinzip nur verdeutlichen und ist das einfachste Szenario. In der Realität sind die Setups viel komplexer und werden von zHA jedoch berücksichtigt.
 
-alle Mischbetriebe sind möglich:
+Alle Mischbetriebe sind möglich:
 * Legacy-Devices (SF1200) und zenSDK-Devices (SF2400Pro)
 * PV-ladefähige HUbs (SF800Pro) und reine AC-ladefähige Hubs (SF2400AC+)
 * 2 Hubs parallel
