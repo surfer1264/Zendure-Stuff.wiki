@@ -25,7 +25,7 @@ Gleichzeitig glättet der Sensor den Original-P1 und führt eine anpassbaren Hys
 **3 in 1 Lösung**
 
 * Sollwertanpassung
-* Hystereseanoassung
+* Hystereseanpassung
 * Glättung
 
 **Grundidee:**
