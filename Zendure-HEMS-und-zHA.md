@@ -103,8 +103,8 @@ Von HA-Steuerung angesteuert | immer | nur wenn HEMS aus
 </ul>
 <p>Das kann ein potenzieller Konfliktpunkt sein: Zwei Regler, die beide auf dasselbe P1-Signal reagieren könnten, ohne voneinander zu wissen. In der Praxis kann das unkritisch sein (der SF1200 hat ein um Faktor 10 langsameres Regelverhalten — aber falls man ein unerwartetes Regelverhalten sieht (z. B. Gegenregeln der beiden Geräte), wäre das die erste Stelle, die man prüfen würde.</p>
 <h2>Zusammengefasst</h2>
-<p>Für den SF1200 gilt: Er ist über MQTT (cloud oder local) angebunden, immer <code>online</code> und steuerbar, und der gesamte HEMS-Mechanismus ist für ihn <strong>wirkungslos</strong> — er kann gar nicht in den HEMS-Zustand geraten. Die HA-Integration steuert ihn durchgehend selbst.</p></body></html><!--EndFragment--> 
+<p>Für den SF1200 gilt: Er ist über MQTT (cloud oder local) angebunden, immer <code>online</code> und steuerbar, und der gesamte HEMS-Mechanismus ist für ihn <strong>wirkungslos</strong> — er kann gar nicht in den HEMS-Zustand geraten. Die HA-Integration steuert ihn durchgehend selbst. Für den SF2400Prp gilt (und jedes HEMs fähige Gerät: zHA ignoriert in HEMS zugeordnete Devices. Das kann nur einen Geben Prinzip wird durch Abprüfung des HEMS Status immer sichergestellt </p></body></html><!--EndFragment--> 
 </body>
 </html>
-Für den SF2400Prp gilt (und jedes HEMs fähige Gerät: zHA ignoriert in HEMS zugeordnete Devices. Das kann nur einen Geben Prinzip wird durch Abprüfung des HEMS Status immer sichergestellt.
+.
 
