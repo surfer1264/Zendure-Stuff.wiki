@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>Ich analysiere den Code zu Verbindungsstatus und HEMS. Lass mich systematisch suchen.Jetzt habe ich die States. Lass mich HEMS genau untersuchen — wo es gesetzt wird und wie die Steuerung darauf reagiert.Jetzt muss ich die zentrale Frage klären: <strong>Wie reagiert die Smart-Steuerung auf den HEMS-Status?</strong> Ich prüfe, ob <code>hemsState</code> in der Regelschleife (<code>powerChanged</code>, <code>power_discharge</code>) abgefragt wird.Jetzt prüfe ich, wo <code>online</code> in der Regelung verwendet wird — das ist die Brücke zwischen Verbindungsstatus und Steuerung.Jetzt habe ich alle Puzzleteile. Lass mich noch prüfen, wo <code>powerChanged</code> überhaupt aufgerufen wird und ob es eine <code>online</code>-Vorbedingung gibt, sowie die Stelle bei Zeile 259.Ich habe jetzt das vollständige Bild. Hier ist die Analyse.</p>
+
 <h2>1. Der Verbindungsstatus (<code>connectionStatus</code>)</h2>
 <p>Definiert in <code>device.py</code>, gesetzt durch die Methode <code>setStatus()</code> (Zeile 168-187). Es gibt <strong>acht</strong> Zustände, in Prioritätsreihenfolge geprüft:</p>
 
