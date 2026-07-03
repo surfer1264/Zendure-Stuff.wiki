@@ -12,7 +12,7 @@ Das System versucht ständig, den Stromverbrauch des Hauses aus den Batterien zu
 
 **Zweitens — sehr kleine Anteile lohnen sich nicht.** Fällt der Anteil des schwächeren Speichers dauerhaft unter etwa **180 Watt**, wird dieser Speicher abgeschaltet, und der andere übernimmt die gesamte Last allein.
 
-Das System prüft immer nur den Speicher mit dem **niedrigeren** Ladestand — in deinem Fall Speicher A (65 %).
+Das System prüft immer nur den Speicher mit dem **niedrigeren** Ladestand.
 
 ## Übersicht
 
