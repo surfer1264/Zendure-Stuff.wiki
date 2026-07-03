@@ -26,15 +26,15 @@ Das System prüft immer nur den Speicher mit dem **niedrigeren** Ladestand.
 | 600 W | 288 W | 312 W | beide laufen |
 | 1200 W | 577 W | 623 W | beide laufen |
 
-Die Grenze liegt bei etwa **360 Watt Gesamtverbrauch**: Darunter wird ein Speicher stillgelegt, darüber laufen beide zusammen.
+Die Abschaltgrenze liegt bei etwa **180 Watt Gesamtverbrauch**: Darunter wird ein Speicher nach einem spezifischen Prozedere stillgelegt. 
 
 ## Übersicht Zuschalten
 
-Damit ein zweiter Speicher zugeschaltet wird, muss der Gesamtverbrauch in diesem Szenario **über 600 Watt** steigen. Solange das Haus nur 150 oder 300 Watt braucht, bleibt Speicher A also ruhig ausgeschaltet und Speicher B trägt die Last. Es gibt kein nervöses Hin- und Herschalten.
+Damit ein zweiter Speicher zugeschaltet wird, muss der Gesamtverbrauch in diesem Szenario **über 600 Watt** steigen. Solange das Haus nur 150 oder 300 Watt braucht, bleibt Speicher A also ruhig ausgeschaltet und Speicher B trägt die Last. Es gibt kein nervöses Hin- und Herschalten. Ab 600W findet ein Zuschalten und eine Aufteilung statt.
 
 ## Komplexität der Regelung
 
-Das obige Szenario soll das Grundprinzip nur verdeutlichen. In der Realität sind die Setups viel komplexer und werden von zHA auch berücksichtigt.
+Das obige Szenario soll das Grundprinzip nur verdeutlichen und ist das einfachste Szenario. In der Realität sind die Setups viel komplexer und werden von zHA jedoch berücksichtigt.
 
 alle Mischbetriebe sind möglich:
 * Legacy-Devices (SF1200) und zenSDK-Devices (SF2400Pro)
