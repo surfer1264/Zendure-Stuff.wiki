@@ -1,12 +1,12 @@
 # Wie sich zwei SF2400-Speicher die Last beim Entladen teilen
 
-**Deine Anlage:** Zwei SF2400-Speicher, beide auf 1200 Watt begrenzt (Fuse-Group 1200). Einstellung: „späte Aufteilung" (DIV = 4).
+**Eine Anlage:** Zwei SF2400-Speicher, beide auf 1200 Watt begrenzt (Fuse-Group 1200). Einstellung: „späte Aufteilung" (DIV = 4).
 
 **Die Ladestände unterscheiden sich leicht:** Speicher A ist zu 65 % voll, Speicher B zu 70 %.
 
-## Die zwei Grundregeln in Alltagssprache
+## Die zwei Grundregeln
 
-Das System versucht ständig, den Stromverbrauch deines Hauses aus den Batterien zu decken, ohne Strom aus dem Netz zu ziehen. Dabei folgt es zwei einfachen Prinzipien:
+Das System versucht ständig, den Stromverbrauch des Hauses aus den Batterien zu decken, ohne Strom aus dem Netz zu ziehen. Dabei folgt es zwei einfachen Prinzipien:
 
 **Erstens — der vollere Speicher trägt mehr.** Weil Speicher B (70 %) etwas voller ist als Speicher A (65 %), bekommt B immer einen etwas größeren Anteil der Last. Das System gleicht so die Ladestände langsam an.
 
