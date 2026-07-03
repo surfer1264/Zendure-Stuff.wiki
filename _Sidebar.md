@@ -37,6 +37,7 @@
   * [Beispiel SF2400/SF1200](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelung-SF1200-und-SF2400Pro-konkret-mit-zwei-FuseGroups)
   * [P1 Regeler konfigurierbarer machen](https://github.com/surfer1264/Zendure-Stuff/wiki/P1-Sensor-in-Z‐HA-konfigurierbar-machen)
   * [HEMS und zHA](https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HEMS-und-zHA)
+  * [Regelbetrieb zHA mit zwei Hubs](https://github.com/surfer1264/Zendure-Stuff/wiki/Standard‐Betrieb-zweier-gleicher-Hubs)
 
 * [Monitoring / Hub Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
   * [Meine mqtt.yaml](https://github.com/surfer1264/Zendure-Stuff/wiki/Yaml-&-Co)
