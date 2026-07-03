@@ -1,5 +1,7 @@
 # Wie sich zwei Hyper-Speicher die Last beim Entladen teilen
 
+Beispiel:
+
 **Eine Anlage:** Zwei Hyper-Speicher, beide auf 1200 Watt begrenzt (Fuse-Group 1200). 
 
 **Die Ladestände unterscheiden sich leicht:** Speicher A ist zu 65 % voll, Speicher B zu 70 %.
