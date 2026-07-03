@@ -21,6 +21,8 @@ Das System prüft immer nur den Speicher mit dem **niedrigeren** Ladestand.
 
 ## Übersicht Abschalten
 
+Annahme: Beide Hubs laufen. Was passiert in folgende 4 Lastszenarien:
+
 | Gesamtverbrauch | Speicher A (65 %) | Speicher B (70 %) | Ergebnis |
 |---|---|---|---|
 | 150 W | schaltet ab | 150 W | B trägt allein |
