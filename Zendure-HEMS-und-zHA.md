@@ -35,7 +35,7 @@ def online(self) -&gt; bool:
 </code></pre>
 <p>Also: Solange Zendures HEMS regelmäßig Energie-Reports sendet, bleibt <code>hemsState</code> an; bleiben sie 60 s aus, gilt HEMS als beendet.</p>
 <h2>3. Wie die Smart-Steuerung auf HEMS reagiert</h2>
-<p>Hier ist der entscheidende Punkt — und die Reaktion ist <strong>indirekt, aber wirkungsvoll</strong>:</p>
+
 <p>Wenn <code>hemsState.is_on</code>, setzt <code>setStatus()</code> den <code>connectionStatus</code> auf <strong>2</strong> (Zeile 176-177). Der Wert 2 liegt <strong>unter</strong> <code>CONNECTED = 10</code>. Damit wird <code>online</code> = <strong>False</strong>.</p>
 <p>Und ein nicht-<code>online</code>-Gerät wird von der Steuerung ausgeschlossen:</p>
 <p><strong>a) Kein Start der Operation</strong>, wenn <em>alle</em> Geräte HEMS-aktiv (oder sonst offline) sind (<code>manager.py</code> Zeile 259):</p>
