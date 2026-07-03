@@ -67,4 +67,9 @@ Die Tabelle zeigt (nur) Vertreter der jeweiligen Leistungsklassen
 |Hyper|1200W|600W|180W|
 |SF2400|2400W|1200W|360W|
 
+## Beispiele
+
+* [der Standardbetrieb am einfachen Beispiel mit zwei gleichen Hubs](https://github.com/surfer1264/Zendure-Stuff/wiki/Standard‐Betrieb-zweier-gleicher-Hubs)
+* [Leistungsverteilung in Live mit HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Leistungsverteilung-mit-Z‐HA)
+* [z-HA eine komplexes Beispiel](https://github.com/surfer1264/Zendure-Stuff/wiki/Lastverteilung-z‐HA-ein-komplexes-Beispiel)
 
