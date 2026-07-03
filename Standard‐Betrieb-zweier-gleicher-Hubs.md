@@ -4,13 +4,16 @@
 
 **Die Ladestände unterscheiden sich leicht:** Speicher A ist zu 65 % voll, Speicher B zu 70 %.
 
-## Die zwei Grundregeln
+## Die drei Grundregeln
 
 Das System versucht ständig, den Stromverbrauch des Hauses aus den Batterien zu decken, ohne Strom aus dem Netz zu ziehen. Dabei folgt es zwei einfachen Prinzipien:
 
 **Erstens — der vollere Speicher trägt mehr.** Weil Speicher B (70 %) etwas voller ist als Speicher A (65 %), bekommt B immer einen etwas größeren Anteil der Last. Das System gleicht so die Ladestände langsam an.
 
 **Zweitens — sehr kleine Anteile lohnen sich nicht.** Fällt der Anteil des schwächeren Speichers dauerhaft unter etwa **180 Watt**, wird dieser Speicher abgeschaltet, und der andere übernimmt die gesamte Last allein.
+
+**Drittens - Akkukapazitäten werden gleichmäßig abgebaut. Die Differenz zwischen zwei Systemen soll nicht mehr als 3% betragen. Im Niedriglastbereich wechselt die Entladung zwischen den Hubs hin und her. SO soll eine gleichmäßige Entladung in effizienten Lastbereichen sichergestellt werden.
+
 
 Das System prüft immer nur den Speicher mit dem **niedrigeren** Ladestand.
 
