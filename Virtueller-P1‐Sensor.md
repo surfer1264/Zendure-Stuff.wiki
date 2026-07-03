@@ -20,7 +20,13 @@ Der Sollwert wird direkt im (virtuellen) Sensor berücksichtigt.  Der Sollwert w
 
 Die Regelung „denkt“, sie regelt auf **0 W**, tatsächlich wird jedoch **auf einen beliebigen Sollwert optimiert**.
 
-Gleichzeitig glättet der Sensor den Original-P1.
+Gleichzeitig glättet der Sensor den Original-P1 und führt eine anpassbaren Hysterese ein.
+
+**3 in 1 Lösung**
+
+* Sollwertanpassung
+* Hystereseanoassung
+* Glättung
 
 **Grundidee:**
 
