@@ -14,7 +14,7 @@ Das System versucht ständig, den Stromverbrauch des Hauses aus den Batterien zu
 
 Das System prüft immer nur den Speicher mit dem **niedrigeren** Ladestand.
 
-## Übersicht
+## Übersicht Abschalten
 
 | Gesamtverbrauch | Speicher A (65 %) | Speicher B (70 %) | Ergebnis |
 |---|---|---|---|
@@ -24,3 +24,7 @@ Das System prüft immer nur den Speicher mit dem **niedrigeren** Ladestand.
 | 1200 W | 577 W | 623 W | beide laufen |
 
 Die Grenze liegt bei etwa **360 Watt Gesamtverbrauch**: Darunter wird ein Speicher stillgelegt, darüber laufen beide zusammen.
+
+## Übersicht Zuschalten
+
+Damit ein zweiter Speicher zugeschaltet wird, muss der Gesamtverbrauch über 600 Watt steigen. Solange das Haus nur 150 oder 300 Watt braucht, bleibt Speicher A also ruhig ausgeschaltet und Speicher B trägt die Last. Es gibt kein nervöses Hin- und Herschalten.
