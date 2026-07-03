@@ -34,20 +34,9 @@ Wer mehr wissen will ………
 https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HA-Basics
 
 
-**1.2.5 funktioniert bei mir fehlerfrei**, wenn auch mit einer privaten Anpassung an die neuesten Gerätegenerationen, die Integration ist nämlich noch nicht offiziell in ZHA freigegeben. Läuft bei mir aber trotzdem schon. 
-
-https://github.com/surfer1264/Zendure-SF2400Pro/wiki/Z%E2%80%90HA-Hack
-
 
 Am Ende ein Impuls für **alle Interessierten**
 
-
-HEMS2.0 soll am 30.4. kommen ...hieß es mal
-
-https://forum.zendure.com/d/22597
-
-Lets see and wait
-Lets wait and see
 
 
 
