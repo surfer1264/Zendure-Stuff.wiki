@@ -58,5 +58,5 @@ Die Tabelle zeigt (nur) Vertreter der jeweiligen Leistungsklassen
 |Hub|pwr_max|Zuschaltschwelle|Abschaltschwelle|
 |---|---|---|---|
 |SF1200|800W|400W|120W|
-|Hyper|1200W|600W|240W|
+|Hyper|1200W|600W|180W|
 |SF2400|2400W|1200W|360W|
