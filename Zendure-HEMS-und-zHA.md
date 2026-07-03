@@ -55,6 +55,5 @@ def online(self) -&gt; bool:
 <li><strong>HEMS-Status:</strong> existiert als binärer Sensor, an durch <code>properties/energy</code>, aus durch 60-s-Timeout.</li>
 <li><strong>Reaktion der Steuerung:</strong> HEMS-aktiv → <code>connectionStatus = 2</code> → <code>online = False</code> → Gerät wird weder gestartet noch angesteuert. Die Integration überlässt Zendures HEMS die Kontrolle und übernimmt erst nach dem Timeout wieder.</li>
 </ul>
-<p>Ein Hinweis am Rande: Es gibt eine kleine Inkonsistenz im Code — an Zeile 338 wird <code>self.hemsStateUpdated</code> gesetzt (in <code>mqttMessage</code>), aber in <code>create_entities</code> Zeile 139 heißt das Attribut <code>self.hemsStateUpdate</code> (ohne „d"). Der Manager liest <code>hemsStateUpdated</code> (Zeile 307). Das funktioniert nur, weil <code>hemsStateUpdated</code> beim ersten <code>properties/energy</code> dynamisch angelegt wird — der Initialwert <code>hemsStateUpdate</code> in Zeile 139 wird nie genutzt. Falls du magst, kann ich das genauer prüfen, aber es ist eher ein kosmetischer Fehler als ein funktionaler.</p></body></html><!--EndFragment-->
 </body>
 </html>
