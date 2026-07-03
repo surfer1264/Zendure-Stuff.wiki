@@ -29,6 +29,10 @@ Tipps und Tricks zur Installation von Zendure-HA
 Das Trouble-Shooting Guide von KieftC
 * [Trouble Shooting](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot-&-Mini-Anleitung)
 
+Wie funktioniert die Regelung eigentlich genau?
+
+* https://github.com/surfer1264/Zendure-Stuff/wiki/Standard%E2%80%90Betrieb-zweier-gleicher-Hubs
+
 -----
 ## Home-Assistent-und Z-HA-Hacks und Lösungs-Anpassungen ( muss man nicht machen !)
 
