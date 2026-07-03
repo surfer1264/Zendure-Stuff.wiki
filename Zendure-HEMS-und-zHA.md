@@ -2,7 +2,7 @@
 <body>
 
 <h2>1. Der Verbindungsstatus (<code>connectionStatus</code>)</h2>
-<p>Definiert in <code>device.py</code>, gesetzt durch die Methode <code>setStatus()</code> (Zeile 168-187). Es gibt <strong>acht</strong> Zustände, :</p>
+<p>Definiert in <code>device.py</code>, gesetzt durch die Methode <code>setStatus()</code>. Es gibt <strong>acht</strong> Zustände, :</p>
 
 Wert | Bedeutung | Bedingung
 -- | -- | --
@@ -15,35 +15,35 @@ Wert | Bedeutung | Bedingung
 12 | ZenSDK verbunden | connection.value == ZENSDK
 
 
-<p>Die Werte <strong>≥ 10</strong> (<code>SmartMode.CONNECTED = 10</code>) gelten als „verbunden/steuerbar". Genau das prüft die <code>online</code>-Property (Zeile 520-522):</p>
+<p>Die Werte <strong>≥ 10</strong> (<code>SmartMode.CONNECTED = 10</code>) gelten als „verbunden/steuerbar". Genau das prüft die <code>online</code>-Property:</p>
 <pre><code class="language-python">@property
 def online(self) -&gt; bool:
     return self.connectionStatus.asInt &gt;= SmartMode.CONNECTED
 </code></pre>
 <p>Ein Gerät mit Status 0, 1, 2 oder 3 ist also <strong>nicht</strong> <code>online</code> — und das hat direkte Folgen für die Steuerung.</p>
 <h2>2. HEMS-Status (<code>hemsState</code>)</h2>
-<p>Ein binärer Sensor (<code>device.py</code> Zeile 138). Der Lebenszyklus:</p>
-<p><strong>Gesetzt (an):</strong> Wenn eine MQTT-Nachricht auf dem Topic <code>properties/energy</code> eintrifft (<code>device.py</code> Zeile 336-338):</p>
+<p>Ein binärer Sensor (<code>device.py</code>). Der Lebenszyklus:</p>
+<p><strong>Gesetzt (an):</strong> Wenn eine MQTT-Nachricht auf dem Topic <code>properties/energy</code> eintrifft (<code>device.py</code>):</p>
 <pre><code class="language-python">case "properties/energy":
     self.hemsState.update_value(1)
     self.hemsStateUpdated = datetime.now()
 </code></pre>
 <p>Diese Nachricht kommt, wenn das <strong>Zendure-eigene HEMS</strong> (Home Energy Management System) aktiv ist und das Gerät selbst steuert.</p>
-<p><strong>Zurückgesetzt (aus):</strong> Im Manager-Refresh (<code>manager.py</code> Zeile 307-308), wenn seit dem letzten <code>properties/energy</code> mehr als <code>HEMSOFF_TIMEOUT = 60</code> Sekunden vergangen sind:</p>
+<p><strong>Zurückgesetzt (aus):</strong> Im Manager-Refresh (<code>manager.py</code>), wenn seit dem letzten <code>properties/energy</code> mehr als <code>HEMSOFF_TIMEOUT = 60</code> Sekunden vergangen sind:</p>
 <pre><code class="language-python">if device.hemsState.is_on and (time - device.hemsStateUpdated).total_seconds() &gt; HEMSOFF_TIMEOUT:
     device.hemsState.update_value(0)
 </code></pre>
 <p>Also: Solange Zendures HEMS regelmäßig Energie-Reports sendet, bleibt <code>hemsState</code> an; bleiben sie 60 s aus, gilt HEMS als beendet.</p>
 <h2>3. Wie die Smart-Steuerung auf HEMS reagiert</h2>
 
-<p>Wenn <code>hemsState.is_on</code>, setzt <code>setStatus()</code> den <code>connectionStatus</code> auf <strong>2</strong> (Zeile 176-177). Der Wert 2 liegt <strong>unter</strong> <code>CONNECTED = 10</code>. Damit wird <code>online</code> = <strong>False</strong>.</p>
+<p>Wenn <code>hemsState.is_on</code>, setzt <code>setStatus()</code> den <code>connectionStatus</code> auf <strong>2</strong> . Der Wert 2 liegt <strong>unter</strong> <code>CONNECTED = 10</code>. Damit wird <code>online</code> = <strong>False</strong>.</p>
 <p>Und ein nicht-<code>online</code>-Gerät wird von der Steuerung ausgeschlossen:</p>
-<p><strong>a) Kein Start der Operation</strong>, wenn <em>alle</em> Geräte HEMS-aktiv (oder sonst offline) sind (<code>manager.py</code> Zeile 259):</p>
+<p><strong>a) Kein Start der Operation</strong>, wenn <em>alle</em> Geräte HEMS-aktiv (oder sonst offline) sind (<code>manager.py</code>):</p>
 <pre><code class="language-python">if operation != ManagerMode.OFF and all(not d.online for d in self.devices):
     _LOGGER.warning("No devices online, not possible to start the operation")
     return
 </code></pre>
-<p><strong>b) Kein Setpoint-Schreiben</strong> in den Geräte-Methoden. <code>device.py</code> Zeile 472:</p>
+<p><strong>b) Kein Setpoint-Schreiben</strong> in den Geräte-Methoden. <code>device.py</code>:</p>
 <pre><code class="language-python">if not self.online or self.socSet.asNumber == 0 or self.kWh == 0:
     ...   # Gerät wird nicht angesteuert
 </code></pre>
