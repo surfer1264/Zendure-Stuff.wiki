@@ -4,7 +4,7 @@ Die Leistugsverteilung mit HEMS folgt sehr einfachen Prinzipien über mehrere An
 -----
 Z-HA verfolgt eine **intelligente Strategie der Leistungsverteilung**, die sie sich an den folgenden drei Beispielen ablesen lässt.
 
-Ein SF1200 und ein SF2400 Pro teilen sich artig die Arbeit. Alt und Neu in bester Harmonie.
+Ein SF1200 und ein SF2400 Pro teilen sich die Arbeit. Alt und Neu in bester Harmonie.
 
 **Beispiel Niedriglast** - immer im Wechsel
 
