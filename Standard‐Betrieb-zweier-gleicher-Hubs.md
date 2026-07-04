@@ -1,12 +1,12 @@
-# Wie sich zwei Hyper-Speicher die Last beim Entladen teilen
+# Wie regelt Zendure-HA, wie erfolgt die Lastverteilung
 
-Beispiel:
+Am folgenden konkreten Beispiel wird dies erläutert:
 
-**Eine Anlage:** Zwei Hyper-Speicher, beide auf 1200 Watt begrenzt (Fuse-Group 1200). 
+**Eine Anlage:** Zwei Hyper-Speicher, beide auf 1200 Watt begrenzt (Fuse-Group 1200). Gleiche Speicherausstattung.
 
 **Die Ladestände unterscheiden sich leicht:** Speicher A ist zu 65 % voll, Speicher B zu 70 %.
 
-## Die drei Grundregeln
+## Die drei Grundprinzipien
 
 Das System versucht ständig, den Stromverbrauch des Hauses zu decken, ohne Strom aus dem Netz zu ziehen. Dabei folgt es einfachen Prinzipien:
 
