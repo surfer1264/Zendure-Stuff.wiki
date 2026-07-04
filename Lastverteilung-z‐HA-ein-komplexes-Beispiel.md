@@ -8,9 +8,9 @@
 
 ## Regeln
 
-Das System deckt den Stromverbrauch des Hauses und zieht dabei möglichst keinen Strom aus dem Netz. Es folgt drei einfachen Grundsätzen:
+Das System deckt den Verbrauch des Hauses und zieht dabei möglichst keine Energie aus dem Netz. Es folgt drei einfachen Grundsätzen:
 
-**1. Nicht mehr Speicher als nötig.** Bei geringem Verbrauch läuft nur ein Speicher. Erst wenn die Last steigt, kommen weitere dazu. Das spart Effizienzverluste, die entstehen, wenn ein Speicher nur eine winzige Leistung liefern müsste.
+**1. Nicht mehr Speicher als nötig.** Bei geringem Verbrauch läuft nur ein Speicher. Erst wenn die Last steigt, kommen weitere dazu. Das verhindert Effizienzverluste, die entstehen, wenn ein Speicher nur eine winzige Leistung liefern müsste.
 
 **2. Der Hyper trägt am meisten.** Weil der Hyper mehr Leistung kann (1200 gegen 800 Watt), bekommt er einen größeren Anteil. Bei gleichem Ladestand verteilt sich die Last im Verhältnis **Hyper : SF800 : SF800 = 3 : 2 : 2**.
 
