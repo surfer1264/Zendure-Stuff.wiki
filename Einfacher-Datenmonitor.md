@@ -26,6 +26,8 @@ Produktname, Seriennummer und Version werden dynamisch aus dem Report
 
 [Das Script zum Download](https://github.com/surfer1264/Zendure-Stuff/blob/main/simplemon/zendure_dashboard.py)
 
+[Konfigurationsdatei zum Download](https://github.com/surfer1264/Zendure-Stuff/blob/main/simplemon/config.py)
+
 ---
 
 ## Voraussetzungen
@@ -47,31 +49,41 @@ Produktname, Seriennummer und Version werden dynamisch aus dem Report
 
 ## Konfiguration
 
-**Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deines Zendure Solarflow ein. **Damit kann man schon starten, mehr braucht man erstmal nicht.**
+Alle Einstellungen stehen in der separaten Datei **`config.py`**, die im selben
+Ordner wie `zendure_dashboard.py` liegen muss. Nur dort etwas ändern – das
+Hauptscript muss nicht angefasst werden und kann bei einem Update einfach ersetzt
+werden, ohne dass deine Einstellungen verloren gehen.
 
-Alle Einstellungen stehen als Konstanten oben im Script und können dort direkt angepasst werden:
+Fehlt `config.py` oder ist ein Eintrag nicht vorhanden, bricht das Script beim
+Start mit einer klaren Fehlermeldung ab (statt eines kryptischen Absturzes).
+
+Die folgenden Werte werden in `config.py` gesetzt:
 
 | Konstante       | Standardwert                                  | Bedeutung                                              |
 |-----------------|-----------------------------------------------|--------------------------------------------------------|
 | `DEVICE_URL`    | `http://192.168.178.143/properties/report`    | Adresse des Report-Endpunkts der Zendure               |
 | `POLL_INTERVAL` | `30`                                          | Abstand zwischen zwei Abfragen in Sekunden             |
-| `WEB_PORT`      | `8095`                                         | Port, unter dem das Dashboard erreichbar ist           |
-| `Device Label`  | `Hub`                                         | Kurzer Gerätename im Energiefluss-Diagramm (Mittelknoten) |
+| `WEB_PORT`      | `8085`                                         | Port, unter dem das Dashboard erreichbar ist           |
+| `DEVICE_LABEL`  | `Hub`                                       | Kurzer Gerätename im Energiefluss-Diagramm (Mittelknoten) |
 | `CSV_FILE`      | `zendure_log.csv`                              | Dateiname / Pfad der Geräte-CSV-Logdatei               |
 | `PACK_CSV_FILE` | `zendure_packs.csv`                            | Dateiname / Pfad der Akku-CSV (eine Zeile pro Pack)    |
 | `DB_FILE`       | `zendure_log.db`                               | Dateiname / Pfad der SQLite-Datenbank                  |
 | `RETENTION_DAYS`| `7`                                            | Gleitender DB-Bestand: ältere Zeilen werden gelöscht (CSV bleibt unbegrenzt) |
 | `MAX_POINTS`    | `600`                                          | Obergrenze der im Chart angezeigten Datenpunkte        |
-| `PROPS`         | Liste der Geräte-Properties                    | Welche Geräte-Werte aus dem Report geloggt werden      |
-| `PACK_FIELDS`   | Liste der Akku-Felder                          | Welche Werte je Akku-Pack geloggt werden               |
-| `PACK_TYPES`    | Typ-Zuordnung der Akku-Felder                  | SQLite-Spaltentyp je Pack-Feld (Standard: REAL)        |
+| `WRITE_CSV`     | `True`                                         | CSV-Dateien schreiben (`False` = nur DB, keine CSV)    |
+| `QUIET`         | `False`                                        | `True` unterdrückt Routine-Meldungen; Fehler, DB-Migration und Startmeldungen erscheinen immer |
 | `USE_SIGNAL`    | `False`                                        | Master-Schalter für Signal-Benachrichtigungen          |
 | `SIGNAL_PHONE`  | `+49170XXXXXXX`                                | Eigene Signal-Nummer (für CallMeBot)                   |
 | `SIGNAL_KEY`    | `DEIN_API_KEY`                                 | CallMeBot API-Key                                      |
-| `TEMP_WARN` / `TEMP_RESET`     | `45.0` / `30.0`               | Temperaturgrenze °C / Rücksetzgrenze                   |
+| `TEMP_WARN` / `TEMP_RESET`     | `45.0` / `35.0`               | Temperaturgrenze °C / Rücksetzgrenze                   |
 | `MIN_VOLT_WARN` / `MIN_VOLT_RESET` | `2.9` / `3.1`             | Zell-Unterspannungsgrenze V / Erholungsgrenze          |
 | `VOLL_SCHWELLE` / `ENTLADE_RESET`  | `99` / `90`               | „Akku voll"-Schwelle % / erneute Meldung erlaubt ab    |
 
+Die Felddefinitionen `PROPS`, `PACK_FIELDS` und `PACK_TYPES` sind technischer
+Natur (Datenbankstruktur) und stehen weiterhin **im Hauptscript**, nicht in
+`config.py` – sie bestimmen, welche Werte geloggt werden.
+
+**Wichtigster Schritt:** Trage bei `DEVICE_URL` die IP-Adresse deiner Zendure ein.
 
 ### Weitere Werte aufzeichnen
 
@@ -119,6 +131,8 @@ Aktuell im Script hinterlegt:
 ---
 
 ## Start
+
+Stelle sicher, dass **`config.py` und `zendure_dashboard.py` im selben Ordner**
 
 Im Verzeichnis des Scripts ausführen:
 
@@ -251,8 +265,14 @@ Angezeigt werden:
   Zeit. Die Diagramme werden dynamisch erzeugt – bei mehreren Packs erscheint
   je Pack ein Diagramm. Hinweis: Das Gerät liefert nur min/max je Pack, nicht
   die Spannung jeder einzelnen Zelle.
----
+- **Arbeit heute (kWh):** Tages-Kacheln für Solar, Haus, Netz, Akku geladen und
+  entladen, plus ein Tagesbalken-Diagramm über die vorgehaltenen Tage. Die
+  Energie wird aus den Leistungswerten integriert (Leistung × Zeit), da das
+  Gerät keine eigenen Energiezähler liefert. Zeitlücken durch Geräteausfälle
+  werden dabei verworfen. Der Zeitraum reicht so weit zurück, wie die DB Daten
+  vorhält (`RETENTION_DAYS`).
 
+---
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/cc208606-47a0-4f22-9ba3-9d0be4300ce8" />
 
