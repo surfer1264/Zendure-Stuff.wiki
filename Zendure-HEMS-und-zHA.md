@@ -2,7 +2,7 @@
 <body>
 
 <h2>1. Der Verbindungsstatus (<code>connectionStatus</code>)</h2>
-<p>Definiert in <code>device.py</code>, gesetzt durch die Methode <code>setStatus()</code>. Es gibt <strong>acht</strong> Zustände, :</p>
+<p>Definiert in <code>device.py</code>, gesetzt durch die Methode <code>setStatus()</code>. Es gibt <strong>acht</strong> Zustände :</p>
 
 Wert | Bedeutung | Bedingung
 -- | -- | --
@@ -70,7 +70,7 @@ def online(self) -&gt; bool:
 <li><strong>Status 10</strong> („cloud"), im Standardfall über Cloud-MQTT</li>
 </ul>
 <p>Beide Werte sind <strong>≥ 10 = CONNECTED</strong>, also ist der SF1200 <strong><code>online</code> = True</strong> und wird von der Steuerung normal angesteuert.</p>
-<p>Der ZenSDK-Zweig (<code>connectionStatus = 12</code>, Zeile 180-181) wird beim SF1200 <strong>nie</strong> erreicht, weil <code>self.connection.value</code> bei ihm nur 0 oder 1 sein kann, nie 2 (<code>ZENSDK</code>). Für ihn gilt also immer die MQTT-Anbindung.</p>
+<p>Der ZenSDK-Zweig (<code>connectionStatus = 12</code>) wird beim SF1200 <strong>nie</strong> erreicht, weil <code>self.connection.value</code> bei ihm nur 0 oder 1 sein kann, nie 2 (<code>ZENSDK</code>). Für ihn gilt also immer die MQTT-Anbindung.</p>
 <h2>7. Was HEMS für ein Legacy-Device (SF1200) bedeutet</h2>
 <p><strong>HEMS wird beim SF1200 praktisch nie wirksam.</strong></p>
 <p>Der Grund liegt in der Mechanik: <code>hemsState</code> wird nur gesetzt, wenn eine MQTT-Nachricht auf dem Topic <code>properties/energy</code> eintrifft (device.py 336-338). Diese Nachricht wird vom Zendure-<strong>HEMS</strong> gesendet — also dem System, das ZenSDK-fähige Geräte (wie den SF2400Pro) eigenständig steuert.</p>
