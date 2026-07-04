@@ -40,18 +40,16 @@ Fällt Speicher B unter 62% wird auf Speicher A umgeschaltet. Speicher A trägt 
 
 ## Komplexität der Regelung
 
-Das obige Szenario soll das Grundprinzip nur verdeutlichen und ist das einfachste Szenario. In der Realität sind die Setups viel komplexer und werden von zHA jedoch berücksichtigt.
+Das obige Szenario soll das Grundprinzip nur verdeutlichen und ist das einfachste Szenario. In der Realität sind die Setups viel komplexer und werden von zHA berücksichtigt.
 
-Alle Mischbetriebe sind möglich:
+Alle **Mischbetriebe** sind möglich, z.B
 * Legacy-Devices (SF1200) und zenSDK-Devices (SF2400Pro)
-* PV-ladefähige HUbs (SF800Pro) und reine AC-ladefähige Hubs (SF2400AC+)
-* 2 Hubs parallel
+* PV-ladefähige Hubs (SF800Pro) und reine AC-ladefähige Hubs (SF2400AC+)
 * 3 Hubs parallel
 * Hubstapel mit unterschiedl. Akkukonfigurationen
 
 
-
-Die Zuschalt- und Abschaltschwellwerte werden bestimmt von den Hardwaregrenzen der Hubs und werden im Mischbetrieb der Hubs von Z-HA auch berücksichtigt.
+Die Zuschalt- und Abschaltschwellwerte werden bestimmt von den Hardwaregrenzen der Hubs und werden im Mischbetrieb der Hubs von Z-HA berücksichtigt.
 
 Neben der **Rest-SoC-Kapazität** spielt auch die **Leistungsfähigkeit** in der Lastzuteilung eine Rolle:
 * der stärkere Hub trägt eine grössere Last, ein Hyper mit 1200W erhält mehr Leistung zugewiesen, als ein SF800 Pro bei gleicher Akkukapazizät
