@@ -30,7 +30,7 @@ Annahme: Beide Hubs laufen (aus einer Hochlastphase kommend). Was passiert in de
 | 600 W | 288 W | 312 W | beide laufen |
 | 1200 W | 577 W | 623 W | beide laufen |
 
-Die Abschaltgrenze liegt bei etwa **180 Watt eines Hubs**: Darunter wird ein Speicher nach einem spezifischen Prozedere stillgelegt. 
+Die Abschaltgrenze liegt bei etwa **180 Watt eines Hubs**: Darunter wird ein Speicher nach einem spezifischen Prozedere stillgelegt. Das System schaltet nicht sofort ab, sondern erst, wenn der Anteil über mehrere Messtakte unter der Schwelle bleibt. Je weiter darunter, desto schneller erfolgt die Abschaltung.
 
 ## Übersicht Zuschalten
 
