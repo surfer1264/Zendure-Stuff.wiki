@@ -8,11 +8,11 @@ Am folgenden konkreten Beispiel wird dies erläutert:
 
 ## Die drei Grundprinzipien
 
-Das System versucht ständig, den Stromverbrauch des Hauses zu decken, ohne Strom aus dem Netz zu ziehen. Dabei folgt es einfachen Prinzipien:
+Das System versucht ständig, den Verbrauch des Hauses zu decken, ohne Energie aus dem Netz zu ziehen. Dabei folgt es einfachen Prinzipien:
 
-**Erstens — der vollere Speicher trägt mehr.** Weil Speicher B (70 %) etwas voller ist als Speicher A (65 %), bekommt B immer einen etwas größeren Anteil der Last. Das System gleicht so die Ladestände langsam an.
+**Erstens — der vollere Speicher trägt mehr Last.** Weil Speicher B (70 %) etwas voller ist als Speicher A (65 %), bekommt B immer einen etwas größeren Anteil der Last. Das System gleicht so die Ladestände langsam an.
 
-**Zweitens — sehr kleine Anteile lohnen sich nicht.** Fällt der Anteil des schwächeren Speichers dauerhaft unter etwa **180 Watt**, wird dieser Speicher abgeschaltet, und der andere übernimmt die gesamte Last allein.
+**Zweitens — sehr kleine Anteile lohnen sich nicht.** Fällt der Anteil des schwächeren Speichers dauerhaft unter **180 Watt**, wird dieser Speicher abgeschaltet, und der andere übernimmt die gesamte Last allein. Das Zuschalten eines zweiten Hubs erfolgt erst bei einer Last von **600W**.
 
 **Drittens - Akkukapazitäten werden gleichmäßig abgebaut.** Die Differenz zwischen zwei Systemen soll nicht mehr als 3% betragen. Im Niedriglastbereich wechselt die Entladung zwischen den Hubs hin und her. So soll eine gleichmäßige Entladung in effizienten Lastbereichen sichergestellt werden.
 
