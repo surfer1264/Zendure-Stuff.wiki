@@ -1,9 +1,5 @@
 
-Das Problem der Leistugsverteilung und Nutzung mit HEMS über mehrere Anlagen ist bekannt , verärgert, frustriert ...
-
-Eindrucksvoll hier auch beschrieben, und auch nichts Neues: 
-
-https://forum.zendure.com/d/24599/2
+Die Leistugsverteilung mit HEMS folgt sehr einfachen Prinzipien über mehrere Anlagen. Zendure-HA hat ein überlegtes und überlegenes Regelwerk.
 
 -----
 Z-HA verfolgt eine **intelligente Strategie der Leistungsverteilung**, die sie sich an den folgenden drei Beispielen ablesen lässt.
