@@ -68,7 +68,7 @@ if not self.online or self.socSet.asNumber == 0 or self.kWh == 0:
 
 # 4. Die Logik dahinter
 
-Der Mechanismus ist eine **Übergabe-/Rückzugslogik**: Wenn Zendures eigenes HEMS das Gerät steuert (erkennbar an den `properties/energy`-Nachrichten), zieht sich die HA-Integration bewusst zurück. Sie markiert das Gerät über `connectionStatus = 2` als „nicht durch mich steuerbar" und lässt es in Ruhe, um nicht gegen das HEMS zu regeln. Erst wenn 60 s keine HEMS-Reports mehr kommen, fällt `hemsState` auf 0, `connectionStatus` springt zurück auf 10/11/12, `online` wird wieder True — und die HA-Steuerung übernimmt wieder.
+Der Mechanismus ist eine **Übergabe-/Rückzugslogik**: Wenn HEMS das Gerät steuert (erkennbar an den `properties/energy`-Nachrichten), zieht sich die HA-Integration bewusst zurück. Sie markiert das Gerät über `connectionStatus = 2` als „nicht durch mich steuerbar" und lässt es in Ruhe, um nicht gegen das HEMS zu regeln. Erst wenn 60 s keine HEMS-Reports mehr kommen, fällt `hemsState` auf 0, `connectionStatus` springt zurück auf 10/11/12, `online` wird wieder True — und die HA-Steuerung übernimmt wieder.
 
 # 5. Zusammengefasst
 
@@ -132,7 +132,7 @@ Wenn also ein SF2400Pro ins HEMS wechselt:
 
 Das kann ein potenzieller Konfliktpunkt sein: Zwei Regler, die beide auf dasselbe P1-Signal reagieren könnten, ohne voneinander zu wissen. In der Praxis kann das unkritisch sein (der SF1200 hat ein um Faktor 10 langsameres Regelverhalten — aber falls man ein unerwartetes Regelverhalten sieht (z. B. Gegenregeln der beiden Geräte), wäre das die erste Stelle, die man prüfen würde.
 
-# Zusammengefasst
+# Fazit
 
 Für ein Legacy-Device gilt: Es ist über MQTT (cloud oder local) angebunden, immer `online` und steuerbar. Der gesamte HEMS-Mechanismus ist  **wirkungslos** — das Device kann nicht in den HEMS-Zustand geraten. Die HA-Integration steuert das Device durchgehend selbst.
 
