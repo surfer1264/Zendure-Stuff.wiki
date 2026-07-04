@@ -1,110 +1,141 @@
-<html>
-<body>
+# 1. Der Verbindungsstatus (`connectionStatus`)
 
-<h2>1. Der Verbindungsstatus (<code>connectionStatus</code>)</h2>
-<p>Definiert in <code>device.py</code>, gesetzt durch die Methode <code>setStatus()</code>. Es gibt <strong>acht</strong> Zustände :</p>
+Definiert in `device.py`, gesetzt durch die Methode `setStatus()`. Es gibt **acht** Zustände :
 
-Wert | Bedeutung | Bedingung
--- | -- | --
-0 | Offline / nie gesehen | lastseen == datetime.min (oder Exception)
-1 | SoC-Status leer | socStatus.asInt == 1 (SOCEMPTY)
-2 | HEMS aktiv | hemsState.is_on
-3 | Fuse-Group „unused" | fuseGroup.value == 0
-10 | Cloud verbunden | Standardfall (else)
-11 | Lokal verbunden | mqtt.host == localServer
-12 | ZenSDK verbunden | connection.value == ZENSDK
+| Wert | Bedeutung | Bedingung |
+|---|---|---|
+| 0 | Offline / nie gesehen | lastseen == datetime.min (oder Exception) |
+| 1 | SoC-Status leer | socStatus.asInt == 1 (SOCEMPTY) |
+| 2 | HEMS aktiv | hemsState.is_on |
+| 3 | Fuse-Group „unused" | fuseGroup.value == 0 |
+| 10 | Cloud verbunden | Standardfall (else) |
+| 11 | Lokal verbunden | mqtt.host == localServer |
+| 12 | ZenSDK verbunden | connection.value == ZENSDK |
 
+Die Werte **≥ 10** (`SmartMode.CONNECTED = 10`) gelten als „verbunden/steuerbar". Genau das prüft die `online`-Property:
 
-<p>Die Werte <strong>≥ 10</strong> (<code>SmartMode.CONNECTED = 10</code>) gelten als „verbunden/steuerbar". Genau das prüft die <code>online</code>-Property:</p>
-<pre><code class="language-python">@property
-def online(self) -&gt; bool:
-    return self.connectionStatus.asInt &gt;= SmartMode.CONNECTED
-</code></pre>
-<p>Ein Gerät mit Status 0, 1, 2 oder 3 ist also <strong>nicht</strong> <code>online</code> — und das hat direkte Folgen für die Steuerung.</p>
-<h2>2. HEMS-Status (<code>hemsState</code>)</h2>
-<p>Ein binärer Sensor (<code>device.py</code>). Der Lebenszyklus:</p>
-<p><strong>Gesetzt (an):</strong> Wenn eine MQTT-Nachricht auf dem Topic <code>properties/energy</code> eintrifft (<code>device.py</code>):</p>
-<pre><code class="language-python">case "properties/energy":
+```python
+@property
+def online(self) -> bool:
+    return self.connectionStatus.asInt >= SmartMode.CONNECTED
+```
+
+Ein Gerät mit Status 0, 1, 2 oder 3 ist also **nicht** `online` — und das hat direkte Folgen für die Steuerung.
+
+# 2. HEMS-Status (`hemsState`)
+
+Ein binärer Sensor (`device.py`). Der Lebenszyklus:
+
+**Gesetzt (an):** Wenn eine Nachricht auf dem Topic `properties/energy` eintrifft (`device.py`):
+
+```python
+case "properties/energy":
     self.hemsState.update_value(1)
     self.hemsStateUpdated = datetime.now()
-</code></pre>
-<p>Diese Nachricht kommt, wenn das <strong>Zendure-eigene HEMS</strong> (Home Energy Management System) aktiv ist und das Gerät selbst steuert.</p>
-<p><strong>Zurückgesetzt (aus):</strong> Im Manager-Refresh (<code>manager.py</code>), wenn seit dem letzten <code>properties/energy</code> mehr als <code>HEMSOFF_TIMEOUT = 60</code> Sekunden vergangen sind:</p>
-<pre><code class="language-python">if device.hemsState.is_on and (time - device.hemsStateUpdated).total_seconds() &gt; HEMSOFF_TIMEOUT:
-    device.hemsState.update_value(0)
-</code></pre>
-<p>Also: Solange Zendures HEMS regelmäßig Energie-Reports sendet, bleibt <code>hemsState</code> an; bleiben sie 60 s aus, gilt HEMS als beendet.</p>
-<h2>3. Wie die Smart-Steuerung auf HEMS reagiert</h2>
+```
 
-<p>Wenn <code>hemsState.is_on</code>, setzt <code>setStatus()</code> den <code>connectionStatus</code> auf <strong>2</strong> . Der Wert 2 liegt <strong>unter</strong> <code>CONNECTED = 10</code>. Damit wird <code>online</code> = <strong>False</strong>.</p>
-<p>Und ein nicht-<code>online</code>-Gerät wird von der Steuerung ausgeschlossen:</p>
-<p><strong>a) Kein Start der Operation</strong>, wenn <em>alle</em> Geräte HEMS-aktiv (oder sonst offline) sind (<code>manager.py</code>):</p>
-<pre><code class="language-python">if operation != ManagerMode.OFF and all(not d.online for d in self.devices):
+Diese Nachricht kommt, wenn das **Zendure-eigene HEMS** (Home Energy Management System) aktiv ist und das Gerät selbst steuert.
+
+**Zurückgesetzt (aus):** Im Manager-Refresh (`manager.py`), wenn seit dem letzten `properties/energy` mehr als `HEMSOFF_TIMEOUT = 60` Sekunden vergangen sind:
+
+```python
+if device.hemsState.is_on and (time - device.hemsStateUpdated).total_seconds() > HEMSOFF_TIMEOUT:
+    device.hemsState.update_value(0)
+```
+
+Also: Solange Zendures HEMS regelmäßig Energie-Reports sendet, bleibt `hemsState` an; bleiben sie 60 s aus, gilt HEMS als beendet.
+
+# 3. Wie die Smart-Steuerung auf HEMS reagiert
+
+Wenn `hemsState.is_on`, setzt `setStatus()` den `connectionStatus` auf **2** . Der Wert 2 liegt **unter** `CONNECTED = 10`. Damit wird `online` = **False**.
+
+Und ein nicht-`online`-Gerät wird von der Steuerung ausgeschlossen:
+
+**a) Kein Start der Operation**, wenn *alle* Geräte HEMS-aktiv (oder sonst offline) sind (`manager.py`):
+
+```python
+if operation != ManagerMode.OFF and all(not d.online for d in self.devices):
     _LOGGER.warning("No devices online, not possible to start the operation")
     return
-</code></pre>
-<p><strong>b) Kein Setpoint-Schreiben</strong> in den Geräte-Methoden. <code>device.py</code>:</p>
-<pre><code class="language-python">if not self.online or self.socSet.asNumber == 0 or self.kWh == 0:
+```
+
+**b) Kein Setpoint-Schreiben** in den Geräte-Methoden. `device.py`:
+
+```python
+if not self.online or self.socSet.asNumber == 0 or self.kWh == 0:
     ...   # Gerät wird nicht angesteuert
-</code></pre>
-<h2>4. Die Logik dahinter</h2>
-<p>Der Mechanismus ist eine <strong>Übergabe-/Rückzugslogik</strong>: Wenn Zendures eigenes HEMS das Gerät steuert (erkennbar an den <code>properties/energy</code>-Nachrichten), zieht sich die HA-Integration bewusst zurück. Sie markiert das Gerät über <code>connectionStatus = 2</code> als „nicht durch mich steuerbar" und lässt es in Ruhe, um nicht gegen das HEMS zu regeln. Erst wenn 60 s keine HEMS-Reports mehr kommen, fällt <code>hemsState</code> auf 0, <code>connectionStatus</code> springt zurück auf 10/11/12, <code>online</code> wird wieder True — und die HA-Steuerung übernimmt wieder.</p>
+```
 
-<h2>5. Zusammengefasst</h2>
-<ul>
-<li><strong>Verbindungsstatus:</strong> 8 Zustände (0,1,2,3,10,11,12), Schwelle <code>CONNECTED = 10</code> trennt „steuerbar" von „nicht steuerbar".</li>
-<li><strong>HEMS-Status:</strong> existiert als binärer Sensor, an durch <code>properties/energy</code>, aus durch 60-s-Timeout.</li>
-<li><strong>Reaktion der Steuerung:</strong> HEMS-aktiv → <code>connectionStatus = 2</code> → <code>online = False</code> → Gerät wird weder gestartet noch angesteuert. Die Integration überlässt Zendures HEMS die Kontrolle und übernimmt erst nach dem Timeout wieder.</li>
-</ul>
+# 4. Die Logik dahinter
 
-<h2>6. Was der Verbindungsstatus für ein Legacy-Device (z.B. SF1200) bedeutet</h2>
-<p>Die beiden Geräteklassen haben <strong>unterschiedliche <code>connection</code>-Optionen</strong>:</p>
-<ul>
-<li><strong>ZendureLegacy</strong> (SF1200): <code>{0: "cloud", 1: "local"}</code> — kein ZenSDK</li>
-<li><strong>ZendureZenSdk</strong> (SF2400Pro): <code>{0: "cloud", 2: "zenSDK"}</code> — kein „local"</li>
-</ul>
-<p>Der SF1200 ist ein <code>ZendureLegacy</code>-Gerät. Seine <code>connection</code>-Optionen sind <code>{0: "cloud", 1: "local"}</code> — <strong>ZenSDK (Wert 2) existiert für ihn gar nicht</strong> als Auswahl.</p>
-<p>Wenn <code>setStatus()</code> (device.py 168-187) den Status durchprüft, landet der SF1200 bei einer der folgenden Stufen:</p>
-<ul>
-<li><strong>Status 11</strong> („local"), wenn er per lokalem MQTT-Broker versorgt wird (<code>mqtt.host == localServer</code>)</li>
-<li><strong>Status 10</strong> („cloud"), im Standardfall über Cloud-MQTT</li>
-</ul>
-<p>Beide Werte sind <strong>≥ 10 = CONNECTED</strong>, also ist der SF1200 <strong><code>online</code> = True</strong> und wird von der Steuerung normal angesteuert.</p>
-<p>Der ZenSDK-Zweig (<code>connectionStatus = 12</code>) wird beim SF1200 <strong>nie</strong> erreicht, weil <code>self.connection.value</code> bei ihm nur 0 oder 1 sein kann, nie 2 (<code>ZENSDK</code>). Für ihn gilt also immer die MQTT-Anbindung.</p>
-<h2>7. Was HEMS für ein Legacy-Device (SF1200) bedeutet</h2>
-<p><strong>HEMS wird beim SF1200 praktisch nie wirksam.</strong></p>
-<p>Der Grund liegt in der Mechanik: <code>hemsState</code> wird nur gesetzt, wenn eine MQTT-Nachricht auf dem Topic <code>properties/energy</code> eintrifft (device.py 336-338). Diese Nachricht wird vom Zendure-<strong>HEMS</strong> gesendet — also dem System, das ZenSDK-fähige Geräte (wie den SF2400Pro) eigenständig steuert.</p>
-<p>Der SF1200 als Legacy-Gerät:</p>
-<ul>
-<li>kann <strong>nicht</strong> in ein Zendure-HEMS aufgenommen werden (wie du sagst),</li>
-<li>sendet daher keine <code>properties/energy</code>-Nachrichten,</li>
-<li>also bleibt <code>hemsState</code> bei ihm dauerhaft <strong>aus</strong>.</li>
-</ul>
-<p>Damit wird der <code>connectionStatus = 2</code>-Zweig (device.py) beim SF1200 <strong>nie</strong> durchlaufen. Der SF1200 kann also nie durch HEMS auf „nicht steuerbar" gesetzt werden.</p>
-<h2>8. Die praktische Konsequenz</h2>
-<p>Für ein Zwei-Geräte-Setup ergibt sich ein <strong>asymmetrisches Verhalten</strong>:</p>
+Der Mechanismus ist eine **Übergabe-/Rückzugslogik**: Wenn Zendures eigenes HEMS das Gerät steuert (erkennbar an den `properties/energy`-Nachrichten), zieht sich die HA-Integration bewusst zurück. Sie markiert das Gerät über `connectionStatus = 2` als „nicht durch mich steuerbar" und lässt es in Ruhe, um nicht gegen das HEMS zu regeln. Erst wenn 60 s keine HEMS-Reports mehr kommen, fällt `hemsState` auf 0, `connectionStatus` springt zurück auf 10/11/12, `online` wird wieder True — und die HA-Steuerung übernimmt wieder.
 
-  | SF1200 (Legacy/MQTT) | SF2400Pro (ZenSDK-fähig)
--- | -- | --
-Kann in HEMS? | Nein | Ja
-hemsState je aktiv? | Nein (dauerhaft aus) | Ja, wenn HEMS läuft
-Status bei HEMS-Betrieb | bleibt 10/11 (steuerbar) | wird 2 (nicht steuerbar)
-Von HA-Steuerung angesteuert | immer | nur wenn HEMS aus
+# 5. Zusammengefasst
 
+- **Verbindungsstatus:** 8 Zustände (0,1,2,3,10,11,12), Schwelle `CONNECTED = 10` trennt „steuerbar" von „nicht steuerbar".
+- **HEMS-Status:** existiert als binärer Sensor, 60-s-Timeout.
+- **Reaktion der Steuerung:** HEMS-aktiv → `connectionStatus = 2` → `online = False` → Gerät wird weder gestartet noch angesteuert. Die Integration überlässt Zendures HEMS die Kontrolle und übernimmt erst nach dem Timeout wieder.
 
-<p>Das heißt konkret: Falls beim SF2400Pro das Zendure-HEMS aktiv wird (er sendet <code>properties/energy</code>), zieht sich die HA-Integration von <strong>ihm</strong> zurück (<code>online = False</code>), steuert aber den <strong>SF1200 weiterhin normal</strong> weiter.</p>
-<h2>9. Was das für die Verteillogik bedeutet</h2>
-<p>In <code>powerChanged</code> (manager.py 440ff.) werden nur Geräte in die <code>charge</code>/<code>discharge</code>/<code>idle</code>-Listen aufgenommen, die tatsächlich Werte liefern. Ein Gerät, das wegen HEMS <code>online = False</code> ist, wird von der HA-Steuerung nicht angesteuert (device.py: <code>if not self.online: ...</code>).</p>
-<p>Wenn also ein SF2400Pro ins HEMS wechselt:</p>
-<ul>
-<li>Er regelt sich selbst über Zendures HEMS.</li>
-<li>Die HA-Integration sieht ihn als „nicht steuerbar" und rechnet ihn aus ihrer eigenen Verteilung heraus.</li>
-<li>Der SF1200 trägt dann die von der HA-Steuerung verwaltete Last <strong>allein</strong> — aber die tatsächliche Gesamtbilanz am Hausanschluss hängt jetzt von zwei unabhängigen Reglern ab (HA für SF1200, Zendure-HEMS für SF2400Pro).</li>
-</ul>
-<p>Das kann ein potenzieller Konfliktpunkt sein: Zwei Regler, die beide auf dasselbe P1-Signal reagieren könnten, ohne voneinander zu wissen. In der Praxis kann das unkritisch sein (der SF1200 hat ein um Faktor 10 langsameres Regelverhalten — aber falls man ein unerwartetes Regelverhalten sieht (z. B. Gegenregeln der beiden Geräte), wäre das die erste Stelle, die man prüfen würde.</p>
-<h2>Zusammengefasst</h2>
-<p>Für den SF1200 gilt: Er ist über MQTT (cloud oder local) angebunden, immer <code>online</code> und steuerbar, und der gesamte HEMS-Mechanismus ist für ihn <strong>wirkungslos</strong> — er kann gar nicht in den HEMS-Zustand geraten. Die HA-Integration steuert ihn durchgehend selbst. </p><p> User muss aber sicherstellen dass keine intelligenten Cloudservices (SmartCT) aktiv sind, die zHA nicht erkennen kann. User ist zuständig sicherzustellen, dass nur ein Regelmechanismus aktiv ist.</p> <p>Für den SF2400Pro gilt (und jedes HEMs fähige Gerät): zHA ignoriert in HEMS zugeordnete Devices. Das “ Es kann nur einen Geben Prinzip” wird durch Abprüfung des HEMS Status immer sichergestellt </p></body></html><!--EndFragment--> 
-</body>
-</html>
-.
+# 6. Was der Verbindungsstatus für ein Legacy-Device (z.B. SF1200) bedeutet
 
+Die beiden Geräteklassen haben **unterschiedliche `connection`-Optionen**:
+
+- **ZendureLegacy** (Beispiel: SF1200): `{0: "cloud", 1: "local"}` — kein ZenSDK
+- **ZendureZenSdk** (Beispiel: SF2400Pro): `{0: "cloud", 2: "zenSDK"}` — kein „local"
+
+Der SF1200 ist ein `ZendureLegacy`-Gerät. Seine `connection`-Optionen sind `{0: "cloud", 1: "local"}` — **ZenSDK (Wert 2) existiert für ihn gar nicht** als Auswahl.
+
+Wenn `setStatus()` (device.py) den Status durchprüft, landet der SF1200 bei einer der folgenden Stufen:
+
+- **Status 11** („local"), wenn er per lokalem MQTT-Broker versorgt wird (`mqtt.host == localServer`)
+- **Status 10** („cloud"), im Standardfall über Cloud-MQTT
+
+Beide Werte sind **≥ 10 = CONNECTED**, also ist der SF1200 **`online` = True** und wird von der Steuerung normal angesteuert.
+
+Der ZenSDK-Zweig (`connectionStatus = 12`) wird beim SF1200 **nie** erreicht, weil `self.connection.value` bei ihm nur 0 oder 1 sein kann, nie 2 (`ZENSDK`). Für ihn gilt also immer die MQTT-Anbindung.
+
+# 7. Was HEMS für ein Legacy-Device (SF1200) bedeutet
+
+**HEMS wird beim SF1200 praktisch nie wirksam.**
+
+Der Grund liegt in der Mechanik: `hemsState` wird nur gesetzt, wenn eine Nachricht auf dem Topic `properties/energy` eintrifft (device.py). Diese Nachricht wird vom Zendure-**HEMS** gesendet — also dem System, das ZenSDK-fähige Geräte (wie den SF2400Pro) eigenständig steuert.
+
+Der SF1200 als Legacy-Gerät:
+
+- kann **nicht** in ein Zendure-HEMS aufgenommen werden,
+- also bleibt `hemsState` bei ihm dauerhaft **aus**.
+
+Damit wird der `connectionStatus = 2`-Zweig (device.py) beim SF1200 **nie** durchlaufen. Der SF1200 kann also nie durch HEMS auf „nicht steuerbar" gesetzt werden.
+
+# 8. Die praktische Konsequenz
+
+Für ein Zwei-Geräte-Setup ergibt sich ein **asymmetrisches Verhalten**:
+
+| | SF1200 (Legacy/MQTT) | SF2400Pro (ZenSDK-fähig) |
+|---|---|---|
+| Kann in HEMS? | Nein | Ja |
+| hemsState je aktiv? | Nein (dauerhaft aus) | Ja, wenn HEMS läuft |
+| Status bei HEMS-Betrieb | bleibt 10/11 (steuerbar) | wird 2 (nicht steuerbar) |
+| Von HA-Steuerung angesteuert | immer | nur wenn HEMS aus |
+
+Das heißt konkret: Falls beim SF2400Pro das Zendure-HEMS aktiv wird (er sendet `properties/energy`), zieht sich die HA-Integration von **ihm** zurück (`online = False`), steuert aber den **SF1200 weiterhin normal** weiter.
+
+# 9. Was das für die Verteillogik bedeutet
+
+In `powerChanged` (manager.py 440ff.) werden nur Geräte in die `charge`/`discharge`/`idle`-Listen aufgenommen, die tatsächlich Werte liefern. Ein Gerät, das wegen HEMS `online = False` ist, wird von der HA-Steuerung nicht angesteuert (device.py: `if not self.online: ...`).
+
+Wenn also ein SF2400Pro ins HEMS wechselt:
+
+- Er regelt sich selbst über Zendures HEMS.
+- Die HA-Integration sieht ihn als „nicht steuerbar" und rechnet ihn aus ihrer eigenen Verteilung heraus.
+- Der SF1200 trägt dann die von der HA-Steuerung verwaltete Last **allein** — aber die tatsächliche Gesamtbilanz am Hausanschluss hängt jetzt von zwei unabhängigen Reglern ab (HA für SF1200, Zendure-HEMS für SF2400Pro).
+
+Das kann ein potenzieller Konfliktpunkt sein: Zwei Regler, die beide auf dasselbe P1-Signal reagieren könnten, ohne voneinander zu wissen. In der Praxis kann das unkritisch sein (der SF1200 hat ein um Faktor 10 langsameres Regelverhalten — aber falls man ein unerwartetes Regelverhalten sieht (z. B. Gegenregeln der beiden Geräte), wäre das die erste Stelle, die man prüfen würde.
+
+# Zusammengefasst
+
+Für ein Legacy-Device gilt: Es ist über MQTT (cloud oder local) angebunden, immer `online` und steuerbar. Der gesamte HEMS-Mechanismus ist  **wirkungslos** — das Device kann nicht in den HEMS-Zustand geraten. Die HA-Integration steuert das Device durchgehend selbst.
+
+**User muss daher sicherstellen,** dass keine intelligenten Cloudservices (SmartCT, intelligenter Abgleich, Terminservice) aktiv sind, **da zHA dies nicht erkennen kann**. User ist zuständig dafür sicherzustellen, dass **nur ein Regelmechanismus aktiv ist**.
+
+Für HEMS-fähige Devices (z.B. SF2400Pro) gilt: zHA kann in HEMS zugeordnete Devices ignorieren. Das *„Es kann nur Einen geben Prinzip"* wird durch Abprüfung des HEMS Status immer sichergestellt.
