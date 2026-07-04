@@ -53,9 +53,10 @@ Alle Mischbetriebe sind möglich:
 
 Die Zuschalt- und Abschaltschwellwerte werden bestimmt von den Hardwaregrenzen der Hubs und werden im Mischbetrieb der Hubs von Z-HA auch berücksichtigt.
 
-Neben der Rest-SoC-Kapazität spielt auch die Leistungsfähigkeit in der Lastzuteilung eine Rolle:
-* der stärkere Hub trägt eine grössere Last
-* der Hub mit der höheren Restkapazität erhält eine höhere Lastzuteilung
+Neben der **Rest-SoC-Kapazität** spielt auch die **Leistungsfähigkeit** in der Lastzuteilung eine Rolle:
+* der stärkere Hub trägt eine grössere Last, ein Hyper mit 1200W erhält mehr Leistung zugewiesen, als ein SF800 Pro bei gleicher Akkukapazizät
+* der Hub mit der höheren Restkapazität erhält eine höhere Lastzuteilung, der Hub mit 80% SoC erhält mehr Leistung zugewiesen, als ein Hub mit 40% Restkapazität.
+
 
 ## Zu- und Abschaltschwellen
 
