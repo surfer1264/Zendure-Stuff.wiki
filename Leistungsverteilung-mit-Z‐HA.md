@@ -19,7 +19,7 @@ Beide Systeme sind beteiligt im Verhältnis ihrer Akkukapazitäten , bzw. Restla
 
 **Beispiel Ladezustand**
 
-Z-HA versucht den gleichen Ladezustand herzustellen (hier wenig Sonne, daher wenig Leistung), ein System lädt, das andere entlädt.
+Z-HA versucht den gleichen Ladezustand herzustellen (hier wenig Sonne, daher wenig Leistung), ein System lädt, das andere entlädt. Die SoC Stände sind fast gleich.
 
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/15d481ed-dd5e-4f48-bb3e-0f423b28ee12" />
 
