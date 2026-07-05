@@ -86,7 +86,6 @@ Bei der Übernahme der Definition **achtet auf die Sensornamen**, die ggf. im Sc
 <img width="300" alt="image" src="https://github.com/user-attachments/assets/344a67f6-aed2-40a8-acd7-3134058be26a" />
 
 Helfer legt man an über Einstellungen => Dienste/Geräte => Helfer 
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/8d5f7a42-a835-4d81-a21d-cc38264ca2d4" />
 
 
 
