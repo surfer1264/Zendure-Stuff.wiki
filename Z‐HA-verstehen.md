@@ -29,10 +29,6 @@ Tipps und Tricks zur Installation von Zendure-HA
 Das Trouble-Shooting Guide von KieftC
 * [Trouble Shooting](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-integration-%E2%80%93-Troubleshoot-&-Mini-Anleitung)
 
-Wie funktioniert die Regelung eigentlich genau?
-
-* https://github.com/surfer1264/Zendure-Stuff/wiki/Standard%E2%80%90Betrieb-zweier-gleicher-Hubs
-
 -----
 ## Home-Assistent-und Z-HA-Hacks und Lösungs-Anpassungen ( muss man nicht machen !)
 
@@ -60,6 +56,9 @@ Visualisierung: Wie setzt man die GaugeCardPro effizient ein
 
 -----
 ## Detail Dokumentation:
+
+Wie funktioniert die Regelung eigentlich genau? Codeanalyse !
+* https://github.com/surfer1264/Zendure-Stuff/wiki/Standard%E2%80%90Betrieb-zweier-gleicher-Hubs
 
 Wie funktioniert die Leistungsverteilung in Z-HA (**allgemein**)
 * [Leistungsverteilung](https://github.com/surfer1264/Zendure-Stuff/wiki/Leistungsverteilung-mit-Z‐HA)
