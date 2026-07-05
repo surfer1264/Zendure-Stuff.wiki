@@ -1,10 +1,11 @@
 **INFO**
 - ab HA Core 2026.2.0 funktioniert nur Z-HA ab Version 1.2.5
 
-## Alten Kram loswerden
-**Entferne alte Installation unbedingt** ansonsten überspringe diesen Step
-* Es wird dringend empfohlen alte Installationen zu entfernen, falls solche bei Euch laufen (insbesondere sehr alte Stände)
-* Einstellungen => Geräte & Dienste
+## Alten Kram loswerden (Achtung: nicht immer erforderlich)
+**Entferne alte Installation** ansonsten überspringe diesen Step
+* Es wird manchmal empfohlen alte Installationen zu entfernen, falls solche bei Euch laufen (insbesondere sehr alte Stände)
+* Schaut also auf die Releasenotes in GitHub
+* Einstellungen => Geräte & Dienste 
 
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/76885cf9-6aef-4165-a565-c5ca46407e6d" />
 
