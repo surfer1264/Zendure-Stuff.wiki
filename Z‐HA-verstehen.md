@@ -5,6 +5,9 @@
 
 ## Übersicht/Einstieg
 
+Hier ist Z-HA zu Hause
+* [Zendure-HA](https://github.com/Zendure/Zendure-HA)
+
 Übersicht / Einführung / Voraussetzungen / Grundlagen
 * [Z-HA Grundlagen](https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HA-Basics)
 
@@ -35,12 +38,6 @@ Das Trouble-Shooting Guide von KieftC
 ein virtueller P1-Sensor hilft Einfluss auf das Regelverhalten von Z-HA zu nehmen
 
 * [virtueller P1 Sensor](https://github.com/surfer1264/Zendure-Stuff/wiki/Virtueller-P1‐Sensor)
-
-Wie lässt sich das Zusammenspiel der Hubs unter dem Dach von Z-HA effizienter gestalten (nur relevant, wenn mehr als ein Hub betrieben wird) 
-* [Entladeeffizienz/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Entlade-Effizienz-steigern)
-
-Integration von SF2400Pro in Z-HA 1.2.5 (analog möglich für SF1600AC+ und SF2400AC+, da diese Generationen von 1.2.5 noch nicht nativ unterstützt werden)
-* [Integration von SF2400Pro in Z-HA 1.2.5](https://github.com/surfer1264/Zendure-SF2400Pro/wiki/Z‐HA-Hack)
 
 -----
 ## Visualisierung
@@ -75,5 +72,8 @@ Die Entitäten des SF1200 in HA
 Die Entitäten der Hubs
 * [Entitäten Auflistung der Hubs in HA](https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Zendure-HA-Entitäten-Auflistung)
 
-Hier ist Z-HA zu Hause
-* [Zendure-HA](https://github.com/Zendure/Zendure-HA)
+Wie lässt sich das Zusammenspiel der Hubs unter dem Dach von Z-HA effizienter gestalten (nur relevant, wenn mehr als ein Hub betrieben wird) 
+* [Entladeeffizienz/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Entlade-Effizienz-steigern)
+
+Integration von SF2400Pro in Z-HA 1.2.5 (analog möglich für SF1600AC+ und SF2400AC+, da diese Generationen von 1.2.5 noch nicht nativ unterstützt werden)
+* [Integration von SF2400Pro in Z-HA 1.2.5](https://github.com/surfer1264/Zendure-SF2400Pro/wiki/Z‐HA-Hack)
