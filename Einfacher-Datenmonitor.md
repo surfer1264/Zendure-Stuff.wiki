@@ -280,6 +280,9 @@ Angezeigt werden:
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/45d3632c-3f60-4d11-8a2d-255fe7282a9e" />
 
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/004412aa-8e2a-4826-81da-dfa18e3d7edd" />
+
+
 
 
 
