@@ -38,6 +38,8 @@ Hintergrund: Entstanden nach einem größeren Ausfall der Zendure-Cloud
 
 ## 2) Konfiguration
 
+[Download Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput.js)
+
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Skripts.
 
 | Parameter | Standardwert | Beschreibung |
@@ -68,6 +70,7 @@ sinnvollen Standardwerten vorbelegt.
 
 ### Allgemein (beide Betriebsarten)
 
+- only zenSDK-Devices 
 - **Zendure-Gerät:** Im lokalen Netzwerk erreichbar, mit fester/bekannter
   IP-Adresse. Die lokale HTTP-API muss aktiv sein (`/properties/report`,
   `/properties/write`).
