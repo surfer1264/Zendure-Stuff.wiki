@@ -46,6 +46,8 @@ _**ToDo:**_
 * Fertig
 
 
+
+
 ## Der Nachrichtendienst und Akku-WatchDog
 * [Shelly Zendure Akku WatchDog](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
 
