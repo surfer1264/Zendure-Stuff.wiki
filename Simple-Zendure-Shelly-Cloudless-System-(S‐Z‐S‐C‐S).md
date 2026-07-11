@@ -1,6 +1,6 @@
 ## Simple Zendure Shelly Cloudless System
 
-* Ihr habt EINEN Solarflow (SF800, 2025 oder neuee)!
+* Ihr habt **EINEN **Solarflow (SF800, 2025 oder neuee)!
 * Ihr habt einen Shelly 3EMPro!
 * Ihr findet die Zendure Cloud unzuverlässig!
 * Lokale Regelung wäre cool!
