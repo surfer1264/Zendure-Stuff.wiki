@@ -9,11 +9,11 @@
 * Zellspannungen überwachen
   * [Zellspannungen mit HA überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/Das-Node-Red-Projekt)
   * [HubMonitor](https://github.com/surfer1264/Zendure-Stuff/wiki/HubMonitor)
-  * [Zellspannungen mit Shelly überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
+  * [Shelly Zendure Akuu WatchDog](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
     * [Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-3EM-Pro-einbauen)
   * [Zellspannungen mit MQTT-Explorer überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/MQTT-Explorer-an-Zendure-anbinden)
   * [Simple Monitor](https://github.com/surfer1264/Zendure-Stuff/wiki/Einfacher-Datenmonitor)
-  * [SHelly-Zendure-Control](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ‐DOC))
+  * [Shelly-Zendure-Control](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ‐DOC))
 
 * [meine HA Regelung, Kurzvorstellung](https://github.com/surfer1264/Zendure-Stuff/wiki/Regeln-mit-HomeAssistent)
   * [Reglerfunktion](https://github.com/surfer1264/Zendure-Stuff/wiki/Reglerfunktion)
