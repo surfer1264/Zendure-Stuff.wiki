@@ -27,9 +27,9 @@ _Prinzip_: **Install** - **Run** - **Forget**
 
 ## 1. Die Regelung
 
-* regelt auf Sollwert
-* mit Hysterese
-* mit Dämpfung
+* regelt auf **Sollwert**
+* mit **Hysterese**
+* mit **Dämpfung**
 * [Shelly-Zendure-Control](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ‐DOC))
 
 _**ToDo:**_
@@ -43,10 +43,9 @@ _**ToDo:**_
 
 ## Der Datenlogger und -monitor
 
-* zeichnet auf in einer SQL-Lite-DB
-* zeichnet optional auf in einer CSV (Excel kann jeder)
-* grafische Aufbereitung 
-* Tagesstatistik
+* **Live-Dashboard** - grafische Aufbereitung 
+* **Datenlogger** zeichnet auf in einer SQL-Lite-DB, oder optional in eine CSV (Excel kann jeder)
+* **Tagesstatistik** wird abgespeichert in DB
 * [Simple Monitor](https://github.com/surfer1264/Zendure-Stuff/wiki/Einfacher-Datenmonitor)
 
 _**ToDo:**_
@@ -58,9 +57,9 @@ _**ToDo:**_
 
 ## Der Nachrichtendienst und Akku-WatchDog
 
-* zwei Tagesmeldungen (Morgens/Abends)
-* Meldung von Akku voll
-* Warnmeldung von Zellspannung zu tief oder Gerätetemperatur zu hoch
+* zwei **Tagesmeldungen** (Morgens/Abends)
+* Meldung von **Akku voll**
+* **Warnmeldungen**, wenn Zellspannungen zu tief oder Gerätetemperatur zu hoch
 * [Shelly Zendure Akku WatchDog](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
 
 _**ToDo:**_
