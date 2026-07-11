@@ -27,7 +27,7 @@ Kernprinzipien:
 Hintergrund: Entstanden nach einem größeren Ausfall der Zendure-Cloud
 (09.07.2026), um die Regelung unabhängig von externen Diensten zu machen.
 
-KuDos an meinen besten Freund: **Daniel** für Umsetzung und Idee. Ich habe nur noch ein paar Sachen nachgeschärft, Konfigurationen ergänzt und das bekannte Nachrichtenmodul eingehangen.
+**KuDo**s an meinen besten Freund: **Daniel** für Umsetzung und Idee. Ich habe nur noch ein paar Sachen nachgeschärft, Konfigurationen ergänzt und das bekannte Nachrichtenmodul eingehangen.
 
 
 ---
