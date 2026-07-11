@@ -10,7 +10,7 @@
 
 _Prinzip_: **Install** - **Run** - **Forget**
 
-🎉 HER YOU ARE 🎉 
+🎉 HERE YOU ARE 🎉 
 
 
 ## Voraussetzungen
