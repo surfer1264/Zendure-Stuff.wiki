@@ -1,14 +1,17 @@
-* Ihr habt EINEN Solarflow (SF800, 2025 oder neuee)
-* Ihr habt einen Shelly 3EMPro
-* Ihr findet die Zendure Cloud unzuverlässig
-* Lokale Regelung wäre cool
-* Aufwand wollt Ihr auch nicht
-* Simple to use
-* Home Assistent und Co ist keine Alternative
+* Ihr habt EINEN Solarflow (SF800, 2025 oder neuee)!
+* Ihr habt einen Shelly 3EMPro!
+* Ihr findet die Zendure Cloud unzuverlässig!
+* Lokale Regelung wäre cool!
+* Aufwand wollt Ihr auch nicht!
+* Ihr wollt simple to use?
+* Home Assistent und Co ist keine Alternative!
 
-dann
+**dann**
 
 # Simple Zendure Shelly Cloudless System (S-Z-S-C-S)
+
+Prinzip: **Install** - **Run** - **Forget**
+
 
 ## Voraussetzungen
 * idealerweise ein Shelly Pro3EM
@@ -17,20 +20,42 @@ dann
 * IP-Adresse Eures Solarflows
 * Idealerweise einen API-Key von Callmebot (keine Pflicht)
 
-## Install - Run - Forget
-
 
 ## Die Regelung
 
-  * [Shelly-Zendure-Control](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ‐DOC))
+* [Shelly-Zendure-Control](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ‐DOC))
+
+_**ToDo:**_
+* Shelly Script Download
+* IP Adresse eintragen
+* Script in den Shelly laden
+* Script starten
+* Fertig
+* Optional: Das Nachrichtenmodul aktivieren
+
 
 ## Der Datenlogger und -monitor
 
-  * [HubMonitor](https://github.com/surfer1264/Zendure-Stuff/wiki/HubMonitor)
-  * [Simple Monitor](https://github.com/surfer1264/Zendure-Stuff/wiki/Einfacher-Datenmonitor)
+* [Simple Monitor](https://github.com/surfer1264/Zendure-Stuff/wiki/Einfacher-Datenmonitor)
+
+_**ToDo:**_
+* Script Download
+* IP Adresse eintragen
+* Python Umgebung installieren (easy)
+* Script starten
+* Fertig
+
 
 ## Der Nachrichtendienst und Akku-WatchDog
-  * [Shelly Zendure Akuu WatchDog](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
+* [Shelly Zendure Akuu WatchDog](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
+
+_**ToDo:**_
+* Shelly Script Download
+* IP Adresse eintragen
+* Script in den Shelly laden
+* Script starten
+* Fertig
+* Optional: Das Nachrichtenmodul aktivieren
 
 
-
+* Optional: Das Nachrichtenmodul aktivieren
