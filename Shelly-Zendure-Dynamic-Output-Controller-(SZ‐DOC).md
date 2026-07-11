@@ -60,7 +60,7 @@ sinnvollen Standardwerten vorbelegt.
 ## 3) Voraussetzung
 
 - **Hardware:** Shelly Pro 3PM mit aktiviertem Energiemess-Kanal `em:0`
-  (misst die Netzleistung am Hausanschluss).
+  (misst die Netzleistung am Hausanschluss). Das Script MUSS auf dem Shelly Pro 3PM laufen.
 - **Zendure-Gerät:** Im lokalen Netzwerk erreichbar, mit fester/bekannter
   IP-Adresse. Die lokale HTTP-API muss aktiv sein (`/properties/report`,
   `/properties/write`).
