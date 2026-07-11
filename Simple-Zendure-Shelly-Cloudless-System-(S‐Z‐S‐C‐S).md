@@ -1,3 +1,5 @@
+## Simple Zendure Shelly Cloudless System
+
 * Ihr habt EINEN Solarflow (SF800, 2025 oder neuee)!
 * Ihr habt einen Shelly 3EMPro!
 * Ihr findet die Zendure Cloud unzuverlässig!
@@ -6,11 +8,7 @@
 * Ihr wollt simple to use?
 * Home Assistent und Co ist keine Alternative!
 
-**dann**
-
-# Simple Zendure Shelly Cloudless System (S-Z-S-C-S)
-
-Prinzip: **Install** - **Run** - **Forget**
+_Prinzip_: **Install** - **Run** - **Forget**
 
 
 ## Voraussetzungen
