@@ -61,7 +61,7 @@ Die folgenden Werte werden in `config.py` gesetzt:
 
 | Konstante       | Standardwert                                  | Bedeutung                                              |
 |-----------------|-----------------------------------------------|--------------------------------------------------------|
-| `DEVICE_URL`    | `http://192.168.178.143/properties/report`    | Adresse des Report-Endpunkts der Zendure               |
+| `DEVICE_URL`    | `http://IP-ADRESSE/properties/report`    | Adresse des Report-Endpunkts der Zendure               |
 | `POLL_INTERVAL` | `30`                                          | Abstand zwischen zwei Abfragen in Sekunden             |
 | `WEB_PORT`      | `8085`                                         | Port, unter dem das Dashboard erreichbar ist           |
 | `DEVICE_LABEL`  | `Hub`                                       | Kurzer Gerätename im Energiefluss-Diagramm (Mittelknoten) |
@@ -191,8 +191,9 @@ ergänzt werden:
 ### 1. Geräte-CSV (`zendure_log.csv`)
 
 Eine Zeile pro Abfrage. Erste Spalten sind Zeitstempel (`ts` als Unix-Zeit,
-`dt` als lesbare Zeit), danach folgen alle Werte aus `PROPS`. Ideal zum
-Öffnen in Excel, LibreOffice oder zur schnellen Sichtprüfung.
+`dt` als lesbare Zeit) und `hub_sn` (Seriennummer des Hubs), danach folgen alle
+Werte aus `PROPS`. Ideal zum Öffnen in Excel, LibreOffice oder zur schnellen
+Sichtprüfung.
 
 ### 2. Akku-CSV (`zendure_packs.csv`)
 
@@ -207,15 +208,25 @@ Enthält zwei Tabellen:
 
 - **`device`** – ein Datensatz pro Abfrage mit den Geräte-Properties
   (Ladestand, Solarleistung, Ausgangsleistung, Temperatur, Spannung usw.).
+  Zusätzlich wird in der Spalte `hub_sn` die Seriennummer des Hubs
+  mitgespeichert – so bleibt bei jeder Zeile nachvollziehbar, von welchem Gerät
+  sie stammt (nützlich, falls später ein zweiter Hub dazukommt).
 - **`packs`** – ein Datensatz **je Akku-Pack** pro Abfrage. Da mehrere Packs
   möglich sind, werden hier Seriennummer, Ladestand, Leistung, Temperatur und
   Zellspannungen (`minVol` / `maxVol`) jedes einzelnen Packs gespeichert.
+- **`energy_daily`** – ein Datensatz **pro Kalendertag** mit der berechneten
+  Tages-Arbeit (kWh) für Solar, Haus, Netz, Akku geladen und entladen. Diese
+  Tabelle wird einmal täglich (und beim Start) fortgeschrieben und bleibt
+  **dauerhaft erhalten** – auch nachdem die Rohdaten desselben Tages durch die
+  Retention gelöscht wurden. Dadurch reicht die Energie-Statistik im Dashboard
+  beliebig weit zurück, ohne dass die Rohdaten ewig aufgehoben werden müssen.
 
-Die DB hält nur einen **gleitenden Bestand** der letzten `RETENTION_DAYS` Tage
-vor (Standard 7). Ältere Zeilen werden beim Start und danach einmal täglich
-automatisch gelöscht, damit die Datenbank nicht unbegrenzt wächst und das
-Dashboard schnell bleibt. Die **CSV-Dateien sind davon ausgenommen** und dienen
-als vollständiges Langzeit-Archiv.
+Die DB hält von den **Rohdaten** (`device`, `packs`) nur einen **gleitenden
+Bestand** der letzten `RETENTION_DAYS` Tage vor (Standard 7). Ältere Zeilen
+werden beim Start und danach einmal täglich automatisch gelöscht, damit die
+Datenbank nicht unbegrenzt wächst und das Dashboard schnell bleibt. Die
+Tages-Statistik (`energy_daily`) und die **CSV-Dateien sind davon ausgenommen**
+und dienen als vollständiges Langzeit-Archiv.
 
 
 Beispiel-Abfrage der letzten 10 Geräte-Datensätze:
@@ -266,11 +277,12 @@ Angezeigt werden:
   je Pack ein Diagramm. Hinweis: Das Gerät liefert nur min/max je Pack, nicht
   die Spannung jeder einzelnen Zelle.
 - **Arbeit heute (kWh):** Tages-Kacheln für Solar, Haus, Netz, Akku geladen und
-  entladen, plus ein Tagesbalken-Diagramm über die vorgehaltenen Tage. Die
+  entladen, plus ein Tagesbalken-Diagramm über alle erfassten Tage. Die
   Energie wird aus den Leistungswerten integriert (Leistung × Zeit), da das
   Gerät keine eigenen Energiezähler liefert. Zeitlücken durch Geräteausfälle
-  werden dabei verworfen. Der Zeitraum reicht so weit zurück, wie die DB Daten
-  vorhält (`RETENTION_DAYS`).
+  werden dabei verworfen. Die Tageswerte werden dauerhaft in der Tabelle
+  `energy_daily` gespeichert und bleiben auch nach Ablauf der Rohdaten-Retention
+  erhalten – die Statistik reicht also beliebig weit zurück.
 
 ---
 
@@ -298,8 +310,14 @@ Falls du die Daten in andere Tools einbinden willst:
 | `/data`     | Letzter abgerufener Report als JSON (inkl. Zeitstempel)       |
 | `/history`  | Bis zu 200 letzte Verlaufspunkte (Zeit, SoC, Solar, Ausgang) |
 | `/packhistory?n=N` | min/max-Zellspannungsverlauf je Pack, gruppiert nach Seriennummer; N wie bei `/history` |
+| `/energy?days=N` | Tages-Arbeit in kWh je Sensor (Solar/Haus/Netz/Laden/Entladen); dauerhaft gespeicherte Werte + aktueller Tag, optional auf die letzten N Tage begrenzt |
 
 ## Hinweise
 
 Das Script loggt exakt EIN Gerät (Hub) mit seinem Akkustapel. 
 Für ein weiteres Gerät das Script kopieren, die CSV-Namen anpassen, die Ziel-DB anpassen, IP-Adresse anpassen und starten, wie oben beschrieben.
+
+Zur Vorbereitung auf einen möglichen zweiten Hub wird die Hub-Seriennummer
+(`hub_sn`) bei jedem Datensatz in der `device`-Tabelle und der Geräte-CSV
+mitgespeichert.
+
