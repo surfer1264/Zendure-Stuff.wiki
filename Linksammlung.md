@@ -62,6 +62,9 @@ https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant
 
 [Zendure Solarflow - Daten an lokalen mqtt-Broker senden und in Homeassistant abfragen und steuern](https://github.com/Schwippser/Solarflow-mqtt-HA)
 
+### Nograx Cloud Disconnector
+[Cloud Disconnector](https://github.com/nograx/zendure-cloud-disconnector)
+
 ----
 ## ioBroker
 
