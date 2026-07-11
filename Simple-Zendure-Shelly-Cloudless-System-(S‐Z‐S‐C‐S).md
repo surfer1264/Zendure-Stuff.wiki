@@ -47,7 +47,7 @@ _**ToDo:**_
 
 
 ## Der Nachrichtendienst und Akku-WatchDog
-* [Shelly Zendure Akuu WatchDog](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
+* [Shelly Zendure Akku WatchDog](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
 
 _**ToDo:**_
 * Shelly Script Download
