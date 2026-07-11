@@ -18,6 +18,10 @@ Kernprinzipien:
   gemessen, die Kommunikation mit der Zendure erfolgt per lokaler HTTP-API.
   Kein Umweg über die Zendure-Cloud – das Skript funktioniert auch bei
   Internetausfall.
+- **Flexibler Einsatzort:** Über die Betriebsart `gridSource` kann das
+  Skript entweder direkt auf einem Shelly Pro 3EM laufen (`"local"`) oder
+  auf einem beliebigen anderen Shelly-Gerät im gleichen Netzwerk laufen
+  und die Netzleistung per RPC von einem Pro 3EM abrufen (`"remote"`).
 - **Reaktive Regelung:** Alle paar Sekunden wird die aktuelle Netzleistung
   gemessen und die Solarflow-Ausgabeleistung entsprechend nachgeführt.
 - **Ausfallerkennung:** Fehlerhafte Messwerte, nicht erreichbare Geräte oder
