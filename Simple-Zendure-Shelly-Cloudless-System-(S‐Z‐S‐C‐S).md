@@ -18,9 +18,16 @@ _Prinzip_: **Install** - **Run** - **Forget**
 * IP-Adresse Eures Solarflows
 * Idealerweise einen API-Key von Callmebot (keine Pflicht)
 
+Drei Dinge braucht man 
+1. Regelung
+2. grafischen Monitor und Datenhaltung für Statistik
+3. Nachrichtenmodul und Zustandsüberwachung
 
-## Die Regelung
+## 1. Die Regelung
 
+* regelt auf Sollwert
+* mit Hysterese
+* mit Dämpfung
 * [Shelly-Zendure-Control](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ‐DOC))
 
 _**ToDo:**_
@@ -34,6 +41,10 @@ _**ToDo:**_
 
 ## Der Datenlogger und -monitor
 
+* zeichnet auf in einer SQL-Lite-DB
+* zeichnet optional auf in einer CSV (Excel kann jeder)
+* grafische Aufbereitung 
+* Tagesstatistik
 * [Simple Monitor](https://github.com/surfer1264/Zendure-Stuff/wiki/Einfacher-Datenmonitor)
 
 _**ToDo:**_
@@ -45,6 +56,9 @@ _**ToDo:**_
 
 ## Der Nachrichtendienst und Akku-WatchDog
 
+* zwei Tagesmeldungen (Morgens/Abends)
+* Meldung von Akku voll
+* Warnmeldung von Zellspannung zu tief oder Gerätetemperatur zu hoch
 * [Shelly Zendure Akku WatchDog](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
 
 _**ToDo:**_
@@ -57,3 +71,6 @@ _**ToDo:**_
 
 
 ## Fazit
+* Alles lokal
+* keine Cloudnutzung
+* keine Ausreden mehr: "Mein System geht nicht, oder die Cloud ist wieder kaputt"
