@@ -40,10 +40,6 @@ Hintergrund: Entstanden nach einem größeren Ausfall der Zendure-Cloud
 
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Skripts.
 
-## 2) Konfiguration
-
-Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Skripts.
-
 | Parameter | Standardwert | Beschreibung |
 |---|---|---|
 | `zendure` | – (muss gesetzt werden) | IP-Adresse des Zendure-Geräts im lokalen Netz |
@@ -70,8 +66,8 @@ sinnvollen Standardwerten vorbelegt.
 
 ## 3) Voraussetzung
 
-- **Hardware:** Shelly Pro 3PM mit aktiviertem Energiemess-Kanal `em:0`
-  (misst die Netzleistung am Hausanschluss). Das Script MUSS auf dem Shelly Pro 3PM laufen.
+### Allgemein (beide Betriebsarten)
+
 - **Zendure-Gerät:** Im lokalen Netzwerk erreichbar, mit fester/bekannter
   IP-Adresse. Die lokale HTTP-API muss aktiv sein (`/properties/report`,
   `/properties/write`).
@@ -79,17 +75,79 @@ sinnvollen Standardwerten vorbelegt.
   HEMS (Home Energy Management System)** entfernt werden, da sonst die
   App/Cloud parallel eigene Steuerbefehle sendet und mit diesem Skript
   kollidiert.
-- **Netzwerkverbindung** zwischen Shelly und Zendure (gleiches LAN/WLAN,
-  keine Firewall-Blockade auf den genutzten Ports).
+- **Netzwerkverbindung** zwischen dem Shelly, auf dem das Skript läuft, und
+  der Zendure (gleiches LAN/WLAN, keine Firewall-Blockade auf den genutzten
+  Ports).
+- **Shelly-Skript-Umgebung:** Unterstützung für `Shelly.call("HTTP.GET"/"HTTP.Request")`,
+  `Timer.set/clear` (sowie im lokalen Modus zusätzlich `Shelly.getComponentStatus`).
+  Standard auf Shelly-Gen2/3-Geräten mit aktivierter Skript-Engine.
 - **Für Signal-Benachrichtigungen (optional):**
   - Ein bei [CallMeBot](https://www.callmebot.com/blog/free-api-signal-send-messages/)
     registrierter Signal-Account mit API-Key.
   - Internetzugang des Shelly zum Versenden der Benachrichtigung (die
     Kernregelung selbst benötigt dafür **kein** Internet – nur der optionale
     Alarmversand).
+
+### Zusätzlich bei `gridSource = "local"`
+
+- Das Skript muss **direkt auf einem Shelly Pro 3EM** installiert sein, mit
+  aktiviertem Energiemess-Kanal `em:0` (misst die Netzleistung am
+  Hausanschluss).
+
+### Zusätzlich bei `gridSource = "remote"`
+
+- Ein Shelly Pro 3EM mit aktivem Energiemess-Kanal `em:0` muss **im
+  Netzwerk erreichbar** sein (feste/bekannte IP-Adresse), auf dem die
+  Skript-lose Standard-Firmware läuft und dessen RPC-API
+  (`/rpc/EM.GetStatus`) erreichbar ist.
+- Das Skript selbst kann dann auf **jedem beliebigen Shelly Gen2/3-Gerät
+  mit Skript-Unterstützung** laufen (z. B. Shelly Plus, Shelly Pro, egal
+  ob mit eigener Leistungsmessung oder nicht) – es benötigt lediglich
+  Netzwerkzugriff auf den Pro 3EM.
+- Etwas höhere Latenz pro Regelzyklus durch den zusätzlichen HTTP-Call;
+  `CONFIG.watchdog` bei Bedarf großzügiger einstellen.
+
+---
+### Allgemein (beide Betriebsarten)
+
+- **Zendure-Gerät:** Im lokalen Netzwerk erreichbar, mit fester/bekannter
+  IP-Adresse. Die lokale HTTP-API muss aktiv sein (`/properties/report`,
+  `/properties/write`).
+- **HEMS-Kopplung entfernen:** Die Zendure muss in der Zendure-App **aus dem
+  HEMS (Home Energy Management System)** entfernt werden, da sonst die
+  App/Cloud parallel eigene Steuerbefehle sendet und mit diesem Skript
+  kollidiert.
+- **Netzwerkverbindung** zwischen dem Shelly, auf dem das Skript läuft, und
+  der Zendure (gleiches LAN/WLAN, keine Firewall-Blockade auf den genutzten
+  Ports).
 - **Shelly-Skript-Umgebung:** Unterstützung für `Shelly.call("HTTP.GET"/"HTTP.Request")`,
-  `Timer.set/clear` und `Shelly.getComponentStatus` (Standard auf Shelly-Gen2/3-Geräten
-  mit aktivierter Skript-Engine).
+  `Timer.set/clear` (sowie im lokalen Modus zusätzlich `Shelly.getComponentStatus`).
+  Standard auf Shelly-Gen2/3-Geräten mit aktivierter Skript-Engine.
+- **Für Signal-Benachrichtigungen (optional):**
+  - Ein bei [CallMeBot](https://www.callmebot.com/blog/free-api-signal-send-messages/)
+    registrierter Signal-Account mit API-Key.
+  - Internetzugang des Shelly zum Versenden der Benachrichtigung (die
+    Kernregelung selbst benötigt dafür **kein** Internet – nur der optionale
+    Alarmversand).
+
+### Zusätzlich bei `gridSource = "local"`
+
+- Das Skript muss **direkt auf einem Shelly Pro 3EM** installiert sein, mit
+  aktiviertem Energiemess-Kanal `em:0` (misst die Netzleistung am
+  Hausanschluss).
+
+### Zusätzlich bei `gridSource = "remote"`
+
+- Ein Shelly Pro 3EM mit aktivem Energiemess-Kanal `em:0` muss **im
+  Netzwerk erreichbar** sein (feste/bekannte IP-Adresse), auf dem die
+  Skript-lose Standard-Firmware läuft und dessen RPC-API
+  (`/rpc/EM.GetStatus`) erreichbar ist.
+- Das Skript selbst kann dann auf **jedem beliebigen Shelly Gen2/3-Gerät
+  mit Skript-Unterstützung** laufen (z. B. Shelly Plus, Shelly Pro, egal
+  ob mit eigener Leistungsmessung oder nicht) – es benötigt lediglich
+  Netzwerkzugriff auf den Pro 3EM.
+- Etwas höhere Latenz pro Regelzyklus durch den zusätzlichen HTTP-Call;
+  `CONFIG.watchdog` bei Bedarf großzügiger einstellen.
 
 ---
 
