@@ -36,13 +36,20 @@ Hintergrund: Entstanden nach einem größeren Ausfall der Zendure-Cloud
 
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Skripts.
 
+## 2) Konfiguration
+
+Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Skripts.
+
 | Parameter | Standardwert | Beschreibung |
 |---|---|---|
 | `zendure` | – (muss gesetzt werden) | IP-Adresse des Zendure-Geräts im lokalen Netz |
+| `gridSource` | `"local"` | Betriebsart der Netzleistungsmessung: `"local"` = Skript läuft direkt auf dem Shelly Pro 3EM; `"remote"` = Skript läuft auf einem beliebigen anderen Shelly-Gerät und liest den Pro 3EM per RPC über das Netzwerk aus |
+| `gridSourceIp` | – | IP-Adresse des Shelly Pro 3EM. Nur relevant/benötigt, wenn `gridSource = "remote"` |
+| `gridSourceEmId` | `0` | EM-Kanal-ID am Pro 3EM, die ausgelesen wird (in der Regel `0`) |
 | `interval` | `3000` ms | Zykluszeit der Regelschleife |
 | `watchdog` | `5000` ms | Maximale Zeit für einen vollständigen Regelzyklus, bevor er zwangsweise zurückgesetzt wird |
-| `minSoc` | `10` % | Unterhalb dieses Ladezustands wird keine Ausgabe mehr angefordert (Ausgabe = 0 W); "Sicherheitsleine" |
-| `minOutput` | `50` W | Mindest-Ausgabewert für Start, sobald überhaupt Bedarf besteht (verhindert ineffiziente Kleinstwerte) |
+| `minSoc` | `10` % | Unterhalb dieses Ladezustands wird keine Ausgabe mehr angefordert (Ausgabe = 0 W) |
+| `minOutput` | `50` W | Mindest-Ausgabewert, sobald überhaupt Bedarf besteht (verhindert ineffiziente Kleinstwerte) |
 | `maxOutput` | `800` W | Maximale Ausgabeleistung |
 | `setpoint` | `0` W | Ziel-Netzleistung, auf die geregelt wird (0 = Nullregelung; negativ = leichter Export; positiv = leichter Import erlaubt) |
 | `hysteresis` | `5` W | Mindeständerung gegenüber dem letzten Wert, bevor ein neuer Schreibvorgang an die Zendure gesendet wird |
