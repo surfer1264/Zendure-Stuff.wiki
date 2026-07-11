@@ -45,10 +45,8 @@ _**ToDo:**_
 * Script starten
 * Fertig
 
-
-
-
 ## Der Nachrichtendienst und Akku-WatchDog
+
 * [Shelly Zendure Akku WatchDog](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
 
 _**ToDo:**_
@@ -60,4 +58,4 @@ _**ToDo:**_
 * Optional: Das Nachrichtenmodul aktivieren
 
 
-* Optional: Das Nachrichtenmodul aktivieren
+## Fazit
