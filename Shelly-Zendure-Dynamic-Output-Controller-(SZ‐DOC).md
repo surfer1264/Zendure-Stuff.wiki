@@ -45,7 +45,7 @@ Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Skripts.
 | Parameter | Standardwert | Beschreibung |
 |---|---|---|
 | `zendure` | – (muss gesetzt werden) | IP-Adresse des Zendure-Geräts im lokalen Netz |
-| `gridSource` | `"local"` | Betriebsart der Netzleistungsmessung: `"local"` = Skript läuft direkt auf dem Shelly Pro 3EM; <br>`"remote"` = Skript läuft auf einem beliebigen anderen Shelly-Gerät und liest den Pro 3EM per RPC über das Netzwerk aus |
+| `gridSource` | `"local"` | Betriebsart der Netzleistungsmessung: `"local"` = Skript läuft direkt auf dem Shelly Pro 3EM; `"remote"` = Skript läuft auf einem beliebigen anderen Shelly-Gerät und liest den Pro 3EM per RPC über das Netzwerk aus |
 | `gridSourceIp` | – | IP-Adresse des Shelly Pro 3EM. Nur relevant/benötigt, wenn `gridSource = "remote"` |
 | `gridSourceEmId` | `0` | EM-Kanal-ID am Pro 3EM, die ausgelesen wird (in der Regel `0`) |
 | `interval` | `3000` ms | Zykluszeit der Regelschleife |
@@ -54,8 +54,9 @@ Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Skripts.
 | `minOutput` | `50` W | Mindest-Ausgabewert, sobald überhaupt Bedarf besteht (verhindert ineffiziente Kleinstwerte) |
 | `maxOutput` | `800` W | Maximale Ausgabeleistung |
 | `setpoint` | `0` W | Ziel-Netzleistung, auf die geregelt wird (0 = Nullregelung; negativ = leichter Export; positiv = leichter Import erlaubt) |
-| `hysteresis` | `5` W | Mindeständerung gegenüber dem letzten Wert, bevor ein neuer Schreibvorgang an die Zendure gesendet wird |
-| `errorThreshold` | `3` | Anzahl aufeinanderfolgender Fehler desselben Typs, bevor eine Signal-Benachrichtigung ausgelöst wird |
+| `hysteresis` | `10` W | Mindeständerung gegenüber dem letzten Wert, bevor ein neuer Schreibvorgang an die Zendure gesendet wird |
+| `dampingFactor` | `0.6` | Dämpfungs-/Verstärkungsfaktor der Regelung (`0 < x ≤ 1`). Der Ausgabewert springt nicht direkt zum berechneten Zielwert, sondern nähert sich ihm pro Zyklus nur um diesen Anteil der Restdifferenz an. `1.0` = keine Dämpfung (Sofortsprung), kleinere Werte = sanftere, trägere Regelung. Die SOC-Sicherheitsabschaltung umgeht diese Dämpfung immer. |
+| `errorThreshold` | `5` | Anzahl aufeinanderfolgender Fehler desselben Typs, bevor eine Signal-Benachrichtigung ausgelöst wird |
 | `signal.enabled` | `false` | Aktiviert/deaktiviert Signal-Benachrichtigungen |
 | `signal.phone` | `"PHONE-STRING"` | Telefonnummer für CallMeBot (z. B. `+4917XXXXXXXX`) |
 | `signal.apiKey` | `"YOUR_API_KEY"` | API-Key von CallMeBot |
@@ -122,11 +123,19 @@ sinnvollen Standardwerten vorbelegt.
      (`"Previous cycle still running"`).
    - Andernfalls: `lock()` setzt `state.busy = true` und startet einen
      Watchdog-Timer (`watchdog` ms).
-3. `readGridPower()` liest den aktuellen Netz-Leistungswert vom lokalen
-   EM-Kanal (`em:0`).
-   - Fehlt der Messwert, wird ein Fehler vom Typ `em` gemeldet, der Zyklus
-     abgebrochen und `unlock()` aufgerufen – **ohne** dass `readZendure()`
-     überhaupt aufgerufen wird (spart einen unnötigen HTTP-Call).
+3. `readGridPower()` ermittelt den aktuellen Netz-Leistungswert, abhängig
+   von `CONFIG.gridSource`:
+   - **`"local"`:** Liest direkt `Shelly.getComponentStatus("em:<gridSourceEmId>")` –
+     synchron, kein Netzwerk-Roundtrip.
+   - **`"remote"`:** HTTP GET auf `http://<gridSourceIp>/rpc/EM.GetStatus?id=<gridSourceEmId>`
+     – die Standard-RPC-API, die jeder Shelly Pro 3EM auch für andere
+     Geräte im Netz bereitstellt. Der zurückgelieferte `total_act_power`-Wert
+     wird identisch zum lokalen Modus weiterverarbeitet.
+   - In beiden Fällen wird bei Fehlschlag (kein Messwert, Gerät nicht
+     erreichbar, Antwort nicht parsbar, Wert fehlt) ein Fehler vom Typ `em`
+     gemeldet, der Zyklus abgebrochen und `unlock()` aufgerufen – **ohne**
+     dass `readZendure()` überhaupt aufgerufen wird (spart einen
+     unnötigen HTTP-Call).
 4. `readZendure()` fragt per HTTP GET `/properties/report` den aktuellen
    Zendure-Status ab (Ladezustand, aktuelle Ausgabeleistung, Seriennummer).
    - Nicht erreichbar → Fehlertyp `connect`.
@@ -134,13 +143,17 @@ sinnvollen Standardwerten vorbelegt.
    - Keine Seriennummer in der Antwort → Fehlertyp `serial`.
 5. `calculate()` ermittelt die neue Ausgabeleistung:
    - Nur aktiv, wenn `soc > minSoc` (strikt größer).
-   - `output = (gridPower - setpoint) + zenOutput`, gerundet.
-   - Begrenzung: `0 ≤ output ≤ maxOutput`.
-   - Liegt der Wert zwischen 1 W und `minOutput`, wird er auf `minOutput`
-     angehoben.
-6. **Hysterese-Prüfung:** Weicht der neue Wert um weniger als `hysteresis`
-   vom zuletzt gesetzten Wert ab, wird **kein** neuer Schreibvorgang
-   ausgelöst (Zyklus endet mit `unlock()`).
+   - Roher Zielwert: `target = (gridPower - setpoint) + zenOutput`, gerundet
+     und auf `0 ≤ target ≤ maxOutput` begrenzt.
+   - **Dämpfung/Gain:** Der tatsächliche Ausgabewert folgt diesem Zielwert
+     nicht sofort, sondern wird schrittweise angenähert (siehe 4.2a).
+   - Liegt der gedämpfte Wert zwischen 1 W und `minOutput`, wird er auf
+     `minOutput` angehoben.
+   - Ist `soc ≤ minSoc`, wird die Ausgabe **sofort und ungedämpft** auf 0 W
+     gesetzt (Sicherheitsabschaltung, siehe 4.2a).
+6. **Hysterese-Prüfung:** Weicht der neue (bereits gedämpfte) Wert um
+   weniger als `hysteresis` vom zuletzt geschriebenen Wert ab, wird
+   **kein** neuer Schreibvorgang ausgelöst (Zyklus endet mit `unlock()`).
 7. Bei relevanter Änderung: `writeZendure()` sendet den neuen Grenzwert per
    HTTP POST `/properties/write` an die Zendure.
    - Erfolgreich → Fehlertyp `write` wird zurückgesetzt.
@@ -148,7 +161,40 @@ sinnvollen Standardwerten vorbelegt.
 8. Am Ende jedes Pfades wird `unlock()` aufgerufen, was `state.busy = false`
    setzt und den Watchdog-Timer löscht.
 
-### 4.2 Watchdog
+### 4.2 Dämpfung / Verstärkungsfaktor (`dampingFactor`)
+
+Um abrupte Sprünge der Ausgabeleistung bei schwankender Last zu vermeiden,
+wird der berechnete Zielwert nicht direkt übernommen, sondern über eine
+exponentielle Glättung angenähert:
+
+```
+smoothedOutput = smoothedOutput + dampingFactor * (target - smoothedOutput)
+```
+
+- Bei jedem Zyklus wird nur der Anteil `dampingFactor` der verbleibenden
+  Differenz zwischen aktuellem Wert und neuem Zielwert ausgeglichen.
+- Beispiel bei `dampingFactor = 0.3` und einem Sprung des Zielwerts von
+  0 W auf 500 W: 150 W → 255 W → 328 W → 380 W → ... (asymptotische
+  Annäherung über mehrere Zyklen statt eines einzelnen Sprungs).
+- `dampingFactor = 1.0` deaktiviert die Dämpfung faktisch (Zielwert wird
+  wie im Ursprungsverhalten sofort 1:1 übernommen).
+- Der interne Glättungszustand (`state.smoothedOutput`) wird beim ersten
+  Lauf nach Skriptstart direkt auf den ersten berechneten Zielwert gesetzt
+  (kein Einschwingen von 0 aus nötig).
+
+**Sicherheitsausnahme:** Die SOC-Abschaltung (`soc ≤ minSoc`) umgeht die
+Dämpfung bewusst und schaltet die Ausgabe **sofort** auf 0 W – eine „sanfte
+Landung" würde die Batterie bei niedrigem Ladezustand unnötig weiter
+belasten. Gleichzeitig wird der Glättungszustand auf 0 zurückgesetzt, damit
+bei Erholung des SOC kein Sprung von einem alten, hohen Zwischenwert
+erfolgt, sondern die Regelung wieder sanft bei 0 W beginnt.
+
+**Zusammenspiel mit der Hysterese:** Die Dämpfung glättet den Zielwert
+selbst über die Zeit, die Hysterese (4.3) verhindert zusätzlich unnötige
+Schreibvorgänge bei sehr kleinen Änderungen des bereits geglätteten Werts –
+beide Mechanismen ergänzen sich und wirken auf unterschiedlichen Ebenen.
+
+### 4.3 Watchdog
 
 Bei `lock()` wird ein Timer über `watchdog` ms (Standard 5 s) gestartet.
 Läuft er ab, ohne dass `unlock()` zuvor aufgerufen wurde (z. B. weil ein
@@ -156,13 +202,13 @@ HTTP-Call hängt), wird `state.busy` zwangsweise zurückgesetzt und ein Fehler
 vom Typ `watchdog` gemeldet. So bleibt das Skript auch nach einem hängenden
 Request handlungsfähig und startet im nächsten Zyklus neu.
 
-### 4.3 Fehlerzähler & Benachrichtigung
+### 4.4 Fehlerzähler & Benachrichtigung
 
 Für sechs unabhängige Fehlerarten wird jeweils ein Zähler geführt:
 
 | Typ | Ausgelöst durch |
 |---|---|
-| `em` | Lokaler Energiemesswert (`em:0`) nicht verfügbar |
+| `em` | Netzleistungswert nicht verfügbar (lokal: `em:0` fehlt; remote: Pro 3EM nicht erreichbar/Antwort ungültig) |
 | `connect` | Zendure nicht erreichbar (HTTP-Fehler) |
 | `json` | Antwort der Zendure nicht als JSON parsbar |
 | `serial` | Keine Seriennummer in der Zendure-Antwort |
@@ -173,7 +219,7 @@ Ablauf:
 
 - Jeder Fehlschlag eines Typs erhöht dessen Zähler (`reportError`).
 - Jeder Erfolg dieses Typs setzt den Zähler zurück (`reportSuccess`).
-- Erreicht ein Zähler den konfigurierten `errorThreshold` (Standard: 3
+- Erreicht ein Zähler den konfigurierten `errorThreshold` (Standard: 5
   aufeinanderfolgende Fehlschläge), wird **einmalig** eine Signal-Nachricht
   gesendet – erst wenn der Fehler behoben ist, wird bei erneutem Auftreten
   wieder benachrichtigt.
