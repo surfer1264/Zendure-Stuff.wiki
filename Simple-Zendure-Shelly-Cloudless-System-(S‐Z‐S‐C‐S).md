@@ -18,10 +18,12 @@ _Prinzip_: **Install** - **Run** - **Forget**
 * IP-Adresse Eures Solarflows
 * Idealerweise einen API-Key von Callmebot (keine Pflicht)
 
-Drei Dinge braucht man 
+**Drei Dinge braucht man **
 1. Regelung
 2. grafischen Monitor und Datenhaltung für Statistik
 3. Nachrichtenmodul und Zustandsüberwachung
+
+Drei Tools - völlig unabhängig voneinander. 
 
 ## 1. Die Regelung
 
