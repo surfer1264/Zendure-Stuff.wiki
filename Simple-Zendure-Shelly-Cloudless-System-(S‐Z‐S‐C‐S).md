@@ -1,3 +1,7 @@
+
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/0267db3d-7941-472e-87de-e134ada66dea" />
+
+
 ## Simple Zendure Shelly Cloudless System
 
 * Ihr habt **EINEN** Solarflow (SF800, oder neuer)!
