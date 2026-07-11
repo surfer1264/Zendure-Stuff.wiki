@@ -23,7 +23,7 @@ _Prinzip_: **Install** - **Run** - **Forget**
 2. grafischen Monitor und Datenhaltung für Statistik
 3. Nachrichtenmodul und Zustandsüberwachung
 
-**Drei Tools - völlig unabhängig voneinander.** **Cloudless**
+**Drei Tools - völlig unabhängig voneinander.** - **Cloudless**
 
 ## 1. Die Regelung
 
