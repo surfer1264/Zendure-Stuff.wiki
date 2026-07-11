@@ -10,6 +10,16 @@ dann
 
 # Simple Zendure Shelly Cloudless System (S-Z-S-C-S)
 
+## Voraussetzungen
+* idealerweise ein Shelly Pro3EM
+* irgendeinen PC/Laptop/NAS mit einer Python-Umgebung
+  * https://www.python.org/downloads/
+* IP-Adresse Eures Solarflows
+* Idealerweise einen API-Key von Callmebot (keine Pflicht)
+
+## Install - Run - Forget
+
+
 ## Die Regelung
 
   * [Shelly-Zendure-Control](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ‐DOC))
