@@ -43,7 +43,7 @@ _**ToDo:**_
 * Optional: Das Nachrichtenmodul aktivieren
 
 
-## Der Datenlogger und -monitor
+## 2. Der Datenlogger Livedashboard und -monitor
 
 * **Live-Dashboard** - grafische Aufbereitung 
 * **Datenlogger** zeichnet auf in einer SQL-Lite-DB, oder optional in eine CSV (Excel kann jeder)
@@ -57,7 +57,7 @@ _**ToDo:**_
 * Script starten
 * Fertig
 
-## Der Nachrichtendienst und Akku-WatchDog
+## 3. Der Nachrichtendienst und Akku-WatchDog
 
 * zwei **Tagesmeldungen** (Morgens/Abends)
 * Meldung von **Akku voll**
