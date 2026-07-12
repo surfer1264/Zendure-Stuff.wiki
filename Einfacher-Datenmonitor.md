@@ -79,7 +79,7 @@ Die folgenden Werte werden in `config.py` gesetzt:
 | `MIN_VOLT_WARN` / `MIN_VOLT_RESET` | `2.9` / `3.1`             | Zell-Unterspannungsgrenze V / Erholungsgrenze          |
 | `VOLL_SCHWELLE` / `ENTLADE_RESET`  | `99` / `90`               | „Akku voll"-Schwelle % / erneute Meldung erlaubt ab    |
 | `USE_SMARTMETER = False`  | `True` / `False`               | Anzeige des Smartmeter-Momentanwertes (im Takt `POLL_ABFRAGE`) erlauben|
-| `SMARTMETER_URL = "http://192.168.178.XXX/rpc/EM.GetStatus?id=0" | # IP des 3EM Pro`               | IP-Adresse des Smartmeters einsetzen, REST Call: jeder Smartmeter, der REST unterstützt, kann damit hier angesprochen werden  |
+| `SMARTMETER_URL = "http://192.168.178.XXX/rpc/EM.GetStatus?id=0"` | IP des 3EM Pro/ Smartmeters               | IP-Adresse des Smartmeters einsetzen, REST Call: jeder Smartmeter, der REST unterstützt, kann damit hier angesprochen werden  |
 
 Die Felddefinitionen `PROPS`, `PACK_FIELDS` und `PACK_TYPES` sind technischer
 Natur (Datenbankstruktur) und stehen weiterhin **im Hauptscript**, nicht in
