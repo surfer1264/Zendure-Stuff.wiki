@@ -4,6 +4,8 @@ Steuerskript für einen Shelly Pro 3PM zur lokalen, cloud-unabhängigen Regelung
 der Ausgabeleistung eines Zendure SolarFlow-Systems (getestet mit SolarFlow 800,
 2 Batteriepacks und  Zendure Solarflow 2400Pro).
 
+**Das Script läuft auf dem Shelly Device!**
+
 ---
 
 ## 1) Zweck
@@ -38,7 +40,7 @@ Hintergrund: Entstanden nach einem größeren Ausfall der Zendure-Cloud
 
 ## 2) Konfiguration
 
-[Download Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput.js)
+[Download Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput.js) und Copy/Paste in die Script Engine vom Shelly.
 
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Skripts.
 
