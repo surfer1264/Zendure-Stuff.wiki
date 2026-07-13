@@ -94,13 +94,13 @@ sinnvollen Standardwerten vorbelegt.
     Kernregelung selbst benötigt dafür **kein** Internet – nur der optionale
     Alarmversand).
 
-### Zusätzlich bei `gridSource = "local"`
+### entweder bei `gridSource = "local"`
 
 - Das Skript muss **direkt auf einem Shelly Pro 3EM** installiert sein, mit
   aktiviertem Energiemess-Kanal `em:0` (misst die Netzleistung am
   Hausanschluss).
 
-### Zusätzlich bei `gridSource = "remote"`
+### oder bei `gridSource = "remote"`
 
 - Ein Shelly Pro 3EM mit aktivem Energiemess-Kanal `em:0` muss **im
   Netzwerk erreichbar** sein (feste/bekannte IP-Adresse), auf dem die
