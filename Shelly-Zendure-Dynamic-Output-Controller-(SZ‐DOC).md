@@ -239,6 +239,8 @@ URL-kodiert (Leerzeichen, Umlaute, Satzzeichen etc.). Die Funktion ist
 inaktiv, solange `CONFIG.signal.enabled = false` gesetzt ist – die
 Kernregelung ist davon vollständig unabhängig.
 
+Details zu CallmeBot in diesem Beitrag hier: https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen
+
 ### 4.5 Startprotokoll
 
 Beim Skriptstart werden alle aktiven Konfigurationswerte einmalig ins Log
