@@ -154,8 +154,4 @@ TO
 Use at your own risk
 
 
-# Fix for 1.4.0
-
-https://github.com/surfer1264/Zendure-Stuff/commit/a592413b128ecfd2722ffdc32ae94014cd6bb73d
-
 
