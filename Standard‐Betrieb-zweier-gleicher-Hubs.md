@@ -86,6 +86,11 @@ Die Tabelle zeigt (nur) Vertreter der jeweiligen Leistungsklassen
 * [Leistungsverteilung in Live mit HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Leistungsverteilung-mit-Z‐HA)
 * [z-HA eine komplexes Beispiel](https://github.com/surfer1264/Zendure-Stuff/wiki/Lastverteilung-z‐HA-ein-komplexes-Beispiel)
 
+**Möglichkeiten der Verbesserung eines effizienteren Betriebes:**
+
+https://github.com/surfer1264/Zendure-Stuff/wiki/Z%E2%80%90HA-Entlade-Effizienz-steigern
+
+
 ## Disclaimer
 *Dokumentation basiert auf Codeanalysen (Revers)*
 
