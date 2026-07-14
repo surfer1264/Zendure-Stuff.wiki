@@ -97,7 +97,7 @@ change
 
 **TO**
 ```
- """Set the device limits."""
+        """Set the device limits."""
         try:
             self.charge_limit = charge
             self.charge_optimal = int(charge // SmartMode.CHARGE_OPTIMAL_DIVISOR)
