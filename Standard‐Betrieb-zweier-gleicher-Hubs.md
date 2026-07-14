@@ -38,6 +38,21 @@ Damit ein zweiter Speicher zugeschaltet wird, muss der Gesamtverbrauch in diesem
 
 Fällt Speicher B unter 62% wird auf Speicher A umgeschaltet. Speicher A trägt die Last.
 
+## Grundlagen
+
+ZHA definiert zwei Schwellwerte:
+- `device.discharge_optimal = device.discharge_limit // 4` (200W)
+- `device.discharge_start = device.discharge_limit // 10` (80W)
+
+Wie werden die Schwellwerte benutzt?
+- Das Zuschalten eines weiteren Hubs erfolgt **beim doppelten** `device.discharge_optimal` (400W)
+- Das Abschalten eines Hubs erfolgt **beim 1,5-fachen** von `device.discharge_start` (120W)
+
+Konkret bedeutet das Z.B. für einen 800W Solarflow:
+- Bis 400W agiert ein Hub allein
+. Ab 410W wird der zweite Hub aktiviert, jeder Hub liefert dann 205W (bei gleicher Akkukonstellation und gleichem SoC-Level)
+- Sinkt die Leistung unter 120 W wird nach einer spezifischen Verzögerungslogik ein Hub auf NULL gesetzt.
+
 ## Komplexität der Regelung
 
 Das obige Szenario soll das Grundprinzip nur verdeutlichen und ist das einfachste Szenario. In der Realität sind die Setups viel komplexer und werden von zHA berücksichtigt.
