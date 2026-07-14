@@ -34,13 +34,12 @@
   * [Effizienz darstellen](https://github.com/surfer1264/Zendure-Stuff/wiki/Effizienz)
   * [Batterie-Card für HA Dashboard](https://github.com/surfer1264/Zendure-Stuff/wiki/Batterie‐Card)
   * [Nutzung Gauge Card Pro](https://github.com/surfer1264/Zendure-Stuff/wiki/Gauge-Card-Pro)
-  * [Entladeeffizien/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Entlade-Effizienz-steigern)
-    * [Beispiel SF2400/SF1200](https://github.com/surfer1264/Zendure-Stuff/wiki/Regelung-SF1200-und-SF2400Pro-konkret-mit-zwei-FuseGroups)
   * [P1 Regler konfigurierbarer machen](https://github.com/surfer1264/Zendure-Stuff/wiki/P1-Sensor-in-Z‐HA-konfigurierbar-machen)
   * [Regelbetrieb zHA mit zwei Hubs](https://github.com/surfer1264/Zendure-Stuff/wiki/Standard‐Betrieb-zweier-gleicher-Hubs)
     * [Leistungsverteilung](https://github.com/surfer1264/Zendure-Stuff/wiki/Leistungsverteilung-mit-Z‐HA)
     * [komplexe Leistungsverteilung](https://github.com/surfer1264/Zendure-Stuff/wiki/Lastverteilung-z‐HA-ein-komplexes-Beispiel)
     * [Regelwerksdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Steuerung-im-Detail)
+    * [Entladeeffizien/Konfiguration](https://github.com/surfer1264/Zendure-Stuff/wiki/Z‐HA-Entlade-Effizienz-steigern
   * [HEMS und zHA](https://github.com/surfer1264/Zendure-Stuff/wiki/Zendure-HEMS-und-zHA)
 
 * [Monitoring / Hub Zendure Integration](https://github.com/surfer1264/Zendure-Stuff/wiki/AB2000-Überwachung-mit-HA-und-NodeRed)
