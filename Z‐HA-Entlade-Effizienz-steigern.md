@@ -30,10 +30,10 @@ ZHA definiert zwei Schwellwerte:
 - `device.discharge_start = device.discharge_limit // 10` (80W)
 
 Wie werden die Schwellwerte benutzt?
-- Das Zuschalten eines weiteren Hubs erfolgt beim doppelten `device.discharge_optimal` (400W)
-- Das Abschalten eines Hubs erfolgt nach `discharge_start * 1.5` (120W)
+- Das Zuschalten eines weiteren Hubs erfolgt **beim doppelten** `device.discharge_optimal` (400W)
+- Das Abschalten eines Hubs erfolgt **beim 1,5-fachen** von `device.discharge_start` (120W)
 
-Konkret bedeutet das:
+Konkret bedeutet das für einen 800W Solarflow:
 - Bis 400W agiert ein Hub allein
 . Ab 410W wird der zweite Hub aktiviert, jeder Hub liefert dann 205W (bei gleicher Akkukonstellation und gleichem SoC-Level)
 - Sinkt die Leistung unter 120 W wird nach einer spezifischen Verzögerungslogik ein Hub auf NULL gesetzt.
@@ -41,7 +41,7 @@ Konkret bedeutet das:
 
 Herausforderung:
 - Das Zuschalten erfolgt zu früh, zwei Hubs arbeiten bereits in der Range ab 200W
-- Das Abschalten erfolgt zu spät, es kann lange dauern, wenn einer der Hubs um den Abschalt-Schwellwert (hier 120W pendelt)
+- Das Abschalten erfolgt zu spät, es kann lange dauern, wenn einer der Hubs um den Abschalt-Schwellwert (hier 120W) pendelt
 - Die Hubs arbeiten zu lange im ineffizienten Bereich
 
 
