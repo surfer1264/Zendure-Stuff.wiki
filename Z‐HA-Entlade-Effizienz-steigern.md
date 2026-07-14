@@ -62,10 +62,20 @@ Ergänze
 # DIVISOR used in manager.py and device.py     
 # make sure we have devices in optimal working range start or stop a second device for charge or dischage    
 DISCHARGE_OPTIMAL_DIVISOR = 2.8    # Divisor for discharge_optimal (default 4)    
-DISCHARGE_START_DIVISOR = 8        # Divisor for discharge_start  (default 10)    
+DISCHARGE_START_DIVISOR = 7        # Divisor for discharge_start  (default 10)    
 CHARGE_OPTIMAL_DIVISOR = 4         # Divisor for charge_optimal (default 4)    
 CHARGE_START_DIVISOR = 10          # Divisor for charge_start  (default 10)
 ```
+
+**Erklärung:**
+* `DISCHARGE_OPTIMAL_DIVISOR = 2.8` um so kleiner, um so später erfolgt die Zuschaltung weiterer Geräte
+* `DISCHARGE_START_DIVISOR = 7` um so kleiner, um so früher erfolgt die Abschaltung weiterer Geräte (der Abschaltschwellwert wird nach oben geschoben)
+
+ACHTUNG: die beiden Schwellwerte korrelieren, man kann sich bei FEHL-EInstellungen schnell ein Pendeln (EIN/AUS) einhandeln!!!
+
+**TAKE CARE**
+
+Die Default-Werte sind wie angegeben (4 und 10). Für mich funktioniert gut (2.8 / 7) 
 
 ## device.py
 
