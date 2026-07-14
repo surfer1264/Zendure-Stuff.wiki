@@ -56,6 +56,7 @@ https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant
 ### Tools & Integrationen (R. Brandstaedter)
 
 [Solarflow Tools and Integrations](https://github.com/reinhard-brandstaedter/solarflow)
+
 [Gute Doku](https://tbsch.de/post/2025-06-15-zendure-solarflow-lokal-uber-mqtt-steuern/)
 
 
