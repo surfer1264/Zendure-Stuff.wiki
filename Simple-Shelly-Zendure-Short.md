@@ -11,6 +11,7 @@
 * regelt auf **Sollwert**
 * mit **Hysterese**
 * mit **Dämpfung**
+* **Laden & Entladen**
 * [Shelly-Zendure-Control](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ‐DOC))
 
 ## 2. Der Datenlogger Live-Dashboard und -monitor

@@ -1,8 +1,11 @@
-# Shelly Zendure Dynamic Output Controller
+# Zendure Dynamic Output Controller
 
-Steuerskript für einen Shelly Pro 3PM zur lokalen, cloud-unabhängigen Regelung
-der Ausgabeleistung eines Zendure SolarFlow-Systems (getestet mit SolarFlow 800,
-2 Batteriepacks und  Zendure Solarflow 2400Pro).
+Steuerskript zur lokalen, cloud-unabhängigen Regelung der Ausgabeleistung
+eines Zendure SolarFlow-Systems (getestet mit SolarFlow 800, 2 Batteriepacks).
+
+Das Skript kann wahlweise **direkt auf einem Shelly Pro 3EM** laufen (lokale
+Messung) oder **auf einem beliebigen anderen Shelly-Gerät**, das die
+Netzleistung per Netzwerk von einem Shelly Pro 3EM abruft.
 
 ---
 
@@ -11,19 +14,26 @@ der Ausgabeleistung eines Zendure SolarFlow-Systems (getestet mit SolarFlow 800,
 Das Skript regelt die Ausgabeleistung der Zendure-Batterie so, dass **möglichst
 wenig Energie vom bzw. ins öffentliche Netz fließt** (Nulldurchgangsregelung /
 Eigenverbrauchsoptimierung), wahlweise auch auf einen frei wählbaren Sollwert.
+Optional kann die Batterie bei Bedarf auch **aktiv aus dem Netz geladen**
+werden (bidirektionale Regelung).
 
 Kernprinzipien:
 
-- **Lokal & cloud-unabhängig:** Die Netzleistung wird direkt vom Shelly Pro 3PM
-  gemessen, die Kommunikation mit der Zendure erfolgt per lokaler HTTP-API.
-  Kein Umweg über die Zendure-Cloud – das Skript funktioniert auch bei
-  Internetausfall.
+- **Lokal & cloud-unabhängig:** Die Netzleistung wird lokal im Netzwerk
+  gemessen (siehe Betriebsarten unten), die Kommunikation mit der Zendure
+  erfolgt per lokaler HTTP-API. Kein Umweg über die Zendure-Cloud – das
+  Skript funktioniert auch bei Internetausfall.
 - **Flexibler Einsatzort:** Über die Betriebsart `gridSource` kann das
   Skript entweder direkt auf einem Shelly Pro 3EM laufen (`"local"`) oder
   auf einem beliebigen anderen Shelly-Gerät im gleichen Netzwerk laufen
   und die Netzleistung per RPC von einem Pro 3EM abrufen (`"remote"`).
+- **Bidirektional (optional):** Neben dem normalen Export/Entladen kann
+  die Zendure über `CONFIG.reverse` bei Bedarf auch gezielt aus dem Netz
+  geladen werden – sinnvoll z. B. wenn ein weiterer Wechselrichter im
+  Hausnetz einspeist und ein rechnerisches Defizit entsteht.
 - **Reaktive Regelung:** Alle paar Sekunden wird die aktuelle Netzleistung
-  gemessen und die Solarflow-Ausgabeleistung entsprechend nachgeführt.
+  gemessen und die Batterie-Leistung (Entladen oder Laden) entsprechend
+  gedämpft nachgeführt.
 - **Ausfallerkennung:** Fehlerhafte Messwerte, nicht erreichbare Geräte oder
   fehlgeschlagene Schreibvorgänge werden erkannt, gezählt und optional per
   Signal-Nachricht gemeldet.
@@ -31,14 +41,9 @@ Kernprinzipien:
 Hintergrund: Entstanden nach einem größeren Ausfall der Zendure-Cloud
 (09.07.2026), um die Regelung unabhängig von externen Diensten zu machen.
 
-**KuDo**s an meinen besten Freund: **Daniel** für Umsetzung und Idee. Ich habe nur noch ein paar Sachen nachgeschärft, Konfigurationen ergänzt und das bekannte Nachrichtenmodul eingehangen.
-
-
 ---
 
 ## 2) Konfiguration
-
-[Download Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput.js)
 
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Skripts.
 
@@ -50,19 +55,23 @@ Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Skripts.
 | `gridSourceEmId` | `0` | EM-Kanal-ID am Pro 3EM, die ausgelesen wird (in der Regel `0`) |
 | `interval` | `3000` ms | Zykluszeit der Regelschleife |
 | `watchdog` | `5000` ms | Maximale Zeit für einen vollständigen Regelzyklus, bevor er zwangsweise zurückgesetzt wird |
-| `minSoc` | `10` % | Unterhalb dieses Ladezustands wird keine Ausgabe mehr angefordert (Ausgabe = 0 W) |
-| `minOutput` | `50` W | Mindest-Ausgabewert, sobald überhaupt Bedarf besteht (verhindert ineffiziente Kleinstwerte) |
+| `minSoc` | `15` % | Unterhalb dieses Ladezustands wird keine Ausgabe mehr angefordert (Ausgabe = 0 W) |
+| `minOutput` | `35` W | Mindest-Ausgabewert, sobald überhaupt Bedarf besteht (verhindert ineffiziente Kleinstwerte) |
 | `maxOutput` | `800` W | Maximale Ausgabeleistung |
 | `setpoint` | `0` W | Ziel-Netzleistung, auf die geregelt wird (0 = Nullregelung; negativ = leichter Export; positiv = leichter Import erlaubt) |
 | `hysteresis` | `10` W | Mindeständerung gegenüber dem letzten Wert, bevor ein neuer Schreibvorgang an die Zendure gesendet wird |
 | `dampingFactor` | `0.6` | Dämpfungs-/Verstärkungsfaktor der Regelung (`0 < x ≤ 1`). Der Ausgabewert springt nicht direkt zum berechneten Zielwert, sondern nähert sich ihm pro Zyklus nur um diesen Anteil der Restdifferenz an. `1.0` = keine Dämpfung (Sofortsprung), kleinere Werte = sanftere, trägere Regelung. Die SOC-Sicherheitsabschaltung umgeht diese Dämpfung immer. |
+| `reverse` | `false` | Aktiviert das Laden der Zendure **aus dem Netz**, sobald der berechnete Zielwert negativ wird (rechnerisches Defizit). Sinnvoll nur, wenn ein weiterer Wechselrichter im Hausnetz einspeist. `false` = wie im Ursprungsverhalten nur Export möglich |
+| `maxInputPower` | `1200` W | Maximale Leistung, die beim Laden aus dem Netz gezogen werden darf. Nur relevant, wenn `reverse = true` |
+| `reverseStartupPower` | `30` W | Mindest-Ladeleistung, ab der das Laden aus dem Netz überhaupt erst gestartet wird (Totzone gegen unnötiges Anspringen). Nur relevant, wenn `reverse = true` |
+| `reverseStopPower` | `10` W | Ladeleistung, unterhalb derer das Laden wieder gestoppt wird (muss ≤ `reverseStartupPower` sein – wird beim Skriptstart sonst automatisch korrigiert). Nur relevant, wenn `reverse = true` |
 | `errorThreshold` | `5` | Anzahl aufeinanderfolgender Fehler desselben Typs, bevor eine Signal-Benachrichtigung ausgelöst wird |
 | `signal.enabled` | `false` | Aktiviert/deaktiviert Signal-Benachrichtigungen |
 | `signal.phone` | `"PHONE-STRING"` | Telefonnummer für CallMeBot (z. B. `+4917XXXXXXXX`) |
 | `signal.apiKey` | `"YOUR_API_KEY"` | API-Key von CallMeBot |
 
 **Minimal notwendige Anpassung vor dem ersten Start:** `CONFIG.zendure` auf die
-IP-Adresse des Solarflow setzen. Alle anderen Werte sind optional und mit
+IP-Adresse der Zendure setzen. Alle anderen Werte sind optional und mit
 sinnvollen Standardwerten vorbelegt.
 
 ---
@@ -71,7 +80,6 @@ sinnvollen Standardwerten vorbelegt.
 
 ### Allgemein (beide Betriebsarten)
 
-- only zenSDK-Devices 
 - **Zendure-Gerät:** Im lokalen Netzwerk erreichbar, mit fester/bekannter
   IP-Adresse. Die lokale HTTP-API muss aktiv sein (`/properties/report`,
   `/properties/write`).
@@ -141,27 +149,40 @@ sinnvollen Standardwerten vorbelegt.
    - Nicht erreichbar → Fehlertyp `connect`.
    - Antwort nicht parsbar → Fehlertyp `json`.
    - Keine Seriennummer in der Antwort → Fehlertyp `serial`.
-5. `calculate()` ermittelt die neue Ausgabeleistung:
-   - Nur aktiv, wenn `soc > minSoc` (strikt größer).
-   - Roher Zielwert: `target = (gridPower - setpoint) + zenOutput`, gerundet
-     und auf `0 ≤ target ≤ maxOutput` begrenzt.
+5. `calculate()` ermittelt die neue Leistung (positiv = Export/Entladen,
+   negativ = Laden vom Netz):
+   - Roher, vorzeichenbehafteter Zielwert:
+     `raw = (gridPower - setpoint) + zenPower`, gerundet. `zenPower` ist
+     dabei die aktuell tatsächlich fließende Zendure-Leistung (positiv
+     beim Entladen, negativ beim Laden – abgeleitet aus `acMode` der
+     Zendure-Antwort).
+   - **`raw ≥ 0` (Exportbedarf):** Ist `soc ≤ minSoc`, wird die Ausgabe
+     **sofort und ungedämpft** auf 0 W gesetzt (Sicherheitsabschaltung).
+     Andernfalls wird der Zielwert auf `maxOutput` begrenzt.
+   - **`raw < 0` (rechnerisches Defizit):** Ist `reverse = false`, wird
+     der Zielwert auf 0 gezwungen (keine Lade-Fähigkeit). Ist
+     `reverse = true`, greift die Start-/Stop-Totzone
+     (`reverseStartupPower`/`reverseStopPower`, siehe 4.2b) und der Wert
+     wird auf `-maxInputPower` begrenzt.
    - **Dämpfung/Gain:** Der tatsächliche Ausgabewert folgt diesem Zielwert
-     nicht sofort, sondern wird schrittweise angenähert (siehe 4.2a).
-   - Liegt der gedämpfte Wert zwischen 1 W und `minOutput`, wird er auf
-     `minOutput` angehoben.
-   - Ist `soc ≤ minSoc`, wird die Ausgabe **sofort und ungedämpft** auf 0 W
-     gesetzt (Sicherheitsabschaltung, siehe 4.2a).
+     nicht sofort, sondern wird schrittweise angenähert (siehe 4.2a) –
+     außer bei der SOC-Sicherheitsabschaltung, die immer sofort wirkt.
+   - Liegt der gedämpfte Wert (positiv) zwischen 1 W und `minOutput`,
+     wird er auf `minOutput` angehoben. Liegt er (negativ) betragsmäßig
+     unter `reverseStopPower`, wird er auf 0 zurückgesetzt.
 6. **Hysterese-Prüfung:** Weicht der neue (bereits gedämpfte) Wert um
    weniger als `hysteresis` vom zuletzt geschriebenen Wert ab, wird
    **kein** neuer Schreibvorgang ausgelöst (Zyklus endet mit `unlock()`).
-7. Bei relevanter Änderung: `writeZendure()` sendet den neuen Grenzwert per
-   HTTP POST `/properties/write` an die Zendure.
+7. Bei relevanter Änderung: `writeZendure()` sendet den neuen Wert per
+   HTTP POST `/properties/write` an die Zendure. Je nach Vorzeichen wird
+   `acMode` gesetzt (`2` = Export/Entladen mit `outputLimit`, `1` = Laden
+   mit `inputLimit`), zusammen mit `smartMode: 1`.
    - Erfolgreich → Fehlertyp `write` wird zurückgesetzt.
    - Fehlgeschlagen → Fehlertyp `write` wird hochgezählt.
 8. Am Ende jedes Pfades wird `unlock()` aufgerufen, was `state.busy = false`
    setzt und den Watchdog-Timer löscht.
 
-### 4.2 Dämpfung / Verstärkungsfaktor (`dampingFactor`)
+### 4.2a Dämpfung / Verstärkungsfaktor (`dampingFactor`)
 
 Um abrupte Sprünge der Ausgabeleistung bei schwankender Last zu vermeiden,
 wird der berechnete Zielwert nicht direkt übernommen, sondern über eine
@@ -176,6 +197,10 @@ smoothedOutput = smoothedOutput + dampingFactor * (target - smoothedOutput)
 - Beispiel bei `dampingFactor = 0.3` und einem Sprung des Zielwerts von
   0 W auf 500 W: 150 W → 255 W → 328 W → 380 W → ... (asymptotische
   Annäherung über mehrere Zyklen statt eines einzelnen Sprungs).
+- Die Glättung wirkt auf den **gesamten vorzeichenbehafteten Wertebereich**
+  (positiv = Export, negativ = Laden) – ein Wechsel zwischen Entladen und
+  Laden verläuft dadurch ebenso sanft wie eine reine Leistungsänderung
+  innerhalb einer Richtung.
 - `dampingFactor = 1.0` deaktiviert die Dämpfung faktisch (Zielwert wird
   wie im Ursprungsverhalten sofort 1:1 übernommen).
 - Der interne Glättungszustand (`state.smoothedOutput`) wird beim ersten
@@ -187,12 +212,39 @@ Dämpfung bewusst und schaltet die Ausgabe **sofort** auf 0 W – eine „sanfte
 Landung" würde die Batterie bei niedrigem Ladezustand unnötig weiter
 belasten. Gleichzeitig wird der Glättungszustand auf 0 zurückgesetzt, damit
 bei Erholung des SOC kein Sprung von einem alten, hohen Zwischenwert
-erfolgt, sondern die Regelung wieder sanft bei 0 W beginnt.
+erfolgt, sondern die Regelung wieder sanft bei 0 W beginnt. Diese Ausnahme
+gilt nur für den Export-Fall – das Laden vom Netz ist von `minSoc` nicht
+betroffen.
 
 **Zusammenspiel mit der Hysterese:** Die Dämpfung glättet den Zielwert
-selbst über die Zeit, die Hysterese (4.3) verhindert zusätzlich unnötige
+selbst über die Zeit, die Hysterese (4.4) verhindert zusätzlich unnötige
 Schreibvorgänge bei sehr kleinen Änderungen des bereits geglätteten Werts –
 beide Mechanismen ergänzen sich und wirken auf unterschiedlichen Ebenen.
+
+### 4.2b Laden vom Netz (`reverse`)
+
+Ist `CONFIG.reverse = true` aktiviert, kann die Zendure bei einem
+rechnerischen Leistungsdefizit (`raw < 0`) gezielt aus dem Netz geladen
+werden, statt den Zielwert auf 0 zu zwingen. Das Verhalten orientiert sich
+am `REVERSE`-Mechanismus des ursprünglichen `Shelly-tos-Controller`-Skripts:
+
+- **Start-Totzone:** Lädt die Zendure aktuell noch nicht (`zenPower ≥ 0`)
+  und liegt das Defizit betragsmäßig unterhalb von `reverseStartupPower`,
+  wird der Zielwert auf 0 gehalten – ein minimales, kurzfristiges Defizit
+  löst also noch kein Laden aus.
+- **Obergrenze:** Der Zielwert wird auf maximal `-maxInputPower` begrenzt.
+- **Stop-Totzone (nach der Dämpfung):** Sinkt der bereits geglättete
+  Ladewert betragsmäßig unter `reverseStopPower`, wird er auf 0
+  zurückgesetzt – verhindert ein Verharren bei vernachlässigbar kleiner
+  Ladeleistung.
+- `reverseStopPower` muss `≤ reverseStartupPower` sein; das Skript
+  korrigiert eine falsche Konfiguration beim Start automatisch und
+  protokolliert dies.
+- Ist `reverse = false` (Standard), wird jedes negative Ziel schlicht auf
+  0 gezwungen – identisch zum Verhalten vor dieser Erweiterung.
+- Die SOC-Sicherheitsabschaltung (`minSoc`) betrifft **nur** den
+  Export-Fall; das Laden vom Netz ist davon unabhängig und wird bei Bedarf
+  von der Zendure-Firmware selbst begrenzt (Überladeschutz etc.).
 
 ### 4.3 Watchdog
 
@@ -229,7 +281,7 @@ Ablauf:
 Dieses Schwellwert-Verfahren verhindert Alarm-Spam bei einzelnen,
 kurzzeitigen Netzwerk-Ausreißern und meldet nur anhaltende Probleme.
 
-### 4.4 Signal-Benachrichtigung (CallMeBot)
+### 4.5 Signal-Benachrichtigung (CallMeBot)
 
 `sendSignalMessage(text)` sendet Nachrichten über die kostenlose
 CallMeBot-Signal-API per HTTP GET. Sonderzeichen werden über `simpleEncode()`
@@ -237,18 +289,26 @@ URL-kodiert (Leerzeichen, Umlaute, Satzzeichen etc.). Die Funktion ist
 inaktiv, solange `CONFIG.signal.enabled = false` gesetzt ist – die
 Kernregelung ist davon vollständig unabhängig.
 
-### 4.5 Startprotokoll
+### 4.6 Startprotokoll
 
 Beim Skriptstart werden alle aktiven Konfigurationswerte einmalig ins Log
-geschrieben (Intervall, Watchdog, SOC-Grenze, Min/Max-Ausgabe, Sollwert,
-Hysterese, Fehlerschwelle, Signal-Status) – nützlich zur Kontrolle nach
-Anpassungen oder einem Neustart.
+geschrieben (Grid-Quelle, Intervall, Watchdog, SOC-Grenze, Min/Max-Ausgabe,
+Sollwert, Hysterese, Dämpfungsfaktor, Reverse-Status inkl. Grenzwerten,
+Fehlerschwelle, Signal-Status) – nützlich zur Kontrolle nach Anpassungen
+oder einem Neustart. Die Ausgabe erfolgt zeilenweise über eine leicht
+zeitversetzte Timer-Kette, um Truncation/Verlust einzelner Zeilen in der
+Shelly-Konsole zu vermeiden.
 
 ---
 
-## Bekannte Einschränkung
+## Bekannte Einschränkungen
 
 Da HTTP-Aufrufe asynchron laufen, kann es in seltenen Fällen zu einer
 Race Condition zwischen einem Watchdog-Reset und einem noch laufenden
 HTTP-Callback kommen (der Callback ruft `unlock()` ggf. auf einen bereits
 neu gestarteten Zyklus auf). Dies ist bisher nicht gesondert behandelt.
+
+Für den Reverse-Modus (`reverse = true`) gibt es aktuell **keine
+SOC-Obergrenze** im Skript – das Laden aus dem Netz wird nicht gestoppt,
+wenn die Batterie bereits (fast) voll ist. Ein etwaiger Überladeschutz
+muss von der Zendure-Firmware selbst übernommen werden.
