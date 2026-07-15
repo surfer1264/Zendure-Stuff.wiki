@@ -47,11 +47,9 @@ Hintergrund: Entstanden nach einem größeren Ausfall der Zendure-Cloud
 
 ## 2) Konfiguration
 
-<<<<<<< HEAD
-=======
+
 [Download Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput.js) und Copy/Paste in die Script Engine vom Shelly.
 
->>>>>>> 916ff63469cc4081582c47ef675c95475e99d4e1
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Skripts.
 
 | Parameter | Standardwert | Beschreibung |
