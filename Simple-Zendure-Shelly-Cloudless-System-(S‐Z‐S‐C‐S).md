@@ -82,3 +82,4 @@ _**ToDo:**_
 * Alles lokal
 * keine Cloudnutzung
 * keine Ausreden mehr: "Mein System geht nicht, oder die Cloud ist wieder kaputt"
+* für alle Hubs mit zenSDK
