@@ -57,6 +57,8 @@ https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant
 
 [Solarflow Tools and Integrations](https://github.com/reinhard-brandstaedter/solarflow)
 
+[Gute Doku](https://tbsch.de/post/2025-06-15-zendure-solarflow-lokal-uber-mqtt-steuern/)
+
 
 ### Zendure Systeme lokal anbinden (ohne Cloudzugang, schwippser)
 
@@ -64,6 +66,8 @@ https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant
 
 ### Nograx Cloud Disconnector
 [Cloud Disconnector](https://github.com/nograx/zendure-cloud-disconnector)
+
+
 
 ----
 ## ioBroker

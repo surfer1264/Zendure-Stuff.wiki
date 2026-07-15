@@ -38,6 +38,21 @@ Damit ein zweiter Speicher zugeschaltet wird, muss der Gesamtverbrauch in diesem
 
 Fällt Speicher B unter 62% wird auf Speicher A umgeschaltet. Speicher A trägt die Last.
 
+## Grundlagen (am Beispiel eines Hyper)
+
+ZHA definiert zwei Schwellwerte:
+- `device.discharge_optimal = device.discharge_limit // 4` (300W)
+- `device.discharge_start = device.discharge_limit // 10` (120W)
+
+Wie werden die Schwellwerte benutzt?
+- Das Zuschalten eines weiteren Hubs erfolgt **beim doppelten** `device.discharge_optimal` (600W)
+- Das Abschalten eines Hubs erfolgt **beim 1,5-fachen** von `device.discharge_start` (180W)
+
+Konkret bedeutet das Z.B. für einen 1200W Hyper:
+- Bis 600W agiert ein Hub allein
+. Ab 610W wird der zweite Hub aktiviert, jeder Hub liefert dann 305W (bei gleicher Akkukonstellation und gleichem SoC-Level)
+- Sinkt die Leistung unter 180W, wird nach einer spezifischen Verzögerungslogik ein Hub auf NULL gesetzt.
+
 ## Komplexität der Regelung
 
 Das obige Szenario soll das Grundprinzip nur verdeutlichen und ist das einfachste Szenario. In der Realität sind die Setups viel komplexer und werden von zHA berücksichtigt.
@@ -70,6 +85,11 @@ Die Tabelle zeigt (nur) Vertreter der jeweiligen Leistungsklassen
 
 * [Leistungsverteilung in Live mit HA](https://github.com/surfer1264/Zendure-Stuff/wiki/Leistungsverteilung-mit-Z‐HA)
 * [z-HA eine komplexes Beispiel](https://github.com/surfer1264/Zendure-Stuff/wiki/Lastverteilung-z‐HA-ein-komplexes-Beispiel)
+
+**Möglichkeiten zur Verbesserung eines effizienteren Betriebes:**
+
+https://github.com/surfer1264/Zendure-Stuff/wiki/Z%E2%80%90HA-Entlade-Effizienz-steigern
+
 
 ## Disclaimer
 *Dokumentation basiert auf Codeanalysen (Revers)*

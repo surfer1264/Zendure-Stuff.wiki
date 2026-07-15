@@ -7,6 +7,8 @@ Das Skript kann wahlweise **direkt auf einem Shelly Pro 3EM** laufen (lokale
 Messung) oder **auf einem beliebigen anderen Shelly-Gerät**, das die
 Netzleistung per Netzwerk von einem Shelly Pro 3EM abruft.
 
+**Das Script läuft auf dem Shelly Device!**
+
 ---
 
 ## 1) Zweck
@@ -45,6 +47,11 @@ Hintergrund: Entstanden nach einem größeren Ausfall der Zendure-Cloud
 
 ## 2) Konfiguration
 
+<<<<<<< HEAD
+=======
+[Download Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput.js) und Copy/Paste in die Script Engine vom Shelly.
+
+>>>>>>> 916ff63469cc4081582c47ef675c95475e99d4e1
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Skripts.
 
 | Parameter | Standardwert | Beschreibung |
@@ -100,13 +107,13 @@ sinnvollen Standardwerten vorbelegt.
     Kernregelung selbst benötigt dafür **kein** Internet – nur der optionale
     Alarmversand).
 
-### Zusätzlich bei `gridSource = "local"`
+### entweder bei `gridSource = "local"`
 
 - Das Skript muss **direkt auf einem Shelly Pro 3EM** installiert sein, mit
   aktiviertem Energiemess-Kanal `em:0` (misst die Netzleistung am
   Hausanschluss).
 
-### Zusätzlich bei `gridSource = "remote"`
+### oder bei `gridSource = "remote"`
 
 - Ein Shelly Pro 3EM mit aktivem Energiemess-Kanal `em:0` muss **im
   Netzwerk erreichbar** sein (feste/bekannte IP-Adresse), auf dem die
@@ -289,7 +296,13 @@ URL-kodiert (Leerzeichen, Umlaute, Satzzeichen etc.). Die Funktion ist
 inaktiv, solange `CONFIG.signal.enabled = false` gesetzt ist – die
 Kernregelung ist davon vollständig unabhängig.
 
+<<<<<<< HEAD
 ### 4.6 Startprotokoll
+=======
+Details zu CallmeBot in diesem Beitrag hier: https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen
+
+### 4.5 Startprotokoll
+>>>>>>> 916ff63469cc4081582c47ef675c95475e99d4e1
 
 Beim Skriptstart werden alle aktiven Konfigurationswerte einmalig ins Log
 geschrieben (Grid-Quelle, Intervall, Watchdog, SOC-Grenze, Min/Max-Ausgabe,
