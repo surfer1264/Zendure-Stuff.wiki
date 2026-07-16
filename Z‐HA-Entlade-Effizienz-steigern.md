@@ -53,7 +53,17 @@ Wer
 - den Abschaltmoment beschleunigen will 
 kann folgende Änderungen vornehmen
 
-https://github.com/Zendure/Zendure-HA/pull/1470/changes
+
+Kern der Änderung ist das Auslagern der Konstanten in die Const.py
+
+Die Zahlen ( Divisoren: `4` und `10` ) sind hier die einflussnehmenden Größen.
+
+ZHA definiert zwei Schwellwerte:
+- `device.discharge_optimal = device.discharge_limit // 4`
+- `device.discharge_start = device.discharge_limit // 10`
+
+
+- https://github.com/Zendure/Zendure-HA/pull/1470/changes
 
 ## const.py
 
