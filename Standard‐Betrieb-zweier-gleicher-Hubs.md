@@ -92,7 +92,7 @@ Die Tabelle zeigt (nur) Vertreter der jeweiligen Leistungsklassen
 
 **Möglichkeiten zur Verbesserung eines effizienteren Betriebes:**
 
-https://github.com/surfer1264/Zendure-Stuff/wiki/Z%E2%80%90HA-Entlade-Effizienz-steigern
+[Steigerung der Effizienz?](https://github.com/surfer1264/Zendure-Stuff/wiki/Z%E2%80%90HA-Entlade-Effizienz-steigern)
 
 
 ## Disclaimer
