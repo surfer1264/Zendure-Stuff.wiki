@@ -36,7 +36,7 @@ Die Abschaltgrenze liegt bei etwa **180 Watt eines Hubs**: Darunter wird ein Spe
 
 Damit ein zweiter Speicher zugeschaltet wird, muss der Gesamtverbrauch in diesem Szenario **über 600 Watt** steigen. Solange das Haus nur 150 oder 300 Watt braucht, bleibt Speicher A also ruhig ausgeschaltet und Speicher B trägt die Last. Es gibt kein nervöses Hin- und Herschalten. Ab 600W findet ein Zuschalten und eine Aufteilung statt.
 
-## SoC Öevel Angleichung
+## SoC Level Angleichung
 
 (Nur wenn ein Hub allein läuft weil geringe Last….)
 
