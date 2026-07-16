@@ -48,7 +48,7 @@ Das System schaltet nicht sofort ab, sondern erst, wenn der Anteil über mehrere
 
 ## Die Leistungsaufteilung, wenn alle drei laufen
 
-Bei gleichem Ladestand gilt immer das Verhältnis 3 : 2 : 2. Der Hyper bekommt 3/7 der Last, jeder SF800 je 2/7:
+Bei gleichem Ladestand gilt immer das Verhältnis 3 : 2 : 2. Der Hyper bekommt 3/7 der Last, jeder SF800 je 2/7 (bei gleichem SoC Level der drei Stapel, SoC Level bewusst hier ausgeblendet)
 
 | Gesamtverbrauch | Hyper | SF800 (jeder) |
 |---|---|---|
