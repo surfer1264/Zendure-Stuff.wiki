@@ -86,7 +86,13 @@ ACHTUNG: die beiden Schwellwerte korrelieren, man kann sich bei FEHL-EInstellung
 
 **TAKE CARE**
 
-Die Default-Werte sind wie angegeben (4 und 10). Für mich funktioniert gut (2.8 / 7) 
+Die Default-Werte sind wie angegeben (4 und 10). 
+
+Für mich funktioniert gut (2.8 / 7) 
+
+Auch gut funktioniert ( 2.5 / 6)
+
+**Testen** !
 
 ## device.py
 
