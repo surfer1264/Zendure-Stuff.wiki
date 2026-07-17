@@ -74,8 +74,8 @@ Ergänze
 # make sure we have devices in optimal working range start or stop a second device for charge or dischage    
 DISCHARGE_OPTIMAL_DIVISOR = 2.8    # Divisor for discharge_optimal (default 4)    
 DISCHARGE_START_DIVISOR = 7        # Divisor for discharge_start  (default 10)    
-CHARGE_OPTIMAL_DIVISOR = 4         # Divisor for charge_optimal (default 4)    
-CHARGE_START_DIVISOR = 10          # Divisor for charge_start  (default 10)
+CHARGE_OPTIMAL_DIVISOR = 2.8         # Divisor for charge_optimal (default 4)    
+CHARGE_START_DIVISOR = 7          # Divisor for charge_start  (default 10)
 # %-Punkte SoC-Differenz, ab der ein Idle-Gerät bevorzugt dem aktiven Gerät mit ungünstigerem SoC vorgezogen wird
 SOC_BALANCE_MARGIN = 4              # %-Punkte SoC-Differenz (Default 3)
 ```
@@ -115,7 +115,7 @@ change
 ```
 
 **TO**
-```
+```python
         """Set the device limits."""
         try:
             self.charge_limit = charge
@@ -141,8 +141,8 @@ FROM
                 Api.devices[deviceId] = device
 ```
 
-TO
-```
+TO 
+```python
                 # create the device and mqtt server
                 device = init(self.hass, deviceId, dev.get("deviceName", prodModel), dev)
                 device.discharge_start = device.discharge_limit // SmartMode.DISCHARGE_START_DIVISOR
@@ -158,15 +158,15 @@ FROM
            # make sure we have devices in optimal working range
             if len(self.discharge) > 1 and i == 0 and d.state != DeviceState.SOCFULL:
                 self.pwr_low = 0 if (delta := d.discharge_start * 1.5 - pwr) <= 0 else self.pwr_low + int(delta)
-                pwr = 0 if self.pwr_low > d.discharge_optimal else pwr
+                pwr = 0 if self.pwr_low > abs(d.charge_optimal) else pwr
 
             setpoint -= await d.power_discharge(pwr)
             dev_start += 1 if pwr != 0 and d.electricLevel.asInt + 3 < self.idle_lvlmax else 0
 ```
 
 
-TO
-```
+TO (626..635)
+```python 
             # make sure we have devices in optimal working range
             if len(self.discharge) > 1 and i == 0 and d.state != DeviceState.SOCFULL:
                 # cautious fuse-group cap: thresholds never exceed what pwr_max (the active
@@ -176,7 +176,18 @@ TO
                 self.pwr_low = 0 if (delta := dstart * 1.5 - pwr) <= 0 else self.pwr_low + int(delta)
                 pwr = 0 if self.pwr_low > doptimal else pwr
             setpoint -= await d.power_discharge(pwr)
-            dev_start += 1 if pwr != 0 and d.electricLevel.asInt + 3 < self.idle_lvlmax else 0
+            dev_start += 1 if pwr != 0 and d.electricLevel.asInt + SmartMode.SOC_BALANCE_MARGIN < self.idle_lvlmax else 0
+```
+
+ALSO TO (560..566)
+```python
+            # make sure we have devices in optimal working range
+            if len(self.charge) > 1 and i == 0:
+                self.pwr_low = 0 if (delta := d.charge_start * 1.5 - pwr) >= 0 else self.pwr_low + int(-delta)
+                pwr = 0 if self.pwr_low > abs(d.charge_optimal) else pwr
+
+            setpoint -= await d.power_charge(pwr)
+            dev_start += -1 if pwr != 0 and d.electricLevel.asInt > self.idle_lvlmin + SmartMode.SOC_BALANCE_MARGIN else 0
 ```
 
 
