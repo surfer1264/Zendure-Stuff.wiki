@@ -113,4 +113,4 @@ Die Tabelle zeigt (nur) Vertreter der jeweiligen Leistungsklassen
 * PV Hubs mit Panels Westausrichtung vs. PV Hubs mit Panels Ostausrichtung werden nicht gleichmäßig geladen.
 * SF1200 (max 800 W) vs. sF2400 (max. 2400 W), in Hochlastphasen wird der SF2400Pro deutlich schneller entladen.
 
-**D.h. externe Einflüsse (Wetter), Panel-Ausrichtung, Anlagenaufbau, Lastverhalten: Alles hat Einfluss. Nicht unterschätzen!**
+**D.h. externe Einflüsse (Wetter), Panel-Ausrichtung, Anlagenaufbau, Lastverhalten, kurzfristige Last-/Ladespitzen: Alles hat Einfluss. Nicht unterschätzen!**
