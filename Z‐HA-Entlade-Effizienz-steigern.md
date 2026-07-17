@@ -68,7 +68,7 @@ Die Zahlen ( Divisoren: `4` und `10` ) sind hier die einflussnehmenden Größen 
 
 ## const.py
 
-Ergänze
+Ergänze am Ende
 ```python
 # DIVISOR used in manager.py and device.py     
 # make sure we have devices in optimal working range start or stop a second device for charge or dischage    
@@ -100,6 +100,9 @@ Auch gut funktioniert ( 2.5 / 6) (in einen Setup mit 3 SF2400AC)
 
 ## device.py
 
+* FROM = Alter Code
+* TO: hiermit ersetzen (Zeilennummern sind ungefähr Angaben)
+
 change 
 **FROM**
 ```
@@ -116,7 +119,7 @@ change
             self.limitOutput.update_range(0, discharge)
 ```
 
-**TO**
+**TO** (190..198)
 ```python
         """Set the device limits."""
         try:
@@ -132,6 +135,10 @@ change
 ```
 
 ## manager.py
+
+* FROM = Alter Code
+* TO: hiermit ersetzen (Zeilennummern sind ungefähr Angaben)
+
 
 Change
 FROM
