@@ -60,7 +60,7 @@ Fällt Speicher B unter 62% wird auf Speicher A umgeschaltet. Speicher A trägt 
 
 ## Abschaltlogik
 
-Die Abschaltlogik orientiert sich **nicht** an einem festen Watt-Schwellwert, sondern ist eine **Zeit-integrierte Hysterese**: Je weiter die zugeteilte Leistung unterhalb der Abschaltschwelle (hier 180W) liegt, desto schneller läuft der Zähler `pwr_low` voll. pwr_low ist quasi ein **Abschaltbudget**
+Die Abschaltlogik orientiert sich **nicht** an einem festen Watt-Schwellwert, sondern ist eine **Zeit-integrierte Hysterese**: Je weiter die zugeteilte Leistung unterhalb der Abschaltschwelle (hier 180W) liegt, desto schneller läuft der Zähler `pwr_low` voll. `pwr_low` ist quasi ein **Abschaltbudget**
 
 Das Gerät mit dem niedrigsten SoC unter den aktiven Entladegeräten wird abgeschaltet, wenn seine zugeteilte Entladeleistung über mehrere Zyklen hinweg dauerhaft unter der Abschaltschwelle (hier 180W) bleibt – und zwar umso schneller, je weiter sie darunter liegt. Bei dem exakten _Abschaltwert_  oder mehr passiert nie etwas (Reset in jeden Zyklus). Um so näher die Entladeleistung am Abschaltschwellwert liegt, um so länger dauert das Abschalten.
 
