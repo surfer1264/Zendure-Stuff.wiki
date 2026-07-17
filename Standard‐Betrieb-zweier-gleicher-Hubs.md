@@ -87,7 +87,7 @@ Neben der **Rest-SoC-Kapazität** spielt auch die **Leistungsfähigkeit** in der
 
 Die Tabelle zeigt (nur) Vertreter der jeweiligen Leistungsklassen
 
-|Hub|pwr_max|Zuschaltschwelle|Abschaltschwelle|
+|Hub|pwr_max|Zuschaltschwelle <br>discharge_optimal|Abschaltschwelle<br>discharge_start|
 |---|---|---|---|
 |SF1200|800W|400W|120W|
 |Hyper|1200W|600W|180W|
