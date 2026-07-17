@@ -12,7 +12,7 @@ Netzleistung per Netzwerk von einem Shelly Pro 3EM abruft.
 
 ---
 **In Kürze**
-* IP Adresse des Hubs eingeben und das Script läuft (alles andere ist voreingestellt)
+* **Install & Run**: nur IP Adresse des Hubs eingeben und das Script läuft (alles andere ist voreingestellt)
 * Konfigurierbar ist aber (Klammerwerte sind Defaults):
   * Sollwert (0W)
   * Hysterese (10W)
