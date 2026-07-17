@@ -70,6 +70,7 @@ Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Skripts.
 | `maxInputPower` | `1200` W | Maximale Leistung, die beim Laden aus dem Netz gezogen werden darf. Nur relevant, wenn `reverse = true` |
 | `reverseStartupPower` | `30` W | Mindest-Ladeleistung, ab der das Laden aus dem Netz überhaupt erst gestartet wird (Totzone gegen unnötiges Anspringen). Nur relevant, wenn `reverse = true` |
 | `reverseStopPower` | `10` W | Ladeleistung, unterhalb derer das Laden wieder gestoppt wird (muss ≤ `reverseStartupPower` sein – wird beim Skriptstart sonst automatisch korrigiert). Nur relevant, wenn `reverse = true` |
+| `maxSoc` | `100` % | Obergrenze für das Laden aus dem Netz: Ab diesem Ladezustand wird der Ladezweig sofort und ungedämpft gesperrt (Spiegelbild zu `minSoc` auf der Entlade-Seite). Eigenständige, skriptseitige Absicherung – unabhängig von der (nicht einsehbaren) Firmware-eigenen Überladeschutz-Logik der Zendure. Nur relevant, wenn `reverse = true` |
 | `errorThreshold` | `5` | Anzahl aufeinanderfolgender Fehler desselben Typs, bevor eine Signal-Benachrichtigung ausgelöst wird |
 | `signal.enabled` | `false` | Aktiviert/deaktiviert Signal-Benachrichtigungen |
 | `signal.phone` | `"PHONE-STRING"` | Telefonnummer für CallMeBot (z. B. `+4917XXXXXXXX`) |
@@ -166,7 +167,9 @@ sinnvollen Standardwerten vorbelegt.
      Andernfalls wird der Zielwert auf `maxOutput` begrenzt.
    - **`raw < 0` (rechnerisches Defizit):** Ist `reverse = false`, wird
      der Zielwert auf 0 gezwungen (keine Lade-Fähigkeit). Ist
-     `reverse = true`, greift die Start-/Stop-Totzone
+     `reverse = true` und `soc ≥ maxSoc`, wird der Zielwert **sofort und
+     ungedämpft** auf 0 W gesetzt (SOC-Obergrenze erreicht, siehe 4.2b).
+     Andernfalls greift die Start-/Stop-Totzone
      (`reverseStartupPower`/`reverseStopPower`, siehe 4.2b) und der Wert
      wird auf `-maxInputPower` begrenzt.
    - **Dämpfung/Gain:** Der tatsächliche Ausgabewert folgt diesem Zielwert
@@ -233,11 +236,28 @@ rechnerischen Leistungsdefizit (`raw < 0`) gezielt aus dem Netz geladen
 werden, statt den Zielwert auf 0 zu zwingen. Das Verhalten orientiert sich
 am `REVERSE`-Mechanismus des ursprünglichen `Shelly-tos-Controller`-Skripts:
 
+- **SOC-Obergrenze (`maxSoc`):** Ist der Ladezustand bereits `≥ maxSoc`
+  (Standard 100 %), wird der Ladezweig **sofort und ungedämpft** gesperrt
+  (`target = 0`) – exaktes Spiegelbild der `minSoc`-Sicherheitsabschaltung
+  auf der Entlade-Seite. Diese Prüfung greift **vor** den nachfolgenden
+  Leistungs-Totzonen und ist eine eigenständige, skriptseitige Absicherung.
+  Sie ersetzt nicht, ergänzt aber die (aus Skriptsicht nicht einsehbare)
+  Firmware-eigene Überladeschutz-Logik der Zendure (`socSet`/`socLimit`
+  im `/properties/report`).
+  - Beim erstmaligen Erreichen der Grenze wird **einmalig** eine
+    Konsolenmeldung ausgegeben (`"SOC-Obergrenze erreicht ... - Laden vom
+    Netz gesperrt"`), keine Signal-Benachrichtigung – das gilt nicht als
+    Fehlerzustand, sondern als normales, erwartetes Verhalten.
+  - Fällt der SOC wieder unter `maxSoc`, wird ebenfalls einmalig eine
+    Gegenmeldung ausgegeben, und das Laden ist bei Bedarf wieder möglich.
+  - Ein internes Flag (`state.maxSocLogged`) verhindert wiederholtes
+    Loggen bei jedem Zyklus, solange der Zustand unverändert bleibt.
 - **Start-Totzone:** Lädt die Zendure aktuell noch nicht (`zenPower ≥ 0`)
   und liegt das Defizit betragsmäßig unterhalb von `reverseStartupPower`,
   wird der Zielwert auf 0 gehalten – ein minimales, kurzfristiges Defizit
   löst also noch kein Laden aus.
-- **Obergrenze:** Der Zielwert wird auf maximal `-maxInputPower` begrenzt.
+- **Obergrenze (Leistung):** Der Zielwert wird auf maximal `-maxInputPower`
+  begrenzt.
 - **Stop-Totzone (nach der Dämpfung):** Sinkt der bereits geglättete
   Ladewert betragsmäßig unter `reverseStopPower`, wird er auf 0
   zurückgesetzt – verhindert ein Verharren bei vernachlässigbar kleiner
@@ -247,9 +267,9 @@ am `REVERSE`-Mechanismus des ursprünglichen `Shelly-tos-Controller`-Skripts:
   protokolliert dies.
 - Ist `reverse = false` (Standard), wird jedes negative Ziel schlicht auf
   0 gezwungen – identisch zum Verhalten vor dieser Erweiterung.
-- Die SOC-Sicherheitsabschaltung (`minSoc`) betrifft **nur** den
-  Export-Fall; das Laden vom Netz ist davon unabhängig und wird bei Bedarf
-  von der Zendure-Firmware selbst begrenzt (Überladeschutz etc.).
+- Die SOC-Sicherheitsabschaltung `minSoc` betrifft weiterhin **nur** den
+  Export-Fall; `maxSoc` ist das entsprechende Gegenstück für den
+  Lade-Fall.
 
 ### 4.3 Watchdog
 
@@ -299,27 +319,21 @@ Kernregelung ist davon vollständig unabhängig.
 
 Details zu CallmeBot in diesem Beitrag hier: https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen
 
-### 4.5 Startprotokoll
-
+### 4.6 Startprotokoll
 
 Beim Skriptstart werden alle aktiven Konfigurationswerte einmalig ins Log
-geschrieben (Grid-Quelle, Intervall, Watchdog, SOC-Grenze, Min/Max-Ausgabe,
-Sollwert, Hysterese, Dämpfungsfaktor, Reverse-Status inkl. Grenzwerten,
-Fehlerschwelle, Signal-Status) – nützlich zur Kontrolle nach Anpassungen
-oder einem Neustart. Die Ausgabe erfolgt zeilenweise über eine leicht
-zeitversetzte Timer-Kette, um Truncation/Verlust einzelner Zeilen in der
-Shelly-Konsole zu vermeiden.
+geschrieben (Grid-Quelle, Intervall, Watchdog, SOC-Grenzen (`minSoc`/
+`maxSoc`), Min/Max-Ausgabe, Sollwert, Hysterese, Dämpfungsfaktor,
+Reverse-Status inkl. Grenzwerten, Fehlerschwelle, Signal-Status) – nützlich
+zur Kontrolle nach Anpassungen oder einem Neustart. Die Ausgabe erfolgt
+zeilenweise über eine leicht zeitversetzte Timer-Kette, um
+Truncation/Verlust einzelner Zeilen in der Shelly-Konsole zu vermeiden.
 
 ---
 
-## Bekannte Einschränkungen
+## Bekannte Einschränkung
 
 Da HTTP-Aufrufe asynchron laufen, kann es in seltenen Fällen zu einer
 Race Condition zwischen einem Watchdog-Reset und einem noch laufenden
 HTTP-Callback kommen (der Callback ruft `unlock()` ggf. auf einen bereits
 neu gestarteten Zyklus auf). Dies ist bisher nicht gesondert behandelt.
-
-Für den Reverse-Modus (`reverse = true`) gibt es aktuell **keine
-SOC-Obergrenze** im Skript – das Laden aus dem Netz wird nicht gestoppt,
-wenn die Batterie bereits (fast) voll ist. Ein etwaiger Überladeschutz
-muss von der Zendure-Firmware selbst übernommen werden.
