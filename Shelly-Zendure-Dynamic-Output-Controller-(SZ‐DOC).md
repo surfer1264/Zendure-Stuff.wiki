@@ -1,13 +1,30 @@
 # Zendure Dynamic Output Controller
 
-Steuerskript zur lokalen, cloud-unabhängigen Regelung der Ausgabeleistung
-eines Zendure SolarFlow-Systems (getestet mit SolarFlow 800, 2 Batteriepacks).
+Steuerskript zur lokalen, **cloud-unabhängigen** Regelung der Ausgabeleistung
+eines Zendure SolarFlow-Systems (getestet mit SolarFlow 800, 2 Batteriepacks und SF2400Pro).
 
 Das Skript kann wahlweise **direkt auf einem Shelly Pro 3EM** laufen (lokale
 Messung) oder **auf einem beliebigen anderen Shelly-Gerät**, das die
 Netzleistung per Netzwerk von einem Shelly Pro 3EM abruft.
 
 **Das Script läuft auf dem Shelly Device!**
+**Lokale Messung** erfolgt ohne Netzwerkzugriff, Die Gridpower wird direkt aus dem Shelly-Device-Speicher gelesen. Das ist nun wirklich Echtzeit!
+
+---
+**In Kürze**
+* IP Adresse des Hubs eingeben und das Script läuft (alles andere ist voreingestellt)
+* Konfigurierbar ist aber (Klammerwerte sind Defaults):
+  * Sollwert (0W)
+  * Hysterese (10W)
+  * Dämpfung (0,6)
+  * Taktung (3 Sek)
+  * Minimale Leistung (35W)
+  * maximale Leistung (800W)
+  * Minimale Soc-Einstellung (15%) als doppelter Boden zur Firmware
+  * AC-Laden/Überschussladen aktivierbar (reverse: false)
+  * Ladeleistung (1200W)
+  * Maximale SoC-Einstellung (100%) als Abfangpunkt für das Laden
+  * Benachrichtigungsfunktion aktivierbar (Signal, Whatsapp...über Callmebot) (signal_enabled: false)
 
 ---
 
