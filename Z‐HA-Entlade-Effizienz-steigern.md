@@ -76,6 +76,8 @@ DISCHARGE_OPTIMAL_DIVISOR = 2.8    # Divisor for discharge_optimal (default 4)
 DISCHARGE_START_DIVISOR = 7        # Divisor for discharge_start  (default 10)    
 CHARGE_OPTIMAL_DIVISOR = 4         # Divisor for charge_optimal (default 4)    
 CHARGE_START_DIVISOR = 10          # Divisor for charge_start  (default 10)
+# %-Punkte SoC-Differenz, ab der ein Idle-Gerät bevorzugt dem aktiven Gerät mit ungünstigerem SoC vorgezogen wird
+SOC_BALANCE_MARGIN = 4              # %-Punkte SoC-Differenz (Default 3)
 ```
 
 **Erklärung:**
@@ -145,6 +147,8 @@ TO
                 device = init(self.hass, deviceId, dev.get("deviceName", prodModel), dev)
                 device.discharge_start = device.discharge_limit // SmartMode.DISCHARGE_START_DIVISOR
                 device.discharge_optimal = device.discharge_limit // SmartMode.DISCHARGE_OPTIMAL_DIVISOR
+                device.charge_start = device.charge_limit // SmartMode.CHARGE_START_DIVISOR      # NEU
+                device.charge_optimal = device.charge_limit // SmartMode.CHARGE_OPTIMAL_DIVISOR  # NEU
                 Api.devices[deviceId] = device
 ```
 
