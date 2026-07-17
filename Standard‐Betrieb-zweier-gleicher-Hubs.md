@@ -18,7 +18,7 @@ Das System versucht ständig, den Verbrauch des Hauses zu decken, ohne Energie a
 
 Das System prüft immer nur den Speicher mit dem **niedrigeren** Ladestand.
 
-## Grundlagen (am Beispiel eines Hyper)
+## Grundlagen (am konkreten Beispiel eines Hyper)
 
 ZHA definiert zwei Schwellwerte:
 - `device.discharge_optimal = device.discharge_limit // 4` (300W)
