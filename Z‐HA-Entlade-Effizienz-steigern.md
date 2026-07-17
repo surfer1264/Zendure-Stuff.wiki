@@ -84,15 +84,17 @@ SOC_BALANCE_MARGIN = 4              # %-Punkte SoC-Differenz (Default 3)
 * `DISCHARGE_OPTIMAL_DIVISOR = 2.8` um so kleiner, um so später erfolgt die Zuschaltung weiterer Geräte
 * `DISCHARGE_START_DIVISOR = 7` um so kleiner, um so früher erfolgt die Abschaltung weiterer Geräte (der Abschaltschwellwert wird nach oben geschoben)
 
-ACHTUNG: die beiden Schwellwerte korrelieren, man kann sich bei FEHL-EInstellungen schnell ein Pendeln (EIN/AUS) einhandeln!!!
+ACHTUNG: die beiden Schwellwerte korrelieren, man kann sich bei FEHL-Einstellungen schnell ein Pendeln (EIN/AUS) einhandeln!!!
+
+* `SOC_BALANCE_MARGIN = 5` hiermit wird definiert, wie groß der Abstand zw. zwei Stapeln sein darf, bevor eine Umschaltung erfolgt
 
 **TAKE CARE**
 
 Die Default-Werte sind wie angegeben (4 und 10). 
 
-Für mich funktioniert gut (2.8 / 7) 
+Für mich funktioniert gut (2.8 / 7) (in einem Setup mit einem SF1200 und einem SF2400Pro)
 
-Auch gut funktioniert ( 2.5 / 6)
+Auch gut funktioniert ( 2.5 / 6) (in einen Setup mit 3 SF2400AC)
 
 **Testen** !
 
