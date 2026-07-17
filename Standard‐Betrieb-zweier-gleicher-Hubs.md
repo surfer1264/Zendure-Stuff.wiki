@@ -19,6 +19,11 @@ Das System versucht ständig, den Verbrauch des Hauses zu decken, ohne Energie a
 
 Das System prüft immer nur den Speicher mit dem **niedrigeren** Ladestand.
 
+## Übersicht Zuschalten
+
+Damit ein zweiter Speicher zugeschaltet wird, muss der Gesamtverbrauch in diesem Szenario **über 600 Watt** steigen. Solange das Haus nur 150 oder 300 Watt braucht, bleibt Speicher A also ruhig ausgeschaltet und Speicher B trägt die Last. Es gibt kein nervöses Hin- und Herschalten. Ab 600W findet ein Zuschalten und eine Aufteilung statt.
+
+
 ## Übersicht Abschalten
 
 Annahme: Beide Hubs laufen (aus einer Hochlastphase kommend). Was passiert in den folgenden 4 Lastszenarien:
@@ -31,10 +36,6 @@ Annahme: Beide Hubs laufen (aus einer Hochlastphase kommend). Was passiert in de
 | 1200 W | 577 W | 623 W | beide laufen |
 
 Die Abschaltgrenze liegt bei etwa **180 Watt eines Hubs**: Darunter wird ein Speicher nach einem spezifischen Prozedere stillgelegt. Das System schaltet nicht sofort ab, sondern erst, wenn der Anteil über mehrere Messtakte unter der Schwelle bleibt. Je weiter darunter, desto schneller erfolgt die Abschaltung.
-
-## Übersicht Zuschalten
-
-Damit ein zweiter Speicher zugeschaltet wird, muss der Gesamtverbrauch in diesem Szenario **über 600 Watt** steigen. Solange das Haus nur 150 oder 300 Watt braucht, bleibt Speicher A also ruhig ausgeschaltet und Speicher B trägt die Last. Es gibt kein nervöses Hin- und Herschalten. Ab 600W findet ein Zuschalten und eine Aufteilung statt.
 
 ## SoC Level Angleichung
 
@@ -56,6 +57,12 @@ Konkret bedeutet das Z.B. für einen 1200W Hyper:
 - Bis 600W agiert ein Hub allein
 . Ab 610W wird der zweite Hub aktiviert, jeder Hub liefert dann 305W (bei gleicher Akkukonstellation und gleichem SoC-Level)
 - Sinkt die Leistung unter 180W, wird nach einer spezifischen Verzögerungslogik ein Hub auf NULL gesetzt.
+
+## Abschaltlogik
+
+Die Abschaltlogik orientiert sich **nicht** an einem festen Watt-Schwellwert, sondern ist eine **Zeit-integrierte Hysterese**: Je weiter die zugeteilte Leistung unterhalb der Abschaltschwelle (hier 180W) liegt, desto schneller läuft der Zähler `pwr_low` voll. pwr_low ist quasi ein **Abschaltbudget**
+
+Das Gerät mit dem niedrigsten SoC unter den aktiven Entladegeräten wird abgeschaltet, wenn seine zugeteilte Entladeleistung über mehrere Zyklen hinweg dauerhaft unter der Abschaltschwelle (hier 180W) bleibt – und zwar umso schneller, je weiter sie darunter liegt. Bei dem exakten _Abschaltwert_  oder mehr passiert nie etwas (Reset in jeden Zyklus). Um so näher die Entladeleistung am Abschaltschwellwert liegt, um so länger dauert das Abschalten.
 
 ## Komplexität der Regelung
 
