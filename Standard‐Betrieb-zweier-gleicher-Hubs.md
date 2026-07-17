@@ -16,8 +16,23 @@ Das System versucht ständig, den Verbrauch des Hauses zu decken, ohne Energie a
 
 **Drittens - Akkukapazitäten werden gleichmäßig abgebaut.** Die Differenz zwischen zwei Systemen soll nicht mehr als 3% betragen. Im Niedriglastbereich wechselt die Entladung zwischen den Hubs hin und her. So soll eine gleichmäßige Entladung in effizienten Lastbereichen sichergestellt werden.
 
-
 Das System prüft immer nur den Speicher mit dem **niedrigeren** Ladestand.
+
+## Grundlagen (am Beispiel eines Hyper)
+
+ZHA definiert zwei Schwellwerte:
+- `device.discharge_optimal = device.discharge_limit // 4` (300W)
+- `device.discharge_start = device.discharge_limit // 10` (120W)
+
+Wie werden die Schwellwerte benutzt?
+- Das Zuschalten eines weiteren Hubs erfolgt **beim doppelten** `device.discharge_optimal` (600W)
+- Das Abschalten eines Hubs erfolgt **beim 1,5-fachen** von `device.discharge_start` (180W)
+
+Konkret bedeutet das Z.B. für einen 1200W Hyper:
+- Bis 600W agiert ein Hub allein
+. Ab 610W wird der zweite Hub aktiviert, jeder Hub liefert dann 305W (bei gleicher Akkukonstellation und gleichem SoC-Level)
+- Sinkt die Leistung unter 180W, wird nach einer spezifischen Verzögerungslogik ein Hub auf NULL gesetzt.
+
 
 ## Übersicht Zuschalten
 
@@ -42,21 +57,6 @@ Die Abschaltgrenze liegt bei etwa **180 Watt eines Hubs**: Darunter wird ein Spe
 (Nur wenn ein Hub allein läuft weil geringe Last….)
 
 Fällt Speicher B unter 62% wird auf Speicher A umgeschaltet. Speicher A trägt die Last.
-
-## Grundlagen (am Beispiel eines Hyper)
-
-ZHA definiert zwei Schwellwerte:
-- `device.discharge_optimal = device.discharge_limit // 4` (300W)
-- `device.discharge_start = device.discharge_limit // 10` (120W)
-
-Wie werden die Schwellwerte benutzt?
-- Das Zuschalten eines weiteren Hubs erfolgt **beim doppelten** `device.discharge_optimal` (600W)
-- Das Abschalten eines Hubs erfolgt **beim 1,5-fachen** von `device.discharge_start` (180W)
-
-Konkret bedeutet das Z.B. für einen 1200W Hyper:
-- Bis 600W agiert ein Hub allein
-. Ab 610W wird der zweite Hub aktiviert, jeder Hub liefert dann 305W (bei gleicher Akkukonstellation und gleichem SoC-Level)
-- Sinkt die Leistung unter 180W, wird nach einer spezifischen Verzögerungslogik ein Hub auf NULL gesetzt.
 
 ## Abschaltlogik
 
