@@ -454,3 +454,86 @@ Da HTTP-Aufrufe asynchron laufen, kann es in seltenen Fällen zu einer
 Race Condition zwischen einem Watchdog-Reset und einem noch laufenden
 HTTP-Callback kommen (der Callback ruft `unlock()` ggf. auf einen bereits
 neu gestarteten Zyklus auf). Dies ist bisher nicht gesondert behandelt.
+
+## grafische Aufbereitung
+
+```mermaid
+%%{init: {'flowchart': {'curve': 'basis'}}}%%
+flowchart TD
+    A["Timer: alle CONFIG.interval ms"] --> B{"state.busy?"}
+    B -->|ja| B1["Zyklus laeuft noch -> skip"]
+    B -->|nein| C["lock(): busy=true, Watchdog-Timer starten"]
+
+    C --> D["readGridPower()"]
+
+    subgraph GRID ["Netzleistung lesen"]
+        D --> D1{"CONFIG.gridSource"}
+        D1 -->|local| D2["Shelly.getComponentStatus(em)"]
+        D1 -->|remote| D3["HTTP RPC EM.GetStatus"]
+        D1 -->|http_json| D4["HTTP GET generisches JSON"]
+        D2 --> D5{"erfolgreich?"}
+        D3 --> D5
+        D4 --> D5
+        D5 -->|nein| D6["reportError(em) -> unlock() -> Ende"]
+        D5 -->|ja| D7["state.gridPower setzen, reportSuccess(em)"]
+    end
+
+    D7 --> E["readZendure(): HTTP GET /properties/report"]
+    E --> E1{"HTTP ok?"}
+    E1 -->|nein| E2["reportError(connect) -> unlock() -> Ende"]
+    E1 -->|ja| E3{"JSON parsebar?"}
+    E3 -->|nein| E4["reportError(json) -> unlock() -> Ende"]
+    E3 -->|ja| E5{"Seriennummer vorhanden?"}
+    E5 -->|nein| E6["reportError(serial) -> unlock() -> Ende"]
+    E5 -->|ja| E7["soc + zenPower aus acMode ermitteln"]
+    E7 --> F["calculate()"]
+
+    subgraph CALC ["Sollwert berechnen"]
+        F --> F1["raw = (gridPower - setpoint) + zenPower"]
+        F1 --> F2{"raw >= 0 ?"}
+        F2 -->|"ja (Export/Entladen)"| F3{"soc <= minSoc ?"}
+        F3 -->|ja| F4["target=0, immediate=true (SAFETY)"]
+        F3 -->|nein| F5["target=raw, auf maxOutput begrenzen"]
+        F2 -->|"nein (Laden vom Netz)"| F6{"CONFIG.reverse aktiv?"}
+        F6 -->|nein| F7["target=0"]
+        F6 -->|ja| F8{"soc >= maxSoc ?"}
+        F8 -->|ja| F9["target=0, immediate=true (SAFETY)"]
+        F8 -->|nein| F10["target=raw, Deadband reverseStartupPower, auf maxInputPower begrenzen"]
+    end
+
+    F4 --> G["Damping anwenden"]
+    F5 --> G
+    F7 --> G
+    F9 --> G
+    F10 --> G
+    G --> G1{"immediate?"}
+    G1 -->|ja| G2["smoothedOutput = target (sofort)"]
+    G1 -->|nein| G3["smoothedOutput += dampingFactor * (target - smoothedOutput)"]
+    G2 --> H["output = round(smoothedOutput)"]
+    G3 --> H
+    H --> H1{"output >= 0 ?"}
+    H1 -->|ja| H2["minOutput-Floor anwenden"]
+    H1 -->|nein| H3{"reverse aktiv?"}
+    H3 -->|nein| H4["output = 0"]
+    H3 -->|ja| H5["reverseStopPower-Grenze anwenden"]
+
+    H2 --> I{"Aenderung >= hysteresis ?"}
+    H4 --> I
+    H5 --> I
+    I -->|nein| I1["unlock() -> kein Schreiben"]
+    I -->|ja| J["writeZendure(output)"]
+
+    subgraph WRITE ["An Zendure schreiben"]
+        J --> J1{"output >= 0 ?"}
+        J1 -->|ja| J2["acMode=2 (discharge), outputLimit=output"]
+        J1 -->|nein| J3["acMode=1 (charge), inputLimit=abs(output)"]
+        J2 --> K["HTTP POST /properties/write"]
+        J3 --> K
+        K --> K1{"erfolgreich?"}
+        K1 -->|ja| K2["reportSuccess(write)"]
+        K1 -->|nein| K3["reportError(write)"]
+    end
+
+    K2 --> L["unlock(): busy=false"]
+    K3 --> L
+```
