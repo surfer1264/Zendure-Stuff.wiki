@@ -3,14 +3,15 @@
 Steuerskript zur lokalen, **cloud-unabhängigen** Regelung der Ausgabeleistung
 eines Zendure SolarFlow-Systems (getestet mit SolarFlow 800, 2 Batteriepacks und SF2400Pro).
 
-Geeignet für alle zenSDK fähigen Geräte (ab SF800 und neuer). 
+Das Skript kann die Netzleistung auf drei Arten ermitteln: **direkt auf einem
+Shelly Pro 3EM** laufend (lokale Messung), **auf einem beliebigen anderen
+Shelly-Gerät**, das die Netzleistung per Netzwerk von einem Shelly Pro 3EM
+abruft, oder **generisch von jedem anderen Smart Meter**, das seine
+Messwerte per HTTP als JSON bereitstellt (z. B. dem Zendure Smart Meter 3CT).
 
-Das Skript kann wahlweise **direkt auf einem Shelly Pro 3EM** laufen (lokale
-Messung) oder **auf einem beliebigen anderen Shelly-Gerät**, das die
-Netzleistung per Netzwerk von einem Shelly Pro 3EM abruft.
+Das Script supportet alle Solarflow-Geräte mit zenSDK-Schnittstelle (SF800 und Neuer).
 
-**Das Script läuft auf dem Shelly Device!**
-**Lokale Messung** erfolgt ohne Netzwerkzugriff, Die Gridpower wird direkt aus dem Shelly-Device-Speicher gelesen. Das ist nun wirklich Echtzeit!
+Das Script ist als **Alternative** zu HomeAssistent oder ähnlichem gedacht.
 
 ---
 **In Kürze**
@@ -45,9 +46,13 @@ Kernprinzipien:
   erfolgt per lokaler HTTP-API. Kein Umweg über die Zendure-Cloud – das
   Skript funktioniert auch bei Internetausfall.
 - **Flexibler Einsatzort:** Über die Betriebsart `gridSource` kann das
-  Skript entweder direkt auf einem Shelly Pro 3EM laufen (`"local"`) oder
+  Skript entweder direkt auf einem Shelly Pro 3EM laufen (`"local"`),
   auf einem beliebigen anderen Shelly-Gerät im gleichen Netzwerk laufen
-  und die Netzleistung per RPC von einem Pro 3EM abrufen (`"remote"`).
+  und die Netzleistung per RPC von einem Pro 3EM abrufen (`"remote"`),
+  oder die Netzleistung generisch von **jedem** Smart Meter mit einer
+  JSON-über-HTTP-Schnittstelle beziehen (`"http_json"`, z. B. Zendure
+  Smart Meter 3CT). Details und Besonderheiten der drei Varianten siehe
+  Abschnitt 2a.
 - **Bidirektional (optional):** Neben dem normalen Export/Entladen kann
   die Zendure über `CONFIG.reverse` bei Bedarf auch gezielt aus dem Netz
   geladen werden – sinnvoll z. B. wenn ein weiterer Wechselrichter im
@@ -74,9 +79,12 @@ Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Skripts.
 | Parameter | Standardwert | Beschreibung |
 |---|---|---|
 | `zendure` | – (muss gesetzt werden) | IP-Adresse des Zendure-Geräts im lokalen Netz |
-| `gridSource` | `"local"` | Betriebsart der Netzleistungsmessung: `"local"` = Skript läuft direkt auf dem Shelly Pro 3EM; `"remote"` = Skript läuft auf einem beliebigen anderen Shelly-Gerät und liest den Pro 3EM per RPC über das Netzwerk aus |
-| `gridSourceIp` | – | IP-Adresse des Shelly Pro 3EM. Nur relevant/benötigt, wenn `gridSource = "remote"` |
-| `gridSourceEmId` | `0` | EM-Kanal-ID am Pro 3EM, die ausgelesen wird (in der Regel `0`) |
+| `gridSource` | `"local"` | Betriebsart der Netzleistungsmessung: `"local"` = Skript läuft direkt auf dem Shelly Pro 3EM; `"remote"` = Skript läuft auf einem beliebigen anderen Shelly-Gerät und liest den Pro 3EM per RPC über das Netzwerk aus; `"http_json"` = Skript liest die Netzleistung generisch per HTTP GET von einem beliebigen JSON-Smart-Meter (z. B. Zendure Smart Meter 3CT) |
+| `gridSourceIp` | – | IP-Adresse des Shelly Pro 3EM. **Nur** relevant/benötigt, wenn `gridSource = "remote"` |
+| `gridSourceEmId` | `0` | EM-Kanal-ID am Pro 3EM, die ausgelesen wird (in der Regel `0`). **Nur** relevant, wenn `gridSource = "remote"` |
+| `gridSourceUrl` | `"http://<IP-of-your-meter>/properties/report"` | Vollständige URL des generischen JSON-Smart-Meters, inkl. Pfad. **Nur** relevant, wenn `gridSource = "http_json"`. Beispiel Zendure Smart Meter 3CT: `http://192.168.178.150/properties/report` |
+| `gridSourceField` | `"total_power"` | Name des JSON-Felds in der Antwort von `gridSourceUrl`, das die gesamte Netzleistung in Watt enthält. **Nur** relevant, wenn `gridSource = "http_json"` |
+| `gridSourceInvert` | `false` | `true`, falls das Vorzeichen von `gridSourceField` umgekehrt zur Erwartung des Skripts ist (positiv = Bezug vom Netz). Siehe Abschnitt 2a zur Vorzeichenprüfung. **Nur** relevant, wenn `gridSource = "http_json"` |
 | `interval` | `3000` ms | Zykluszeit der Regelschleife |
 | `watchdog` | `5000` ms | Maximale Zeit für einen vollständigen Regelzyklus, bevor er zwangsweise zurückgesetzt wird |
 | `minSoc` | `15` % | Unterhalb dieses Ladezustands wird keine Ausgabe mehr angefordert (Ausgabe = 0 W) |
@@ -101,9 +109,74 @@ sinnvollen Standardwerten vorbelegt.
 
 ---
 
+## 2a) Die drei Grid-Quellen im Überblick
+
+> **Kurz gesagt:** `"local"` ist am schnellsten und zuverlässigsten, läuft
+> aber zwingend auf dem Pro 3EM selbst. `"remote"` und `"http_json"` geben
+> dir Freiheit, das Skript auf **jedem** Shelly laufen zu lassen — der
+> Unterschied liegt nur darin, *welches* Messgerät im Netz abgefragt wird.
+
+| | `"local"` | `"remote"` | `"http_json"` |
+|---|---|---|---|
+| **Wo läuft das Skript?** | zwingend **auf dem Shelly Pro 3EM** selbst | auf **jedem** Shelly Gen2/3-Gerät | auf **jedem** Shelly Gen2/3-Gerät |
+| **Messquelle** | `Shelly.getComponentStatus("em:X")` – interner Gerätespeicher | HTTP RPC `/rpc/EM.GetStatus` eines Shelly Pro 3EM | HTTP GET auf eine beliebige, frei konfigurierbare JSON-URL |
+| **Unterstützte Geräte** | nur der Pro 3EM, auf dem das Skript selbst läuft | ausschließlich Shelly Pro 3EM (Standard-Firmware, unverändert) | **beliebige** Smart Meter mit flachem JSON über HTTP GET, z. B. Zendure Smart Meter 3CT, aber auch zukünftige/andere Fabrikate |
+| **Relevante Config-Felder** | `gridSourceEmId` | `gridSourceIp`, `gridSourceEmId` | `gridSourceUrl`, `gridSourceField`, `gridSourceInvert` |
+| **Feldname der Leistung** | fest `total_act_power` (Shelly-intern) | fest `total_act_power` | frei konfigurierbar über `gridSourceField` (z. B. `"total_power"` beim 3CT) |
+| **Latenz** | keine – synchroner, lokaler Zugriff, kein Netzwerk-Roundtrip | ein zusätzlicher HTTP-Call pro Zyklus | ein zusätzlicher HTTP-Call pro Zyklus |
+| **Netzwerk nötig?** | nein | ja, zum Pro 3EM | ja, zum jeweiligen Meter |
+| **Besonderheit** | schnellste & robusteste Variante, da kein HTTP-Fehlerfall möglich | Pro 3EM bleibt unangetastet mit Standard-Firmware; Skript selbst kann auf schwächerer Hardware laufen | **Vorzeichen vorher prüfen!** Nicht jeder Hersteller definiert „positiv = Bezug vom Netz" gleich – ggf. `gridSourceInvert: true` setzen (siehe unten) |
+
+### Vorzeichen bei `"http_json"` prüfen
+
+Das Skript erwartet durchgängig: **positiv = Import/Bezug vom Netz,
+negativ = Export ins Netz**. Bei `"local"` und `"remote"` ist das durch die
+Shelly-eigene `total_act_power`-Definition automatisch korrekt. Bei
+`"http_json"` hängt es vom jeweiligen Hersteller ab – das muss einmalig
+geprüft werden:
+
+1. `gridSourceInvert: false` lassen und Skript starten.
+2. Einen größeren Verbraucher im Haus einschalten (mehr Netzbezug erwartet).
+3. In der Shelly-Konsole die Zeile `Grid: ... W` beobachten.
+4. Wird der Wert **positiver** → Vorzeichen passt, nichts weiter zu tun.
+5. Wird der Wert **negativer** → `gridSourceInvert: true` setzen und erneut testen.
+
+### Eigene/weitere Smart Meter einbinden
+
+`"http_json"` ist bewusst generisch gehalten, damit sich künftig auch andere
+Fremd-Smart-Meter ohne Codeänderung anbinden lassen – es müssen nur drei
+Werte angepasst werden:
+
+```js
+gridSource: "http_json",
+gridSourceUrl: "http://<IP-des-Messgeraets>/<passender-Pfad>",
+gridSourceField: "<Feldname-mit-der-Gesamtleistung-in-Watt>",
+gridSourceInvert: false, // ggf. nach Test auf true setzen
+```
+
+Voraussetzung ist lediglich, dass das Gerät auf einen einfachen HTTP GET ein
+**flaches JSON-Objekt** zurückgibt (keine Authentifizierung, keine
+verschachtelten Arrays) und darin ein Feld mit der **gesamten** Netzleistung
+in Watt enthalten ist. Das Feld selbst herausfinden geht am einfachsten,
+indem man die URL im Browser aufruft und die Antwort durchsucht.
+
+**Beispiel Zendure Smart Meter 3CT:**
+
+```
+http://<IP>/properties/report
+→ {"timestamp":...,"deviceId":"...","a_aprt_power":0,"b_aprt_power":16,
+   "c_aprt_power":-14,"total_power":2}
+```
+
+Hier ist `total_power` das gesuchte Feld (die Werte `a_aprt_power` /
+`b_aprt_power` / `c_aprt_power` sind die Scheinleistungen der drei
+Einzelphasen und für dieses Skript nicht relevant).
+
+---
+
 ## 3) Voraussetzung
 
-### Allgemein (beide Betriebsarten)
+### Allgemein (alle Betriebsarten)
 
 - **Zendure-Gerät:** Im lokalen Netzwerk erreichbar, mit fester/bekannter
   IP-Adresse. Die lokale HTTP-API muss aktiv sein (`/properties/report`,
@@ -125,13 +198,13 @@ sinnvollen Standardwerten vorbelegt.
     Kernregelung selbst benötigt dafür **kein** Internet – nur der optionale
     Alarmversand).
 
-### entweder bei `gridSource = "local"`
+### bei `gridSource = "local"`
 
 - Das Skript muss **direkt auf einem Shelly Pro 3EM** installiert sein, mit
   aktiviertem Energiemess-Kanal `em:0` (misst die Netzleistung am
   Hausanschluss).
 
-### oder bei `gridSource = "remote"`
+### bei `gridSource = "remote"`
 
 - Ein Shelly Pro 3EM mit aktivem Energiemess-Kanal `em:0` muss **im
   Netzwerk erreichbar** sein (feste/bekannte IP-Adresse), auf dem die
@@ -141,6 +214,24 @@ sinnvollen Standardwerten vorbelegt.
   mit Skript-Unterstützung** laufen (z. B. Shelly Plus, Shelly Pro, egal
   ob mit eigener Leistungsmessung oder nicht) – es benötigt lediglich
   Netzwerkzugriff auf den Pro 3EM.
+- Etwas höhere Latenz pro Regelzyklus durch den zusätzlichen HTTP-Call;
+  `CONFIG.watchdog` bei Bedarf großzügiger einstellen.
+
+### bei `gridSource = "http_json"`
+
+- Ein Smart Meter (z. B. **Zendure Smart Meter 3CT**), das im lokalen Netz
+  erreichbar ist (feste/bekannte IP-Adresse) und seine Messwerte über einen
+  einfachen HTTP-GET-Endpunkt als **flaches JSON-Objekt ohne
+  Authentifizierung** liefert.
+- Der genaue Feldname mit der Gesamtleistung (`gridSourceField`) muss vorab
+  bekannt sein bzw. durch Aufruf der URL im Browser ermittelt werden –
+  siehe Beispiel in Abschnitt 2a.
+- Das **Vorzeichen** der gelieferten Leistung sollte einmalig geprüft und
+  bei Bedarf über `gridSourceInvert: true` korrigiert werden (siehe
+  Abschnitt 2a).
+- Wie bei `"remote"` kann das Skript selbst auf **jedem beliebigen Shelly
+  Gen2/3-Gerät** mit Skript-Unterstützung laufen; es benötigt lediglich
+  Netzwerkzugriff auf das Messgerät.
 - Etwas höhere Latenz pro Regelzyklus durch den zusätzlichen HTTP-Call;
   `CONFIG.watchdog` bei Bedarf großzügiger einstellen.
 
@@ -164,8 +255,17 @@ sinnvollen Standardwerten vorbelegt.
      – die Standard-RPC-API, die jeder Shelly Pro 3EM auch für andere
      Geräte im Netz bereitstellt. Der zurückgelieferte `total_act_power`-Wert
      wird identisch zum lokalen Modus weiterverarbeitet.
-   - In beiden Fällen wird bei Fehlschlag (kein Messwert, Gerät nicht
-     erreichbar, Antwort nicht parsbar, Wert fehlt) ein Fehler vom Typ `em`
+   - **`"http_json"`:** HTTP GET auf die frei konfigurierbare `gridSourceUrl`
+     (z. B. `/properties/report` beim Zendure Smart Meter 3CT). Aus der
+     JSON-Antwort wird das ebenfalls frei konfigurierbare Feld
+     `gridSourceField` ausgelesen (z. B. `total_power`) und bei Bedarf per
+     `gridSourceInvert` im Vorzeichen umgedreht, bevor es identisch zu den
+     anderen beiden Modi weiterverarbeitet wird. `"remote"` und
+     `"http_json"` teilen sich intern dieselbe Auswertungslogik
+     (`handleGenericGridResponse()`) – der einzige Unterschied ist die
+     abgefragte URL und der erwartete Feldname.
+   - In allen drei Fällen wird bei Fehlschlag (kein Messwert, Gerät nicht
+     erreichbar, Antwort nicht parsbar, Feld fehlt) ein Fehler vom Typ `em`
      gemeldet, der Zyklus abgebrochen und `unlock()` aufgerufen – **ohne**
      dass `readZendure()` überhaupt aufgerufen wird (spart einen
      unnötigen HTTP-Call).
@@ -304,7 +404,7 @@ Für sechs unabhängige Fehlerarten wird jeweils ein Zähler geführt:
 
 | Typ | Ausgelöst durch |
 |---|---|
-| `em` | Netzleistungswert nicht verfügbar (lokal: `em:0` fehlt; remote: Pro 3EM nicht erreichbar/Antwort ungültig) |
+| `em` | Netzleistungswert nicht verfügbar (`local`: `em:0` fehlt; `remote`: Pro 3EM nicht erreichbar/Antwort ungültig; `http_json`: Meter nicht erreichbar, Antwort nicht als JSON parsbar, oder konfiguriertes `gridSourceField` fehlt in der Antwort) |
 | `connect` | Zendure nicht erreichbar (HTTP-Fehler) |
 | `json` | Antwort der Zendure nicht als JSON parsbar |
 | `serial` | Keine Seriennummer in der Zendure-Antwort |
@@ -338,7 +438,8 @@ Details zu CallmeBot in diesem Beitrag hier: https://github.com/surfer1264/Zendu
 ### 4.6 Startprotokoll
 
 Beim Skriptstart werden alle aktiven Konfigurationswerte einmalig ins Log
-geschrieben (Grid-Quelle, Intervall, Watchdog, SOC-Grenzen (`minSoc`/
+geschrieben (Grid-Quelle – bei `"remote"` inkl. IP, bei `"http_json"` inkl.
+URL, Feldname und Invert-Status –, Intervall, Watchdog, SOC-Grenzen (`minSoc`/
 `maxSoc`), Min/Max-Ausgabe, Sollwert, Hysterese, Dämpfungsfaktor,
 Reverse-Status inkl. Grenzwerten, Fehlerschwelle, Signal-Status) – nützlich
 zur Kontrolle nach Anpassungen oder einem Neustart. Die Ausgabe erfolgt
