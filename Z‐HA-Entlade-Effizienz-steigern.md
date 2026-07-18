@@ -150,7 +150,7 @@ FROM
                 Api.devices[deviceId] = device
 ```
 
-TO 
+TO (127..133)
 ```python
                 # create the device and mqtt server
                 device = init(self.hass, deviceId, dev.get("deviceName", prodModel), dev)
