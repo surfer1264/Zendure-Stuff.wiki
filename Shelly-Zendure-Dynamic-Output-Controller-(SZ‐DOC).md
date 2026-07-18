@@ -3,6 +3,8 @@
 Steuerskript zur lokalen, **cloud-unabhängigen** Regelung der Ausgabeleistung
 eines Zendure SolarFlow-Systems (getestet mit SolarFlow 800, 2 Batteriepacks und SF2400Pro).
 
+Geeignet für alle zenSDK fähigen Geräte (ab SF800 und neuer). 
+
 Das Skript kann wahlweise **direkt auf einem Shelly Pro 3EM** laufen (lokale
 Messung) oder **auf einem beliebigen anderen Shelly-Gerät**, das die
 Netzleistung per Netzwerk von einem Shelly Pro 3EM abruft.
