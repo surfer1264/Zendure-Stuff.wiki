@@ -74,9 +74,9 @@ https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant
 
 [Zendure Cloud Disconnector](https://github.com/nograx/zendure-cloud-disconnector)
 
-[Zendure Solarflow adapter for ioBroker](https://github.com/nograx/ioBroker.zendure-solarflow)
+[Nograx: Zendure Solarflow adapter for ioBroker](https://github.com/nograx/ioBroker.zendure-solarflow)
 
-[Zendure Solarflow adapter for ioBroker](https://www.iobroker.net/#en/adapters/adapterref/iobroker.zendure-solarflow/README.md)
+[iobroker: Zendure Solarflow adapter for ioBroker](https://www.iobroker.net/#en/adapters/adapterref/iobroker.zendure-solarflow/README.md)
 
 [ioBroker Implementierung für SF1600 AC+/2400 AC+](https://github.com/Felliglanz/ioBroker.zendure-automation)
 
