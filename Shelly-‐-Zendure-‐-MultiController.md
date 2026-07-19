@@ -156,10 +156,20 @@ Häufige Fehlannahme: `spreadAbove ≥ N × Mindestlast` garantiere diese Mindes
 ### 6b. Empfehlung
 
 ```
-concentrateBelow ≈ 0,6 × spreadAbove
-```
+spreadAbove = N x optimalPowerGerät
 
-Kompromiss zwischen Hysterese-Puffer (hier 960 W) und Mindestlast (~`0,6 × spreadAbove / N`, hier ≈ 480 W statt 267 W bei `concentrateBelow: 800`). Keine harte Garantie – dafür bleibt `minOutput` (Abschnitt 4) der einzige richtungsunabhängige Hebel.
+concentrateBelow ≈ 0,6 × spreadAbove
+
+```
+* N = Anzahl Geräte
+* optimalPowerGerät = z.B.800W für einen 2400AC/2400Pro
+
+
+
+
+
+
+Kompromiss zwischen Hysterese-Puffer und Mindestlast als Startpunkt.
 
 ## 7. Ablauf der Regelung (Diagramm)
 
