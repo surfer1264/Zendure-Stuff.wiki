@@ -75,6 +75,7 @@ Die folgenden Werte werden in `config.py` gesetzt:
 | `USE_SIGNAL`    | `False`                                        | Master-Schalter für Signal-Benachrichtigungen          |
 | `SIGNAL_PHONE`  | `+49170XXXXXXX`                                | Eigene Signal-Nummer (für CallMeBot)                   |
 | `SIGNAL_KEY`    | `DEIN_API_KEY`                                 | CallMeBot API-Key                                      |
+| `MESSENGER_TYP  | `SIGNAL`                                     | SIGNAL oder WHATSAPP                                   |
 | `TEMP_WARN` / `TEMP_RESET`     | `45.0` / `35.0`               | Temperaturgrenze °C / Rücksetzgrenze                   |
 | `MIN_VOLT_WARN` / `MIN_VOLT_RESET` | `2.9` / `3.1`             | Zell-Unterspannungsgrenze V / Erholungsgrenze          |
 | `VOLL_SCHWELLE` / `ENTLADE_RESET`  | `99` / `90`               | „Akku voll"-Schwelle % / erneute Meldung erlaubt ab    |
