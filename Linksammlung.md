@@ -95,7 +95,7 @@ https://github.com/Utini2000/Zendure-Solarflow-Local-HomeAssistant
 
 [Shelly3EMPro einbauen](https://www.elefacts.de/test-installation_des_shelly_pro_3em_fuer_pv_ueberschussladen_mit_evcc)
 
-[Zendure 800 Pro mit Shellyscripting Steuern](https://github.com/tost11/zendure-shelly-tools/blob/main/README.md) 
+[Zendure 800 Pro mit Shellyscripting Steuern und ohne Zendure App in Betrieb nehmen !!](https://github.com/tost11/zendure-shelly-tools/blob/main/README.md) 
 
 [Zellspannungen überwachen mit Shelly Script](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
 
