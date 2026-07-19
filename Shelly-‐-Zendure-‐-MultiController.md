@@ -79,16 +79,66 @@ Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Scripts.
 3. Bevor überhaupt geladen wird, muss der Bedarf die systemweite Schwelle `reverseStartupPower` überschreiten (Anlaufschwelle gegen Flackern bei minimalem Überschuss). Läuft das Laden bereits, genügt zum Weiterlaufen die niedrigere Schwelle `reverseStopPower`.
 4. Danach gilt exakt dieselbe Logik wie beim Entladen (Konzentration vs. Verteilung, Sticky-Auswahl, Wasserfüllung, Kapazitäts-Override), nur gespiegelt und gedeckelt auf `maxInputPower` statt `maxOutput`.
 
+### 5c. Sanfter Ausgleich (Rebalance)
+
+- Gilt nur im Konzentrationsmodus (ein Gerät aktiv) – im Verteilmodus nicht relevant.
+- Aktives Gerät bleibt aktiv ("sticky"), keine Neubewertung nach reinem Gewichtsvergleich in jedem Zyklus.
+- **Sofortiger Wechsel** (ohne Verzögerung): aktives Gerät wird ungültig – nicht erreichbar, oder Gewicht 0 durch `minSoc`/`maxSoc`.
+- **Verzögerter Wechsel** zu einem besseren Kandidaten nur bei beiden Bedingungen gemeinsam:
+  - Vorsprung ≥ `rebalance.socMargin` Prozentpunkte,
+  - Vorsprung hält **ununterbrochen** für `rebalance.holdMinutes` Minuten (= `REBALANCE_HOLD_CYCLES = holdMinutes × 60000 / interval` Zyklen).
+  - Unterbrechung des Vorsprungs (auch nur 1 Zyklus) setzt den Zähler zurück auf 0.
+- Standardwerte (`socMargin: 10`, `holdMinutes: 15`, `interval: 3000 ms`) → 10 Prozentpunkte Vorsprung, 300 Zyklen am Stück nötig.
+- Entladen (`state.discharge`) und Laden (`state.charge`) haben getrennte, unabhängige Zähler/Auswahl.
+
 ## 6. Wie wirken `concentrateBelow` und `spreadAbove`
 
-Diese beiden Werte (getrennt konfigurierbar für `discharge` und `charge`) steuern, **ab wann sich die Anzahl der gleichzeitig angesprochenen Geräte ändert** – mit einer bewussten Hysterese, damit das System nicht bei jedem Zyklus zwischen "ein Gerät" und "alle Geräte" hin- und herspringt:
+Steuern (getrennt für `discharge`/`charge`), ab wann zwischen "ein Gerät" (Konzentration) und "alle Geräte" (Verteilung) umgeschaltet wird – als Hysterese mit zwei Schwellen gegen Modus-Flackern:
 
-- Ist der aktuelle Modus **"ein Gerät" (single)**, wird erst auf "alle Geräte" (spread) umgeschaltet, wenn der Zielwert **über `spreadAbove`** steigt.
-- Ist der aktuelle Modus **"alle Geräte" (spread)**, wird erst auf "ein Gerät" (single) zurückgeschaltet, wenn der Zielwert **unter `concentrateBelow`** fällt.
-- **Im Bereich zwischen den beiden Werten** ändert sich nichts – welcher Modus gerade aktiv ist, bleibt es, unabhängig davon, ob der Zielwert leicht steigt oder fällt.
+- `single` → `spread`: Ziel steigt **über `spreadAbove`**.
+- `spread` → `single`: Ziel fällt **unter `concentrateBelow`**.
+- Dazwischen bleibt der zuletzt aktive Modus unverändert.
+- `concentrateBelow` muss ≤ `spreadAbove` sein (wird beim Start automatisch korrigiert).
+- **Ausnahme:** Reicht das gewählte Einzelgerät (`maxOutput`/`maxInputPower`) nicht für das Ziel, wird sofort in den Verteilmodus gewechselt – unabhängig von den Schwellen.
 
-Beispiel mit den Standardwerten (`concentrateBelow: 400`, `spreadAbove: 600`): Bei einem Zielwert, der zwischen 400 W und 600 W hin- und herpendelt, bleibt der Modus stabil so, wie er zuletzt war – erst ein Sprung über 600 W erzwingt "alle Geräte", erst ein Rückgang unter 400 W erzwingt wieder "ein Gerät".
+### 6a. Mindestlast ist richtungsabhängig
 
-`concentrateBelow` muss dabei immer kleiner oder gleich `spreadAbove` sein; das Script prüft das beim Start automatisch und korrigiert `spreadAbove` notfalls nach oben, damit die Hysterese nicht invertiert ist und dadurch bei jedem Zyklus flackert.
+Häufige Fehlannahme: `spreadAbove ≥ N × Mindestlast` garantiere diese Mindestlast pro Gerät im Verteilmodus. Das stimmt nur beim **Einstieg von oben** (`spreadAbove / N`). Beim **Verharren nach fallendem Ziel** sinkt die Last bis auf `concentrateBelow / N` – dieser Wert entscheidet über das Verlassen des Modus, nicht `spreadAbove`.
 
-**Wichtige Ausnahme:** Unabhängig von diesen Schwellen wechselt das Script **sofort** in den Verteilmodus, wenn das im Konzentrationsmodus gewählte einzelne Gerät den Zielwert allein gar nicht liefern kann (Ziel über dessen `maxOutput`/`maxInputPower`) – reale Kapazitätsgrenzen haben immer Vorrang vor der Hysterese-Logik.
+**Beispiel** (3 Geräte, `maxOutput 2400 W`, `minOutput 35 W`, gleiches Gewicht), `concentrateBelow: 1440`, `spreadAbove: 2400`:
+
+**Aufwärts (600 → 3000 W):**
+
+| Ziel (W) | Modus | Gerät 1 | Gerät 2 | Gerät 3 |
+|---:|:---|---:|---:|---:|
+| 600–2400 | single | = Ziel | 0 | 0 |
+| **2500** | **spread** | 833 | 833 | 833 |
+| 2600 | spread | 867 | 867 | 867 |
+| 2700 | spread | 900 | 900 | 900 |
+| 2800 | spread | 933 | 933 | 933 |
+| 2900 | spread | 967 | 967 | 967 |
+| 3000 | spread | 1000 | 1000 | 1000 |
+
+**Abwärts (3000 → 600 W):**
+
+| Ziel (W) | Modus | Gerät 1 | Gerät 2 | Gerät 3 |
+|---:|:---|---:|---:|---:|
+| 3000–2500 | spread | Ziel/3 | Ziel/3 | Ziel/3 |
+| 2400 | spread | 800 | 800 | 800 |
+| 2300 | spread | 767 | 767 | 767 |
+| 2000 | spread | 667 | 667 | 667 |
+| **1500** | **spread** | **500** | **500** | **500** |
+| **1400** | **single** | **1400** | 0 | 0 |
+| 1300–600 | single | = Ziel | 0 | 0 |
+
+- Bei 2400 W liefern beide Richtungen unterschiedliche Ergebnisse – direkter Beleg der Hysterese.
+- Tiefster Punkt: 500 W (bei Ziel 1500 W) ≈ `concentrateBelow / N = 480 W` – nicht die vollen `spreadAbove / N = 800 W`.
+
+### 6b. Empfehlung
+
+```
+concentrateBelow ≈ 0,6 × spreadAbove
+```
+
+Kompromiss zwischen Hysterese-Puffer (hier 960 W) und Mindestlast (~`0,6 × spreadAbove / N`, hier ≈ 480 W statt 267 W bei `concentrateBelow: 800`). Keine harte Garantie – dafür bleibt `minOutput` (Abschnitt 4) der einzige richtungsunabhängige Hebel.
+
