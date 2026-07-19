@@ -30,6 +30,9 @@ Was die Regelung kann:
 
 ## 4. Konfiguration
 
+Die grundlegenden Einstellungen pro Gerät sind sehr genau erklärt:
+https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ‐DOC)
+
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Scripts.
 
 | Bereich | Feld | Bedeutung |
@@ -60,6 +63,22 @@ Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Scripts.
 | **Fehlerbehandlung** | `errorThreshold` | Aufeinanderfolgende Fehlschläge bis zur Benachrichtigung |
 | | `debug` | Ausführliches Logging der Schreib-Anfragen ein/aus |
 | **Signal** | `signal.enabled` / `signal.phone` / `signal.apiKey` | Benachrichtigungen über CallMeBot |
+
+### 4a. Testmodus: `dryRun`
+
+Ein Geräteeintrag mit `dryRun: true` wird normal gelesen (SOC, Ist-Leistung) und **fließt vollständig in Gewichtung und Verteilung ein** – es wird aber **nie tatsächlich beschrieben**. Statt eines Schreibvorgangs erscheint im Log nur `[DRYRUN] wuerde schreiben: X W`.
+
+**Typischer Einsatz – Split-Logik mit nur einem echten Gerät testen:**
+- Einen zweiten (dritten, ...) Eintrag mit **derselben `ip`** wie das echte Gerät anlegen, aber `dryRun: true` und abweichenden Werten (`minSoc`, `maxOutput`, ...).
+- `calculate()` dedupliziert die Ist-Leistung nach `ip` – ein reales Gerät fließt trotz mehrerer Einträge nur **einmal** in `Summe Geraete` ein. Ohne diese Absicherung würde dieselbe Leistung doppelt gezählt und eine Rückkopplungsschleife mit immer weiter steigendem Zielwert auslösen.
+- Für einen sichtbaren Split zwischen echtem und Test-Eintrag müssen sich die Gewichte tatsächlich unterscheiden (z. B. `minSoc`), sonst gewinnt bei Gleichstand immer der erste Eintrag im Array.
+
+**Ladeverhalten (`reverse`) gefahrlos testen, auch mit nur einem realen, nicht-reverse-fähigen Gerät:**
+- Echtes Gerät: `reverse: false` (bleibt dadurch in `computeChargeWeights()` immer mit Gewicht 0 ausgeschlossen – unabhängig vom Testaufbau).
+- Zusätzlicher `dryRun`-Eintrag (gleiche `ip`): `reverse: true` mit den zu testenden Werten (`maxSoc`, `maxInputPower`).
+- Um ohne echten Netzbezug einen Lade-Zyklus zu erzwingen, `CONFIG.setpoint` testweise deutlich erhöhen (z. B. auf `200`) – danach nicht vergessen, wieder auf den ursprünglichen Wert (i. d. R. `0`) zurückzusetzen.
+
+**Woran man dryRun-Zeilen im Log erkennt:** Anhang `[DRYRUN - wird nicht geschrieben]` an der `Soll`-Zeile des Geräts, gefolgt von `[DRYRUN] wuerde schreiben: X W (Export)` bzw. `(Laden vom Netz)`.
 
 ## 5. Regelverhalten
 
