@@ -229,3 +229,23 @@ flowchart TD
     AA --> AF
     AF --> A
 ```
+
+## 8. Hinweis: Performance, Grenzen und Status-Prüfung des Shelly
+
+**Performance & Grenzen**
+
+- Community-Script, kein offizielles Zendure- oder Shelly-Produkt. Keine Garantie für Funktion oder Genauigkeit – Einsatz auf eigenes Risiko, insbesondere bei automatisierter Steuerung realer Ladeleistungen.
+- Shelly-Scripts laufen im selben Task wie die restliche Geräte-Firmware und teilen sich dessen Rechenzeit – sie dürfen nicht lange blockieren. Andere parallel laufende Funktionen auf demselben Gerät (Energiemessung, Cloud-Verbindung, weitere Scripts) konkurrieren um dieselben Ressourcen.
+- Begrenzter Script-Speicher (in unseren Tests ca. 25 KB gesamt pro Script, geräte-/firmwareabhängig) und begrenzte Aufruf-Tiefe – bei vielen Geräten oder eigenen Erweiterungen der Logik kann das an Grenzen stoßen (in diesem Script bereits durch gezielte `Timer.set(0, ...)`-Sprünge abgefangen, siehe Testverlauf).
+- Maximal 3 Scripts gleichzeitig laufend pro Shelly-Gerät.
+- Alle Geräte-Anfragen laufen bewusst sequentiell, nicht parallel – die Zykluszeit steigt linear mit der Anzahl der Geräte. Bei vielen Geräten `CONFIG.interval` und `CONFIG.watchdog` ggf. großzügiger wählen.
+- Kein Echtzeitverhalten garantiert – WLAN-Aussetzer, Netzwerklatenz und reale Rampzeiten der Wechselrichter können zu spürbaren Verzögerungen führen.
+- Interner Zustand (aktives Gerät, Fehlerzähler, Glättung) geht bei einem Geräte-Neustart verloren und beginnt bei null – keine Persistenz über einen Neustart hinweg.
+
+**Befehle zur Statusprüfung** (im Browser aufrufen, `<IP>` durch die Shelly-Adresse ersetzen):
+
+| Zweck | Befehl |
+|---|---|
+| Laufende Scripts auflisten (IDs, Name, Status) | `http://<IP>/rpc/Script.List` |
+| Speicherverbrauch eines bestimmten Scripts | `http://<IP>/rpc/Script.GetStatus?id=<ID>` |
+| Geräte-Betriebszeit, RAM des Gesamtsystems | `http://<IP>/rpc/Sys.GetStatus` |
