@@ -161,3 +161,61 @@ concentrateBelow ≈ 0,6 × spreadAbove
 
 Kompromiss zwischen Hysterese-Puffer (hier 960 W) und Mindestlast (~`0,6 × spreadAbove / N`, hier ≈ 480 W statt 267 W bei `concentrateBelow: 800`). Keine harte Garantie – dafür bleibt `minOutput` (Abschnitt 4) der einzige richtungsunabhängige Hebel.
 
+## 7. Ablauf der Regelung (Diagramm)
+
+```mermaid
+flowchart TD
+    A(["Zyklus-Start, alle CONFIG.interval ms"]) --> B{"Vorheriger Zyklus noch aktiv?"}
+    B -->|"ja"| B1["Zyklus ueberspringen"]
+    B -->|"nein"| C["Watchdog starten (lock)"]
+    C --> D["Netzleistung lesen"]
+    D --> E{"Erfolgreich?"}
+    E -->|"nein"| E1["Fehler zaehlen, unlock"]
+    E -->|"ja"| F["Alle Geraete sequentiell lesen: SOC, Ist-Leistung"]
+    F --> G{"Mind. 1 Geraet verfuegbar?"}
+    G -->|"nein"| G1["Zyklus ueberspringen, unlock"]
+    G -->|"ja"| H["Summe Geraete berechnen, dedupliziert nach IP"]
+    H --> I["Kombiniertes Ziel: raw = Grid - Setpoint + Summe, gedaempft"]
+    I --> J{"Ziel >= 0?"}
+
+    J -->|"ja: Entladen"| K["Gewicht je Geraet = SOC - minSoc"]
+    J -->|"nein: evtl. Laden"| L1{"Mind. 1 Geraet mit reverse:true?"}
+    L1 -->|"nein"| M["Alle Geraete: 0 W"]
+    L1 -->|"ja"| L2{"Bereits am Laden ODER Bedarf ueber reverseStartupPower?"}
+    L2 -->|"nein"| M
+    L2 -->|"ja"| N["Gewicht je Geraet = maxSoc - SOC, nur reverse:true"]
+
+    K --> O{"Modus: Hysterese ueber concentrateBelow / spreadAbove"}
+    N --> P{"Modus: Hysterese ueber concentrateBelow / spreadAbove"}
+
+    O -->|"Konzentration"| Q["Sticky-Geraet waehlen: hoechstes Gewicht, sanfter Ausgleich"]
+    O -->|"Verteilung"| R["Wasserfuellung, gedeckelt an maxOutput"]
+    P -->|"Konzentration"| S["Sticky-Geraet waehlen: hoechstes Gewicht, sanfter Ausgleich"]
+    P -->|"Verteilung"| T["Wasserfuellung, gedeckelt an maxInputPower (< reverseStopPower wird 0)"]
+
+    Q --> U{"maxOutput des Geraets reicht?"}
+    U -->|"nein, sofort"| R
+    U -->|"ja"| V["Sollwerte je Geraet"]
+    R --> V
+
+    S --> W{"maxInputPower des Geraets reicht?"}
+    W -->|"nein, sofort"| T
+    W -->|"ja"| X["Sollwerte je Geraet (< reverseStopPower wird 0)"]
+    T --> X
+
+    V --> Y
+    X --> Y
+    M --> Y
+
+    Y["Pro Geraet: Aenderung mind. CONFIG.hysteresis?"] --> Z{"dryRun?"}
+    Z -->|"ja"| AA["Nur loggen: wuerde schreiben X W"]
+    Z -->|"nein"| AB["Schreiben: POST an Geraet"]
+    AB --> AC{"Erfolgreich, code 200?"}
+    AC -->|"ja"| AD["outputLimit uebernehmen, Fehlerzaehler zuruecksetzen"]
+    AC -->|"nein"| AE["Fehler zaehlen, naechster Zyklus: erneuter Versuch"]
+
+    AD --> AF["unlock, Watchdog stoppen"]
+    AE --> AF
+    AA --> AF
+    AF --> A
+```
