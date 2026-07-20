@@ -21,12 +21,12 @@ Zendure-Geräten im lokalen Netz.
 * **Install & Run:** Pro Gerät nur die IP-Adresse in `CONFIG.devices[]` eintragen –
   alles andere ist sinnvoll voreingestellt.
 * Konfigurierbar sind u. a. (Klammerwerte sind Defaults):
-  * Pro Gerät: `minSoc` (15–18 %), `maxOutput` (800 W), `minOutput` (35 W),
-    `reverse` (laden ein/aus), `maxSoc` (100 %), `maxInputPower`, `dryRun` (aus)
-  * Global: Sollwert `setpoint` (0 W), Hysterese `hysteresis` (10 W),
-    Dämpfung `dampingFactor` (0,6), Taktung `interval` (4 s),
+  * Pro Gerät: `minSoc`, `maxOutput`, `minOutput`,
+    `reverse` (laden ein/aus), `maxSoc`, `maxInputPower`, `dryRun` (aus)
+  * Global: Sollwert `setpoint`, Hysterese `hysteresis`),
+    Dämpfung `dampingFactor`, Taktung `interval` ,
   * Verteil-Schwellen `discharge`/`charge`
-  * Netzladen (global) `reverseStartupPower` (30 W) / `reverseStopPower` (10 W)
+  * Netzladen (global) `reverseStartupPower` / `reverseStopPower`
   * Benachrichtigung über **Signal** oder **WhatsApp** via CallMeBot
     (`signal.enabled: false`, `signal.typ:` "SIGNAL" oder "WHATSAPP")
 
