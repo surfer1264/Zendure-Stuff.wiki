@@ -61,7 +61,7 @@ Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Scripts.
 | | `reverseStopPower` | Unterhalb welches Werts (W) das Laden wieder stoppt |
 | **Fehlerbehandlung** | `errorThreshold` | Aufeinanderfolgende Fehlschläge bis zur Benachrichtigung |
 | | `debug` | Ausführliches Logging der Schreib-Anfragen ein/aus |
-| **Signal** | `signal.enabled` / `signal.phone` / `signal.apiKey` | Benachrichtigungen über CallMeBot |
+| **Signal** | `signal.enabled` / `typ` / `signal.phone` / `signal.apiKey` | Benachrichtigungen über CallMeBot, `typ` SIGNAL oder WHATSAPP|
 
 ### 4a. Testmodus: `dryRun`
 
