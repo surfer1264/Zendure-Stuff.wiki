@@ -102,8 +102,7 @@ Was die Regelung kann:
   herangezogen.
 - **Sanfter, verzögerter Ausgleich** zwischen mehreren Geräten im
   Konzentrationsmodus: Ein dauerhafter, ausreichend großer SOC-Vorsprung eines
-  anderen Geräts führt nach einer konfigurierbaren Wartezeit zu einem Wechsel
-  des aktiven Geräts – kurze Schwankungen lösen keinen Wechsel aus.
+  anderen Geräts führt zu einem Wechsel des aktiven Geräts 
   *(Zur genauen, code-aktuellen Funktionsweise siehe Kapitel 6c und 8.5.)*
 - **Drei Quellen für den Netzmesswert:** lokal auf einem Shelly Pro 3EM, per
   RPC von einem entfernten Shelly Pro 3EM, oder generisch von jedem Gerät mit
