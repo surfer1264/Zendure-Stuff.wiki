@@ -1,127 +1,476 @@
-# Zendure Multi-Device Controller – Dokumentation
+# Zendure Multi-Device Controller – Gesamtdokumentation
 
-## 1. Zweck
+Steuerskript zur lokalen, **cloud-unabhängigen** Regelung der Lade-/Entladeleistung
+von **einem oder mehreren** Zendure-SolarFlow-Systemen (getestet mit SolarFlow 800,
+2 Batteriepacks und SF2400Pro). Das Script unterstützt alle Zendure-Geräte mit
+zenSDK-Schnittstelle (SF800 und neuer).
 
-Das Script regelt die Lade-/Entladeleistung von einem oder mehreren Zendure-Speichern automatisch so, dass der Netzbezug/-export des Haushalts möglichst auf einen gewünschten Zielwert (in der Regel 0 W) ausgeglichen wird. Es liest den aktuellen Netzwert und den Zustand aller konfigurierten Zendure-Geräte, berechnet daraus einen gemeinsamen Leistungs-Sollwert und verteilt diesen anschließend nach konfigurierbaren Regeln auf die einzelnen Geräte. Es läuft direkt als Shelly-Script auf einem Shelly Gen2/3-Gerät und benötigt keine zusätzliche Infrastruktur (Server, Cloud, App) außer dem Shelly selbst und den Zendure-Geräten im lokalen Netz.
+Dieses Dokument ist die zusammengeführte Dokumentation aus der ursprünglichen
+Einzelgerät-Doku **„Zendure Dynamic Output Controller" (SZ‑DOC)** und der
+**„Zendure Multi-Device Controller"**-Doku. Der Multi-Controller ist die
+direkte Weiterentwicklung des Single-Controller-Scripts: dieselbe Regel-Philosophie,
+aber intern umgebaut, um beliebig viele Geräte gleichzeitig zu steuern und die
+Leistung gewichtet auf sie zu verteilen. Alle Detailerklärungen zu den einzelnen
+Konfigurationswerten aus der SZ‑DOC wurden hier übernommen und – wo nötig – an
+das tatsächliche Verhalten des Multi-Scripts (`zerooutput_multi.js`) angepasst.
 
-## 2. Möglichkeiten und Flexibilität
+Das Script ist als **Alternative** zu Home Assistant oder ähnlichem gedacht und
+läuft direkt als Shelly-Script auf einem Shelly Gen2/3-Gerät – ohne zusätzliche
+Infrastruktur (Server, Cloud, App) außer dem Shelly selbst und den
+Zendure-Geräten im lokalen Netz.
+
+---
+
+**In Kürze**
+
+* **Install & Run:** Pro Gerät nur die IP-Adresse in `CONFIG.devices[]` eintragen –
+  alles andere ist sinnvoll voreingestellt.
+* Konfigurierbar sind u. a. (Klammerwerte sind Defaults):
+  * Pro Gerät: `minSoc` (15–18 %), `maxOutput` (800 W), `minOutput` (35 W),
+    `reverse` (aus), `maxSoc` (100 %), `maxInputPower`, `dryRun` (aus)
+  * Global: Sollwert `setpoint` (0 W), Hysterese `hysteresis` (10 W),
+    Dämpfung `dampingFactor` (0,6), Taktung `interval` (4 s),
+    Watchdog `watchdog` (10 s), HTTP-Timeout `httpTimeout` (5 s)
+  * Verteil-Schwellen `discharge`/`charge` (`concentrateBelow`/`spreadAbove`)
+  * Sanfter Ausgleich `rebalance.socMargin` (10 Prozentpunkte)
+  * Netzladen (global) `reverseStartupPower` (30 W) / `reverseStopPower` (10 W)
+  * Benachrichtigung über Signal **oder WhatsApp** via CallMeBot
+    (`signal.enabled: false`, `signal.typ: "SIGNAL"`)
+
+---
+
+## 1) Zweck
+
+Das Script regelt die Lade-/Entladeleistung von einem oder mehreren
+Zendure-Speichern automatisch so, dass der Netzbezug/-export des Haushalts
+möglichst auf einen gewünschten Zielwert (in der Regel 0 W) ausgeglichen wird
+(Nulldurchgangsregelung / Eigenverbrauchsoptimierung). Es liest den aktuellen
+Netzwert und den Zustand aller konfigurierten Zendure-Geräte, berechnet daraus
+einen gemeinsamen Leistungs-Sollwert und verteilt diesen anschließend nach
+konfigurierbaren Regeln auf die einzelnen Geräte. Optional kann die/können die
+Batterie(n) bei Bedarf auch **aktiv aus dem Netz geladen** werden (bidirektionale
+Regelung, pro Gerät einzeln zuschaltbar).
+
+Kernprinzipien:
+
+- **Lokal & cloud-unabhängig:** Die Netzleistung wird lokal im Netzwerk
+  gemessen, die Kommunikation mit den Zendure-Geräten erfolgt per lokaler
+  HTTP-API. Kein Umweg über die Zendure-Cloud – das Script funktioniert auch
+  bei Internetausfall.
+- **Flexibler Einsatzort:** Über die Betriebsart `gridSource` kann das Script
+  entweder direkt auf einem Shelly Pro 3EM laufen (`"local"`), auf einem
+  beliebigen anderen Shelly-Gerät laufen und die Netzleistung per RPC von
+  einem Pro 3EM abrufen (`"remote"`), oder die Netzleistung generisch von
+  **jedem** Smart Meter mit einer JSON-über-HTTP-Schnittstelle beziehen
+  (`"http_json"`, z. B. Zendure Smart Meter 3CT). Details siehe Kapitel 5.
+- **Bidirektional (optional, pro Gerät):** Neben dem normalen Export/Entladen
+  kann jedes Gerät einzeln über `reverse: true` bei Bedarf auch gezielt aus dem
+  Netz geladen werden – sinnvoll z. B. wenn ein weiterer Wechselrichter im
+  Hausnetz einspeist und ein rechnerisches Defizit entsteht.
+- **Reaktive Regelung:** Alle paar Sekunden wird die aktuelle Netzleistung
+  gemessen sowie der Zustand aller Geräte abgefragt, und die kombinierte
+  Ziel-Leistung wird gedämpft nachgeführt und auf die Geräte verteilt.
+- **Ausfallerkennung:** Fehlerhafte Messwerte, nicht erreichbare Geräte oder
+  fehlgeschlagene Schreibvorgänge werden – global und pro Gerät – erkannt,
+  gezählt und optional per Signal- oder WhatsApp-Nachricht gemeldet.
+
+Hintergrund: Das Single-Device-Script „Zendure Dynamic Output Controller"
+entstand nach einem größeren Ausfall der Zendure-Cloud (09.07.2026), um die
+Regelung unabhängig von externen Diensten zu machen. Der Multi-Device
+Controller baut auf dieser Grundlage auf und erweitert sie um die Fähigkeit,
+beliebig viele Zendure-Geräte gemeinsam und gewichtet zu steuern.
+
+---
+
+## 2) Möglichkeiten und Flexibilität
 
 Was die Regelung kann:
 
-- **Beliebig viele Zendure-Geräte** gleichzeitig steuern (`CONFIG.devices` ist ein Array – ein Gerät hinzufügen heißt: einen weiteren Eintrag ergänzen, der Rest des Scripts passt sich automatisch an).
-- **Gewichtete Verteilung nach SOC:** Geräte mit höherem Ladestand tragen beim Entladen mehr bei, Geräte mit mehr freiem Platz tragen beim Laden mehr bei – automatisch, ohne feste Prioritäten.
-- **Zwei Betriebsarten je nach Zielgröße:** Bei kleinem Bedarf wird nur ein einzelnes Gerät angesprochen (schont die übrigen Akkus, weniger Schreibzugriffe), bei größerem Bedarf wird automatisch auf alle verfügbaren Geräte verteilt ("Wasserfüllung").
-- **Kapazitäts-Deckelung mit Nachverteilung:** Jedes Gerät ist einzeln auf sein `maxOutput`/`maxInputPower` begrenzt; was ein gedeckeltes Gerät nicht abnehmen kann, wird automatisch auf die übrigen Geräte umverteilt.
-- **Sicherheits-Cutoffs:** Geräte unterhalb `minSoc` werden vom Entladen ausgeschlossen, Geräte bei/über `maxSoc` vom Laden – ganz ohne Sonderfall-Code, das ergibt sich automatisch aus der Gewichtsberechnung.
-- **Laden vom Netz ist optional und pro Gerät einzeln freischaltbar** (`reverse: true/false`); Geräte mit `reverse:false` werden nie zum Laden herangezogen.
-- **Sanfter Ausgleich** zwischen mehreren Geräten im Konzentrationsmodus: Ein ausreichend großer SOC-Vorsprung eines anderen Geräts löst sofort einen Wechsel des aktiven Geräts aus – ohne Wartezeit, dafür einfach und vorhersehbar.
-- **Drei Quellen für den Netzmesswert:** lokal auf einem Shelly Pro 3EM, per RPC von einem entfernten Shelly Pro 3EM, oder generisch von jedem Gerät mit einer flachen JSON-über-HTTP-Schnittstelle (z. B. Zendure Smart Meter 3CT).
-- **Dry-Run-Modus pro Gerät:** Ein Geräteeintrag kann auf "nur lesen und mitrechnen, nie schreiben" gestellt werden – nützlich, um die Verteil-Logik mit echten Live-Daten zu testen, ohne eine reale Schreib-Aktion auszulösen.
-- **Automatische Fehlererkennung und -erholung** pro Gerät und global (Verbindung, Antwortformat, Seriennummer, Schreibvorgang, Netzmesswert, Watchdog), inklusive optionaler Signal-Benachrichtigung nach mehreren aufeinanderfolgenden Fehlschlägen.
-- **Debug-Logging** ein-/ausschaltbar über `CONFIG.debug`, ohne Code löschen/wieder einfügen zu müssen.
+- **Beliebig viele Zendure-Geräte** gleichzeitig steuern (`CONFIG.devices` ist
+  ein Array – ein Gerät hinzufügen heißt: einen weiteren Eintrag ergänzen, der
+  Rest des Scripts passt sich automatisch an).
+- **Gewichtete Verteilung nach SOC:** Geräte mit höherem Ladestand tragen beim
+  Entladen mehr bei, Geräte mit mehr freiem Platz tragen beim Laden mehr bei –
+  automatisch, ohne feste Prioritäten.
+- **Zwei Betriebsarten je nach Zielgröße:** Bei kleinem Bedarf wird nur ein
+  einzelnes Gerät angesprochen (schont die übrigen Akkus, weniger
+  Schreibzugriffe), bei größerem Bedarf wird automatisch auf alle verfügbaren
+  Geräte verteilt ("Wasserfüllung").
+- **Kapazitäts-Deckelung mit Nachverteilung:** Jedes Gerät ist einzeln auf sein
+  `maxOutput`/`maxInputPower` begrenzt; was ein gedeckeltes Gerät nicht
+  abnehmen kann, wird automatisch auf die übrigen Geräte umverteilt.
+- **Sicherheits-Cutoffs:** Geräte unterhalb `minSoc` werden vom Entladen
+  ausgeschlossen, Geräte bei/über `maxSoc` vom Laden – ganz ohne
+  Sonderfall-Code, das ergibt sich automatisch aus der Gewichtsberechnung.
+- **Laden vom Netz ist optional und pro Gerät einzeln freischaltbar**
+  (`reverse: true/false`); Geräte mit `reverse:false` werden nie zum Laden
+  herangezogen.
+- **Sanfter, verzögerter Ausgleich** zwischen mehreren Geräten im
+  Konzentrationsmodus: Ein dauerhafter, ausreichend großer SOC-Vorsprung eines
+  anderen Geräts führt nach einer konfigurierbaren Wartezeit zu einem Wechsel
+  des aktiven Geräts – kurze Schwankungen lösen keinen Wechsel aus.
+  *(Zur genauen, code-aktuellen Funktionsweise siehe Kapitel 6c und 8.5.)*
+- **Drei Quellen für den Netzmesswert:** lokal auf einem Shelly Pro 3EM, per
+  RPC von einem entfernten Shelly Pro 3EM, oder generisch von jedem Gerät mit
+  einer flachen JSON-über-HTTP-Schnittstelle (z. B. Zendure Smart Meter 3CT).
+- **Dry-Run-Modus pro Gerät:** Ein Geräteeintrag kann auf "nur lesen und
+  mitrechnen, nie schreiben" gestellt werden – nützlich, um die Verteil-Logik
+  mit echten Live-Daten zu testen, ohne eine reale Schreib-Aktion auszulösen.
+- **Automatische Fehlererkennung und -erholung** pro Gerät und global
+  (Verbindung, Antwortformat, Seriennummer, Schreibvorgang, Netzmesswert,
+  Watchdog), inklusive optionaler Signal-/WhatsApp-Benachrichtigung nach
+  mehreren aufeinanderfolgenden Fehlschlägen.
+- **Debug-Logging** ein-/ausschaltbar über `CONFIG.debug`, ohne Code
+  löschen/wieder einfügen zu müssen.
 
-## 3. Voraussetzungen
+---
 
-- Ein Shelly-Gerät der Generation 2 oder 3 mit Script-Unterstützung (z. B. Shelly Pro 3EM), mit ausreichend freiem Script-Speicher für die Anzahl der konfigurierten Geräte.
-- Ein oder mehrere Zendure-Geräte im selben lokalen Netz, jeweils mit fester/bekannter IP-Adresse und erreichbarer HTTP-API (`/properties/report`, `/properties/write`).
-- **Alle Zendure-Geräte müssen aus dem Zendure-HEMS in der App entfernt sein**, damit sie nicht gleichzeitig von zwei Steuerungen (App und Script) angesprochen werden.
-- Eine Quelle für den aktuellen Netz-Leistungswert: entweder das Script läuft direkt auf einem Shelly Pro 3EM ("local"), oder es kann einen entfernten Shelly Pro 3EM ("remote") oder ein beliebiges JSON-über-HTTP-fähiges Messgerät ("http_json") erreichen.
-- Optional, nur für Benachrichtigungen: ein CallMeBot-Zugang für Signal (Telefonnummer + API-Key).
+## 3) Voraussetzungen
 
-## 4. Konfiguration
+### Allgemein (alle Betriebsarten)
 
-Die grundlegenden Einstellungen pro Gerät sind sehr genau erklärt:
-https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ‐DOC)
+- Ein Shelly-Gerät der Generation 2 oder 3 mit Script-Unterstützung (z. B.
+  Shelly Pro 3EM), mit ausreichend freiem Script-Speicher für die Anzahl der
+  konfigurierten Geräte (siehe Kapitel 10 zu den Speichergrenzen).
+- Ein oder mehrere **Zendure-Geräte** im selben lokalen Netz, jeweils mit
+  fester/bekannter IP-Adresse. Die lokale HTTP-API muss aktiv sein
+  (`/properties/report`, `/properties/write`).
+- **HEMS-Kopplung entfernen:** Alle Zendure-Geräte müssen in der Zendure-App
+  **aus dem HEMS (Home Energy Management System)** entfernt werden, da sonst
+  die App/Cloud parallel eigene Steuerbefehle sendet und mit diesem Script
+  kollidiert.
+- **Netzwerkverbindung** zwischen dem Shelly, auf dem das Script läuft, und
+  allen Zendure-Geräten (gleiches LAN/WLAN, keine Firewall-Blockade auf den
+  genutzten Ports).
+- **Shelly-Script-Umgebung:** Unterstützung für
+  `Shelly.call("HTTP.GET"/"HTTP.Request")`, `Timer.set/clear` (sowie im
+  lokalen Modus zusätzlich `Shelly.getComponentStatus`). Standard auf
+  Shelly-Gen2/3-Geräten mit aktivierter Script-Engine.
+- Eine Quelle für den aktuellen Netz-Leistungswert (siehe Kapitel 5 für Details
+  je Betriebsart).
+- **Für Signal-/WhatsApp-Benachrichtigungen (optional):**
+  - Ein bei [CallMeBot](https://www.callmebot.com/blog/free-api-signal-send-messages/)
+    registrierter Signal- **oder** WhatsApp-Zugang mit API-Key (siehe Kapitel 8.5).
+  - Internetzugang des Shelly zum Versenden der Benachrichtigung (die
+    Kernregelung selbst benötigt dafür **kein** Internet – nur der optionale
+    Alarmversand).
+
+### bei `gridSource = "local"`
+
+- Das Script muss **direkt auf einem Shelly Pro 3EM** installiert sein, mit
+  aktiviertem Energiemess-Kanal `em:0` (misst die Netzleistung am
+  Hausanschluss).
+
+### bei `gridSource = "remote"`
+
+- Ein Shelly Pro 3EM mit aktivem Energiemess-Kanal `em:0` muss **im Netzwerk
+  erreichbar** sein (feste/bekannte IP-Adresse), auf dem die skriptlose
+  Standard-Firmware läuft und dessen RPC-API (`/rpc/EM.GetStatus`) erreichbar
+  ist.
+- Das Script selbst kann dann auf **jedem beliebigen Shelly Gen2/3-Gerät mit
+  Script-Unterstützung** laufen (z. B. Shelly Plus, Shelly Pro, egal ob mit
+  eigener Leistungsmessung oder nicht) – es benötigt lediglich Netzwerkzugriff
+  auf den Pro 3EM.
+- Etwas höhere Latenz pro Regelzyklus durch den zusätzlichen HTTP-Call;
+  `CONFIG.watchdog` bei Bedarf großzügiger einstellen (siehe auch Kapitel 10 –
+  bei mehreren Geräten kommt ohnehin schon Latenz durch die sequenzielle
+  Geräte-Abfrage hinzu).
+
+### bei `gridSource = "http_json"`
+
+- Ein Smart Meter (z. B. **Zendure Smart Meter 3CT**), das im lokalen Netz
+  erreichbar ist (feste/bekannte IP-Adresse) und seine Messwerte über einen
+  einfachen HTTP-GET-Endpunkt als **flaches JSON-Objekt ohne
+  Authentifizierung** liefert.
+- Der genaue Feldname mit der Gesamtleistung (`gridSourceField`) muss vorab
+  bekannt sein bzw. durch Aufruf der URL im Browser ermittelt werden – siehe
+  Kapitel 5.
+- Das **Vorzeichen** der gelieferten Leistung sollte einmalig geprüft und bei
+  Bedarf über `gridSourceInvert: true` korrigiert werden (siehe Kapitel 5).
+- Wie bei `"remote"` kann das Script selbst auf **jedem beliebigen Shelly
+  Gen2/3-Gerät** mit Script-Unterstützung laufen; es benötigt lediglich
+  Netzwerkzugriff auf das Messgerät.
+
+- Optional, nur für Benachrichtigungen: ein CallMeBot-Zugang für Signal oder
+  WhatsApp (Telefonnummer/Phone-ID + API-Key).
+
+---
+
+## 4) Konfiguration
 
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Scripts.
+Die folgende Tabelle bündelt sämtliche Parameter inklusive der ausführlichen
+Detailerklärungen aus der Einzelgerät-Dokumentation (SZ‑DOC) – ergänzt um die
+Parameter, die es nur in der Multi-Device-Version gibt (`devices[]`,
+`httpTimeout`, `discharge`/`charge`, `rebalance`, `signal.typ`, `debug`).
+Ausführlicher Hintergrund zur ursprünglichen Regel-Logik eines Einzelgeräts:
+[Wiki: Shelly-Zendure-Dynamic-Output-Controller (SZ‑DOC)](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ%E2%80%90DOC))
 
-| Bereich | Feld | Bedeutung |
-|---|---|---|
-| **Geräte** (`CONFIG.devices[]`, ein Eintrag pro Zendure) | `ip` | IP-Adresse des Zendure-Geräts |
-| | `label` | Name für Logs/Meldungen |
-| | `minSoc` | Keine Entladung unterhalb dieses SOC (%) |
-| | `maxOutput` | Maximale Entlade-/Exportleistung (W) |
-| | `minOutput` | Werte darunter werden nicht geschrieben (W) |
-| | `reverse` | Darf dieses Gerät vom Netz laden? (true/false) |
-| | `maxSoc` | Keine Netzladung ab/über diesem SOC (%) |
-| | `maxInputPower` | Maximale Ladeleistung vom Netz (W) |
-| | `dryRun` | true = nur lesen/mitrechnen, nie schreiben |
-| **Netzquelle** | `gridSource` | `"local"` / `"remote"` / `"http_json"` |
-| | `gridSourceIp` / `gridSourceEmId` | Nur bei `"remote"` |
-| | `gridSourceUrl` / `gridSourceField` / `gridSourceInvert` | Nur bei `"http_json"` |
-| **Regelverhalten** | `interval` | Zykluszeit in ms |
-| | `watchdog` | Timeout für einen kompletten Zyklus in ms |
-| | `setpoint` | Ziel-Netzleistung in W (0 = ausgleichen) |
-| | `hysteresis` | Mindeständerung pro Gerät, bevor neu geschrieben wird (W) |
-| | `dampingFactor` | Dämpfung des kombinierten Sollwerts (0–1) |
-| **Verteil-Schwellen** | `discharge.concentrateBelow` / `discharge.spreadAbove` | Schwellen für Entladen (siehe Abschnitt 6) |
-| | `charge.concentrateBelow` / `charge.spreadAbove` | Schwellen für Laden (siehe Abschnitt 6) |
-| **Sanfter Ausgleich** | `rebalance.socMargin` | Nötiger SOC-Vorsprung in Prozentpunkten für einen sofortigen Gerätewechsel |
-| **Netzladen (global)** | `reverseStartupPower` | Ab welchem Bedarf (W) das Laden vom Netz überhaupt startet |
-| | `reverseStopPower` | Unterhalb welches Werts (W) das Laden wieder stoppt |
-| **Fehlerbehandlung** | `errorThreshold` | Aufeinanderfolgende Fehlschläge bis zur Benachrichtigung |
-| | `debug` | Ausführliches Logging der Schreib-Anfragen ein/aus |
-| **Signal** | `signal.enabled` / `typ` / `signal.phone` / `signal.apiKey` | Benachrichtigungen über CallMeBot, `typ` SIGNAL oder WHATSAPP|
+| Bereich | Feld | Standardwert | Beschreibung |
+|---|---|---|---|
+| **Geräte** (`CONFIG.devices[]`, ein Eintrag pro Zendure-Gerät) | `ip` | – (muss gesetzt werden) | IP-Adresse des Zendure-Geräts im lokalen Netz. Entspricht dem `zendure`-Parameter der Einzelgerät-Version, jetzt aber pro Geräteeintrag. |
+| | `label` | – | Freier Name für Logs und Benachrichtigungen (z. B. "SF800", "SF2400"). Hat keine Auswirkung auf die Regelung selbst. |
+| | `minSoc` | 15–18 % (Beispiel) | Unterhalb dieses Ladezustands wird **dieses Gerät** von der Entlade-Verteilung ausgeschlossen (Gewicht 0, siehe Kapitel 6a). Pendant zum globalen `minSoc` der Einzelgerät-Version, jetzt individuell pro Gerät einstellbar. |
+| | `maxOutput` | 800 W | Maximale Entlade-/Exportleistung dieses Geräts – Kappungsgrenze in Konzentrations- und Verteilmodus. |
+| | `minOutput` | 35 W | Mindest-Ausgabewert für dieses Gerät, sobald ihm überhaupt ein positiver Anteil zugewiesen wird (verhindert ineffiziente Kleinstwerte). |
+| | `reverse` | `false` | Darf dieses Gerät gezielt aus dem Netz geladen werden? Geräte mit `false` erhalten in der Lade-Gewichtung immer 0 und werden nie herangezogen. |
+| | `maxSoc` | 100 % | Obergrenze für das Laden aus dem Netz **dieses Geräts**: ab diesem SOC wird der Ladezweig für dieses Gerät gesperrt (Gewicht 0). Pendant zum globalen `maxSoc` der Einzelgerät-Version, jetzt pro Gerät. Wird zusätzlich beim Start als `socSet` an die Geräte-Firmware synchronisiert (siehe Kapitel 8.6). |
+| | `maxInputPower` | z. B. 1200–2400 W | Maximale Ladeleistung vom Netz für dieses Gerät. |
+| | `dryRun` | `false` | `true` = Gerät wird normal gelesen und fließt vollständig in Gewichtung/Verteilung ein, aber es wird **nie tatsächlich beschrieben**. Siehe Kapitel 4a. |
+| **Netzquelle** (global) | `gridSource` | `"local"` | Betriebsart der Netzleistungsmessung: `"local"` = Script läuft direkt auf dem Shelly Pro 3EM; `"remote"` = Script läuft auf einem beliebigen anderen Shelly-Gerät und liest den Pro 3EM per RPC über das Netzwerk aus; `"http_json"` = Script liest die Netzleistung generisch per HTTP GET von einem beliebigen JSON-Smart-Meter. Details siehe Kapitel 5. |
+| | `gridSourceIp` | – | IP-Adresse des Shelly Pro 3EM. **Nur** relevant, wenn `gridSource = "remote"`. |
+| | `gridSourceEmId` | `0` | EM-Kanal-ID am Pro 3EM (in der Regel `0`). **Nur** relevant, wenn `gridSource = "remote"`. |
+| | `gridSourceUrl` | `"http://<IP-of-your-meter>/properties/report"` | Vollständige URL des generischen JSON-Smart-Meters. **Nur** relevant, wenn `gridSource = "http_json"`. |
+| | `gridSourceField` | `"total_power"` | Name des JSON-Felds mit der gesamten Netzleistung in Watt. **Nur** relevant, wenn `gridSource = "http_json"`. |
+| | `gridSourceInvert` | `false` | `true`, falls das Vorzeichen von `gridSourceField` umgekehrt zur Erwartung des Scripts ist. Siehe Kapitel 5 zur Vorzeichenprüfung. |
+| **Regelverhalten** (global) | `interval` | `4000` ms | Zykluszeit der Regelschleife. Bei mehreren Geräten steigt die tatsächliche Zyklusdauer, da alle Geräte-Anfragen sequenziell laufen (siehe Kapitel 10) – bei Bedarf großzügiger wählen. |
+| | `watchdog` | `10000` ms | Maximale Zeit für einen **vollständigen** Zyklus (Netz lesen + alle Geräte lesen + Verteilung berechnen + alle Schreibvorgänge), bevor er zwangsweise zurückgesetzt wird. Siehe Kapitel 8.3. |
+| | `httpTimeout` | `5` s | Timeout **pro einzelner HTTP-Anfrage**. Sollte spürbar kürzer sein als `watchdog`, damit jeder einzelne Call sicher abgeschlossen (erfolgreich oder fehlgeschlagen) ist, bevor der Watchdog überhaupt greifen könnte. *(Nur in der Multi-Version vorhanden.)* |
+| | `setpoint` | `0` W | Ziel-Netzleistung, auf die geregelt wird (0 = Nullregelung; negativ = leichter Export; positiv = leichter Import erlaubt). Gilt für die **kombinierte** Leistung aller Geräte zusammen. |
+| | `hysteresis` | `10` W | Mindeständerung **pro Gerät** gegenüber dem zuletzt an dieses Gerät geschriebenen Wert, bevor ein neuer Schreibvorgang an dieses Gerät ausgelöst wird. Wird für jedes Gerät individuell geprüft. |
+| | `dampingFactor` | `0.6` | Dämpfungs-/Verstärkungsfaktor (`0 < x ≤ 1`) des **kombinierten** Sollwerts, bevor dieser auf die Geräte verteilt wird. Der Wert springt nicht direkt zum berechneten Ziel, sondern nähert sich ihm pro Zyklus nur um diesen Anteil der Restdifferenz an. `1.0` = keine Dämpfung. Details und Unterschied zur Einzelgerät-Version siehe Kapitel 8.2. |
+| **Verteil-Schwellen** | `discharge.concentrateBelow` / `discharge.spreadAbove` | `2000` / `2400` W | Schwellen für die Umschaltung zwischen einem Gerät (Konzentration) und allen Geräten (Verteilung) beim Entladen – siehe Kapitel 7. |
+| | `charge.concentrateBelow` / `charge.spreadAbove` | `2000` / `2400` W | Gespiegelte Schwellen für das Laden vom Netz. |
+| **Sanfter Ausgleich** | `rebalance.socMargin` | `10` Prozentpunkte | Nötiger Gewichts-Vorsprung eines anderen Geräts gegenüber dem aktuell aktiven Gerät im Konzentrationsmodus, damit ein Wechsel ausgelöst wird. **Hinweis:** Im aktuellen Script (`zerooutput_multi.js`) ist dies das *einzige* `rebalance`-Feld – ein `holdMinutes`-Parameter existiert im `CONFIG`-Objekt nicht (mehr). Der Wechsel erfolgt **sofort**, sobald der Vorsprung erreicht ist, siehe Kapitel 6c und 8.5. |
+| **Netzladen** (global) | `reverseStartupPower` | `30` W | Mindest-Ladebedarf (kombiniert, systemweit), ab dem das Laden vom Netz überhaupt erst gestartet wird – Totzone gegen unnötiges Anspringen. |
+| | `reverseStopPower` | `10` W | Bedarfs-/Leistungsschwelle, unterhalb derer das Laden wieder gestoppt wird (muss ≤ `reverseStartupPower` sein – wird beim Start automatisch korrigiert). |
+| **Fehlerbehandlung** | `errorThreshold` | `5` | Anzahl aufeinanderfolgender Fehler desselben Typs (global oder pro Gerät), bevor eine Signal-/WhatsApp-Benachrichtigung ausgelöst wird. Siehe Kapitel 8.4. |
+| | `debug` | `false` | Ausführliches Logging der Schreib-Anfragen (exakte URL/Body, vollständige Fehlerantwort) sowie Zyklus-Timing-Meldungen. Für Diagnosezwecke temporär aktivieren, im Normalbetrieb `false` lassen. |
+| **Signal / WhatsApp** (CallMeBot) | `signal.enabled` | `false` | Aktiviert/deaktiviert Benachrichtigungen insgesamt. |
+| | `signal.typ` | `"SIGNAL"` | `"SIGNAL"` oder `"WHATSAPP"` – wählt den CallMeBot-Endpunkt/Messenger aus. *(Nur in der Multi-Version vorhanden, in keiner der ursprünglichen Konfigurationstabellen dokumentiert.)* Details siehe Kapitel 8.5. |
+| | `signal.phone` | `"PHONE-STRING"` | Telefonnummer bzw. Phone-ID für CallMeBot (z. B. `+4917XXXXXXXX`). |
+| | `signal.apiKey` | `"YOUR_API_KEY"` | API-Key von CallMeBot. |
 
-### 4a. Testmodus: `dryRun`
+**Minimal notwendige Anpassung vor dem ersten Start:** Für **jedes** Gerät in
+`CONFIG.devices` muss mindestens `ip` gesetzt werden. Alle anderen Werte sind
+optional und mit sinnvollen Standardwerten vorbelegt.
 
-Ein Geräteeintrag mit `dryRun: true` wird normal gelesen (SOC, Ist-Leistung) und **fließt vollständig in Gewichtung und Verteilung ein** – es wird aber **nie tatsächlich beschrieben**. Statt eines Schreibvorgangs erscheint im Log nur `[DRYRUN] wuerde schreiben: X W`.
+### Mehrere Solarflow-Geräte einpflegen
+
+Ein weiteres Zendure-Gerät hinzuzufügen bedeutet **keine Code-Änderung**,
+sondern nur einen weiteren Eintrag im `CONFIG.devices`-Array:
+
+1. In `CONFIG.devices` ein neues Objekt `{ ... }` ergänzen (Komma nach dem
+   vorherigen Eintrag nicht vergessen).
+2. Mindestens `ip` setzen, `label` sinnvoll benennen (taucht so in Logs und
+   Benachrichtigungen auf).
+3. `minSoc`, `maxOutput`, `minOutput` passend zum jeweiligen Gerätetyp
+   einstellen (z. B. 800 W als optimale Momentanleistung für ein SF2400AC/2400Pro,
+   siehe Empfehlung in Kapitel 7b).
+4. `reverse`, `maxSoc`, `maxInputPower` nur relevant, falls dieses Gerät auch
+   aus dem Netz laden darf.
+5. `dryRun: false` für reale Geräte setzen (`true` nur zu Testzwecken, siehe
+   Kapitel 4a).
+6. Optional: `discharge`/`charge` → `concentrateBelow`/`spreadAbove` neu
+   berechnen, da diese Schwellen von der Geräteanzahl `N` abhängen (Faustformel
+   in Kapitel 7b: `spreadAbove = N × optimalPowerGerät`).
+7. Bei vielen Geräten `interval` und `watchdog` ggf. großzügiger wählen, da
+   alle Geräte-Anfragen sequenziell laufen und die Zyklusdauer linear mit der
+   Geräteanzahl steigt (siehe Kapitel 10).
+8. Script neu starten – der interne Zustand (aktives Gerät, Fehlerzähler,
+   Glättung) beginnt dabei bei null (siehe Kapitel 10).
+
+Die gesamte übrige Logik (Gewichtung, Verteilung, Fehlerbehandlung,
+Rebalancing) passt sich automatisch an die neue Geräteanzahl an.
+
+### 4a) Testmodus: `dryRun`
+
+Ein Geräteeintrag mit `dryRun: true` wird normal gelesen (SOC, Ist-Leistung)
+und **fließt vollständig in Gewichtung und Verteilung ein** – es wird aber
+**nie tatsächlich beschrieben**. Statt eines Schreibvorgangs erscheint im Log
+nur `[DRYRUN] wuerde schreiben: X W`.
 
 **Typischer Einsatz – Split-Logik mit nur einem echten Gerät testen:**
-- Einen zweiten (dritten, ...) Eintrag mit **derselben `ip`** wie das echte Gerät anlegen, aber `dryRun: true` und abweichenden Werten (`minSoc`, `maxOutput`, ...).
-- `calculate()` dedupliziert die Ist-Leistung nach `ip` – ein reales Gerät fließt trotz mehrerer Einträge nur **einmal** in `Summe Geraete` ein. Ohne diese Absicherung würde dieselbe Leistung doppelt gezählt und eine Rückkopplungsschleife mit immer weiter steigendem Zielwert auslösen.
-- Für einen sichtbaren Split zwischen echtem und Test-Eintrag müssen sich die Gewichte tatsächlich unterscheiden (z. B. `minSoc`), sonst gewinnt bei Gleichstand immer der erste Eintrag im Array.
+- Einen zweiten (dritten, ...) Eintrag mit **derselben `ip`** wie das echte
+  Gerät anlegen, aber `dryRun: true` und abweichenden Werten (`minSoc`,
+  `maxOutput`, ...).
+- `calculate()` dedupliziert die Ist-Leistung nach `ip` – ein reales Gerät
+  fließt trotz mehrerer Einträge nur **einmal** in `Summe Geraete` ein. Ohne
+  diese Absicherung würde dieselbe Leistung doppelt gezählt und eine
+  Rückkopplungsschleife mit immer weiter steigendem Zielwert auslösen.
+- Für einen sichtbaren Split zwischen echtem und Test-Eintrag müssen sich die
+  Gewichte tatsächlich unterscheiden (z. B. `minSoc`), sonst gewinnt bei
+  Gleichstand immer der erste Eintrag im Array.
 
-**Ladeverhalten (`reverse`) gefahrlos testen, auch mit nur einem realen, nicht-reverse-fähigen Gerät:**
-- Echtes Gerät: `reverse: false` (bleibt dadurch in `computeChargeWeights()` immer mit Gewicht 0 ausgeschlossen – unabhängig vom Testaufbau).
-- Zusätzlicher `dryRun`-Eintrag (gleiche `ip`): `reverse: true` mit den zu testenden Werten (`maxSoc`, `maxInputPower`).
-- Um ohne echten Netzbezug einen Lade-Zyklus zu erzwingen, `CONFIG.setpoint` testweise deutlich erhöhen (z. B. auf `200`) – danach nicht vergessen, wieder auf den ursprünglichen Wert (i. d. R. `0`) zurückzusetzen.
+**Ladeverhalten (`reverse`) gefahrlos testen, auch mit nur einem realen,
+nicht-reverse-fähigen Gerät:**
+- Echtes Gerät: `reverse: false` (bleibt dadurch in `computeChargeWeights()`
+  immer mit Gewicht 0 ausgeschlossen – unabhängig vom Testaufbau).
+- Zusätzlicher `dryRun`-Eintrag (gleiche `ip`): `reverse: true` mit den zu
+  testenden Werten (`maxSoc`, `maxInputPower`).
+- Um ohne echten Netzbezug einen Lade-Zyklus zu erzwingen, `CONFIG.setpoint`
+  testweise deutlich erhöhen (z. B. auf `200`) – danach nicht vergessen,
+  wieder auf den ursprünglichen Wert (i. d. R. `0`) zurückzusetzen.
 
-**Woran man dryRun-Zeilen im Log erkennt:** Anhang `[DRYRUN - wird nicht geschrieben]` an der `Soll`-Zeile des Geräts, gefolgt von `[DRYRUN] wuerde schreiben: X W (Export)` bzw. `(Laden vom Netz)`.
+**Woran man dryRun-Zeilen im Log erkennt:** Anhang
+`[DRYRUN - wird nicht geschrieben]` an der `Soll`-Zeile des Geräts, gefolgt
+von `[DRYRUN] wuerde schreiben: X W (Export)` bzw. `(Laden vom Netz)`.
 
-## 5. Regelverhalten
+---
 
-### 5a. Entladen
+## 5) Die drei Grid-Quellen im Überblick
 
-1. Für jedes verfügbare Gerät wird ein **Gewicht** berechnet: `SOC − minSoc`. Ein Gerät bei oder unter `minSoc` bekommt Gewicht 0 und wird von der Verteilung automatisch ausgeschlossen.
-2. Anhand des kombinierten Ziel-Werts wird entschieden, ob **ein einzelnes Gerät** (Konzentrationsmodus) oder **alle verfügbaren Geräte gemeinsam** (Verteilmodus) angesprochen werden – siehe Abschnitt 6 für die genaue Schwellenlogik.
-3. **Konzentrationsmodus:** Es wird das Gerät mit dem höchsten Gewicht gewählt ("sticky" – bleibt über mehrere Zyklen aktiv, kein Flackern). Reicht dessen `maxOutput` für das Ziel nicht aus, wechselt das Script **sofort** in den Verteilmodus, unabhängig von den konfigurierten Schwellen.
-4. **Verteilmodus (Wasserfüllung):** Der Zielwert wird proportional zum Gewicht auf alle aktiven Geräte aufgeteilt. Erreicht ein Gerät dabei sein `maxOutput`, wird es auf diesen Wert gedeckelt und der verbleibende Rest auf die übrigen, noch nicht gedeckelten Geräte neu verteilt (iterativ, bis nichts mehr übrig ist oder niemand mehr Kapazität hat).
-5. Ein berechneter Anteil unterhalb von `minOutput` wird auf `minOutput` angehoben (bei sehr ungleichen Gewichten kann die tatsächlich gelieferte Summe dadurch etwas über dem Ziel liegen).
-6. Reicht die addierte Kapazität aller verfügbaren Geräte nicht für das Ziel aus, liefert das Script einfach so viel wie möglich – der Rest bleibt ungedeckt, es gibt keine Fehlermeldung dafür.
+> **Kurz gesagt:** `"local"` ist am schnellsten und zuverlässigsten, läuft
+> aber zwingend auf dem Pro 3EM selbst. `"remote"` und `"http_json"` geben dir
+> Freiheit, das Script auf **jedem** Shelly laufen zu lassen — der Unterschied
+> liegt nur darin, *welches* Messgerät im Netz abgefragt wird. Diese
+> Betriebsarten gelten identisch für die Single- und die Multi-Device-Version;
+> das Script wählt intern dieselbe Auswertungsfunktion
+> (`handleGenericGridResponse()`).
 
-### 5b. Laden (vom Netz)
+| | `"local"` | `"remote"` | `"http_json"` |
+|---|---|---|---|
+| **Wo läuft das Script?** | zwingend **auf dem Shelly Pro 3EM** selbst | auf **jedem** Shelly Gen2/3-Gerät | auf **jedem** Shelly Gen2/3-Gerät |
+| **Messquelle** | `Shelly.getComponentStatus("em:X")` – interner Gerätespeicher | HTTP RPC `/rpc/EM.GetStatus` eines Shelly Pro 3EM | HTTP GET auf eine beliebige, frei konfigurierbare JSON-URL |
+| **Unterstützte Geräte** | nur der Pro 3EM, auf dem das Script selbst läuft | ausschließlich Shelly Pro 3EM (Standard-Firmware, unverändert) | **beliebige** Smart Meter mit flachem JSON über HTTP GET, z. B. Zendure Smart Meter 3CT, aber auch zukünftige/andere Fabrikate |
+| **Relevante Config-Felder** | `gridSourceEmId` | `gridSourceIp`, `gridSourceEmId` | `gridSourceUrl`, `gridSourceField`, `gridSourceInvert` |
+| **Feldname der Leistung** | fest `total_act_power` (Shelly-intern) | fest `total_act_power` | frei konfigurierbar über `gridSourceField` (z. B. `"total_power"` beim 3CT) |
+| **Latenz** | keine – synchroner, lokaler Zugriff, kein Netzwerk-Roundtrip | ein zusätzlicher HTTP-Call pro Zyklus | ein zusätzlicher HTTP-Call pro Zyklus |
+| **Netzwerk nötig?** | nein | ja, zum Pro 3EM | ja, zum jeweiligen Meter |
+| **Besonderheit** | schnellste & robusteste Variante, da kein HTTP-Fehlerfall möglich | Pro 3EM bleibt unangetastet mit Standard-Firmware; Script selbst kann auf schwächerer Hardware laufen | **Vorzeichen vorher prüfen!** Nicht jeder Hersteller definiert „positiv = Bezug vom Netz" gleich – ggf. `gridSourceInvert: true` setzen (siehe unten) |
 
-1. Nur Geräte mit `reverse: true` nehmen überhaupt teil; alle anderen bekommen automatisch Gewicht 0.
-2. Das Gewicht ist gespiegelt zum Entladen: `maxSoc − SOC`. Ein Gerät bei/über `maxSoc` bekommt Gewicht 0.
-3. Bevor überhaupt geladen wird, muss der Bedarf die systemweite Schwelle `reverseStartupPower` überschreiten (Anlaufschwelle gegen Flackern bei minimalem Überschuss). Läuft das Laden bereits, genügt zum Weiterlaufen die niedrigere Schwelle `reverseStopPower`.
-4. Danach gilt exakt dieselbe Logik wie beim Entladen (Konzentration vs. Verteilung, Sticky-Auswahl, Wasserfüllung, Kapazitäts-Override), nur gespiegelt und gedeckelt auf `maxInputPower` statt `maxOutput`.
+### Vorzeichen bei `"http_json"` prüfen
 
-### 5c. Ausgleich (Rebalance)
+Das Script erwartet durchgängig: **positiv = Import/Bezug vom Netz, negativ =
+Export ins Netz**. Bei `"local"` und `"remote"` ist das durch die
+Shelly-eigene `total_act_power`-Definition automatisch korrekt. Bei
+`"http_json"` hängt es vom jeweiligen Hersteller ab – das muss einmalig
+geprüft werden:
 
-- Gilt nur im Konzentrationsmodus (ein Gerät aktiv) – im Verteilmodus nicht relevant.
-- Aktives Gerät bleibt aktiv ("sticky"), keine Neubewertung nach reinem Gewichtsvergleich in jedem Zyklus.
-- **Sofortiger Wechsel**, in allen Fällen, ohne Verzögerung oder Wartezeit:
-  - aktives Gerät wird ungültig – nicht erreichbar, oder Gewicht 0 durch `minSoc`/`maxSoc`,
-  - oder ein anderes Gerät hat einen Vorsprung ≥ `rebalance.socMargin` Prozentpunkte.
-- Kein Haltezeit-Mechanismus mehr: Ein einzelner Zyklus mit ausreichendem Vorsprung genügt für den Wechsel. Das kann bei Werten, die wiederholt knapp um die Marge herum schwanken, zu häufigerem Wechseln führen – bewusst in Kauf genommen zugunsten geringerer Komplexität.
-- Entladen (`state.discharge`) und Laden (`state.charge`) haben getrennte, unabhängige Auswahl.
+1. `gridSourceInvert: false` lassen und Script starten.
+2. Einen größeren Verbraucher im Haus einschalten (mehr Netzbezug erwartet).
+3. In der Shelly-Konsole die Zeile `Grid: ... W` beobachten.
+4. Wird der Wert **positiver** → Vorzeichen passt, nichts weiter zu tun.
+5. Wird der Wert **negativer** → `gridSourceInvert: true` setzen und erneut
+   testen.
 
-## 6. Wie wirken `concentrateBelow` und `spreadAbove`
+### Eigene/weitere Smart Meter einbinden
 
-Steuern (getrennt für `discharge`/`charge`), ab wann zwischen "ein Gerät" (Konzentration) und "alle Geräte" (Verteilung) umgeschaltet wird – als Hysterese mit zwei Schwellen gegen Modus-Flackern:
+`"http_json"` ist bewusst generisch gehalten, damit sich künftig auch andere
+Fremd-Smart-Meter ohne Codeänderung anbinden lassen – es müssen nur drei
+Werte angepasst werden:
+
+```js
+gridSource: "http_json",
+gridSourceUrl: "http://<IP-des-Messgeraets>/<passender-Pfad>",
+gridSourceField: "<Feldname-mit-der-Gesamtleistung-in-Watt>",
+gridSourceInvert: false, // ggf. nach Test auf true setzen
+```
+
+Voraussetzung ist lediglich, dass das Gerät auf einen einfachen HTTP GET ein
+**flaches JSON-Objekt** zurückgibt (keine Authentifizierung, keine
+verschachtelten Arrays) und darin ein Feld mit der **gesamten** Netzleistung
+in Watt enthalten ist. Das Feld selbst herausfinden geht am einfachsten,
+indem man die URL im Browser aufruft und die Antwort durchsucht.
+
+**Beispiel Zendure Smart Meter 3CT:**
+
+```
+http://<IP>/properties/report
+→ {"timestamp":...,"deviceId":"...","a_aprt_power":0,"b_aprt_power":16,
+   "c_aprt_power":-14,"total_power":2}
+```
+
+Hier ist `total_power` das gesuchte Feld (die Werte `a_aprt_power` /
+`b_aprt_power` / `c_aprt_power` sind die Scheinleistungen der drei
+Einzelphasen und für dieses Script nicht relevant).
+
+---
+
+## 6) Regelverhalten
+
+### 6a) Entladen
+
+1. Für jedes verfügbare Gerät wird ein **Gewicht** berechnet:
+   `SOC − minSoc`. Ein Gerät bei oder unter `minSoc` bekommt Gewicht 0 und
+   wird von der Verteilung automatisch ausgeschlossen.
+2. Anhand des kombinierten Ziel-Werts wird entschieden, ob **ein einzelnes
+   Gerät** (Konzentrationsmodus) oder **alle verfügbaren Geräte gemeinsam**
+   (Verteilmodus) angesprochen werden – siehe Kapitel 7 für die genaue
+   Schwellenlogik.
+3. **Konzentrationsmodus:** Es wird das Gerät mit dem höchsten Gewicht
+   gewählt ("sticky" – bleibt über mehrere Zyklen aktiv, kein Flackern).
+   Reicht dessen `maxOutput` für das Ziel nicht aus, wechselt das Script
+   **sofort** in den Verteilmodus, unabhängig von den konfigurierten
+   Schwellen.
+4. **Verteilmodus (Wasserfüllung):** Der Zielwert wird proportional zum
+   Gewicht auf alle aktiven Geräte aufgeteilt. Erreicht ein Gerät dabei sein
+   `maxOutput`, wird es auf diesen Wert gedeckelt und der verbleibende Rest
+   auf die übrigen, noch nicht gedeckelten Geräte neu verteilt (iterativ, bis
+   nichts mehr übrig ist oder niemand mehr Kapazität hat).
+5. Ein berechneter Anteil unterhalb von `minOutput` wird auf `minOutput`
+   angehoben (bei sehr ungleichen Gewichten kann die tatsächlich gelieferte
+   Summe dadurch etwas über dem Ziel liegen).
+6. Reicht die addierte Kapazität aller verfügbaren Geräte nicht für das Ziel
+   aus, liefert das Script einfach so viel wie möglich – der Rest bleibt
+   ungedeckt, es gibt keine Fehlermeldung dafür.
+
+### 6b) Laden (vom Netz)
+
+1. Nur Geräte mit `reverse: true` nehmen überhaupt teil; alle anderen bekommen
+   automatisch Gewicht 0.
+2. Das Gewicht ist gespiegelt zum Entladen: `maxSoc − SOC`. Ein Gerät bei/über
+   `maxSoc` bekommt Gewicht 0.
+3. Bevor überhaupt geladen wird, muss der Bedarf die systemweite Schwelle
+   `reverseStartupPower` überschreiten (Anlaufschwelle gegen Flackern bei
+   minimalem Überschuss). Läuft das Laden bereits, genügt zum Weiterlaufen die
+   niedrigere Schwelle `reverseStopPower`.
+4. Danach gilt exakt dieselbe Logik wie beim Entladen (Konzentration vs.
+   Verteilung, Sticky-Auswahl, Wasserfüllung, Kapazitäts-Override), nur
+   gespiegelt und gedeckelt auf `maxInputPower` statt `maxOutput`.
+
+### 6c) Sanfter Ausgleich (Rebalance)
+
+- Gilt nur im Konzentrationsmodus (ein Gerät aktiv) – im Verteilmodus nicht
+  relevant.
+- Aktives Gerät bleibt aktiv ("sticky"), keine Neubewertung nach reinem
+  Gewichtsvergleich in jedem Zyklus.
+- **Sofortiger Wechsel** (ohne Verzögerung): aktives Gerät wird ungültig –
+  nicht erreichbar, oder Gewicht 0 durch `minSoc`/`maxSoc`.
+- **Wechsel zu einem besseren Kandidaten**, sobald: Vorsprung ≥
+  `rebalance.socMargin` Prozentpunkte.
+- Entladen (`state.discharge`) und Laden (`state.charge`) haben getrennte,
+  unabhängige Zähler/Auswahl.
+
+> ⚠️ **Erratum / Abgleich mit dem aktuellen Script-Code (`zerooutput_multi.js`):**
+> In einer früheren Planungsstufe war zusätzlich eine Mindest-Haltezeit
+> (`rebalance.holdMinutes`, umgerechnet in `REBALANCE_HOLD_CYCLES`) vorgesehen,
+> bevor ein Vorsprung zu einem Gerätewechsel führt – ein dauerhafter Vorsprung
+> hätte demnach erst nach mehreren Minuten ununterbrochenen Bestehens einen
+> Wechsel ausgelöst. **Dieser Parameter existiert im aktuellen `CONFIG`-Objekt
+> nicht** – `CONFIG.rebalance` enthält ausschließlich `socMargin`. Im
+> tatsächlichen Code (`pickStickyDevice()`) genügt das einmalige Erreichen des
+> Gewichts-Vorsprungs von `socMargin` Prozentpunkten, um **im selben Zyklus
+> sofort** zu wechseln – ganz ohne Wartezeit oder Haltedauer. Die genaue,
+> code-aktuelle Beschreibung findet sich in Kapitel 8.5.
+
+---
+
+## 7) Wie wirken `concentrateBelow` und `spreadAbove`
+
+Steuern (getrennt für `discharge`/`charge`), ab wann zwischen "ein Gerät"
+(Konzentration) und "alle Geräte" (Verteilung) umgeschaltet wird – als
+Hysterese mit zwei Schwellen gegen Modus-Flackern:
 
 - `single` → `spread`: Ziel steigt **über `spreadAbove`**.
 - `spread` → `single`: Ziel fällt **unter `concentrateBelow`**.
 - Dazwischen bleibt der zuletzt aktive Modus unverändert.
-- `concentrateBelow` muss ≤ `spreadAbove` sein (wird beim Start automatisch korrigiert).
-- **Ausnahme:** Reicht das gewählte Einzelgerät (`maxOutput`/`maxInputPower`) nicht für das Ziel, wird sofort in den Verteilmodus gewechselt – unabhängig von den Schwellen.
+- `concentrateBelow` muss ≤ `spreadAbove` sein (wird beim Start automatisch
+  korrigiert).
+- **Ausnahme:** Reicht das gewählte Einzelgerät (`maxOutput`/`maxInputPower`)
+  nicht für das Ziel, wird sofort in den Verteilmodus gewechselt – unabhängig
+  von den Schwellen.
 
-### 6a. Mindestlast ist richtungsabhängig
+### 7a) Mindestlast ist richtungsabhängig
 
-Häufige Fehlannahme: `spreadAbove ≥ N × Mindestlast` garantiere diese Mindestlast pro Gerät im Verteilmodus. Das stimmt nur beim **Einstieg von oben** (`spreadAbove / N`). Beim **Verharren nach fallendem Ziel** sinkt die Last bis auf `concentrateBelow / N` – dieser Wert entscheidet über das Verlassen des Modus, nicht `spreadAbove`.
+Häufige Fehlannahme: `spreadAbove ≥ N × Mindestlast` garantiere diese
+Mindestlast pro Gerät im Verteilmodus. Das stimmt nur beim **Einstieg von
+oben** (`spreadAbove / N`). Beim **Verharren nach fallendem Ziel** sinkt die
+Last bis auf `concentrateBelow / N` – dieser Wert entscheidet über das
+Verlassen des Modus, nicht `spreadAbove`.
 
-**Beispiel** (3 Geräte, `maxOutput 2400 W`, `minOutput 35 W`, gleiches Gewicht), `concentrateBelow: 1440`, `spreadAbove: 2400`:
+**Beispiel** (3 Geräte, `maxOutput 2400 W`, `minOutput 35 W`, gleiches
+Gewicht), `concentrateBelow: 1440`, `spreadAbove: 2400`:
 
 **Aufwärts (600 → 3000 W):**
 
@@ -147,28 +496,266 @@ Häufige Fehlannahme: `spreadAbove ≥ N × Mindestlast` garantiere diese Mindes
 | **1400** | **single** | **1400** | 0 | 0 |
 | 1300–600 | single | = Ziel | 0 | 0 |
 
-- Bei 2400 W liefern beide Richtungen unterschiedliche Ergebnisse – direkter Beleg der Hysterese.
-- Tiefster Punkt: 500 W (bei Ziel 1500 W) ≈ `concentrateBelow / N = 480 W` – nicht die vollen `spreadAbove / N = 800 W`.
+- Bei 2400 W liefern beide Richtungen unterschiedliche Ergebnisse – direkter
+  Beleg der Hysterese.
+- Tiefster Punkt: 500 W (bei Ziel 1500 W) ≈ `concentrateBelow / N = 480 W` –
+  nicht die vollen `spreadAbove / N = 800 W`.
 
-### 6b. Empfehlung
+### 7b) Empfehlung
 
 ```
 spreadAbove = N x optimalPowerGerät
 
 concentrateBelow ≈ 0,6 × spreadAbove
-
 ```
 * N = Anzahl Geräte
-* optimalPowerGerät = z.B.800W für einen 2400AC/2400Pro
-
-
-
-
-
+* optimalPowerGerät = z. B. 800 W für einen 2400AC/2400Pro
 
 Kompromiss zwischen Hysterese-Puffer und Mindestlast als Startpunkt.
 
-## 7. Ablauf der Regelung (Diagramm)
+---
+
+## 8) Detailfunktionalität
+
+Dieses Kapitel entspricht inhaltlich Kapitel 4 der Einzelgerät-Doku (SZ‑DOC),
+ist hier aber vollständig am tatsächlichen Code der Multi-Device-Version
+(`zerooutput_multi.js`) ausgerichtet und um die dort neu hinzugekommene
+Logik ergänzt (globale vs. pro-Gerät-Dämpfung, SoC-Synchronisierung beim
+Start, WhatsApp-Versand).
+
+### 8.1) Ablauf eines Regelzyklus
+
+1. **Timer** löst alle `interval` ms (Standard 4 s) `update()` aus.
+2. `update()` prüft `state.busy`:
+   - Läuft ein vorheriger Zyklus noch → Zyklus wird übersprungen
+     ("Vorheriger Zyklus laeuft noch").
+   - Andernfalls: `lock()` setzt `state.busy = true`, erhöht `state.cycleId`
+     und startet einen Watchdog-Timer (`watchdog` ms, siehe 8.3).
+3. `readGridPower()` ermittelt den aktuellen Netz-Leistungswert – je nach
+   `CONFIG.gridSource` lokal, per RPC (`remote`) oder generisch per HTTP-JSON
+   (`http_json`), siehe Kapitel 5. Schlägt das fehl, wird ein Fehler vom Typ
+   `em` gemeldet, `unlock()` aufgerufen und der Zyklus abgebrochen – **ohne**
+   dass überhaupt ein Gerät gelesen wird.
+4. `readAllDevices()` fragt **sequenziell** (ein Gerät nach dem anderen, nicht
+   parallel) für jedes konfigurierte Gerät `/properties/report` ab: SOC,
+   aktuelle Ist-Leistung (`zenPower`, aus `acMode`/`outputHomePower`/
+   `gridInputPower` abgeleitet), Seriennummer. Nicht erreichbare, nicht
+   parsbare oder Geräte ohne Seriennummer werden übersprungen (Fehlerzähler
+   `connect`/`json`/`serial` pro Gerät), bleiben aber `available = false` und
+   fließen entsprechend nicht in die Verteilung ein.
+5. `calculate()` bildet die kombinierte Zielgröße:
+   - `sumZen` = Summe der Ist-Leistung aller **verfügbaren** Geräte, dedupliziert
+     nach `ip` (siehe Kapitel 4a).
+   - Sind gar keine Geräte verfügbar, wird der Zyklus ohne Schreibversuch
+     beendet ("Kein Geraet erreichbar").
+   - `raw = round((gridPower − setpoint) + sumZen)`.
+   - Dämpfung des **kombinierten** Werts auf `state.smoothedOutput` (siehe
+     8.2), daraus `target = round(state.smoothedOutput)`.
+   - `target ≥ 0` → `distributeDischarge(target)` (Kapitel 6a).
+   - `target < 0` und kein Gerät `reverse`-fähig → alle Geräte auf 0 W.
+   - `target < 0`, mind. ein Gerät `reverse`-fähig, aber noch nicht am Laden
+     (`sumZen ≥ 0`) und Bedarf unterhalb `reverseStartupPower` → alle Geräte
+     auf 0 W (Anlauf-Totzone, systemweit).
+   - Sonst → `distributeCharge(target)` (Kapitel 6b).
+6. `applyOutputs()` vergleicht für **jedes** Gerät den neuen Wert mit dem
+   zuletzt geschriebenen `outputLimit`: Änderung < `hysteresis` → kein neuer
+   Schreibvorgang für dieses Gerät. `dryRun`-Geräte werden nur geloggt, nie
+   geschrieben (siehe 4a).
+7. `writeAllDevices()` schreibt die verbleibenden Geräte **sequenziell** per
+   HTTP POST `/properties/write` (`acMode`, `outputLimit`/`inputLimit`,
+   `smartMode: 1`). Erfolg/Fehlschlag wird pro Gerät im Fehlerzähler `write`
+   erfasst.
+8. Am Ende jedes Pfades wird `unlock()` aufgerufen: `state.busy = false`,
+   Watchdog-Timer wird gelöscht.
+
+### 8.2) Dämpfung des kombinierten Signals
+
+```
+state.smoothedOutput = state.smoothedOutput + dampingFactor * (raw - state.smoothedOutput)
+```
+
+- **Wichtiger Unterschied zur Einzelgerät-Version:** Die Dämpfung wirkt hier
+  auf das **kombinierte** Roh-Signal (`raw`, aus Netzleistung + Summe aller
+  Geräte), **bevor** dieses auf die einzelnen Geräte verteilt wird – nicht auf
+  den Ausgabewert eines einzelnen Geräts. Ein Gerätewechsel im
+  Konzentrationsmodus oder eine Kapazitätsgrenze eines einzelnen Geräts
+  verändert also nicht die Glättung selbst, sondern nur, wie das bereits
+  geglättete Ziel anschließend verteilt wird.
+- `state.smoothedOutput` wird beim ersten Lauf nach Script-Start direkt auf
+  den ersten berechneten `raw`-Wert gesetzt (kein Einschwingen von 0 aus
+  nötig).
+- `dampingFactor = 1.0` deaktiviert die Dämpfung faktisch (der Zielwert wird
+  sofort 1:1 übernommen).
+- **Keine SOC-Sicherheitsausnahme auf Ebene der Dämpfung:** Anders als im
+  Single-Device-Script gibt es hier **keinen** "immediate = true"-Bypass, der
+  `state.smoothedOutput` bei niedrigem SOC sofort auf 0 zwingt. Die
+  SOC-Sicherheit (`minSoc`/`maxSoc`) wirkt stattdessen ausschließlich in der
+  **Gewichtsberechnung** der Verteilstufe (`computeDischargeWeights()` /
+  `computeChargeWeights()`, siehe 6a/6b): Ein Gerät unter `minSoc` bzw.
+  über `maxSoc` bekommt Gewicht 0 und somit 0 W – die anderen Geräte bedienen
+  das geglättete Gesamtziel unverändert weiter. Die Glättung selbst wird
+  durch den SOC-Zustand eines einzelnen Geräts also nicht zurückgesetzt.
+
+### 8.3) Watchdog
+
+Bei `lock()` wird ein Timer über `watchdog` ms (Standard 10 s) gestartet.
+Seine Funktion: Er stellt sicher, dass das Script **auch nach einem hängenden
+HTTP-Request wieder handlungsfähig ist**. Läuft der Timer ab, ohne dass
+`unlock()` zuvor aufgerufen wurde – z. B. weil ein Gerät nicht antwortet und
+der Callback nie feuert – wird `state.busy` zwangsweise auf `false`
+zurückgesetzt, ein Fehler vom Typ `watchdog` gemeldet (global, in
+`state.errors`), und der nächste reguläre Timer-Tick kann einen neuen Zyklus
+starten.
+
+Da bei mehreren Geräten **sequenziell** gelesen und geschrieben wird (siehe
+8.1 und Kapitel 10), muss `watchdog` den gesamten Zyklus abdecken – Netz
+lesen + alle Geräte lesen + Verteilung + alle Schreibvorgänge. Der separate
+`httpTimeout` (pro einzelnem HTTP-Call) sollte deutlich kürzer als `watchdog`
+sein, damit jeder Einzel-Call sicher terminiert (erfolgreich oder mit Fehler),
+bevor der Gesamt-Watchdog überhaupt greifen könnte – so bleibt in der Praxis
+Zeit für einen sauberen, regulären Zyklusabbruch statt eines harten
+Watchdog-Resets.
+
+Zusätzliche Absicherung im Multi-Script: Jeder asynchrone Callback (Grid-Read,
+Geräte-Read, `calculate()`, `applyOutputs()`, `writeDevice()`) prüft zu Beginn
+`myCycle !== state.cycleId` (`debugStale()`) und bricht ab, falls der Zyklus,
+zu dem der Callback gehört, inzwischen durch einen Watchdog-Reset oder einen
+neuen Tick überholt wurde. Das verhindert, dass eine verspätet eintreffende
+Antwort eines bereits abgebrochenen Zyklus noch Zustand eines **neueren**
+Zyklus überschreibt (siehe auch die „Bekannte Einschränkung" in Kapitel 11).
+
+### 8.4) Fehlerzähler & Benachrichtigung
+
+Anders als in der Einzelgerät-Version, wo alle sechs Fehlerarten in einem
+gemeinsamen Zähler-Objekt lagen, sind die Zähler hier in **global** und
+**pro Gerät** aufgeteilt:
+
+| Geltungsbereich | Typ | Ausgelöst durch |
+|---|---|---|
+| Global (`state.errors`) | `em` | Netzmesswert nicht verfügbar (`local`: `em:0` fehlt; `remote`: Pro 3EM nicht erreichbar/Antwort ungültig; `http_json`: Meter nicht erreichbar, Antwort nicht als JSON parsbar, oder konfiguriertes `gridSourceField` fehlt) |
+| Global (`state.errors`) | `watchdog` | Zyklus durch Watchdog abgebrochen (siehe 8.3) |
+| Pro Gerät (`ds.errors`) | `connect` | Gerät nicht erreichbar (HTTP-Fehler) |
+| Pro Gerät (`ds.errors`) | `json` | Antwort des Geräts nicht als JSON parsbar |
+| Pro Gerät (`ds.errors`) | `serial` | Keine Seriennummer in der Geräte-Antwort |
+| Pro Gerät (`ds.errors`) | `write` | Schreibvorgang an dieses Gerät fehlgeschlagen |
+
+Ablauf (identisch zur Einzelgerät-Version, jetzt pro Zähler-Objekt):
+
+- Jeder Fehlschlag eines Typs erhöht dessen Zähler (`reportError`).
+- Jeder Erfolg dieses Typs setzt den Zähler zurück (`reportSuccess`).
+- Erreicht ein Zähler den konfigurierten `errorThreshold` (Standard: 5
+  aufeinanderfolgende Fehlschläge), wird **einmalig** eine Benachrichtigung
+  gesendet – bei Geräte-Fehlern inkl. `label` des betroffenen Geräts. Erst
+  wenn der Fehler behoben ist, wird bei erneutem Auftreten wieder
+  benachrichtigt.
+- Ist eine Benachrichtigung aktiv und der Fehler behebt sich, wird automatisch
+  eine „behoben"-Meldung verschickt.
+
+Dieses Schwellwert-Verfahren verhindert Alarm-Spam bei einzelnen,
+kurzzeitigen Netzwerk-Ausreißern und meldet nur anhaltende Probleme.
+
+### 8.5) Signal-Benachrichtigung (CallMeBot) – inkl. WhatsApp
+
+`sendSignalMessage(text)` sendet Nachrichten über die kostenlose
+CallMeBot-API per HTTP GET. Die Funktion ist inaktiv, solange
+`CONFIG.signal.enabled = false` gesetzt ist – die Kernregelung ist davon
+vollständig unabhängig. Sonderzeichen werden über `simpleEncode()`
+URL-kodiert (Leerzeichen, Umlaute, Satzzeichen etc.).
+
+**Neu in der Multi-Version:** Über `CONFIG.signal.typ` lässt sich zwischen
+zwei Messengern wählen:
+
+```js
+signal: {
+  enabled: true,
+  typ: "SIGNAL",          // "SIGNAL" oder "WHATSAPP"
+  phone: "PHONE-STRING",  // Telefonnummer bzw. Phone-ID von CallMeBot
+  apiKey: "YOUR_API_KEY"
+}
+```
+
+- `typ: "SIGNAL"` → Aufruf von
+  `https://api.callmebot.com/signal/send.php?phone=...&apikey=...&text=...`
+- `typ: "WHATSAPP"` → Aufruf von
+  `https://api.callmebot.com/whatsapp.php?phone=...&text=...&apikey=...`
+  (Feldreihenfolge im Query-String unterscheidet sich leicht von Signal,
+  ist aber im Script bereits korrekt so implementiert.)
+
+**Einrichtung (für beide Varianten identisch im Prinzip):** Über
+[CallMeBot](https://www.callmebot.com) wird ein kostenloser API-Key für den
+gewünschten Messenger angefordert:
+
+1. Im Messenger (Signal **oder** WhatsApp) den jeweiligen CallMeBot-Kontakt
+   anlegen bzw. die von CallMeBot vorgegebene Nummer speichern.
+2. Die von CallMeBot vorgegebene Freigabenachricht an diesen Kontakt senden
+   (für Signal z. B. *"I allow callmebot to send me messages"* – der exakte
+   Text und die Kontaktnummer für WhatsApp können abweichen, siehe die
+   aktuelle Anleitung auf [callmebot.com](https://www.callmebot.com), da sich
+   Freigabetexte und IDs von Zeit zu Zeit ändern können).
+3. Der Bot antwortet mit dem persönlichen `apikey`.
+4. `phone` (Telefonnummer bzw. die von CallMeBot zurückgegebene Phone-ID) und
+   `apiKey` in `CONFIG.signal` eintragen, `typ` passend auf `"SIGNAL"` oder
+   `"WHATSAPP"` setzen, `enabled: true` setzen.
+
+Weiterführende, ausführliche Anleitung inkl. Screenshots zur CallMeBot-
+Einrichtung (am Beispiel eines anderen Scripts aus demselben Projekt, das
+Prinzip ist identisch): [Shelly-Script-Akkudaten-auslesen – Wiki](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
+
+**Welche Nachrichten verschickt das Script:**
+- Einmalig beim Start (siehe 8.7): "Zendure Multi-Device-Controller gestartet
+  (N Geräte)."
+- Bei Erreichen von `errorThreshold` für einen Fehlertyp – global oder pro
+  Gerät inkl. `label` (siehe 8.4).
+- Als „behoben"-Meldung, sobald ein zuvor gemeldeter Fehler sich wieder
+  erholt.
+
+### 8.6) SoC-Grenzwert-Synchronisierung beim Start
+
+Eine Funktionalität, die es nur in der Multi-Device-Version gibt und die in
+keiner der beiden ursprünglichen Dokumentationen beschrieben war:
+`syncSocLimitsAll()` läuft **einmalig beim Script-Start**, bevor der reguläre
+Regelbetrieb (der `interval`-Timer) startet, und schreibt für **jedes**
+konfigurierte Gerät (außer `dryRun`-Einträge, die dabei nur geloggt werden)
+die konfigurierten `minSoc`/`maxSoc`-Werte direkt in die Firmware-eigenen
+SoC-Grenzwert-Properties des Zendure-Geräts:
+
+- `minSoc` (Script) → `minSoc`-Property (Zendure, ×10, z. B. 15 % → `150`)
+- `maxSoc` (Script) → `socSet`-Property (Zendure, ×10, z. B. 100 % →
+  `1000`)
+
+Das ist ein **zusätzlicher, aktiv geschriebener Boden zur Firmware**: Während
+die Script-eigene Gewichtsberechnung `minSoc`/`maxSoc` ohnehin softwareseitig
+respektiert (Kapitel 6a/6b), sorgt diese einmalige Synchronisierung dafür,
+dass auch die Zendure-Firmware selbst innerhalb dieser Grenzen bleibt – als
+zweite, vom Script unabhängige Absicherungsebene. Nicht erreichbare Geräte
+oder Geräte ohne verwertbare Antwort werden bei diesem Schritt übersprungen
+(mit entsprechender Logmeldung), ohne den Scriptstart zu blockieren.
+
+### 8.7) Startprotokoll (Banner)
+
+Beim Scriptstart werden alle aktiven Konfigurationswerte einmalig ins Log
+geschrieben – u. a. Geräteliste (Label, IP, `minSoc`, `maxOutput`,
+`minOutput`, Lade-vom-Netz-Status inkl. `maxInputPower`/`maxSoc`,
+DRYRUN-Kennzeichnung), Grid-Quelle (bei `remote` inkl. IP, bei `http_json`
+inkl. URL/Feldname/Invert-Status), Intervall, Watchdog, HTTP-Timeout,
+Sollwert, Hysterese, Dämpfungsfaktor, Verteil-Schwellen für Entladen und
+Laden, Ausgleichs-Schwelle, Reverse-Start/Stop-Werte, Fehlerschwelle,
+Debug- und Signal-Status. Die Ausgabe erfolgt zeilenweise über eine leicht
+zeitversetzte Timer-Kette (`printBannerLine`, 150 ms Abstand), um
+Truncation/Verlust einzelner Zeilen in der Shelly-Konsole zu vermeiden.
+
+Reihenfolge beim Start:
+
+1. Banner wird zeilenweise ausgegeben.
+2. Ist `signal.enabled` aktiv, wird eine Start-Nachricht verschickt
+   ("... gestartet (N Geräte).").
+3. `syncSocLimitsAll()` läuft einmalig über alle Geräte (siehe 8.6).
+4. Erst danach startet der reguläre `interval`-Timer und damit der
+   eigentliche Regelbetrieb.
+
+---
+
+## 9) Ablauf der Regelung (Diagramm)
 
 ```mermaid
 flowchart TD
@@ -195,9 +782,9 @@ flowchart TD
     K --> O{"Modus: Hysterese ueber concentrateBelow / spreadAbove"}
     N --> P{"Modus: Hysterese ueber concentrateBelow / spreadAbove"}
 
-    O -->|"Konzentration"| Q["Sticky-Geraet waehlen: hoechstes Gewicht, Ausgleich bei Vorsprung"]
+    O -->|"Konzentration"| Q["Sticky-Geraet waehlen: hoechstes Gewicht, sanfter Ausgleich"]
     O -->|"Verteilung"| R["Wasserfuellung, gedeckelt an maxOutput"]
-    P -->|"Konzentration"| S["Sticky-Geraet waehlen: hoechstes Gewicht, Ausgleich bei Vorsprung"]
+    P -->|"Konzentration"| S["Sticky-Geraet waehlen: hoechstes Gewicht, sanfter Ausgleich"]
     P -->|"Verteilung"| T["Wasserfuellung, gedeckelt an maxInputPower (< reverseStopPower wird 0)"]
 
     Q --> U{"maxOutput des Geraets reicht?"}
@@ -227,20 +814,37 @@ flowchart TD
     AF --> A
 ```
 
-## 8. Hinweis: Performance, Grenzen und Status-Prüfung des Shelly
+---
+
+## 10) Hinweis: Performance, Grenzen und Status-Prüfung des Shelly
 
 **Performance & Grenzen**
 
-- Community-Script, kein offizielles Zendure- oder Shelly-Produkt. Keine Garantie für Funktion oder Genauigkeit – Einsatz auf eigenes Risiko, insbesondere bei automatisierter Steuerung realer Ladeleistungen.
-- Shelly-Scripts laufen im selben Task wie die restliche Geräte-Firmware und teilen sich dessen Rechenzeit – sie dürfen nicht lange blockieren. Andere parallel laufende Funktionen auf demselben Gerät (Energiemessung, Cloud-Verbindung, weitere Scripts) konkurrieren um dieselben Ressourcen.
-- Begrenzter Script-Speicher (in unseren Tests ca. 25 KB gesamt pro Script, geräte-/firmwareabhängig) und begrenzte Aufruf-Tiefe – bei vielen Geräten oder eigenen Erweiterungen der Logik kann das an Grenzen stoßen (in diesem Script bereits durch gezielte `Timer.set(0, ...)`-Sprünge abgefangen, siehe Testverlauf).
+- Community-Script, kein offizielles Zendure- oder Shelly-Produkt. Keine
+  Garantie für Funktion oder Genauigkeit – Einsatz auf eigenes Risiko,
+  insbesondere bei automatisierter Steuerung realer Ladeleistungen.
+- Shelly-Scripts laufen im selben Task wie die restliche Geräte-Firmware und
+  teilen sich dessen Rechenzeit – sie dürfen nicht lange blockieren. Andere
+  parallel laufende Funktionen auf demselben Gerät (Energiemessung,
+  Cloud-Verbindung, weitere Scripts) konkurrieren um dieselben Ressourcen.
+- Begrenzter Script-Speicher (in unseren Tests ca. 25 KB gesamt pro Script,
+  geräte-/firmwareabhängig) und begrenzte Aufruf-Tiefe – bei vielen Geräten
+  oder eigenen Erweiterungen der Logik kann das an Grenzen stoßen (in diesem
+  Script bereits durch gezielte `Timer.set(0, ...)`-Sprünge abgefangen, siehe
+  Testverlauf).
 - Maximal 3 Scripts gleichzeitig laufend pro Shelly-Gerät.
-- Ohne Gegenmaßnahme können sich bei anhaltend langsamen/hängenden Anfragen Zyklen überlappen (der Watchdog gibt einen Zyklus intern auf, dessen Netzwerk-Anfrage aber noch offen bleibt) - unter anderem sichtbar als `Uncaught Error: Too many calls in progress`. Das Script erkennt solche verspäteten Antworten anhand einer internen Zyklus-ID und verwirft sie, statt mit veralteten Werten weiterzurechnen oder doppelt zu schreiben.
-- Alle Geräte-Anfragen laufen bewusst sequentiell, nicht parallel – die Zykluszeit steigt linear mit der Anzahl der Geräte. Bei vielen Geräten `CONFIG.interval` und `CONFIG.watchdog` ggf. großzügiger wählen.
-- Kein Echtzeitverhalten garantiert – WLAN-Aussetzer, Netzwerklatenz und reale Rampzeiten der Wechselrichter können zu spürbaren Verzögerungen führen.
-- Interner Zustand (aktives Gerät, Fehlerzähler, Glättung) geht bei einem Geräte-Neustart verloren und beginnt bei null – keine Persistenz über einen Neustart hinweg.
+- Alle Geräte-Anfragen laufen bewusst sequentiell, nicht parallel – die
+  Zykluszeit steigt linear mit der Anzahl der Geräte. Bei vielen Geräten
+  `CONFIG.interval` und `CONFIG.watchdog` ggf. großzügiger wählen.
+- Kein Echtzeitverhalten garantiert – WLAN-Aussetzer, Netzwerklatenz und
+  reale Rampzeiten der Wechselrichter können zu spürbaren Verzögerungen
+  führen.
+- Interner Zustand (aktives Gerät, Fehlerzähler, Glättung) geht bei einem
+  Geräte-Neustart verloren und beginnt bei null – keine Persistenz über einen
+  Neustart hinweg.
 
-**Befehle zur Statusprüfung** (im Browser aufrufen, `<IP>` durch die Shelly-Adresse ersetzen):
+**Befehle zur Statusprüfung** (im Browser aufrufen, `<IP>` durch die
+Shelly-Adresse ersetzen):
 
 | Zweck | Befehl |
 |---|---|
@@ -248,3 +852,19 @@ flowchart TD
 | Speicherverbrauch eines bestimmten Scripts | `http://<IP>/rpc/Script.GetStatus?id=<ID>` |
 | Geräte-Betriebszeit, RAM des Gesamtsystems | `http://<IP>/rpc/Sys.GetStatus` |
 
+---
+
+## 11) Bekannte Einschränkung
+
+Da HTTP-Aufrufe asynchron laufen, kann es grundsätzlich zu einer Race
+Condition zwischen einem Watchdog-Reset und einem noch laufenden
+HTTP-Callback kommen (der Callback wirkt sich ggf. auf einen bereits neu
+gestarteten Zyklus aus). Im Multi-Device-Script wird dem bereits aktiv
+entgegengewirkt: Jeder relevante Callback prüft `myCycle !== state.cycleId`
+(`debugStale()`) und verwirft veraltete Antworten, statt sie auf einen
+inzwischen neueren Zyklus anzuwenden (siehe Kapitel 8.3/8.1). Damit ist die
+in der Einzelgerät-Version noch offene Einschränkung hier größtenteils
+adressiert – ausgeschlossen ist eine Restunschärfe bei sehr knapp getakteten
+`httpTimeout`/`watchdog`-Kombinationen dennoch nicht vollständig, weshalb
+`httpTimeout` deutlich kürzer als `watchdog` gewählt werden sollte (siehe
+8.3).
