@@ -20,15 +20,17 @@ Zendure-Geräten im lokalen Netz.
 
 * **Install & Run:** Pro Gerät nur die IP-Adresse in `CONFIG.devices[]` eintragen –
   alles andere ist sinnvoll voreingestellt.
-* Konfigurierbar sind u.a. :
-  * Pro Gerät: `minSoc`, `maxOutput`, `minOutput`,
-    `reverse` (laden ein/aus), `maxSoc`, `maxInputPower`, `dryRun` (aus)
-  * Global: Sollwert `setpoint`, Hysterese `hysteresis`),
-    Dämpfung `dampingFactor`, Taktung `interval` ,
-  * Verteil-Schwellen `discharge`/`charge`
-  * Netzladen (global) `reverseStartupPower` / `reverseStopPower`
-  * Benachrichtigung über **Signal** oder **WhatsApp** via CallMeBot
-    (`signal.enabled: false`, `signal.typ:` "SIGNAL" oder "WHATSAPP")
+* Konfigurierbar ist aber (Klammerwerte sind Defaults):
+  * Sollwert (0W)
+  * Hysterese (10W)
+  * Dämpfung (0,6)
+  * Taktung (4 Sek)
+  * Minimale Leistung (35W)
+  * maximale Leistung (800W)
+  * Minimale und Maximale Soc-Einstellung mit Übergabe an die Solarflows
+  * AC-Laden/Überschussladen aktivierbar (reverse: false)
+  * Ladeleistung einstellbar
+  * Benachrichtigungsfunktion aktivierbar (Signal, Whatsapp...über Callmebot)
 
 ---
 
@@ -67,7 +69,7 @@ Kernprinzipien:
   fehlgeschlagene Schreibvorgänge werden – global und pro Gerät – erkannt,
   gezählt und optional per Signal- oder WhatsApp-Nachricht gemeldet.
 
-Hintergrund: Das Single-Device-Script „Zendure Dynamic Output Controller"
+Hintergrund: Das [Single-Device-Script](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ‐DOC)) „Zendure Dynamic Output Controller"
 entstand nach einem größeren Ausfall der Zendure-Cloud (09.07.2026), um die
 Regelung unabhängig von externen Diensten zu machen. Der Multi-Device
 Controller baut auf dieser Grundlage auf und erweitert sie um die Fähigkeit,
