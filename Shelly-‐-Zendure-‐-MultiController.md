@@ -5,14 +5,9 @@ von **einem oder mehreren** Zendure-SolarFlow-Systemen (getestet mit SolarFlow 8
 2 Batteriepacks und SF2400Pro). Das Script unterstützt alle Zendure-Geräte mit
 zenSDK-Schnittstelle (SF800 und neuer).
 
-Dieses Dokument ist die zusammengeführte Dokumentation aus der ursprünglichen
-Einzelgerät-Doku **„Zendure Dynamic Output Controller" (SZ‑DOC)** und der
-**„Zendure Multi-Device Controller"**-Doku. Der Multi-Controller ist die
-direkte Weiterentwicklung des Single-Controller-Scripts: dieselbe Regel-Philosophie,
+Der Multi-Controller ist die direkte Weiterentwicklung des Single-Controller-Scripts: dieselbe Regel-Philosophie,
 aber intern umgebaut, um beliebig viele Geräte gleichzeitig zu steuern und die
-Leistung gewichtet auf sie zu verteilen. Alle Detailerklärungen zu den einzelnen
-Konfigurationswerten aus der SZ‑DOC wurden hier übernommen und – wo nötig – an
-das tatsächliche Verhalten des Multi-Scripts (`zerooutput_multi.js`) angepasst.
+Leistung gewichtet auf sie zu verteilen. 
 
 Das Script ist als **Alternative** zu Home Assistant oder ähnlichem gedacht und
 läuft direkt als Shelly-Script auf einem Shelly Gen2/3-Gerät – ohne zusätzliche
