@@ -20,7 +20,7 @@ Zendure-Geräten im lokalen Netz.
 
 * **Install & Run:** Pro Gerät nur die IP-Adresse in `CONFIG.devices[]` eintragen –
   alles andere ist sinnvoll voreingestellt.
-* Konfigurierbar sind u. a. (Klammerwerte sind Defaults):
+* Konfigurierbar sind u.a. :
   * Pro Gerät: `minSoc`, `maxOutput`, `minOutput`,
     `reverse` (laden ein/aus), `maxSoc`, `maxInputPower`, `dryRun` (aus)
   * Global: Sollwert `setpoint`, Hysterese `hysteresis`),
