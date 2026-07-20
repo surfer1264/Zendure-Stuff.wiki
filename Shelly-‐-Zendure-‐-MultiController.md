@@ -14,7 +14,7 @@ Was die Regelung kann:
 - **Kapazitäts-Deckelung mit Nachverteilung:** Jedes Gerät ist einzeln auf sein `maxOutput`/`maxInputPower` begrenzt; was ein gedeckeltes Gerät nicht abnehmen kann, wird automatisch auf die übrigen Geräte umverteilt.
 - **Sicherheits-Cutoffs:** Geräte unterhalb `minSoc` werden vom Entladen ausgeschlossen, Geräte bei/über `maxSoc` vom Laden – ganz ohne Sonderfall-Code, das ergibt sich automatisch aus der Gewichtsberechnung.
 - **Laden vom Netz ist optional und pro Gerät einzeln freischaltbar** (`reverse: true/false`); Geräte mit `reverse:false` werden nie zum Laden herangezogen.
-- **Sanfter, verzögerter Ausgleich** zwischen mehreren Geräten im Konzentrationsmodus: Ein dauerhafter, ausreichend großer SOC-Vorsprung eines anderen Geräts führt nach einer konfigurierbaren Wartezeit zu einem Wechsel des aktiven Geräts – kurze Schwankungen lösen keinen Wechsel aus.
+- **Sanfter Ausgleich** zwischen mehreren Geräten im Konzentrationsmodus: Ein ausreichend großer SOC-Vorsprung eines anderen Geräts löst sofort einen Wechsel des aktiven Geräts aus – ohne Wartezeit, dafür einfach und vorhersehbar.
 - **Drei Quellen für den Netzmesswert:** lokal auf einem Shelly Pro 3EM, per RPC von einem entfernten Shelly Pro 3EM, oder generisch von jedem Gerät mit einer flachen JSON-über-HTTP-Schnittstelle (z. B. Zendure Smart Meter 3CT).
 - **Dry-Run-Modus pro Gerät:** Ein Geräteeintrag kann auf "nur lesen und mitrechnen, nie schreiben" gestellt werden – nützlich, um die Verteil-Logik mit echten Live-Daten zu testen, ohne eine reale Schreib-Aktion auszulösen.
 - **Automatische Fehlererkennung und -erholung** pro Gerät und global (Verbindung, Antwortformat, Seriennummer, Schreibvorgang, Netzmesswert, Watchdog), inklusive optionaler Signal-Benachrichtigung nach mehreren aufeinanderfolgenden Fehlschlägen.
@@ -56,8 +56,7 @@ Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Scripts.
 | | `dampingFactor` | Dämpfung des kombinierten Sollwerts (0–1) |
 | **Verteil-Schwellen** | `discharge.concentrateBelow` / `discharge.spreadAbove` | Schwellen für Entladen (siehe Abschnitt 6) |
 | | `charge.concentrateBelow` / `charge.spreadAbove` | Schwellen für Laden (siehe Abschnitt 6) |
-| **Sanfter Ausgleich** | `rebalance.socMargin` | Nötiger SOC-Vorsprung in Prozentpunkten für einen Gerätewechsel |
-| | `rebalance.holdMinutes` | Wie lange dieser Vorsprung anhalten muss |
+| **Sanfter Ausgleich** | `rebalance.socMargin` | Nötiger SOC-Vorsprung in Prozentpunkten für einen sofortigen Gerätewechsel |
 | **Netzladen (global)** | `reverseStartupPower` | Ab welchem Bedarf (W) das Laden vom Netz überhaupt startet |
 | | `reverseStopPower` | Unterhalb welches Werts (W) das Laden wieder stoppt |
 | **Fehlerbehandlung** | `errorThreshold` | Aufeinanderfolgende Fehlschläge bis zur Benachrichtigung |
@@ -98,17 +97,15 @@ Ein Geräteeintrag mit `dryRun: true` wird normal gelesen (SOC, Ist-Leistung) un
 3. Bevor überhaupt geladen wird, muss der Bedarf die systemweite Schwelle `reverseStartupPower` überschreiten (Anlaufschwelle gegen Flackern bei minimalem Überschuss). Läuft das Laden bereits, genügt zum Weiterlaufen die niedrigere Schwelle `reverseStopPower`.
 4. Danach gilt exakt dieselbe Logik wie beim Entladen (Konzentration vs. Verteilung, Sticky-Auswahl, Wasserfüllung, Kapazitäts-Override), nur gespiegelt und gedeckelt auf `maxInputPower` statt `maxOutput`.
 
-### 5c. Sanfter Ausgleich (Rebalance)
+### 5c. Ausgleich (Rebalance)
 
 - Gilt nur im Konzentrationsmodus (ein Gerät aktiv) – im Verteilmodus nicht relevant.
 - Aktives Gerät bleibt aktiv ("sticky"), keine Neubewertung nach reinem Gewichtsvergleich in jedem Zyklus.
-- **Sofortiger Wechsel** (ohne Verzögerung): aktives Gerät wird ungültig – nicht erreichbar, oder Gewicht 0 durch `minSoc`/`maxSoc`.
-- **Verzögerter Wechsel** zu einem besseren Kandidaten nur bei beiden Bedingungen gemeinsam:
-  - Vorsprung ≥ `rebalance.socMargin` Prozentpunkte,
-  - Vorsprung hält **ununterbrochen** für `rebalance.holdMinutes` Minuten (= `REBALANCE_HOLD_CYCLES = holdMinutes × 60000 / interval` Zyklen).
-  - Unterbrechung des Vorsprungs (auch nur 1 Zyklus) setzt den Zähler zurück auf 0.
-- Standardwerte (`socMargin: 10`, `holdMinutes: 15`, `interval: 3000 ms`) → 10 Prozentpunkte Vorsprung, 300 Zyklen am Stück nötig.
-- Entladen (`state.discharge`) und Laden (`state.charge`) haben getrennte, unabhängige Zähler/Auswahl.
+- **Sofortiger Wechsel**, in allen Fällen, ohne Verzögerung oder Wartezeit:
+  - aktives Gerät wird ungültig – nicht erreichbar, oder Gewicht 0 durch `minSoc`/`maxSoc`,
+  - oder ein anderes Gerät hat einen Vorsprung ≥ `rebalance.socMargin` Prozentpunkte.
+- Kein Haltezeit-Mechanismus mehr: Ein einzelner Zyklus mit ausreichendem Vorsprung genügt für den Wechsel. Das kann bei Werten, die wiederholt knapp um die Marge herum schwanken, zu häufigerem Wechseln führen – bewusst in Kauf genommen zugunsten geringerer Komplexität.
+- Entladen (`state.discharge`) und Laden (`state.charge`) haben getrennte, unabhängige Auswahl.
 
 ## 6. Wie wirken `concentrateBelow` und `spreadAbove`
 
@@ -198,9 +195,9 @@ flowchart TD
     K --> O{"Modus: Hysterese ueber concentrateBelow / spreadAbove"}
     N --> P{"Modus: Hysterese ueber concentrateBelow / spreadAbove"}
 
-    O -->|"Konzentration"| Q["Sticky-Geraet waehlen: hoechstes Gewicht, sanfter Ausgleich"]
+    O -->|"Konzentration"| Q["Sticky-Geraet waehlen: hoechstes Gewicht, Ausgleich bei Vorsprung"]
     O -->|"Verteilung"| R["Wasserfuellung, gedeckelt an maxOutput"]
-    P -->|"Konzentration"| S["Sticky-Geraet waehlen: hoechstes Gewicht, sanfter Ausgleich"]
+    P -->|"Konzentration"| S["Sticky-Geraet waehlen: hoechstes Gewicht, Ausgleich bei Vorsprung"]
     P -->|"Verteilung"| T["Wasserfuellung, gedeckelt an maxInputPower (< reverseStopPower wird 0)"]
 
     Q --> U{"maxOutput des Geraets reicht?"}
@@ -238,6 +235,7 @@ flowchart TD
 - Shelly-Scripts laufen im selben Task wie die restliche Geräte-Firmware und teilen sich dessen Rechenzeit – sie dürfen nicht lange blockieren. Andere parallel laufende Funktionen auf demselben Gerät (Energiemessung, Cloud-Verbindung, weitere Scripts) konkurrieren um dieselben Ressourcen.
 - Begrenzter Script-Speicher (in unseren Tests ca. 25 KB gesamt pro Script, geräte-/firmwareabhängig) und begrenzte Aufruf-Tiefe – bei vielen Geräten oder eigenen Erweiterungen der Logik kann das an Grenzen stoßen (in diesem Script bereits durch gezielte `Timer.set(0, ...)`-Sprünge abgefangen, siehe Testverlauf).
 - Maximal 3 Scripts gleichzeitig laufend pro Shelly-Gerät.
+- Ohne Gegenmaßnahme können sich bei anhaltend langsamen/hängenden Anfragen Zyklen überlappen (der Watchdog gibt einen Zyklus intern auf, dessen Netzwerk-Anfrage aber noch offen bleibt) - unter anderem sichtbar als `Uncaught Error: Too many calls in progress`. Das Script erkennt solche verspäteten Antworten anhand einer internen Zyklus-ID und verwirft sie, statt mit veralteten Werten weiterzurechnen oder doppelt zu schreiben.
 - Alle Geräte-Anfragen laufen bewusst sequentiell, nicht parallel – die Zykluszeit steigt linear mit der Anzahl der Geräte. Bei vielen Geräten `CONFIG.interval` und `CONFIG.watchdog` ggf. großzügiger wählen.
 - Kein Echtzeitverhalten garantiert – WLAN-Aussetzer, Netzwerklatenz und reale Rampzeiten der Wechselrichter können zu spürbaren Verzögerungen führen.
 - Interner Zustand (aktives Gerät, Fehlerzähler, Glättung) geht bei einem Geräte-Neustart verloren und beginnt bei null – keine Persistenz über einen Neustart hinweg.
@@ -249,3 +247,4 @@ flowchart TD
 | Laufende Scripts auflisten (IDs, Name, Status) | `http://<IP>/rpc/Script.List` |
 | Speicherverbrauch eines bestimmten Scripts | `http://<IP>/rpc/Script.GetStatus?id=<ID>` |
 | Geräte-Betriebszeit, RAM des Gesamtsystems | `http://<IP>/rpc/Sys.GetStatus` |
+
