@@ -22,15 +22,13 @@ Zendure-Geräten im lokalen Netz.
   alles andere ist sinnvoll voreingestellt.
 * Konfigurierbar sind u. a. (Klammerwerte sind Defaults):
   * Pro Gerät: `minSoc` (15–18 %), `maxOutput` (800 W), `minOutput` (35 W),
-    `reverse` (aus), `maxSoc` (100 %), `maxInputPower`, `dryRun` (aus)
+    `reverse` (laden ein/aus), `maxSoc` (100 %), `maxInputPower`, `dryRun` (aus)
   * Global: Sollwert `setpoint` (0 W), Hysterese `hysteresis` (10 W),
     Dämpfung `dampingFactor` (0,6), Taktung `interval` (4 s),
-    Watchdog `watchdog` (10 s), HTTP-Timeout `httpTimeout` (5 s)
-  * Verteil-Schwellen `discharge`/`charge` (`concentrateBelow`/`spreadAbove`)
-  * Sanfter Ausgleich `rebalance.socMargin` (10 Prozentpunkte)
+  * Verteil-Schwellen `discharge`/`charge`
   * Netzladen (global) `reverseStartupPower` (30 W) / `reverseStopPower` (10 W)
-  * Benachrichtigung über Signal **oder WhatsApp** via CallMeBot
-    (`signal.enabled: false`, `signal.typ: "SIGNAL"`)
+  * Benachrichtigung über **Signal** oder **WhatsApp** via CallMeBot
+    (`signal.enabled: false`, `signal.typ:` "SIGNAL" oder "WHATSAPP")
 
 ---
 
