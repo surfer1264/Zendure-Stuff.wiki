@@ -125,7 +125,7 @@ Was die Regelung kann:
   je Betriebsart).
 - Ein oder mehrere **Zendure-Geräte** im selben lokalen Netz, jeweils mit
   fester/bekannter IP-Adresse. Die lokale HTTP-API muss aktiv sein
-  (`/properties/report`, `/properties/write`).
+  (`/properties/report`, `/properties/write`). => **siehe Kapitel 12 Test-Setup**
 - **HEMS-Kopplung entfernen:** Alle Zendure-Geräte müssen in der Zendure-App
   **aus dem HEMS (Home Energy Management System)** entfernt werden, da sonst
   die App/Cloud parallel eigene Steuerbefehle sendet und mit diesem Script
