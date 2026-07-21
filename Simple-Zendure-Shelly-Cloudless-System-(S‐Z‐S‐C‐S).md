@@ -38,6 +38,7 @@ _Prinzip_: **Install** - **Run** - **Forget**
 * mit **Dämpfung**
 * **Laden & Entladen**
 * [Shelly-Zendure-Control](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ‐DOC))
+* [Shelly-Zendure-Multi-Controller](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController)
 
 _**ToDo:**_
 * Shelly Script Download
