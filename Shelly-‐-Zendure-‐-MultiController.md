@@ -137,42 +137,6 @@ Was die Regelung kann:
   - Internetzugang des Shelly zum Versenden der Benachrichtigung (die
     Kernregelung selbst benötigt dafür **kein** Internet – nur der optionale
     Alarmversand).
-
-### bei `gridSource = "local"`
-
-- Das Script muss **direkt auf einem Shelly Pro 3EM** installiert sein, mit
-  aktiviertem Energiemess-Kanal `em:0` (misst die Netzleistung am
-  Hausanschluss).
-
-### bei `gridSource = "remote"`
-
-- Das Script selbst kann dann auf **jedem beliebigen Shelly Gen2/3-Gerät mit
-  Script-Unterstützung** laufen (z. B. Shelly Plus, Shelly Pro, egal ob mit
-  eigener Leistungsmessung oder nicht) – es benötigt lediglich Netzwerkzugriff
-  auf den Pro 3EM.
-- Etwas höhere Latenz pro Regelzyklus durch den zusätzlichen HTTP-Call;
-  `CONFIG.watchdog` bei Bedarf großzügiger einstellen (siehe auch Kapitel 10 –
-  bei mehreren Geräten kommt ohnehin schon Latenz durch die sequenzielle
-  Geräte-Abfrage hinzu).
-
-### bei `gridSource = "http_json"`
-
-- Ein Smart Meter (z. B. **Zendure Smart Meter 3CT**), das im lokalen Netz
-  erreichbar ist (feste/bekannte IP-Adresse) und seine Messwerte über einen
-  einfachen HTTP-GET-Endpunkt als **flaches JSON-Objekt ohne
-  Authentifizierung** liefert.
-- Der genaue Feldname mit der Gesamtleistung (`gridSourceField`) muss vorab
-  bekannt sein bzw. durch Aufruf der URL im Browser ermittelt werden – siehe
-  Kapitel 5.
-- Das **Vorzeichen** der gelieferten Leistung sollte einmalig geprüft und bei
-  Bedarf über `gridSourceInvert: true` korrigiert werden (siehe Kapitel 5).
-- Wie bei `"remote"` kann das Script selbst auf **jedem beliebigen Shelly
-  Gen2/3-Gerät** mit Script-Unterstützung laufen; es benötigt lediglich
-  Netzwerkzugriff auf das Messgerät.
-
-- Optional, nur für Benachrichtigungen: ein CallMeBot-Zugang für **Signal** oder
-  **WhatsApp** (Telefonnummer/Phone-ID + API-Key).
-
 ---
 
 ## 4) Konfiguration
@@ -227,7 +191,46 @@ Ausführlicher Hintergrund zur ursprünglichen Regel-Logik eines Einzelgeräts:
 `CONFIG.devices` muss mindestens `ip` gesetzt werden. Alle anderen Werte sind
 optional und mit sinnvollen Standardwerten vorbelegt.
 
-### Mehrere Solarflow-Geräte einpflegen
+### 4a) gridSource
+
+#### bei `gridSource = "local"`
+
+- Das Script muss **direkt auf einem Shelly Pro 3EM** installiert sein, mit
+  aktiviertem Energiemess-Kanal `em:0` (misst die Netzleistung am
+  Hausanschluss).
+
+#### bei `gridSource = "remote"`
+
+- Das Script selbst kann dann auf **jedem beliebigen Shelly Gen2/3-Gerät mit
+  Script-Unterstützung** laufen (z. B. Shelly Plus, Shelly Pro, egal ob mit
+  eigener Leistungsmessung oder nicht) – es benötigt lediglich Netzwerkzugriff
+  auf den Pro 3EM.
+- Etwas höhere Latenz pro Regelzyklus durch den zusätzlichen HTTP-Call;
+  `CONFIG.watchdog` bei Bedarf großzügiger einstellen (siehe auch Kapitel 10 –
+  bei mehreren Geräten kommt ohnehin schon Latenz durch die sequenzielle
+  Geräte-Abfrage hinzu).
+
+#### bei `gridSource = "http_json"`
+
+- Ein Smart Meter (z. B. **Zendure Smart Meter 3CT**), das im lokalen Netz
+  erreichbar ist (feste/bekannte IP-Adresse) und seine Messwerte über einen
+  einfachen HTTP-GET-Endpunkt als **flaches JSON-Objekt ohne
+  Authentifizierung** liefert.
+- Der genaue Feldname mit der Gesamtleistung (`gridSourceField`) muss vorab
+  bekannt sein bzw. durch Aufruf der URL im Browser ermittelt werden – siehe
+  Kapitel 5.
+- Das **Vorzeichen** der gelieferten Leistung sollte einmalig geprüft und bei
+  Bedarf über `gridSourceInvert: true` korrigiert werden (siehe Kapitel 5).
+- Wie bei `"remote"` kann das Script selbst auf **jedem beliebigen Shelly
+  Gen2/3-Gerät** mit Script-Unterstützung laufen; es benötigt lediglich
+  Netzwerkzugriff auf das Messgerät.
+
+- Optional, nur für Benachrichtigungen: ein CallMeBot-Zugang für **Signal** oder
+  **WhatsApp** (Telefonnummer/Phone-ID + API-Key).
+
+
+
+### 4b) Mehrere Solarflow-Geräte einpflegen
 
 Ein weiteres Zendure-Gerät hinzuzufügen bedeutet **keine Code-Änderung**,
 sondern nur einen weiteren Eintrag im `CONFIG.devices`-Array:
@@ -255,7 +258,7 @@ sondern nur einen weiteren Eintrag im `CONFIG.devices`-Array:
 Die gesamte übrige Logik (Gewichtung, Verteilung, Fehlerbehandlung,
 Rebalancing) passt sich automatisch an die neue Geräteanzahl an.
 
-### 4a) Testmodus: `dryRun`
+### 4c) Testmodus: `dryRun`
 
 Ein Geräteeintrag mit `dryRun: true` wird normal gelesen (SOC, Ist-Leistung)
 und **fließt vollständig in Gewichtung und Verteilung ein** – es wird aber
