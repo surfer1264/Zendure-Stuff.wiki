@@ -144,28 +144,24 @@ Was die Regelung kann:
 Vorweg zu konfigurieren im Script ist zunächst nur der Geräteblock
 ```js
 {
-ip: "192.168.68.XXX",         // Die IP-Adresse EUres HUbs
-label: "SF2400AC1", // short name, used in logs/messages
+ip: "192.168.68.XXX",         // Die IP-Adresse Eures Hubs
+label: "SF2400AC",            // ein Name, frei wählbar
 
-  minSoc: 15,               // no discharge below this SOC (%)
-  maxOutput: 2400,           // max discharge/export power (W)
-  minOutput: 35,            // don't bother writing values below this (W)
+  minSoc: 15,                 // die erlaubte Entladegrenzeno (%)
+  maxOutput: 2400,            // MaxPower Eures Hubs (W)
+  minOutput: 35,              // untere Entladewert, Minimum (W)
 
-  reverse: true,            // may this device charge from the grid?
-  maxSoc: 100,               // no charging from grid at/above this SOC (%)
-  maxInputPower: 2400,       // max charge power from grid (W)
+  reverse: true,              // true, wenn Euer Hub auch AC-Laden kann und darf, sonst false
+  maxSoc: 100,                // die obere Ladegrenzeno (%)
+  maxInputPower: 2400,        // maximale Ladeleistung (W)
 
-  dryRun: false             // true = read + calculate only, never write
+  dryRun: false               // false ist Standard, true ist für Simulationszwecke
 },
 ```
+Damit läuft das Script schon. Alle anderen Parameter kann man später einstellen und verstehen.
 
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Scripts.
-Die folgende Tabelle bündelt sämtliche Parameter inklusive der ausführlichen
-Detailerklärungen aus der Einzelgerät-Dokumentation (SZ‑DOC) – ergänzt um die
-Parameter, die es nur in der Multi-Device-Version gibt (`devices[]`,
-`httpTimeout`, `discharge`/`charge`, `rebalance`, `signal.typ`, `debug`).
-Ausführlicher Hintergrund zur ursprünglichen Regel-Logik eines Einzelgeräts:
-[Wiki: Shelly-Zendure-Dynamic-Output-Controller (SZ‑DOC)](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ%E2%80%90DOC))
+Die folgende Tabelle bündelt sämtliche Parameter.
 
 | Bereich | Feld | Standardwert | Beschreibung |
 |---|---|---|---|
