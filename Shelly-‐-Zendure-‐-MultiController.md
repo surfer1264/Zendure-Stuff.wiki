@@ -17,7 +17,7 @@ Zendure-Geräten im lokalen Netz.
 **In Kürze**
 
 * **Install & Run:** Pro Gerät nur die IP-Adresse in `CONFIG.devices[]` eintragen –
-  alles andere ist sinnvoll voreingestellt.
+  alles andere ist sinnvoll voreingestellt. [Download](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi.js)
 * Konfigurierbar ist aber (Klammerwerte sind Defaults):
   * Sollwert (0W)
   * Hysterese (10W)
@@ -182,6 +182,8 @@ Was die Regelung kann:
 ---
 
 ## 4) Konfiguration
+
+[Download Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi.js)
 
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Scripts.
 Die folgende Tabelle bündelt sämtliche Parameter inklusive der ausführlichen
