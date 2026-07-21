@@ -218,6 +218,7 @@ Ausführlicher Hintergrund zur ursprünglichen Regel-Logik eines Einzelgeräts:
 | | `dampingFactor` | `0.6` | Dämpfungs-/Verstärkungsfaktor (`0 < x ≤ 1`) des **kombinierten** Sollwerts, bevor dieser auf die Geräte verteilt wird. Der Wert springt nicht direkt zum berechneten Ziel, sondern nähert sich ihm pro Zyklus nur um diesen Anteil der Restdifferenz an. `1.0` = keine Dämpfung. Details und Unterschied zur Einzelgerät-Version siehe Kapitel 8.2. |
 | **Verteil-Schwellen** | `discharge.concentrateBelow` / `discharge.spreadAbove` | `2000` / `2400` W | Schwellen für die Umschaltung zwischen einem Gerät (Konzentration) und allen Geräten (Verteilung) beim Entladen – siehe Kapitel 7. |
 | | `charge.concentrateBelow` / `charge.spreadAbove` | `2000` / `2400` W | Gespiegelte Schwellen für das Laden vom Netz. |
+| | `concentrateHoldMinutes` | `3` min | Zeitlich gekoppelte Hysterese **nur** für den Wechsel von Verteil- auf Konzentrationsmodus (`spread`→`single`): Der Zielwert muss ununterbrochen (mit Einfrieren in der Totzone zwischen den Schwellen) für diese Zeit unter `concentrateBelow` bleiben, bevor gewechselt wird. Gilt gemeinsam für `discharge` und `charge`. Wird beim Start in Zyklen umgerechnet (`CONCENTRATE_HOLD_CYCLES = concentrateHoldMinutes × 60000 / interval`, siehe Kapitel 8.8). Der umgekehrte Wechsel (`single`→`spread`) bleibt davon unberührt und weiterhin sofort. |
 | **Sanfter Ausgleich** | `rebalance.socMargin` | `10` Prozentpunkte | Nötiger Gewichts-Vorsprung eines anderen Geräts gegenüber dem aktuell aktiven Gerät im Konzentrationsmodus, damit ein Wechsel ausgelöst wird. **Hinweis:** Im aktuellen Script (`zerooutput_multi.js`) ist dies das *einzige* `rebalance`-Feld – ein `holdMinutes`-Parameter existiert im `CONFIG`-Objekt nicht (mehr). Der Wechsel erfolgt **sofort**, sobald der Vorsprung erreicht ist, siehe Kapitel 6c und 8.5. |
 | **Netzladen** (global) | `reverseStartupPower` | `30` W | Mindest-Ladebedarf (kombiniert, systemweit), ab dem das Laden vom Netz überhaupt erst gestartet wird – Totzone gegen unnötiges Anspringen. |
 | | `reverseStopPower` | `10` W | Bedarfs-/Leistungsschwelle, unterhalb derer das Laden wieder gestoppt wird (muss ≤ `reverseStartupPower` sein – wird beim Start automatisch korrigiert). |
@@ -374,7 +375,9 @@ Einzelphasen und für dieses Script nicht relevant).
 2. Anhand des kombinierten Ziel-Werts wird entschieden, ob **ein einzelnes
    Gerät** (Konzentrationsmodus) oder **alle verfügbaren Geräte gemeinsam**
    (Verteilmodus) angesprochen werden – siehe Kapitel 7 für die genaue
-   Schwellenlogik.
+   Schwellenlogik. Der Wechsel auf ein einzelnes Gerät ist dabei **zeitlich
+   verzögert** (`concentrateHoldMinutes`), der umgekehrte Wechsel auf mehrere
+   Geräte bleibt **sofort** (siehe Kapitel 8.8).
 3. **Konzentrationsmodus:** Es wird das Gerät mit dem höchsten Gewicht
    gewählt ("sticky" – bleibt über mehrere Zyklen aktiv, kein Flackern).
    Reicht dessen `maxOutput` für das Ziel nicht aus, wechselt das Script
@@ -403,8 +406,9 @@ Einzelphasen und für dieses Script nicht relevant).
    minimalem Überschuss). Läuft das Laden bereits, genügt zum Weiterlaufen die
    niedrigere Schwelle `reverseStopPower`.
 4. Danach gilt exakt dieselbe Logik wie beim Entladen (Konzentration vs.
-   Verteilung, Sticky-Auswahl, Wasserfüllung, Kapazitäts-Override), nur
-   gespiegelt und gedeckelt auf `maxInputPower` statt `maxOutput`.
+   Verteilung inkl. der zeitlich gekoppelten Hysterese aus `concentrateHoldMinutes`,
+   Sticky-Auswahl, Wasserfüllung, Kapazitäts-Override), nur gespiegelt und
+   gedeckelt auf `maxInputPower` statt `maxOutput`
 
 ### 6c) Sanfter Ausgleich (Rebalance)
 
@@ -422,18 +426,34 @@ Einzelphasen und für dieses Script nicht relevant).
 
 ## 7) Wie wirken `concentrateBelow` und `spreadAbove`
 
-Steuern (getrennt für `discharge`/`charge`), ab wann zwischen "ein Gerät"
-(Konzentration) und "alle Geräte" (Verteilung) umgeschaltet wird – als
-Hysterese mit zwei Schwellen gegen Modus-Flackern:
+Steuern, ab wann zwischen "ein Gerät" (Konzentration) und "alle Geräte"
+(Verteilung) umgeschaltet wird – als **asymmetrische** Hysterese:
 
-- `single` → `spread`: Ziel steigt **über `spreadAbove`**.
-- `spread` → `single`: Ziel fällt **unter `concentrateBelow`**.
-- Dazwischen bleibt der zuletzt aktive Modus unverändert.
+- `single` → `spread`: **sofort**, sobald das Ziel **über `spreadAbove`**
+  steigt.
+- `spread` → `single`: **nicht mehr sofort.** Das Ziel muss zusätzlich
+  **ununterbrochen für `concentrateHoldMinutes` Minuten unter
+  `concentrateBelow`** bleiben, bevor tatsächlich auf ein einzelnes Gerät
+  gewechselt wird. Die genaue Zähl-/Einfrier-Logik dieser Haltezeit steht in
+  Kapitel 8.8. Diese zeitliche Kopplung wurde ergänzt, weil eine reine
+  Wert-Hysterese bei periodisch schwankenden Lasten knapp um die Schwellen
+  herum (Wolken/Sonne-Wechsel, taktende Großverbraucher wie Fritteusen) sonst
+  zu häufigem Modus-Flackern zwischen Konzentration und Verteilung führen
+  kann.
+- Zwischen den beiden Schwellen (`concentrateBelow` ... `spreadAbove`, die
+  "Totzone") bleibt der zuletzt aktive Modus unverändert; die
+  Haltezeit-Zählung für den `spread`→`single`-Wechsel läuft in diesem Bereich
+  **weder weiter noch wird sie zurückgesetzt** (eingefroren).
 - `concentrateBelow` muss ≤ `spreadAbove` sein (wird beim Start automatisch
   korrigiert).
 - **Ausnahme:** Reicht das gewählte Einzelgerät (`maxOutput`/`maxInputPower`)
-  nicht für das Ziel, wird sofort in den Verteilmodus gewechselt – unabhängig
-  von den Schwellen.
+  nicht für das Ziel, wird **sofort** in den Verteilmodus gewechselt –
+  unabhängig von Schwellen und Haltezeit.
+
+Die Schwellenwerte `concentrateBelow`/`spreadAbove` sind weiterhin getrennt
+für `discharge`/`charge` konfigurierbar; die Haltezeit
+`concentrateHoldMinutes` ist dagegen ein gemeinsamer, globaler Wert für beide
+Richtungen (siehe Kapitel 4).
 
 ### 7a) Mindestlast ist richtungsabhängig
 
@@ -593,15 +613,15 @@ Zyklus überschreibt (siehe auch die „Bekannte Einschränkung" in Kapitel 11).
 
 **Empfehlung für die Timer**
 
-Fūr `intervall` nicht unter 3 Sekunden gehen.
+Fūr `intervall` nicht unter 3 Sekunden gehen. 
+Empfehlung für den Start
 
-| Anzahl Geräte|Timer (ms)|intervall (s)|httptimeout (s)|watchdog (ms)|
+| Anzahl Geräte|Bem.|intervall (s)|httptimeout (s)|watchdog (ms)|
 |---|---|---|---|---|
 |1||3000|5|8000|
 |2||3500|5|8000| 
 |3|default|4000|5|10000|
 |4||4500|5|10000|
-
 
 
 ### 8.4) Fehlerzähler & Benachrichtigung
@@ -726,6 +746,76 @@ Reihenfolge beim Start:
 4. Erst danach startet der reguläre `interval`-Timer und damit der
    eigentliche Regelbetrieb.
 
+### 8.8) Zeitlich gekoppelte Hysterese (spread → single)
+
+Die reine Leistungs-Hysterese aus Kapitel 7 (`concentrateBelow`/`spreadAbove`)
+prüft nur den *Momentanwert* des kombinierten Ziels. Bei periodisch
+schwankenden Lasten knapp um diese Schwellen (Wolken/Sonne-Wechsel, taktende
+Großverbraucher wie eine Heißluftfritteuse) reicht das allein nicht aus – das
+Ziel pendelt dann ständig über und unter `concentrateBelow`, und das Script
+würde ohne weitere Absicherung ebenso ständig zwischen Konzentrations- und
+Verteilmodus hin- und herschalten (häufigere Schreibvorgänge, unruhigeres
+Verhalten der Geräte).
+
+Deshalb ist der Wechsel **`spread` → `single`** zusätzlich an eine Haltezeit
+gekoppelt; der Wechsel **`single` → `spread`** bleibt bewusst sofort, da ein
+kurzfristig steigender Bedarf möglichst schnell auf alle Geräte verteilt
+werden soll.
+
+**Zustand:** Jede Richtung führt einen eigenen Zähler:
+`state.discharge.holdCycles` bzw. `state.charge.holdCycles`.
+
+**`updateMode()` pro Zyklus, nur relevant solange der aktuelle Modus
+`"spread"` ist** (`cfg` ist dabei `CONFIG.discharge` oder `CONFIG.charge`,
+`directionState` der zugehörige `state.discharge`/`state.charge`):
+
+- `target > cfg.spreadAbove` → `directionState.holdCycles = 0` (echter
+  Ausschlag nach oben – Zähler zurücksetzen), Modus bleibt `"spread"`.
+- `target < cfg.concentrateBelow` → `directionState.holdCycles += 1`.
+  Erreicht der Zähler dabei `CONCENTRATE_HOLD_CYCLES`, wird auf `"single"`
+  gewechselt und der Zähler auf 0 zurückgesetzt.
+- Liegt `target` **zwischen** `concentrateBelow` und `spreadAbove` (Totzone),
+  bleibt der Zähler **unverändert** (eingefroren) und der Modus bleibt
+  `"spread"` – weder Fortschritt Richtung Wechsel noch ein Reset.
+
+Ist der aktuelle Modus bereits `"single"`, gilt weiterhin nur die einfache
+Schwelle: `target > cfg.spreadAbove` → sofortiger Wechsel auf `"spread"`
+(und `holdCycles` wird dabei auf 0 gesetzt, damit die nächste
+`spread`→`single`-Bewertung wieder frisch beginnt).
+
+**Umrechnung Minuten → Zyklen:** Einmalig beim Start berechnet:
+
+```
+CONCENTRATE_HOLD_CYCLES = max(1, round(concentrateHoldMinutes * 60000 / interval))
+```
+
+Bei den Standardwerten (`concentrateHoldMinutes: 3`, `interval: 4000`) ergibt
+das `CONCENTRATE_HOLD_CYCLES = 45` Zyklen.
+
+**Zyklen statt echter Zeit:** Der Zähler wird pro **Zyklus**, nicht pro
+verstrichener Millisekunde, erhöht. Ein übersprungener Zyklus ("Vorheriger
+Zyklus laeuft noch", siehe 8.1) zählt also nicht mit – die tatsächlich
+verstrichene Zeit bis zum Wechsel wird dadurch im Zweifel leicht
+**unterschätzt** (der Wechsel dauert real minimal länger als
+`concentrateHoldMinutes`), nie überschätzt. Das ist bewusst so gewählt, da es
+die konservativere Richtung ist.
+
+**Zusammenspiel mit dem Kapazitäts-Override:** Reicht das aktuell aktive
+Einzelgerät (`maxOutput`/`maxInputPower`) für das Ziel nicht mehr aus, wird
+weiterhin **sofort** in den Verteilmodus gewechselt (siehe Kapitel 6a/6b) –
+unabhängig von der Haltezeit-Logik. Auch dabei wird `holdCycles` auf 0
+zurückgesetzt.
+
+**Beispiel** (`concentrateBelow: 2000`, `spreadAbove: 2400`,
+`concentrateHoldMinutes: 3`, `interval: 4000` → 45 Zyklen Haltezeit):
+
+Ziel fällt von 2600 W auf 1800 W und bleibt dort für 2 Minuten (30 Zyklen),
+steigt kurz auf 2100 W (Totzone – Zähler friert bei 30 ein, kein Reset),
+fällt danach wieder auf 1800 W zurück: Der Zähler zählt ab hier weiter bei 30
+– nach weiteren 15 Zyklen (45 insgesamt) erfolgt der Wechsel auf `"single"`.
+Wäre das Ziel stattdessen kurz auf 2500 W gestiegen (über `spreadAbove`),
+hätte der Zähler auf 0 zurückgesetzt und wäre komplett neu gestartet.
+
 ---
 
 ## 9) Ablauf der Regelung (Diagramm)
@@ -752,8 +842,8 @@ flowchart TD
     L2 -->|"nein"| M
     L2 -->|"ja"| N["Gewicht je Geraet = maxSoc - SOC, nur reverse:true"]
 
-    K --> O{"Modus: Hysterese ueber concentrateBelow / spreadAbove"}
-    N --> P{"Modus: Hysterese ueber concentrateBelow / spreadAbove"}
+    K --> O{"Modus: Hysterese ueber concentrateBelow / spreadAbove + Haltezeit (spread->single)"}
+    N --> P{"Modus: Hysterese ueber concentrateBelow / spreadAbove + Haltezeit (spread->single)"}
 
     O -->|"Konzentration"| Q["Sticky-Geraet waehlen: hoechstes Gewicht, sanfter Ausgleich"]
     O -->|"Verteilung"| R["Wasserfuellung, gedeckelt an maxOutput"]
@@ -786,8 +876,6 @@ flowchart TD
     AA --> AF
     AF --> A
 ```
-
----
 
 ## 10) Hinweis: Performance, Grenzen und Status-Prüfung des Shelly
 
@@ -841,3 +929,78 @@ adressiert – ausgeschlossen ist eine Restunschärfe bei sehr knapp getakteten
 `httpTimeout`/`watchdog`-Kombinationen dennoch nicht vollständig, weshalb
 `httpTimeout` deutlich kürzer als `watchdog` gewählt werden sollte (siehe
 8.3).
+
+## 12) getestete Beispielkonfiguration
+
+```js
+devices: [
+{
+ip: "192.168.68.XXX", // Zendure IP address
+label: "SF2400AC1", // short name, used in logs/messages
+
+  minSoc: 15,               // no discharge below this SOC (%)
+  maxOutput: 2400,           // max discharge/export power (W)
+  minOutput: 35,            // don't bother writing values below this (W)
+
+  reverse: true,            // may this device charge from the grid?
+  maxSoc: 100,               // no charging from grid at/above this SOC (%)
+  maxInputPower: 2400,       // max charge power from grid (W)
+
+  dryRun: false             // true = read + calculate only, never write
+},
+{
+  ip: "192.168.68.XXX",
+  label: "SF2400AC2",
+
+  minSoc: 15,
+  maxOutput: 2400,
+  minOutput: 35,
+
+  reverse: true,           // this device is never charged from the grid
+  maxSoc: 100,
+  maxInputPower: 2400,
+
+  dryRun: false
+},
+{
+  ip: "192.168.68.XXX",
+  label: "SF2400Pro",
+
+  minSoc: 15,
+  maxOutput: 2400,
+  minOutput: 35,
+
+  reverse: true,           // this device is never charged from the grid
+  maxSoc: 100,
+  maxInputPower: 2400,
+
+  dryRun: false
+},
+
+interval: 3000,
+watchdog: 8000,
+httpTimout: 5,
+errorThreshold: 5,
+
+setpoint: -40,
+hysteresis: 40,
+dampingFactor: 0.6,
+discharge: {
+  concentrateBelow: 2000, // W - below this combined target, use ONE device
+  spreadAbove: 2400 // W - above this, split across all devices
+},
+
+charge: {
+  concentrateBelow: 2000,
+  spreadAbove: 2400
+},
+
+rebalance: {
+  socMargin: 10, // percentage points of advantage required
+}
+
+concentrateHoldMinutes: 3,
+
+reverseStartupPower: 30,
+reverseStopPower: 10,
+```
