@@ -4,13 +4,13 @@
 
 ## Simple Zendure Shelly Cloudless System
 
-* Ihr habt **EINEN** Solarflow (SF800, oder neuer)!
-* Ihr habt einen Shelly 3EMPro!
+* Ihr habt **EINEN** oder **MEHRERE** Solarflow (SF800, oder neuer)!
+* Ihr habt einen Shelly 3EMPro oder REST-API-fähigen Smart-Meter (Zendure D0/CT.....)!
 * Ihr findet die Zendure Cloud unzuverlässig!
 * Lokale Regelung wäre cool!
-* Aufwand wollt Ihr auch nicht!
+* Aufwand wollt Ihr auch nicht! (minimal)
 * Ihr wollt simple to use?
-* Home Assistent und Co ist keine Alternative!
+* Home Assistent und Co ist (noch) keine Alternative!
 
 _Prinzip_: **Install** - **Run** - **Forget**
 
@@ -18,13 +18,13 @@ _Prinzip_: **Install** - **Run** - **Forget**
 
 
 ## Voraussetzungen
-* idealerweise ein Shelly Pro3EM
+* idealerweise ein Shelly Pro3EM oder Smartmeter der per REST-API angesprochen werden kann
 * irgendeinen PC/Laptop/NAS mit einer Python-Umgebung
   * https://www.python.org/downloads/
-* IP-Adresse Eures Solarflows
-* Idealerweise einen API-Key von Callmebot (keine Pflicht)
+* IP-Adresse Eurer Solarflows
+* Idealerweise einen API-Key von Callmebot (keine Pflicht) für die Benachrichtigungsfunktion (Signal oder Whatsapp)
 
-**Drei Dinge braucht man**
+**Drei Dinge braucht man dann**
 1. Regelung
 2. grafischen Monitor und Datenhaltung für Statistik
 3. Nachrichtenmodul und Zustandsüberwachung
