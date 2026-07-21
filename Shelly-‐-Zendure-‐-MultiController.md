@@ -131,9 +131,6 @@ Was die Regelung kann:
 - **Netzwerkverbindung** zwischen dem Shelly, auf dem das Script läuft, und
   allen Zendure-Geräten (gleiches LAN/WLAN, keine Firewall-Blockade auf den
   genutzten Ports).
-- **Shelly-Gen2/3/4-Geräten** mit Script-Engine.
-  - Shelly 1PM Gen3 - erfolgreich getested 
-  - Shelly Plug Gen3 - nicht erfolgreich (out of memory)
 - **Für Signal-/WhatsApp-Benachrichtigungen (optional):**
   - Ein bei [CallMeBot](https://www.callmebot.com/blog/free-api-signal-send-messages/)
     registrierter Signal- **oder** WhatsApp-Zugang mit API-Key (siehe Kapitel 8.5).
