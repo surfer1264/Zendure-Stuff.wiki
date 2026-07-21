@@ -17,13 +17,13 @@ Zendure-Geräten im lokalen Netz.
 **In Kürze**
 
 * **Install & Run:** Pro Gerät nur die IP-Adresse in `CONFIG.devices[]` eintragen – und die Grundeinstellungen pro Gerät, wie SoC-Grenzen und Leistungswerte, alles andere ist sinnvoll voreingestellt. [Download Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi.js)
-* Konfigurierbar ist aber (Klammerwerte sind Defaults):
-  * Sollwert (0W)
-  * Hysterese (10W)
-  * Dämpfung (0,6)
-  * Taktung (4 Sek)
-  * Minimale Leistung (35W)
-  * maximale Leistung (800W)
+* Konfigurierbar ist aber z.B.: 
+  * Sollwert
+  * Hysterese
+  * Dämpfung
+  * Taktung 
+  * Minimale Leistung je Gerät
+  * maximale Leistung je Gerät
   * Minimale und Maximale Soc-Einstellung mit Übergabe an die Solarflows
   * AC-Laden/Überschussladen aktivierbar (reverse: false)
   * Ladeleistung einstellbar
