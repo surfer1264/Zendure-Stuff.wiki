@@ -113,8 +113,6 @@ Was die Regelung kann:
 
 ## 3) Voraussetzungen
 
-### Allgemein (alle Betriebsarten)
-
 - **Shelly-Gen2/3/4-Geräten** mit Script-Engine und ausreichendem Script-Speicher
   - Shelly 3EMPro - erfolgreich getestet
   - Shelly 3EM-63W Gen3 - erfolgreich getestet
