@@ -5,9 +5,7 @@ von **einem oder mehreren** Zendure-SolarFlow-Systemen (getestet mit SolarFlow 8
 2 Batteriepacks und SF2400Pro). Das Script unterstützt alle Zendure-Geräte mit
 zenSDK-Schnittstelle (SF800 und neuer).
 
-Der Multi-Controller ist die direkte Weiterentwicklung des Single-Controller-Scripts: dieselbe Regel-Philosophie,
-aber intern umgebaut, um beliebig viele Geräte gleichzeitig zu steuern und die
-Leistung gewichtet auf sie zu verteilen. 
+<img width="1980" height="1019" alt="image" src="https://github.com/user-attachments/assets/366dc2a7-9503-4b02-a899-05b2182db31b" />
 
 Das Script ist als **Alternative** zu Home Assistant oder ähnlichem gedacht und
 läuft direkt als Shelly-Script auf einem Shelly Gen2/3-Gerät – ohne zusätzliche
