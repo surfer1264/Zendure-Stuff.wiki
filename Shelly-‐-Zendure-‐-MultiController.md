@@ -136,10 +136,7 @@ Was die Regelung kann:
 - **Netzwerkverbindung** zwischen dem Shelly, auf dem das Script läuft, und
   allen Zendure-Geräten (gleiches LAN/WLAN, keine Firewall-Blockade auf den
   genutzten Ports).
-- **Shelly-Script-Umgebung:** Unterstützung für
-  `Shelly.call("HTTP.GET"/"HTTP.Request")`, `Timer.set/clear` (sowie im
-  lokalen Modus zusätzlich `Shelly.getComponentStatus`). Standard auf
-  Shelly-Gen2/3-Geräten mit aktivierter Script-Engine.
+- Shelly-Gen2/3/4-Geräten mit Script-Engine.
 - Eine Quelle für den aktuellen Netz-Leistungswert (siehe Kapitel 5 für Details
   je Betriebsart).
 - **Für Signal-/WhatsApp-Benachrichtigungen (optional):**
@@ -157,10 +154,6 @@ Was die Regelung kann:
 
 ### bei `gridSource = "remote"`
 
-- Ein Shelly Pro 3EM mit aktivem Energiemess-Kanal `em:0` muss **im Netzwerk
-  erreichbar** sein (feste/bekannte IP-Adresse), auf dem die skriptlose
-  Standard-Firmware läuft und dessen RPC-API (`/rpc/EM.GetStatus`) erreichbar
-  ist.
 - Das Script selbst kann dann auf **jedem beliebigen Shelly Gen2/3-Gerät mit
   Script-Unterstützung** laufen (z. B. Shelly Plus, Shelly Pro, egal ob mit
   eigener Leistungsmessung oder nicht) – es benötigt lediglich Netzwerkzugriff
@@ -185,8 +178,8 @@ Was die Regelung kann:
   Gen2/3-Gerät** mit Script-Unterstützung laufen; es benötigt lediglich
   Netzwerkzugriff auf das Messgerät.
 
-- Optional, nur für Benachrichtigungen: ein CallMeBot-Zugang für Signal oder
-  WhatsApp (Telefonnummer/Phone-ID + API-Key).
+- Optional, nur für Benachrichtigungen: ein CallMeBot-Zugang für **Signal** oder
+  **WhatsApp** (Telefonnummer/Phone-ID + API-Key).
 
 ---
 
