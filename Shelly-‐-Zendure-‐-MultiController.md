@@ -58,7 +58,7 @@ Kernprinzipien:
   einem Pro 3EM abrufen (`"remote"`), oder die Netzleistung generisch von
   **jedem** Smart Meter mit einer JSON-über-HTTP-Schnittstelle beziehen
   (`"http_json"`, z. B. Zendure Smart Meter 3CT). Details siehe Kapitel 5.
-- **Bidirektional (optional, pro Gerät):** Neben dem normalen Export/Entladen
+- **Laden (optional, pro Gerät):** Neben dem normalen Export/Entladen
   kann jedes Gerät einzeln über `reverse: true` bei Bedarf auch gezielt aus dem
   Netz geladen werden – sinnvoll z. B. wenn ein weiterer Wechselrichter im
   Hausnetz einspeist und ein rechnerisches Defizit entsteht.
