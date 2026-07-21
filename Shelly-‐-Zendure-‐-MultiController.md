@@ -28,7 +28,6 @@ Zendure-Geräten im lokalen Netz.
   * AC-Laden/Überschussladen aktivierbar (reverse: false)
   * Ladeleistung einstellbar
   * Benachrichtigungsfunktion aktivierbar (Signal, Whatsapp...über Callmebot)
-
 ---
 
 ## 1) Zweck
@@ -141,6 +140,24 @@ Was die Regelung kann:
 ## 4) Konfiguration
 
 [Download Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi.js)
+
+Vorweg zu konfigurieren im Script ist zunächst nur der Geräteblock
+```js
+{
+ip: "192.168.68.XXX", // Zendure IP address
+label: "SF2400AC1", // short name, used in logs/messages
+
+  minSoc: 15,               // no discharge below this SOC (%)
+  maxOutput: 2400,           // max discharge/export power (W)
+  minOutput: 35,            // don't bother writing values below this (W)
+
+  reverse: true,            // may this device charge from the grid?
+  maxSoc: 100,               // no charging from grid at/above this SOC (%)
+  maxInputPower: 2400,       // max charge power from grid (W)
+
+  dryRun: false             // true = read + calculate only, never write
+},
+```
 
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Scripts.
 Die folgende Tabelle bündelt sämtliche Parameter inklusive der ausführlichen
