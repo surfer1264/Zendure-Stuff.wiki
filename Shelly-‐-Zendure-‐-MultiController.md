@@ -419,19 +419,6 @@ Einzelphasen und für dieses Script nicht relevant).
 - Entladen (`state.discharge`) und Laden (`state.charge`) haben getrennte,
   unabhängige Zähler/Auswahl.
 
-> ⚠️ **Erratum / Abgleich mit dem aktuellen Script-Code (`zerooutput_multi.js`):**
-> In einer früheren Planungsstufe war zusätzlich eine Mindest-Haltezeit
-> (`rebalance.holdMinutes`, umgerechnet in `REBALANCE_HOLD_CYCLES`) vorgesehen,
-> bevor ein Vorsprung zu einem Gerätewechsel führt – ein dauerhafter Vorsprung
-> hätte demnach erst nach mehreren Minuten ununterbrochenen Bestehens einen
-> Wechsel ausgelöst. **Dieser Parameter existiert im aktuellen `CONFIG`-Objekt
-> nicht** – `CONFIG.rebalance` enthält ausschließlich `socMargin`. Im
-> tatsächlichen Code (`pickStickyDevice()`) genügt das einmalige Erreichen des
-> Gewichts-Vorsprungs von `socMargin` Prozentpunkten, um **im selben Zyklus
-> sofort** zu wechseln – ganz ohne Wartezeit oder Haltedauer. Die genaue,
-> code-aktuelle Beschreibung findet sich in Kapitel 8.5.
-
----
 
 ## 7) Wie wirken `concentrateBelow` und `spreadAbove`
 
