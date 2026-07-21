@@ -158,7 +158,11 @@ label: "SF2400AC",            // ein Name, frei wählbar
   dryRun: false               // false ist Standard, true ist für Simulationszwecke
 },
 ```
-Damit läuft das Script schon. Alle anderen Parameter kann man später einstellen und verstehen.
+Habt Ihr mehrere Hubs am Laufen? => Siehe Kapitel 4b
+
+Zweiter wichtiger Schritt: Die Konfiguration Eures Smartmeters => siehe Kapitel 4a
+
+Damit läuft das Script schon. Alle anderen Parameter kann man später einstellen und verstehen. 
 
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Scripts.
 Die folgende Tabelle bündelt sämtliche Parameter.
@@ -236,10 +240,6 @@ optional und mit sinnvollen Standardwerten vorbelegt.
 - Wie bei `"remote"` kann das Script selbst auf **jedem beliebigen Shelly
   Gen2/3-Gerät** mit Script-Unterstützung laufen; es benötigt lediglich
   Netzwerkzugriff auf das Messgerät.
-
-- Optional, nur für Benachrichtigungen: ein CallMeBot-Zugang für **Signal** oder
-  **WhatsApp** (Telefonnummer/Phone-ID + API-Key).
-
 
 
 ### 4b) Mehrere Solarflow-Geräte einpflegen
