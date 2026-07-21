@@ -115,9 +115,12 @@ Was die Regelung kann:
 
 ### Allgemein (alle Betriebsarten)
 
-- Ein Shelly-Gerät der Generation 2 oder 3 mit Script-Unterstützung (z. B.
-  Shelly Pro 3EM), mit ausreichend freiem Script-Speicher für die Anzahl der
-  konfigurierten Geräte (siehe Kapitel 10 zu den Speichergrenzen).
+- **Shelly-Gen2/3/4-Geräten** mit Script-Engine und ausreichendem Script-Speicher
+  - Shelly 3EMPro - - erfolgreich getested 
+  - Shelly 1PM Gen3 - erfolgreich getested 
+  - Shelly Plug Gen3 - nicht erfolgreich getestet (out of memory)
+- Einen **Smartmeter** für den aktuellen Netz-Leistungswert (siehe Kapitel 5 für Details
+  je Betriebsart).
 - Ein oder mehrere **Zendure-Geräte** im selben lokalen Netz, jeweils mit
   fester/bekannter IP-Adresse. Die lokale HTTP-API muss aktiv sein
   (`/properties/report`, `/properties/write`).
@@ -128,9 +131,9 @@ Was die Regelung kann:
 - **Netzwerkverbindung** zwischen dem Shelly, auf dem das Script läuft, und
   allen Zendure-Geräten (gleiches LAN/WLAN, keine Firewall-Blockade auf den
   genutzten Ports).
-- Shelly-Gen2/3/4-Geräten mit Script-Engine.
-- Eine Quelle für den aktuellen Netz-Leistungswert (siehe Kapitel 5 für Details
-  je Betriebsart).
+- **Shelly-Gen2/3/4-Geräten** mit Script-Engine.
+  - Shelly 1PM Gen3 - erfolgreich getested 
+  - Shelly Plug Gen3 - nicht erfolgreich (out of memory)
 - **Für Signal-/WhatsApp-Benachrichtigungen (optional):**
   - Ein bei [CallMeBot](https://www.callmebot.com/blog/free-api-signal-send-messages/)
     registrierter Signal- **oder** WhatsApp-Zugang mit API-Key (siehe Kapitel 8.5).
