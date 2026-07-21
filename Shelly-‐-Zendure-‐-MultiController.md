@@ -67,12 +67,6 @@ Regelung, pro Gerät einzeln zuschaltbar).
   fehlgeschlagene Schreibvorgänge werden – global und pro Gerät – erkannt,
   gezählt und optional per Signal- oder WhatsApp-Nachricht gemeldet.
 
-Hintergrund: Das [Single-Device-Script](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ‐DOC)) „Zendure Dynamic Output Controller"
-entstand nach einem größeren Ausfall der Zendure-Cloud (09.07.2026), um die
-Regelung unabhängig von externen Diensten zu machen. Der Multi-Device
-Controller baut auf dieser Grundlage auf und erweitert sie um die Fähigkeit,
-beliebig viele Zendure-Geräte gemeinsam und gewichtet zu steuern.
-
 ---
 
 ## 2) Möglichkeiten und Flexibilität
