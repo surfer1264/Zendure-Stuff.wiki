@@ -475,27 +475,18 @@ Gewicht), `concentrateBelow: 1440`, `spreadAbove: 2400`:
 - Tiefster Punkt: 500 W (bei Ziel 1500 W) ≈ `concentrateBelow / N = 480 W` –
   nicht die vollen `spreadAbove / N = 800 W`.
 
-### 7b) Empfehlung
+### 7b) Empfehlung für Ersteinstellung
 
-```
-spreadAbove = N x optimalPowerGerät
-
-concentrateBelow ≈ 0,6 × spreadAbove
-```
 * N = Anzahl Geräte
-* optimalPowerGerät = z. B. 800 W für einen 2400AC/2400Pro
+* `optimalPowerGerät` = z.B. 2400 W für einen SF2400Pro
+* `spreadAbove` kleiner oder gleich `optimalPowerGerät`
+* `concentrateBelow` ≈ 0,6 × `spreadAbove`
 
 Kompromiss zwischen Hysterese-Puffer und Mindestlast als Startpunkt.
 
 ---
 
 ## 8) Detailfunktionalität
-
-Dieses Kapitel entspricht inhaltlich Kapitel 4 der Einzelgerät-Doku (SZ‑DOC),
-ist hier aber vollständig am tatsächlichen Code der Multi-Device-Version
-(`zerooutput_multi.js`) ausgerichtet und um die dort neu hinzugekommene
-Logik ergänzt (globale vs. pro-Gerät-Dämpfung, SoC-Synchronisierung beim
-Start, WhatsApp-Versand).
 
 ### 8.1) Ablauf eines Regelzyklus
 
