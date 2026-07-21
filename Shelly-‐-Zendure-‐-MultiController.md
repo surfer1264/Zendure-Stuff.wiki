@@ -595,9 +595,9 @@ Zyklus überschreibt (siehe auch die „Bekannte Einschränkung" in Kapitel 11).
 
 Fūr `intervall` nicht unter 3 Sekunden gehen.
 
-| Anzahl Geräte|Timer (ms)|intervall (s)|httptimeout(s)|watchdog (ms)|
+| Anzahl Geräte|Timer (ms)|intervall (s)|httptimeout (s)|watchdog (ms)|
 |---|---|---|---|---|
-|1||3000|5|6000|
+|1||3000|5|8000|
 |2||3500|5|8000| 
 |3|default|4000|5|10000|
 |4||4500|5|10000|
