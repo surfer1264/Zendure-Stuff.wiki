@@ -437,9 +437,9 @@ Hysterese mit zwei Schwellen gegen Modus-Flackern:
 
 ### 7a) Mindestlast ist richtungsabhängig
 
-Häufige Fehlannahme: `spreadAbove ≥ N × Mindestlast` garantiere diese
-Mindestlast pro Gerät im Verteilmodus. Das stimmt nur beim **Einstieg von
-oben** (`spreadAbove / N`). Beim **Verharren nach fallendem Ziel** sinkt die
+Ein Gerät arbeitet allein bis zum Erreichen von (`spreadAbove`). 
+Der Hausbedrf wird auf die Anzahl der Geräte `N` verteilt.
+Beim **Verharren nach fallendem Ziel** sinkt die
 Last bis auf `concentrateBelow / N` – dieser Wert entscheidet über das
 Verlassen des Modus, nicht `spreadAbove`.
 
