@@ -591,10 +591,18 @@ neuen Tick überholt wurde. Das verhindert, dass eine verspätet eintreffende
 Antwort eines bereits abgebrochenen Zyklus noch Zustand eines **neueren**
 Zyklus überschreibt (siehe auch die „Bekannte Einschränkung" in Kapitel 11).
 
-Empfehlung für die Timer
-| Anzahl Geräte|Timer|intervall|httptimeout|watchdoh|
-|——-|——-|——-|——-|——-|
+**Empfehlung für die Timer**
+
+Fūr `intervall` nicht unter 3 Sekunden gehen.
+
+| Anzahl Geräte|Timer (ms)|intervall (s)|httptimeout(s)|watchdog (ms)|
+|---|---|---|---|---|
 |1||3000|5|6000|
+|2||3500|5|8000| 
+|3|default|4000|5|10000|
+|4||4500|5|10000|
+
+
 
 ### 8.4) Fehlerzähler & Benachrichtigung
 
