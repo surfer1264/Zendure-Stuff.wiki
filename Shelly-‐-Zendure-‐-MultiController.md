@@ -116,9 +116,11 @@ Was die Regelung kann:
 ### Allgemein (alle Betriebsarten)
 
 - **Shelly-Gen2/3/4-Geräten** mit Script-Engine und ausreichendem Script-Speicher
-  - Shelly 3EMPro - - erfolgreich getestet
+  - Shelly 3EMPro - erfolgreich getestet
+  - Shelly 3EM-63W Gen3 - erfolgreich getestet
   - Shelly 1PM Gen3 - erfolgreich getestet 
-  - Shelly Plug Gen3 - nicht erfolgreich getestet (out of memory)
+  - Shelly 1PM Gen4 - erfolgreich getestet 
+  - Shelly Plug Gen3 - **nicht** erfolgreich getestet (out of memory)
 - Einen **Smartmeter** für den aktuellen Netz-Leistungswert (siehe Kapitel 5 für Details
   je Betriebsart).
 - Ein oder mehrere **Zendure-Geräte** im selben lokalen Netz, jeweils mit
