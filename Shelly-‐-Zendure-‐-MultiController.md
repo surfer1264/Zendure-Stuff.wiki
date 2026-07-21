@@ -563,6 +563,8 @@ state.smoothedOutput = state.smoothedOutput + dampingFactor * (raw - state.smoot
 
 ### 8.3) Watchdog
 
+Zusammengefasst: Der Watchdog ist reine **Buchhaltung** auf Script-Ebene (“ich erlaube dem nächsten Zyklus zu starten”). Der Watchdog räumt ausschließlich den logischen Zustand des Scripts auf – nichts, was tatsächlich schon an die Firmware/das Netzwerk übergeben wurde.
+
 Bei `lock()` wird ein Timer über `watchdog` ms (Standard 10 s) gestartet.
 Seine Funktion: Er stellt sicher, dass das Script **auch nach einem hängenden
 HTTP-Request wieder handlungsfähig ist**. Läuft der Timer ab, ohne dass
@@ -588,6 +590,11 @@ zu dem der Callback gehört, inzwischen durch einen Watchdog-Reset oder einen
 neuen Tick überholt wurde. Das verhindert, dass eine verspätet eintreffende
 Antwort eines bereits abgebrochenen Zyklus noch Zustand eines **neueren**
 Zyklus überschreibt (siehe auch die „Bekannte Einschränkung" in Kapitel 11).
+
+Empfehlung für die Timer
+| Anzahl Geräte|Timer|intervall|httptimeout|watchdoh|
+|——-|——-|——-|——-|——-|
+|1||3000|5|6000|
 
 ### 8.4) Fehlerzähler & Benachrichtigung
 
@@ -628,7 +635,7 @@ vollständig unabhängig. Sonderzeichen werden über `simpleEncode()`
 URL-kodiert (Leerzeichen, Umlaute, Satzzeichen etc.).
 
 **Neu in der Multi-Version:** Über `CONFIG.signal.typ` lässt sich zwischen
-zwei Messengern wählen:
+**SIGNAL** ODER **WHATSAPP** wählen.
 
 ```js
 signal: {
@@ -688,13 +695,6 @@ SoC-Grenzwert-Properties des Zendure-Geräts:
 - `maxSoc` (Script) → `socSet`-Property (Zendure, ×10, z. B. 100 % →
   `1000`)
 
-Das ist ein **zusätzlicher, aktiv geschriebener Boden zur Firmware**: Während
-die Script-eigene Gewichtsberechnung `minSoc`/`maxSoc` ohnehin softwareseitig
-respektiert (Kapitel 6a/6b), sorgt diese einmalige Synchronisierung dafür,
-dass auch die Zendure-Firmware selbst innerhalb dieser Grenzen bleibt – als
-zweite, vom Script unabhängige Absicherungsebene. Nicht erreichbare Geräte
-oder Geräte ohne verwertbare Antwort werden bei diesem Schritt übersprungen
-(mit entsprechender Logmeldung), ohne den Scriptstart zu blockieren.
 
 ### 8.7) Startprotokoll (Banner)
 
