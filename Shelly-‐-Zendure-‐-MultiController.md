@@ -711,8 +711,6 @@ Prinzip ist identisch): [Shelly-Script-Akkudaten-auslesen – Wiki](https://gith
 
 ### 8.6) SoC-Grenzwert-Synchronisierung beim Start
 
-Eine Funktionalität, die es nur in der Multi-Device-Version gibt und die in
-keiner der beiden ursprünglichen Dokumentationen beschrieben war:
 `syncSocLimitsAll()` läuft **einmalig beim Script-Start**, bevor der reguläre
 Regelbetrieb (der `interval`-Timer) startet, und schreibt für **jedes**
 konfigurierte Gerät (außer `dryRun`-Einträge, die dabei nur geloggt werden)
