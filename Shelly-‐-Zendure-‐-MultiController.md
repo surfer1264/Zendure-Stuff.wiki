@@ -144,7 +144,7 @@ Was die Regelung kann:
 Vorweg zu konfigurieren im Script ist zunächst nur der Geräteblock
 ```js
 {
-ip: "192.168.68.XXX", // Zendure IP address
+ip: "192.168.68.XXX",         // Die IP-Adresse EUres HUbs
 label: "SF2400AC1", // short name, used in logs/messages
 
   minSoc: 15,               // no discharge below this SOC (%)
