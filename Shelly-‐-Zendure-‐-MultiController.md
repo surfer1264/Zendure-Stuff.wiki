@@ -46,7 +46,7 @@ konfigurierbaren Regeln auf die einzelnen Geräte. Optional kann die/können die
 Batterie(n) bei Bedarf auch **aktiv aus dem Netz geladen** werden (bidirektionale
 Regelung, pro Gerät einzeln zuschaltbar).
 
-Kernprinzipien:
+**Kernprinzipien**:
 
 - **Lokal & cloud-unabhängig:** Die Netzleistung wird lokal im Netzwerk
   gemessen, die Kommunikation mit den Zendure-Geräten erfolgt per lokaler
