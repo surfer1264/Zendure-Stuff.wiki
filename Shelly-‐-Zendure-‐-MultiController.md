@@ -1,8 +1,5 @@
 # Zendure Multi-Device Controller – Gesamtdokumentation
 
-<!-- TOC -->
-<!-- /TOC -->
-
 Steuerskript zur lokalen, **cloud-unabhängigen** Regelung der Lade-/Entladeleistung
 von **einem oder mehreren** Zendure-SolarFlow-Systemen. Das Script unterstützt alle Zendure-Geräte mit
 zenSDK-Schnittstelle (SF800 und neuer).
