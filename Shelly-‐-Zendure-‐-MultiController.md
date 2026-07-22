@@ -12,7 +12,6 @@ Infrastruktur (Server, Cloud, App) außer dem Shelly selbst und den
 Zendure-Geräten im lokalen Netz.
 
 ## Inhaltsverzeichnis
-
 - [Zendure Multi-Device Controller – Gesamtdokumentation](#zendure-multi-device-controller--gesamtdokumentation)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [1) Zweck](#1-zweck)
@@ -29,7 +28,7 @@ Zendure-Geräten im lokalen Netz.
     - [6a) Entladen](#6a-entladen)
     - [6b) Laden (vom Netz)](#6b-laden-vom-netz)
     - [6c) Sanfter Ausgleich (Rebalance)](#6c-sanfter-ausgleich-rebalance)
-  - [7) Wie wirken `concentrateBelow` und `spreadAbove`](#7-wie-wirken-concentratebelow-und-spreadabove)
+  - [7) Lastaufteilung / Wie wirken `concentrateBelow` und `spreadAbove`](#7-lastaufteilung--wie-wirken-concentratebelow-und-spreadabove)
     - [7a) Mindestlast ist richtungsabhängig](#7a-mindestlast-ist-richtungsabhängig)
     - [7b) Empfehlung für Ersteinstellung](#7b-empfehlung-für-ersteinstellung)
   - [8) Detailfunktionalität](#8-detailfunktionalität)
@@ -46,24 +45,23 @@ Zendure-Geräten im lokalen Netz.
   - [11) Bekannte Einschränkung](#11-bekannte-einschränkung)
   - [12) getestete Beispielkonfiguration](#12-getestete-beispielkonfiguration)
 
-
-
 ---
 
 **In Kürze**
 
-* **Install & Run:** Pro Gerät nur die IP-Adresse in `CONFIG.devices[]` eintragen – und die Grundeinstellungen pro Gerät, wie SoC-Grenzen und Leistungswerte, alles andere ist sinnvoll voreingestellt. [Download Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi.js)
-* Konfigurierbar ist aber z.B.: 
-  * Sollwert
-  * Hysterese
-  * Dämpfung
-  * Taktung 
-  * Minimale Leistung je Gerät
-  * maximale Leistung je Gerät
-  * Minimale und Maximale Soc-Einstellung mit Übergabe an die Solarflows
-  * AC-Laden/Überschussladen aktivierbar (reverse: false)
-  * Ladeleistung einstellbar
-  * Benachrichtigungsfunktion aktivierbar (Signal, Whatsapp...über Callmebot)
+- **Install & Run:** Pro Gerät nur die IP-Adresse in `CONFIG.devices[]` eintragen – und die Grundeinstellungen pro Gerät, wie SoC-Grenzen und Leistungswerte, alles andere ist sinnvoll voreingestellt. [Download Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi.js)
+- Konfigurierbar ist aber z.B.:
+  - Sollwert
+  - Hysterese
+  - Dämpfung
+  - Taktung
+  - Minimale Leistung je Gerät
+  - maximale Leistung je Gerät
+  - Minimale und Maximale Soc-Einstellung mit Übergabe an die Solarflows
+  - AC-Laden/Überschussladen aktivierbar (reverse: false)
+  - Ladeleistung einstellbar
+  - Benachrichtigungsfunktion aktivierbar (Signal, Whatsapp...über Callmebot)
+
 ---
 
 ## 1) Zweck
@@ -148,8 +146,8 @@ Was die Regelung kann:
 - **Shelly-Gen2/3/4-Geräten** mit Script-Engine und ausreichendem Script-Speicher
   - Shelly 3EMPro - erfolgreich getestet
   - Shelly 3EM-63W Gen3 - erfolgreich getestet
-  - Shelly 1PM Gen3 - erfolgreich getestet 
-  - Shelly 1PM Gen4 - erfolgreich getestet 
+  - Shelly 1PM Gen3 - erfolgreich getestet
+  - Shelly 1PM Gen4 - erfolgreich getestet
   - Shelly PlugS Gen3 - **nicht** erfolgreich getestet (out of memory)
 - Einen **Smartmeter** für den aktuellen Netz-Leistungswert (siehe **Kapitel 5** für Details
   je Betriebsart).
@@ -169,6 +167,7 @@ Was die Regelung kann:
   - Internetzugang des Shelly zum Versenden der Benachrichtigung (die
     Kernregelung selbst benötigt dafür **kein** Internet – nur der optionale
     Alarmversand).
+
 ---
 
 ## 4) Konfiguration
@@ -178,6 +177,7 @@ Was die Regelung kann:
 ℹ️ INFO: [Wie das mit den Scripte im Shelly funktioniert](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen#wie-das-mit-den-scripten-funktioniert)
 
 1️⃣ Vorweg zu konfigurieren im Script ist zunächst nur der Geräteblock.
+
 ```js
 {
 ip: "192.168.68.XXX",         // Die IP-Adresse Eures Hubs
@@ -194,15 +194,16 @@ label: "SF2400AC",            // ein Name, frei wählbar
   dryRun: false               // false ist Standard, true ist für Simulationszwecke
 },
 ```
+
 Habt Ihr mehrere Hubs am Laufen? Block mit geschweiften Klammen und abschließendem Komma kopieren und anpassen, => Siehe **Kapitel 4b**
 
 2️⃣ **Zweiter** wichtiger Schritt: Die Konfiguration Eures Smartmeters => **siehe Kapitel 5**
 
 3️⃣ **Dritter** wichtiger Schritt: Konfigurieren der Schwellwerte für den Kooperationsmodus mehrerer Geräte =>  **Kapitel 7b**
 
-⭐ Damit läuft das Script schon. Alle anderen Parameter kann man später einstellen und verstehen. 
+⭐ Damit läuft das Script schon. Alle anderen Parameter kann man später einstellen und verstehen.
 
---- 
+---
 
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Scripts.
 Die folgende Tabelle bündelt sämtliche Parameter.
@@ -287,6 +288,7 @@ und **fließt vollständig in Gewichtung und Verteilung ein** – es wird aber
 nur `[DRYRUN] wuerde schreiben: X W`.
 
 **Typischer Einsatz – Split-Logik mit nur einem echten Gerät testen:**
+
 - Einen zweiten (dritten, ...) Eintrag mit **derselben `ip`** wie das echte
   Gerät anlegen, aber `dryRun: true` und abweichenden Werten (`minSoc`,
   `maxOutput`, ...).
@@ -300,6 +302,7 @@ nur `[DRYRUN] wuerde schreiben: X W`.
 
 **Ladeverhalten (`reverse`) gefahrlos testen, auch mit nur einem realen,
 nicht-reverse-fähigen Gerät:**
+
 - Echtes Gerät: `reverse: false` (bleibt dadurch in `computeChargeWeights()`
   immer mit Gewicht 0 ausgeschlossen – unabhängig vom Testaufbau).
 - Zusätzlicher `dryRun`-Eintrag (gleiche `ip`): `reverse: true` mit den zu
@@ -395,6 +398,7 @@ Achtung **BEISPIEL**
 ```
 {“StatusSNS”:{“Time”:“2024-07-23T21:18:52”,“DVS7420”:{“energy”:20302.00,“power”:353.150,“Meter_number”:“123456”}}}
 ```
+
 Hier ist `power` das gesuchte Feld, aber in einer geschachtelten Struktur, die in `gridSourceField` mitzugeben ist... die Namen VOR den geschweiften Klammern sind WICHTIG
 
 Wenn obiges also die Antwort ist, dann
@@ -405,7 +409,6 @@ gridSourceUrl: "http://<IP-des-Geraets>/cm?cmnd=STATUS%2010",
 gridSourceField: ["StatusSNS", "DVS7420", "power"],
 gridSourceInvert: false   // erstmal so lassen
 ```
-
 
 ---
 
@@ -467,8 +470,7 @@ gridSourceInvert: false   // erstmal so lassen
 - Entladen (`state.discharge`) und Laden (`state.charge`) haben getrennte,
   unabhängige Zähler/Auswahl.
 
-
-## 7) Wie wirken `concentrateBelow` und `spreadAbove`
+## 7) Lastaufteilung / Wie wirken `concentrateBelow` und `spreadAbove`
 
 Steuern, ab wann zwischen "ein Gerät" (`Single`, Konzentration) und "alle Geräte"
 (Verteilung, `spread` ) umgeschaltet wird – als **asymmetrische** Hysterese:
@@ -501,7 +503,7 @@ Richtungen (siehe Kapitel 4).
 
 ### 7a) Mindestlast ist richtungsabhängig
 
-Ein Gerät arbeitet allein bis zum Erreichen von (`spreadAbove`). 
+Ein Gerät arbeitet allein bis zum Erreichen von (`spreadAbove`).
 Der Hausbedrf wird auf die Anzahl der Geräte `N` verteilt.
 Beim **Verharren nach fallendem Ziel** sinkt die
 Last bis auf `concentrateBelow / N` – dieser Wert entscheidet über das
@@ -541,28 +543,25 @@ Gewicht), `concentrateBelow: 1440`, `spreadAbove: 2400`:
 
 ### 7b) Empfehlung für Ersteinstellung
 
-* N = Anzahl Geräte
-* `optimalPowerGerät` = z.B. 2400 W für einen SF2400Pro
-* `spreadAbove` kleiner oder gleich `optimalPowerGerät`
-* `concentrateBelow` ≈ 0,6 × `spreadAbove`
+- N = Anzahl Geräte
+- `optimalPowerGerät` = z.B. 2400 W für einen SF2400Pro
+- `spreadAbove` kleiner oder gleich `optimalPowerGerät`
+- `concentrateBelow` ≈ 0,6 × `spreadAbove`
 
 Kompromiss zwischen Hysterese-Puffer und Mindestlast als Startpunkt.
 
 Beispiel: SF2400Pro
-* `spreadAbove` = 2400
-* `concentrateBelow` ≈ 2000
+- `spreadAbove` = 2400
+- `concentrateBelow` ≈ 2000
 
 Beispiel: SF800
-* `spreadAbove` = 800
-* `concentrateBelow` ≈ 600
+- `spreadAbove` = 800
+- `concentrateBelow` ≈ 600
 
 Beispiel: NICHT zm EMPFEHLEN
-* `spreadAbove` = 0
-* `concentrateBelow` ≈ 0  
+- `spreadAbove` = 0
+- `concentrateBelow` ≈ 0  
 schaltet den Konzentrationsmodus aus, es laufen immer alle Geräte in jedem Lastmodus (ineffizient)
-
-
-
 
 ---
 
@@ -664,16 +663,15 @@ Zyklus überschreibt (siehe auch die „Bekannte Einschränkung" in Kapitel 11).
 
 **Empfehlung für die Timer**
 
-Fūr `intervall` nicht unter 3 Sekunden gehen. 
+Fūr `intervall` nicht unter 3 Sekunden gehen.
 Empfehlung für den Start
 
 | Anzahl Geräte|Bem.|intervall (s)|httptimeout (s)|watchdog (ms)|
 |---|---|---|---|---|
 |1||3000|5|6000|
-|2||3500|5|7000| 
+|2||3500|5|7000|
 |3|default|4000|5|10000|
 |4||4500|5|10000|
-
 
 ### 8.4) Fehlerzähler & Benachrichtigung
 
@@ -753,6 +751,7 @@ Einrichtung (am Beispiel eines anderen Scripts aus demselben Projekt, das
 Prinzip ist identisch): [Shelly-Script-Akkudaten-auslesen – Wiki](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
 
 **Welche Nachrichten verschickt das Script:**
+
 - Einmalig beim Start (siehe 8.7): "Zendure Multi-Device-Controller gestartet
   (N Geräte)."
 - Bei Erreichen von `errorThreshold` für einen Fehlertyp – global oder pro
@@ -771,7 +770,6 @@ SoC-Grenzwert-Properties des Zendure-Geräts:
 - `minSoc` (Script) → `minSoc`-Property (Zendure, ×10, z. B. 15 % → `150`)
 - `maxSoc` (Script) → `socSet`-Property (Zendure, ×10, z. B. 100 % →
   `1000`)
-
 
 ### 8.7) Startprotokoll (Banner)
 
