@@ -139,6 +139,8 @@ Was die Regelung kann:
 
 [Download Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi.js)
 
+ℹ️ INFO: [Wie das mit den Scripte im Shelly funktioniert](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen#wie-das-mit-den-scripten-funktioniert)
+
 1️⃣ Vorweg zu konfigurieren im Script ist zunächst nur der Geräteblock.
 ```js
 {
