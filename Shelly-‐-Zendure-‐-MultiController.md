@@ -77,23 +77,21 @@ Was die Regelung kann:
 - **Gewichtete Verteilung nach SOC:** Geräte mit höherem Ladestand tragen beim
   Entladen mehr bei, Geräte mit mehr freiem Platz tragen beim Laden mehr bei –
   automatisch, ohne feste Prioritäten.
-- **Zwei Betriebsarten je nach Zielgröße:** Bei kleinem Bedarf wird nur ein
-  einzelnes Gerät angesprochen (schont die übrigen Akkus, weniger
+- **Einer oder Alle:** Bei kleinem Bedarf wird nur ein
+  einzelnes Gerät angesprochen (**Konzentrationsmodus**, schont die übrigen Akkus, weniger
   Schreibzugriffe), bei größerem Bedarf wird automatisch auf alle verfügbaren
-  Geräte verteilt ("Wasserfüllung").
+  Geräte verteilt (**Verteilmodus** nach Prinzip "Wasserfüllung").
 - **Kapazitäts-Deckelung mit Nachverteilung:** Jedes Gerät ist einzeln auf sein
   `maxOutput`/`maxInputPower` begrenzt; was ein gedeckeltes Gerät nicht
   abnehmen kann, wird automatisch auf die übrigen Geräte umverteilt.
-- **Sicherheits-Cutoffs:** Geräte unterhalb `minSoc` werden vom Entladen
-  ausgeschlossen, Geräte bei/über `maxSoc` vom Laden – ganz ohne
-  Sonderfall-Code, das ergibt sich automatisch aus der Gewichtsberechnung.
+- **Cutoffs:** Geräte unterhalb `minSoc` werden vom Entladen
+  ausgeschlossen, Geräte bei/über `maxSoc` werden vom Laden ausgeschlossen.,
 - **Laden vom Netz ist optional und pro Gerät einzeln freischaltbar**
   (`reverse: true/false`); Geräte mit `reverse:false` werden nie zum Laden
   herangezogen.
 - **Sanfter, verzögerter Ausgleich** zwischen mehreren Geräten im
   Konzentrationsmodus: Ein dauerhafter, ausreichend großer SOC-Vorsprung eines
-  anderen Geräts führt zu einem Wechsel des aktiven Geräts 
-  *(Zur genauen, code-aktuellen Funktionsweise siehe Kapitel 6c und 8.5.)*
+  anderen Geräts führt zu einem Wechsel des aktiven Geräts.
 - **Drei Quellen für den Netzmesswert:** lokal auf einem Shelly Pro 3EM, per
   RPC von einem entfernten Shelly Pro 3EM, oder generisch von jedem Gerät mit
   einer flachen JSON-über-HTTP-Schnittstelle (z. B. Zendure Smart Meter 3CT).
@@ -141,7 +139,7 @@ Was die Regelung kann:
 
 [Download Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi.js)
 
-Vorweg zu konfigurieren im Script ist zunächst nur der Geräteblock
+1️⃣ Vorweg zu konfigurieren im Script ist zunächst nur der Geräteblock.
 ```js
 {
 ip: "192.168.68.XXX",         // Die IP-Adresse Eures Hubs
@@ -158,11 +156,11 @@ label: "SF2400AC",            // ein Name, frei wählbar
   dryRun: false               // false ist Standard, true ist für Simulationszwecke
 },
 ```
-Habt Ihr mehrere Hubs am Laufen? => Siehe Kapitel 4b
+Habt Ihr mehrere Hubs am Laufen? Block mit geschweiften Klammen und abschließendem Komma kopieren und anpassen, => Siehe Kapitel 4b
 
-Zweiter wichtiger Schritt: Die Konfiguration Eures Smartmeters => siehe Kapitel 4a
+2️⃣ **Zweiter** wichtiger Schritt: Die Konfiguration Eures Smartmeters => siehe Kapitel 4a
 
-Damit läuft das Script schon. Alle anderen Parameter kann man später einstellen und verstehen. 
+⭐ Damit läuft das Script schon. Alle anderen Parameter kann man später einstellen und verstehen. 
 
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Scripts.
 Die folgende Tabelle bündelt sämtliche Parameter.
@@ -247,7 +245,7 @@ optional und mit sinnvollen Standardwerten vorbelegt.
 Ein weiteres Zendure-Gerät hinzuzufügen bedeutet **keine Code-Änderung**,
 sondern nur einen weiteren Eintrag im `CONFIG.devices`-Array:
 
-1. In `CONFIG.devices` ein neues Objekt `{ ... }` ergänzen (Komma nach dem
+1. In `CONFIG.devices` ein neues Objekt `{ ... },` ergänzen (Komma nach dem
    vorherigen Eintrag nicht vergessen).
 2. Mindestens `ip` setzen, `label` sinnvoll benennen (taucht so in Logs und
    Benachrichtigungen auf).
@@ -421,7 +419,7 @@ Einzelphasen und für dieses Script nicht relevant).
 
 ### 6c) Sanfter Ausgleich (Rebalance)
 
-- Gilt nur im Konzentrationsmodus (ein Gerät aktiv) – im Verteilmodus nicht
+- Gilt nur im **Konzentrationsmodus** (ein Gerät aktiv) – im **Verteilmodus** nicht
   relevant.
 - Aktives Gerät bleibt aktiv ("sticky"), keine Neubewertung nach reinem
   Gewichtsvergleich in jedem Zyklus.
@@ -435,8 +433,8 @@ Einzelphasen und für dieses Script nicht relevant).
 
 ## 7) Wie wirken `concentrateBelow` und `spreadAbove`
 
-Steuern, ab wann zwischen "ein Gerät" (Konzentration) und "alle Geräte"
-(Verteilung) umgeschaltet wird – als **asymmetrische** Hysterese:
+Steuern, ab wann zwischen "ein Gerät" (`Single`, Konzentration) und "alle Geräte"
+(Verteilung, `spread` ) umgeschaltet wird – als **asymmetrische** Hysterese:
 
 - `single` → `spread`: **sofort**, sobald das Ziel **über `spreadAbove`**
   steigt.
@@ -568,7 +566,7 @@ Kompromiss zwischen Hysterese-Puffer und Mindestlast als Startpunkt.
 state.smoothedOutput = state.smoothedOutput + dampingFactor * (raw - state.smoothedOutput)
 ```
 
-- **Wichtiger Unterschied zur Einzelgerät-Version:** Die Dämpfung wirkt hier
+- Die Dämpfung glättet das Regle erhalten. Dies verhindert ein Über- und Unterschwingen der Regelgrösse. Die Dämpfung wirkt hier
   auf das **kombinierte** Roh-Signal (`raw`, aus Netzleistung + Summe aller
   Geräte), **bevor** dieses auf die einzelnen Geräte verteilt wird – nicht auf
   den Ausgabewert eines einzelnen Geräts. Ein Gerätewechsel im
@@ -580,19 +578,10 @@ state.smoothedOutput = state.smoothedOutput + dampingFactor * (raw - state.smoot
   nötig).
 - `dampingFactor = 1.0` deaktiviert die Dämpfung faktisch (der Zielwert wird
   sofort 1:1 übernommen).
-- **Keine SOC-Sicherheitsausnahme auf Ebene der Dämpfung:** Anders als im
-  Single-Device-Script gibt es hier **keinen** "immediate = true"-Bypass, der
-  `state.smoothedOutput` bei niedrigem SOC sofort auf 0 zwingt. Die
-  SOC-Sicherheit (`minSoc`/`maxSoc`) wirkt stattdessen ausschließlich in der
-  **Gewichtsberechnung** der Verteilstufe (`computeDischargeWeights()` /
-  `computeChargeWeights()`, siehe 6a/6b): Ein Gerät unter `minSoc` bzw.
-  über `maxSoc` bekommt Gewicht 0 und somit 0 W – die anderen Geräte bedienen
-  das geglättete Gesamtziel unverändert weiter. Die Glättung selbst wird
-  durch den SOC-Zustand eines einzelnen Geräts also nicht zurückgesetzt.
 
 ### 8.3) Watchdog
 
-Zusammengefasst: Der Watchdog ist reine **Buchhaltung** auf Script-Ebene (“ich erlaube dem nächsten Zyklus zu starten”). Der Watchdog räumt ausschließlich den logischen Zustand des Scripts auf – nichts, was tatsächlich schon an die Firmware/das Netzwerk übergeben wurde.
+Zusammengefasst: Der Watchdog ist reine **Buchhaltung** auf Script-Ebene (“ich erlaube dem nächsten Zyklus zu starten”). Der Watchdog räumt ausschließlich den logischen Zustand des Scripts auf – nichts, was tatsächlich schon a die Firmware/das Netzwerk übergeben wurde. Empfehlung. Det Timer sollte mind. doppelt sich hoch eingestellt sein, wie das `Intervall`
 
 Bei `lock()` wird ein Timer über `watchdog` ms (Standard 10 s) gestartet.
 Seine Funktion: Er stellt sicher, dass das Script **auch nach einem hängenden
@@ -627,7 +616,7 @@ Empfehlung für den Start
 
 | Anzahl Geräte|Bem.|intervall (s)|httptimeout (s)|watchdog (ms)|
 |---|---|---|---|---|
-|1||3000|5|8000|
+|1||3000|5|6000|
 |2||3500|5|8000| 
 |3|default|4000|5|10000|
 |4||4500|5|10000|
