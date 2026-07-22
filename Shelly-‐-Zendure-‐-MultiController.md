@@ -12,6 +12,7 @@ Infrastruktur (Server, Cloud, App) außer dem Shelly selbst und den
 Zendure-Geräten im lokalen Netz.
 
 ## Inhaltsverzeichnis
+(#zendure-multi-device-controller--gesamtdokumentation)
 - [Zendure Multi-Device Controller – Gesamtdokumentation](#zendure-multi-device-controller--gesamtdokumentation)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [1) Zweck](#1-zweck)
@@ -42,6 +43,7 @@ Zendure-Geräten im lokalen Netz.
     - [8.8) Zeitlich gekoppelte Hysterese (spread → single)](#88-zeitlich-gekoppelte-hysterese-spread--single)
   - [9) Ablauf der Regelung (Diagramm)](#9-ablauf-der-regelung-diagramm)
   - [10) Hinweis: Performance, Grenzen und Status-Prüfung des Shelly](#10-hinweis-performance-grenzen-und-status-prüfung-des-shelly)
+  - [10.1) Debug](#101-debug)
   - [11) Bekannte Einschränkung](#11-bekannte-einschränkung)
   - [12) getestete Beispielkonfiguration](#12-getestete-beispielkonfiguration)
 
