@@ -318,6 +318,8 @@ geprüft werden:
 Fremd-Smart-Meter ohne Codeänderung anbinden lassen – es müssen nur drei
 Werte angepasst werden:
 
+**Generisch**
+
 ```js
 gridSource: "http_json",
 gridSourceUrl: "http://<IP-des-Messgeraets>/<passender-Pfad>",
@@ -326,24 +328,42 @@ gridSourceInvert: false, // ggf. nach Test auf true setzen
 ```
 
 Voraussetzung ist lediglich, dass das Gerät auf einen einfachen HTTP GET ein
-**flaches JSON-Objekt** zurückgibt (keine Authentifizierung, keine
-verschachtelten Arrays) und darin ein Feld mit der **gesamten** Netzleistung
-in Watt enthalten ist. Das Feld selbst herausfinden geht am einfachsten,
-indem man die URL im Browser aufruft und die Antwort durchsucht.
+**JSON-Objekt** zurückgibt (keine Authentifizierung) und darin ein Feld mit der **gesamten** Netzleistung in Watt enthalten ist. Das Feld selbst herausfinden geht am einfachsten, indem man die URL im Browser aufruft und die Antwort durchsucht.
 
 **Beispiel Zendure Smart Meter 3CT:**
 
-Befehl im Browser absetzen: `http://<IP>/properties/report`
+Befehl im Browser absetzen: `http://<IP>/properties/report` liefert
 
 ```
-http://<IP>/properties/report
 → {"timestamp":...,"deviceId":"...","a_aprt_power":0,"b_aprt_power":16,
    "c_aprt_power":-14,"total_power":2}
 ```
 
-Hier ist `total_power` das gesuchte Feld (die Werte `a_aprt_power` /
-`b_aprt_power` / `c_aprt_power` sind die Scheinleistungen der drei
-Einzelphasen und für dieses Script nicht relevant).
+Hier ist `total_power` das gesuchte Feld.
+
+```js
+gridSource: "http_json",
+gridSourceUrl: "http://<IP-des-Geraets>/properties/report",
+gridSourceField: "total_power",
+gridSourceInvert: false   // erstmal so lassen, dann pruefen (siehe unten)
+```
+
+**Beispiel Tasmota:**
+
+Befehl im Browser absetzen: `http://<IP>/cm?cmnd=STATUS%2010` liefert
+
+```
+{"StatusSNS":{"Time":"2026-07-22T10:15:28","SML":{"Iskra_in":477.74,"Iskra_out":33.28,"Watt_Summe":199}}}
+```
+Hier ist `Watt_Summe` das gesuchte Feld, aber in einer geschachtelten Struktur, die in `gridSourceField` mitzugeben ist
+
+```js
+gridSource: "http_json",
+gridSourceUrl: "http://<IP-des-Geraets>/cm?cmnd=STATUS%2010",
+gridSourceField: ["StatusSNS", "SML", "Watt_Summe"],
+gridSourceInvert: false   // erstmal so lassen
+```
+
 
 ---
 
