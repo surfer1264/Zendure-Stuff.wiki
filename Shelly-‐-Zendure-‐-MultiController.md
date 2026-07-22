@@ -93,7 +93,7 @@ Was die Regelung kann:
   anderen Geräts führt zu einem Wechsel des aktiven Geräts.
 - **Drei Quellen für den Netzmesswert:** lokal auf einem Shelly Pro 3EM, per
   RPC von einem entfernten Shelly Pro 3EM, oder generisch von jedem Gerät mit
-  einer flachen JSON-über-HTTP-Schnittstelle (z. B. Zendure Smart Meter 3CT).
+  einer JSON-über-HTTP-Schnittstelle (z. B. Zendure Smart Meter 3CT).
 - **Dry-Run-Modus pro Gerät:** Ein Geräteeintrag kann auf "nur lesen und
   mitrechnen, nie schreiben" gestellt werden – nützlich, um die Verteil-Logik
   mit echten Live-Daten zu testen, ohne eine reale Schreib-Aktion auszulösen.
