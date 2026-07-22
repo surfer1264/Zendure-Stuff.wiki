@@ -156,11 +156,11 @@ label: "SF2400AC",            // ein Name, frei wählbar
   dryRun: false               // false ist Standard, true ist für Simulationszwecke
 },
 ```
-Habt Ihr mehrere Hubs am Laufen? Block mit geschweiften Klammen und abschließendem Komma kopieren und anpassen, => Siehe Kapitel 4b
+Habt Ihr mehrere Hubs am Laufen? Block mit geschweiften Klammen und abschließendem Komma kopieren und anpassen, => Siehe **Kapitel 4b**
 
-2️⃣ **Zweiter** wichtiger Schritt: Die Konfiguration Eures Smartmeters => siehe Kapitel 4a
+2️⃣ **Zweiter** wichtiger Schritt: Die Konfiguration Eures Smartmeters => **siehe Kapitel 5**
 
-3️⃣ **Dritter** wichtiger Schritt: Konfigurieren der Schwellwerte für den Kooperationsmodus mehrerer Geräte =>  Kapitel 7b
+3️⃣ **Dritter** wichtiger Schritt: Konfigurieren der Schwellwerte für den Kooperationsmodus mehrerer Geräte =>  **Kapitel 7b**
 
 ⭐ Damit läuft das Script schon. Alle anderen Parameter kann man später einstellen und verstehen. 
 
