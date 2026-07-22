@@ -582,7 +582,7 @@ schaltet den Konzentrationsmodus aus, es laufen immer alle Geräte in jedem Last
 state.smoothedOutput = state.smoothedOutput + dampingFactor * (raw - state.smoothedOutput)
 ```
 
-- Die Dämpfung glättet das Regle erhalten. Dies verhindert ein Über- und Unterschwingen der Regelgrösse. Die Dämpfung wirkt hier
+- Die Dämpfung glättet das Reglerverhalten. Dies verhindert ein Über- oder Unterschwingen der Regelgröße. Die Dämpfung wirkt hier
   auf das **kombinierte** Roh-Signal (`raw`, aus Netzleistung + Summe aller
   Geräte), **bevor** dieses auf die einzelnen Geräte verteilt wird – nicht auf
   den Ausgabewert eines einzelnen Geräts. Ein Gerätewechsel im
