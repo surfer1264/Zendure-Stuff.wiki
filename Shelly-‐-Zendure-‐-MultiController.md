@@ -11,6 +11,43 @@ läuft direkt als Shelly-Script auf einem Shelly Gen2/3/4-Gerät – ohne zusät
 Infrastruktur (Server, Cloud, App) außer dem Shelly selbst und den
 Zendure-Geräten im lokalen Netz.
 
+## Inhaltsverzeichnis
+
+- [Zendure Multi-Device Controller – Gesamtdokumentation](#zendure-multi-device-controller--gesamtdokumentation)
+  - [Inhaltsverzeichnis](#inhaltsverzeichnis)
+  - [1) Zweck](#1-zweck)
+  - [2) Möglichkeiten und Flexibilität](#2-möglichkeiten-und-flexibilität)
+  - [3) Voraussetzungen](#3-voraussetzungen)
+  - [4) Konfiguration](#4-konfiguration)
+    - [4a) gridSource / Smartmeterkonfiguration](#4a-gridsource--smartmeterkonfiguration)
+    - [4b) Mehrere Solarflow-Geräte einpflegen](#4b-mehrere-solarflow-geräte-einpflegen)
+    - [4c) Testmodus: `dryRun`](#4c-testmodus-dryrun)
+  - [5) Smartmeter Anbindung - Die drei Grid-Quellen im Überblick](#5-smartmeter-anbindung---die-drei-grid-quellen-im-überblick)
+    - [Vorzeichen bei `"http_json"` prüfen](#vorzeichen-bei-http_json-prüfen)
+    - [Eigene/weitere Smart Meter einbinden “http\_json”](#eigeneweitere-smart-meter-einbinden-http_json)
+  - [6) Regelverhalten](#6-regelverhalten)
+    - [6a) Entladen](#6a-entladen)
+    - [6b) Laden (vom Netz)](#6b-laden-vom-netz)
+    - [6c) Sanfter Ausgleich (Rebalance)](#6c-sanfter-ausgleich-rebalance)
+  - [7) Wie wirken `concentrateBelow` und `spreadAbove`](#7-wie-wirken-concentratebelow-und-spreadabove)
+    - [7a) Mindestlast ist richtungsabhängig](#7a-mindestlast-ist-richtungsabhängig)
+    - [7b) Empfehlung für Ersteinstellung](#7b-empfehlung-für-ersteinstellung)
+  - [8) Detailfunktionalität](#8-detailfunktionalität)
+    - [8.1) Ablauf eines Regelzyklus](#81-ablauf-eines-regelzyklus)
+    - [8.2) Dämpfung des kombinierten Signals](#82-dämpfung-des-kombinierten-signals)
+    - [8.3) Watchdog / Timer](#83-watchdog--timer)
+    - [8.4) Fehlerzähler \& Benachrichtigung](#84-fehlerzähler--benachrichtigung)
+    - [8.5) Signal-Benachrichtigung (CallMeBot) – inkl. WhatsApp](#85-signal-benachrichtigung-callmebot--inkl-whatsapp)
+    - [8.6) SoC-Grenzwert-Synchronisierung beim Start](#86-soc-grenzwert-synchronisierung-beim-start)
+    - [8.7) Startprotokoll (Banner)](#87-startprotokoll-banner)
+    - [8.8) Zeitlich gekoppelte Hysterese (spread → single)](#88-zeitlich-gekoppelte-hysterese-spread--single)
+  - [9) Ablauf der Regelung (Diagramm)](#9-ablauf-der-regelung-diagramm)
+  - [10) Hinweis: Performance, Grenzen und Status-Prüfung des Shelly](#10-hinweis-performance-grenzen-und-status-prüfung-des-shelly)
+  - [11) Bekannte Einschränkung](#11-bekannte-einschränkung)
+  - [12) getestete Beispielkonfiguration](#12-getestete-beispielkonfiguration)
+
+
+
 ---
 
 **In Kürze**
@@ -595,7 +632,7 @@ state.smoothedOutput = state.smoothedOutput + dampingFactor * (raw - state.smoot
 - `dampingFactor = 1.0` deaktiviert die Dämpfung faktisch (der Zielwert wird
   sofort 1:1 übernommen).
 
-### 8.3) Watchdog
+### 8.3) Watchdog / Timer
 
 Zusammengefasst: Der Watchdog ist reine **Buchhaltung** auf Script-Ebene (“ich erlaube dem nächsten Zyklus zu starten”). Der Watchdog räumt ausschließlich den logischen Zustand des Scripts auf – nichts, was tatsächlich schon a die Firmware/das Netzwerk übergeben wurde. Empfehlung. Det Timer sollte mind. doppelt sich hoch eingestellt sein, wie das `Intervall`
 
