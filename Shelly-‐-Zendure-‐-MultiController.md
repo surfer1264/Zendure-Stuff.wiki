@@ -494,10 +494,10 @@ Beispiel: SF800
 * `spreadAbove` = 800
 * `concentrateBelow` ≈ 600
 
-Beispiel: NICHT zum EMPFEHLEN
+Beispiel: NICHT zm EMPFEHLEN
 * `spreadAbove` = 0
 * `concentrateBelow` ≈ 0  
-schaltet den Konzentrationsmodus aus, es laufen immer alle Geräte in jedem Lastmodus
+schaltet den Konzentrationsmodus aus, es laufen immer alle Geräte in jedem Lastmodus (ineffizient)
 
 
 
