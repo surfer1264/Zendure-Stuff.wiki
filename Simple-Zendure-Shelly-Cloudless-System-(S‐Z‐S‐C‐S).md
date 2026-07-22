@@ -27,7 +27,7 @@ _Prinzip_: **Install** - **Run** - **Forget**
 **Drei Dinge braucht man dann**
 1. Regelung
 2. grafischen Monitor und Datenhaltung für Statistik
-3. Nachrichtenmodul und Zustandsüberwachung
+3. Nachrichtenmodul und Zustandsüberwachung (Whatsapp/Signal)
 
 **Drei Tools - völlig unabhängig voneinander.** - **Cloudless**
 
@@ -46,7 +46,7 @@ _**ToDo:**_
 * Script in den Shelly laden
 * Script starten
 * Fertig
-* Optional: Das Nachrichtenmodul aktivieren
+* Optional: Nachrichtenmodul für Fehlermeldungen (Whatsapp/Signal)
 
 
 ## 2. Der Datenlogger Livedashboard und -monitor
@@ -55,6 +55,8 @@ _**ToDo:**_
 * **Datenlogger** zeichnet auf in einer SQL-Lite-DB, oder optional in eine CSV (Excel kann jeder)
 * **Tagesstatistik** wird abgespeichert in DB
 * [Simple Monitor](https://github.com/surfer1264/Zendure-Stuff/wiki/Einfacher-Datenmonitor)
+* Aktuell nur Single-Support, für Multi-Device => starte das Script für jedes Device
+* Die Grundlagen für MultiDeviceSupport sind gelegt (aber noch nicht umgesetzt)
 
 _**ToDo:**_
 * Script Download
@@ -62,6 +64,7 @@ _**ToDo:**_
 * Python Umgebung installieren (easy)
 * Script starten
 * Fertig
+* Optional: Nachrichtenmodul für Status und Warnmeldungen (Whatsapp/Signal)
 
 ## 3. Der Nachrichtendienst und Akku-WatchDog
 
@@ -69,6 +72,7 @@ _**ToDo:**_
 * Meldung von **Akku voll**
 * **Warnmeldungen**, wenn Zellspannungen zu tief oder Gerätetemperatur zu hoch
 * [Shelly Zendure Akku WatchDog](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
+* EIN Script unterstützt EINEN Solarflow, für mehrere Solarflows muss das Script mehrfach (entsprechend konfiguriert) laufen
 
 _**ToDo:**_
 * Shelly Script Download
@@ -76,7 +80,8 @@ _**ToDo:**_
 * Script in den Shelly laden
 * Script starten
 * Fertig
-* Optional: Das Nachrichtenmodul aktivieren
+* Optional: Nachrichtenmodul für Status und Warnmeldungen (Whatsapp/Signal)
+
 
 
 ## Fazit
