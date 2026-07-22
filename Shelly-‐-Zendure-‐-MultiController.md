@@ -295,7 +295,7 @@ von `[DRYRUN] wuerde schreiben: X W (Export)` bzw. `(Laden vom Netz)`.
 | **Feldname der Leistung** | fest `total_act_power` (Shelly-intern) | fest `total_act_power` | frei konfigurierbar über `gridSourceField` (z. B. `"total_power"` beim 3CT) |
 | **Latenz** | keine – synchroner, lokaler Zugriff, kein Netzwerk-Roundtrip | ein zusätzlicher HTTP-Call pro Zyklus | ein zusätzlicher HTTP-Call pro Zyklus |
 | **Netzwerk nötig?** | nein | ja, zum Pro 3EM | ja, zum jeweiligen Meter |
-| **Besonderheit** | schnellste & robusteste Variante, da kein HTTP-Fehlerfall möglich | Pro 3EM bleibt unangetastet mit Standard-Firmware; Script selbst kann auf schwächerer Hardware laufen | **Vorzeichen vorher prüfen!** Nicht jeder Hersteller definiert „positiv = Bezug vom Netz" gleich – ggf. `gridSourceInvert: true` setzen (siehe unten) |
+| **Besonderheit** | schnellste & robusteste Variante, da kein HTTP-Fehlerfall möglich | Pro 3EM bleibt unangetastet mit Standard-Firmware; Script selbst kann auf schwächerer Hardware laufen | **Vorzeichen vorher prüfen!** Nicht jeder Hersteller definiert „positiv = Bezug vom Netz" gleich – ggf. `gridSourceInvert: true` setzen |
 
 ### Vorzeichen bei `"http_json"` prüfen
 
@@ -318,7 +318,7 @@ geprüft werden:
 Fremd-Smart-Meter ohne Codeänderung anbinden lassen – es müssen nur drei
 Werte angepasst werden:
 
-**Generisch**
+**Generisch Konfiguration**
 
 ```js
 gridSource: "http_json",
