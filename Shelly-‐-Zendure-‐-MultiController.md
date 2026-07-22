@@ -352,15 +352,19 @@ gridSourceInvert: false   // erstmal so lassen, dann pruefen (siehe unten)
 
 Befehl im Browser absetzen: `http://<IP>/cm?cmnd=STATUS%2010` liefert
 
+Achtung **BEISPIEL**
+
 ```
-{"StatusSNS":{"Time":"2026-07-22T10:15:28","SML":{"Iskra_in":477.74,"Iskra_out":33.28,"Watt_Summe":199}}}
+{“StatusSNS”:{“Time”:“2024-07-23T21:18:52”,“DVS7420”:{“energy”:20302.00,“power”:353.150,“Meter_number”:“123456”}}}
 ```
-Hier ist `Watt_Summe` das gesuchte Feld, aber in einer geschachtelten Struktur, die in `gridSourceField` mitzugeben ist
+Hier ist `power` das gesuchte Feld, aber in einer geschachtelten Struktur, die in `gridSourceField` mitzugeben ist... die Namen VOR den geschweiften Klammern sind WICHTIG
+
+Wenn obiges also die Antwort ist, dann
 
 ```js
 gridSource: "http_json",
 gridSourceUrl: "http://<IP-des-Geraets>/cm?cmnd=STATUS%2010",
-gridSourceField: ["StatusSNS", "SML", "Watt_Summe"],
+gridSourceField: ["StatusSNS", "DVS7420", "power"],
 gridSourceInvert: false   // erstmal so lassen
 ```
 
