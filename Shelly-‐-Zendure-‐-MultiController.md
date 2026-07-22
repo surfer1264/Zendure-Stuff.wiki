@@ -1,8 +1,7 @@
 # Zendure Multi-Device Controller – Gesamtdokumentation
 
 Steuerskript zur lokalen, **cloud-unabhängigen** Regelung der Lade-/Entladeleistung
-von **einem oder mehreren** Zendure-SolarFlow-Systemen (getestet mit SolarFlow 800,
-2 Batteriepacks und SF2400Pro). Das Script unterstützt alle Zendure-Geräte mit
+von **einem oder mehreren** Zendure-SolarFlow-Systemen. Das Script unterstützt alle Zendure-Geräte mit
 zenSDK-Schnittstelle (SF800 und neuer).
 
 ![alt](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/shelly_zendure_hero.gif)
