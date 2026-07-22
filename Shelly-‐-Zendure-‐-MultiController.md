@@ -192,8 +192,8 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | | `setpoint` | `0` W | Ziel-Netzleistung, auf die geregelt wird (0 = Nullregelung; negativ = leichter Export; positiv = leichter Import erlaubt). Gilt für die **kombinierte** Leistung aller Geräte zusammen. |
 | | `hysteresis` | `10` W | Mindeständerung **pro Gerät** gegenüber dem zuletzt an dieses Gerät geschriebenen Wert, bevor ein neuer Schreibvorgang an dieses Gerät ausgelöst wird. Wird für jedes Gerät individuell geprüft. |
 | | `dampingFactor` | `0.6` | Dämpfungs-/Verstärkungsfaktor (`0 < x ≤ 1`) des **kombinierten** Sollwerts, bevor dieser auf die Geräte verteilt wird. Der Wert springt nicht direkt zum berechneten Ziel, sondern nähert sich ihm pro Zyklus nur um diesen Anteil der Restdifferenz an. `1.0` = keine Dämpfung. Details und Unterschied zur Einzelgerät-Version siehe Kapitel 8.2. |
-| **Verteil-Schwellen** | `discharge.concentrateBelow` / `discharge.spreadAbove` | `2000` / `2400` W | Schwellen für die Umschaltung zwischen einem Gerät (Konzentration) und allen Geräten (Verteilung) beim Entladen – siehe Kapitel 7. |
-| | `charge.concentrateBelow` / `charge.spreadAbove` | `2000` / `2400` W | Gespiegelte Schwellen für das Laden vom Netz. |
+| **Verteil-Schwellen** | `discharge.concentrateBelow` / `discharge.spreadAbove` | `600` / `800` W | Schwellen für die Umschaltung zwischen einem Gerät (Konzentration) und allen Geräten (Verteilung) beim Entladen – siehe Kapitel 7. |
+| | `charge.concentrateBelow` / `charge.spreadAbove` | `600` / `800` W | Gespiegelte Schwellen für das Laden vom Netz. |
 | | `concentrateHoldMinutes` | `3` min | Zeitlich gekoppelte Hysterese **nur** für den Wechsel von Verteil- auf Konzentrationsmodus (`spread`→`single`): Der Zielwert muss ununterbrochen (mit Einfrieren in der Totzone zwischen den Schwellen) für diese Zeit unter `concentrateBelow` bleiben, bevor gewechselt wird. Gilt gemeinsam für `discharge` und `charge`. Wird beim Start in Zyklen umgerechnet (`CONCENTRATE_HOLD_CYCLES = concentrateHoldMinutes × 60000 / interval`, siehe Kapitel 8.8). Der umgekehrte Wechsel (`single`→`spread`) bleibt davon unberührt und weiterhin sofort. |
 | **Sanfter Ausgleich** | `rebalance.socMargin` | `10` Prozentpunkte | Nötiger Gewichts-Vorsprung eines anderen Geräts gegenüber dem aktuell aktiven Gerät im Konzentrationsmodus, damit ein Wechsel ausgelöst wird. **Hinweis:** Im aktuellen Script (`zerooutput_multi.js`) ist dies das *einzige* `rebalance`-Feld – ein `holdMinutes`-Parameter existiert im `CONFIG`-Objekt nicht (mehr). Der Wechsel erfolgt **sofort**, sobald der Vorsprung erreicht ist, siehe Kapitel 6c und 8.5. |
 | **Netzladen** (global) | `reverseStartupPower` | `30` W | Mindest-Ladebedarf (kombiniert, systemweit), ab dem das Laden vom Netz überhaupt erst gestartet wird – Totzone gegen unnötiges Anspringen. |
@@ -493,6 +493,12 @@ Beispiel: SF2400Pro
 Beispiel: SF800
 * `spreadAbove` = 800
 * `concentrateBelow` ≈ 600
+
+Beispiel: NICHT zum EMPFEHLEN
+* `spreadAbove` = 0
+* `concentrateBelow` ≈ 0  
+schaltet den Konzentrationsmodus aus, es laufen immer alle Geräte in jedem Lastmodus
+
 
 
 
