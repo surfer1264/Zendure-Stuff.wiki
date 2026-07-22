@@ -242,7 +242,7 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | **Fehlerbehandlung** | `errorThreshold` | `5` | Anzahl aufeinanderfolgender Fehler desselben Typs (global oder pro Gerät), bevor eine Signal-/WhatsApp-Benachrichtigung ausgelöst wird. Siehe Kapitel 8.4. |
 | | `debug` | `false` | Ausführliches Logging der Schreib-Anfragen (exakte URL/Body, vollständige Fehlerantwort) sowie Zyklus-Timing-Meldungen. Für Diagnosezwecke temporär aktivieren, im Normalbetrieb `false` lassen. |
 | **Signal / WhatsApp** (CallMeBot) | `signal.enabled` | `false` | Aktiviert/deaktiviert Benachrichtigungen insgesamt. |
-| | `signal.typ` | `"SIGNAL"` | `"SIGNAL"` oder `"WHATSAPP"` – wählt den CallMeBot-Endpunkt/Messenger aus. *(Nur in der Multi-Version vorhanden, in keiner der ursprünglichen Konfigurationstabellen dokumentiert.)* Details siehe Kapitel 8.5. |
+| | `signal.typ` | `"SIGNAL"` | `"SIGNAL"` oder `"WHATSAPP"` – wählt den CallMeBot-Endpunkt/Messenger aus. Details siehe Kapitel 8.5. |
 | | `signal.phone` | `"PHONE-STRING"` | Telefonnummer bzw. Phone-ID für CallMeBot (z. B. `+4917XXXXXXXX`). |
 | | `signal.apiKey` | `"YOUR_API_KEY"` | API-Key von CallMeBot. |
 
