@@ -88,7 +88,7 @@ Was die Regelung kann:
 - **Laden vom Netz ist optional und pro Gerät einzeln freischaltbar**
   (`reverse: true/false`); Geräte mit `reverse:false` werden nie zum Laden
   herangezogen.
-- **Sanfter, verzögerter Ausgleich** zwischen mehreren Geräten im
+- **SoC Balancing, Ausgleich** zwischen mehreren Geräten im
   Konzentrationsmodus: Ein dauerhafter, ausreichend großer SOC-Vorsprung eines
   anderen Geräts führt zu einem Wechsel des aktiven Geräts.
 - **Drei Quellen für den Netzmesswert:** lokal auf einem Shelly Pro 3EM, per
