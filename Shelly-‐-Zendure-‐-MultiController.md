@@ -211,7 +211,7 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 `CONFIG.devices` muss mindestens `ip` gesetzt werden. Alle anderen Werte sind
 optional und mit sinnvollen Standardwerten vorbelegt.
 
-### 4a) gridSource
+### 4a) gridSource / Smartmeterkonfiguration
 
 Siehe Kapitel 5
 
@@ -278,7 +278,7 @@ von `[DRYRUN] wuerde schreiben: X W (Export)` bzw. `(Laden vom Netz)`.
 
 ---
 
-## 5) Die drei Grid-Quellen im Überblick
+## 5) Smartmeter Anbindung - Die drei Grid-Quellen im Überblick
 
 > **Kurz gesagt:** `"local"` ist am schnellsten und zuverlässigsten, läuft
 > aber zwingend auf dem Pro 3EM selbst. `"remote"` und `"http_json"` geben dir
@@ -288,7 +288,7 @@ von `[DRYRUN] wuerde schreiben: X W (Export)` bzw. `(Laden vom Netz)`.
 > das Script wählt intern dieselbe Auswertungsfunktion
 > (`handleGenericGridResponse()`).
 
-| | `"local"` | `"remote"` | `"http_json"` |
+| | 1️⃣ `"local"` | 2️⃣ `"remote"` | 3️⃣ `"http_json"` |
 |---|---|---|---|
 | **Wo läuft das Script?** | zwingend **auf dem Shelly Pro 3EM** selbst | auf **jedem** Shelly Gen2/3-Gerät | auf **jedem** Shelly Gen2/3-Gerät |
 | **Messquelle** | `Shelly.getComponentStatus("em:X")` – interner Gerätespeicher | HTTP RPC `/rpc/EM.GetStatus` eines Shelly Pro 3EM | HTTP GET auf eine beliebige, frei konfigurierbare JSON-URL |
