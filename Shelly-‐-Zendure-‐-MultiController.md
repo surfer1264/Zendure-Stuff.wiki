@@ -308,7 +308,7 @@ geprüft werden:
 5. Wird der Wert **negativer** → `gridSourceInvert: true` setzen und erneut
    testen.
 
-### Eigene/weitere Smart Meter einbinden
+### Eigene/weitere Smart Meter einbinden “http_json”
 
 `"http_json"` ist bewusst generisch gehalten, damit sich künftig auch andere
 Fremd-Smart-Meter ohne Codeänderung anbinden lassen – es müssen nur drei
@@ -328,6 +328,8 @@ in Watt enthalten ist. Das Feld selbst herausfinden geht am einfachsten,
 indem man die URL im Browser aufruft und die Antwort durchsucht.
 
 **Beispiel Zendure Smart Meter 3CT:**
+
+Befehl im Browser absetzen: `http://<IP>/properties/report`
 
 ```
 http://<IP>/properties/report
