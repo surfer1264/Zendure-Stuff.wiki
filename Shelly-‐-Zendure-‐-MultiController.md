@@ -160,6 +160,8 @@ Habt Ihr mehrere Hubs am Laufen? Block mit geschweiften Klammen und abschließen
 
 2️⃣ **Zweiter** wichtiger Schritt: Die Konfiguration Eures Smartmeters => siehe Kapitel 4a
 
+3️⃣ **Dritter** wichtiger Schritt: Konfigurieren der Schwellwerte für den Kooperationsmodus mehrerer Geräte =>  Kapitel 7b
+
 ⭐ Damit läuft das Script schon. Alle anderen Parameter kann man später einstellen und verstehen. 
 
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Scripts.
