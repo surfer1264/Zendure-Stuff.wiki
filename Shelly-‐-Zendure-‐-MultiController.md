@@ -330,7 +330,7 @@ gridSourceInvert: false, // ggf. nach Test auf true setzen
 Voraussetzung ist lediglich, dass das Gerät auf einen einfachen HTTP GET ein
 **JSON-Objekt** zurückgibt (keine Authentifizierung) und darin ein Feld mit der **gesamten** Netzleistung in Watt enthalten ist. Das Feld selbst herausfinden geht am einfachsten, indem man die URL im Browser aufruft und die Antwort durchsucht.
 
-**Beispiel Zendure Smart Meter 3CT:**
+**Beispiel Zendure Smart Meter 3CT (flache JSON-Struktur, keine Verschachtelung):**
 
 Befehl im Browser absetzen: `http://<IP>/properties/report` liefert
 
@@ -348,7 +348,7 @@ gridSourceField: "total_power",
 gridSourceInvert: false   // erstmal so lassen, dann pruefen (siehe unten)
 ```
 
-**Beispiel Tasmota:**
+**Beispiel Tasmota (verschachtelte JSON-Struktur):**
 
 Befehl im Browser absetzen: `http://<IP>/cm?cmnd=STATUS%2010` liefert
 
