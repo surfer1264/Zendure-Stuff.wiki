@@ -164,6 +164,8 @@ Habt Ihr mehrere Hubs am Laufen? Block mit geschweiften Klammen und abschließen
 
 ⭐ Damit läuft das Script schon. Alle anderen Parameter kann man später einstellen und verstehen. 
 
+--- 
+
 Alle Einstellungen befinden sich im `CONFIG`-Objekt am Anfang des Scripts.
 Die folgende Tabelle bündelt sämtliche Parameter.
 
