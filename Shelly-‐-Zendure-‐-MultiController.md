@@ -482,6 +482,16 @@ Gewicht), `concentrateBelow: 1440`, `spreadAbove: 2400`:
 
 Kompromiss zwischen Hysterese-Puffer und Mindestlast als Startpunkt.
 
+Beispiel: SF2400Pro
+* `spreadAbove` = 2400
+* `concentrateBelow` ≈ 2000
+
+Beispiel: SF800
+* `spreadAbove` = 800
+* `concentrateBelow` ≈ 600
+
+
+
 ---
 
 ## 8) Detailfunktionalität
