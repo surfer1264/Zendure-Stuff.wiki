@@ -951,6 +951,8 @@ flowchart TD
   Geräte-Neustart verloren und beginnt bei null – keine Persistenz über einen
   Neustart hinweg.
 
+## 10.1) Debug
+
 **Befehle zur Statusprüfung** (im Browser aufrufen, `<IP>` durch die
 Shelly-Adresse ersetzen):
 
@@ -959,6 +961,70 @@ Shelly-Adresse ersetzen):
 | Laufende Scripts auflisten (IDs, Name, Status) | `http://<IP>/rpc/Script.List` |
 | Speicherverbrauch eines bestimmten Scripts | `http://<IP>/rpc/Script.GetStatus?id=<ID>` |
 | Geräte-Betriebszeit, RAM des Gesamtsystems | `http://<IP>/rpc/Sys.GetStatus` |
+
+**Debugmodus aktivieren**
+
+1️⃣ Parameter `debug: true` setzen
+
+<img width="1191" height="643" alt="image" src="https://github.com/user-attachments/assets/2ed33bde-ccd8-406f-9233-5b9ffcd7dd8d" />
+
+**Script starten**
+
+2️⃣ Auswerten
+
+* zeigt alle Initalisierungsparameter
+* zeigt Verteilungslogik
+* zeigt Zykluszeiten
+* zeigt REST-Call Aufrufe
+* alle Zeilen mit "DEBUG" am Anfang werden nur mit `debug: true` ausgegeben
+* Fehlersituationen und Verworfene Zyklen werden sichtbar(er)
+
+anbei ein Auszug
+
+```
+Version    : 1.0.2
+--------------------------------
+Zendure Multi-Device Controller gestartet
+Geraete    : 2
+  - SF2400 (192.168.178.143): minSoc 18%, maxOutput 2400 W, minOutput 35 W, Laden vom Netz nein
+  - SF800 (192.168.178.143): minSoc 15%, maxOutput 800 W, minOutput 35 W, Laden vom Netz ja (maxInput 1200 W, maxSoc 100%)  [DRY RUN]
+Grid source: local
+Interval   : 4000 ms
+Watchdog   : 10000 ms
+HTTP-Timeout: 5 s (pro Anfrage)
+Setpoint   : 0 W
+Hysteresis : 10 W (pro Geraet)
+Damping    : 0.6
+Entladen   : ein Geraet unter 600 W, verteilen ueber 800 W
+Laden      : ein Geraet unter 600 W, verteilen ueber 800 W
+Konzentrieren-Haltezeit: 3 min (45 Zyklen) - gilt fuer spread->single, discharge+charge
+Ausgleich  : ab 10 Prozentpunkten Vorsprung, sofort
+Reverse Start/Stop: 30 W / 10 W
+Err.Thresh : 5
+Debug      : aktiviert
+Signal     : deaktiviert
+--------------------------------
+Synchronisiere SoC-Grenzwerte (minSoc/maxSoc) einmalig mit allen Geraeten...
+DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XXXXXXX","properties":{"minSoc":180,"socSet":1000}}
+  SF2400: SoC-Grenzwerte synchronisiert (minSoc 18%, maxSoc 100%)
+  SF800: [DRYRUN] SoC-Grenzwerte werden nicht geschrieben
+SoC-Sync abgeschlossen - starte Regelbetrieb.
+--------------------------------
+DEBUG Zyklus 1 gestartet
+Grid: -18.841 W | Summe Geraete: 0 W | Kombiniertes Ziel (gedaempft): -19 W
+  SF2400: SOC 27% | Ist 0 W | Soll 0 W
+  SF800: SOC 27% | Ist 0 W | Soll 0 W [DRYRUN - wird nicht geschrieben]
+  SF800: [DRYRUN] wuerde schreiben: 0 W (Export)
+DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XXXXXXX","properties":{"acMode":2,"outputLimit":0,"inputLimit":0,"smartMode":1}}
+SF2400: Leistung gesetzt: 0 W (Export)
+DEBUG Zyklus 1 abgeschlossen nach 1755.73388671875 ms
+DEBUG Zyklus 2 gestartet
+Grid: 29.911 W | Summe Geraete: 0 W | Kombiniertes Ziel (gedaempft): 10 W
+  SF2400: SOC 27% | Ist 0 W | Soll 0 W
+  SF800: SOC 27% | Ist 0 W | Soll 35 W [DRYRUN - wird nicht geschrieben]
+  SF800: [DRYRUN] wuerde schreiben: 35 W (Export)
+DEBUG Zyklus 2 abgeschlossen nach 1260.37182617187 ms
+```
 
 ---
 
