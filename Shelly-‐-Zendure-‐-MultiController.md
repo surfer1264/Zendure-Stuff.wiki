@@ -1167,20 +1167,85 @@ Spätestens im nächsten Regelzyklus wird der neue Sollwert übernommen
 
 **Anwendungsbeispiel 2: Home Assistant**
 
-1️⃣ Ein `input_number` als Bedienelement anlegen (z. B. Schieberegler
-   -1000 bis 1000 W):
+1️⃣ `input_number` als Bedienelemente anlegen (z. B. Schieberegler -1000 bis 1000 W):
 
-```yaml
-input_number:
-  zdmc_setpoint:
-    name: Zendure Sollwert
-    min: -1000
-    max: 1000
-    step: 10
-    unit_of_measurement: "W"
+unter /config/zdmc_input_number_helpers.yaml ablegen
+und in configuration yaml aufnehmen
+```
+# in configuration.yaml
+input_number: !include zdmc_input_number_helpers.yaml
 ```
 
-2️⃣ Einen `rest_command` anlegen, der den aktuellen Wert des Sliders an den
+```yaml
+# Zendure Multi-Device Controller - KVS Live-Override Helper
+# Einbinden in configuration.yaml, z. B. per:
+#   input_number: !include zdmc_input_number_helpers.yaml
+# oder Inhalt direkt unter den bestehenden "input_number:"-Block kopieren.
+
+zdmc_setpoint:
+  name: "Zendure Setpoint"
+  min: -50
+  max: 50
+  step: 10
+  initial: 0
+  unit_of_measurement: "W"
+  icon: mdi:transmission-tower
+
+zdmc_hysteresis:
+  name: "Zendure Hysteresis"
+  min: 0
+  max: 50
+  step: 10
+  initial: 10
+  unit_of_measurement: "W"
+  icon: mdi:sine-wave
+
+zdmc_damping_factor:
+  name: "Zendure Damping Factor"
+  min: 0.1
+  max: 1.0
+  step: 0.1
+  initial: 0.6
+  icon: mdi:speedometer-slow
+
+zdmc_discharge_concentrate_below:
+  name: "Zendure Discharge Concentrate Below"
+  min: 0
+  max: 2000
+  step: 50
+  initial: 2000
+  unit_of_measurement: "W"
+  icon: mdi:battery-arrow-down
+
+zdmc_discharge_spread_above:
+  name: "Zendure Discharge Spread Above"
+  min: 0
+  max: 2400
+  step: 50
+  initial: 2400
+  unit_of_measurement: "W"
+  icon: mdi:battery-arrow-down
+
+zdmc_charge_concentrate_below:
+  name: "Zendure Charge Concentrate Below"
+  min: 0
+  max: 2000
+  step: 50
+  initial: 2000
+  unit_of_measurement: "W"
+  icon: mdi:battery-arrow-up
+
+zdmc_charge_spread_above:
+  name: "Zendure Charge Spread Above"
+  min: 0
+  max: 2400
+  step: 50
+  initial: 2400
+  unit_of_measurement: "W"
+  icon: mdi:battery-arrow-up
+```
+
+2️⃣ Einen `rest_command` anlegen, der die aktuellen Werte an den
    Shelly weiterreicht:
 
 Anlage in der configuration.yaml (Top-Level-Key rest_command:), z. B. so:
