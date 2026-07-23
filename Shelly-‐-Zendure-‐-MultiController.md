@@ -1251,7 +1251,7 @@ input_number: !include zdmc_input_number_helpers.yaml
 2️⃣ Einen `rest_command` anlegen, der die aktuellen Werte an den
    Shelly weiterreicht:
 
-Anlage in der configuration.yaml (Top-Level-Key rest_command:), z. B. so:
+Anlage in der configuration.yaml (Top-Level-Key `rest_command:`), z. B. so:
 
 ```yaml
 rest_command:
