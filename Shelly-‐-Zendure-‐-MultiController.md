@@ -12,7 +12,6 @@ Infrastruktur (Server, Cloud, App) außer dem Shelly selbst und den
 Zendure-Geräten im lokalen Netz.
 
 ## Inhaltsverzeichnis
-(#zendure-multi-device-controller--gesamtdokumentation)
 - [Zendure Multi-Device Controller – Gesamtdokumentation](#zendure-multi-device-controller--gesamtdokumentation)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [1) Zweck](#1-zweck)
@@ -46,6 +45,8 @@ Zendure-Geräten im lokalen Netz.
     - [10.1) Debug](#101-debug)
   - [11) Bekannte Einschränkung](#11-bekannte-einschränkung)
   - [12) getestete Beispielkonfiguration](#12-getestete-beispielkonfiguration)
+  - [13) Live-Override der Regelparameter per KVS (z. B. Home Assistant)](#13-live-override-der-regelparameter-per-kvs-z-b-home-assistant)
+
 
 ---
 
@@ -1119,3 +1120,90 @@ concentrateHoldMinutes: 3,
 reverseStartupPower: 30,
 reverseStopPower: 10,
 ```
+
+## 13) Live-Override der Regelparameter per KVS (z. B. Home Assistant)
+
+Sieben Werte lassen sich **ohne Neustart und ohne Code-Änderung** von außen
+überschreiben – über den eingebauten Key-Value-Store (KVS) des Shelly. Das
+Script liest die passenden Keys zu Beginn jedes Zyklus und übernimmt gültige
+Werte sofort in `CONFIG`; ist KVS nicht erreichbar oder ein Key ungültig,
+bleibt der zuletzt gültige Wert unverändert – die Regelung läuft immer
+unbeeinflusst weiter. Technischer Hintergrund, Validierung und
+Fehlerbehandlung: siehe Kapitel 8.9.
+
+| KVS-Key | überschreibt | Gültigkeitsbereich |
+|---|---|---|
+| `zdmc_setpoint` | `CONFIG.setpoint` | beliebige Zahl (W) |
+| `zdmc_hysteresis` | `CONFIG.hysteresis` | ≥ 0 (W) |
+| `zdmc_dampingFactor` | `CONFIG.dampingFactor` | 0 < x ≤ 1 (> 1 wird automatisch auf 1 gekappt) |
+| `zdmc_discharge_concentrateBelow` | `CONFIG.discharge.concentrateBelow` | ≥ 0 (W) |
+| `zdmc_discharge_spreadAbove` | `CONFIG.discharge.spreadAbove` | ≥ 0 (W) |
+| `zdmc_charge_concentrateBelow` | `CONFIG.charge.concentrateBelow` | ≥ 0 (W) |
+| `zdmc_charge_spreadAbove` | `CONFIG.charge.spreadAbove` | ≥ 0 (W) |
+
+**Anwendungsbeispiel 1: Sollwert per curl setzen**
+
+Ganz ohne Home Assistant testbar, direkt im LAN gegen die Shelly-eigene
+RPC-API:
+
+```bash
+curl -X POST "http://<shelly-ip>/rpc/KVS.Set" \
+  -H "Content-Type: application/json" \
+  -d '{"key":"zdmc_setpoint","value":-50}'
+```
+
+Kontrolle, ob der Wert angekommen ist:
+
+```bash
+curl "http://<shelly-ip>/rpc/KVS.Get?key=zdmc_setpoint"
+```
+
+Spätestens im nächsten Regelzyklus wird der neue Sollwert übernommen
+(sichtbar auch im Shelly-Log).
+
+**Anwendungsbeispiel 2: Home Assistant**
+
+1. Ein `input_number` als Bedienelement anlegen (z. B. Schieberegler
+   -1000 bis 1000 W):
+
+```yaml
+input_number:
+  zdmc_setpoint:
+    name: Zendure Sollwert
+    min: -1000
+    max: 1000
+    step: 10
+    unit_of_measurement: "W"
+```
+
+2. Einen `rest_command` anlegen, der den aktuellen Wert des Sliders an den
+   Shelly weiterreicht:
+
+```yaml
+rest_command:
+  zdmc_set_setpoint:
+    url: "http://<shelly-ip>/rpc/KVS.Set"
+    method: POST
+    content_type: "application/json"
+    payload: '{"key":"zdmc_setpoint","value":{{ states("input_number.zdmc_setpoint") }}}'
+```
+
+3. Eine Automation, die bei jeder Änderung des Sliders den `rest_command`
+   auslöst:
+
+```yaml
+automation:
+  - alias: "Zendure Sollwert an Shelly uebertragen"
+    trigger:
+      - platform: state
+        entity_id: input_number.zdmc_setpoint
+    action:
+      - service: rest_command.zdmc_set_setpoint
+```
+
+Die übrigen sechs Parameter (`hysteresis`, `dampingFactor`,
+`discharge`/`charge`-Schwellen) lassen sich nach demselben Muster anbinden –
+jeweils ein `input_number` plus passender `rest_command` mit dem
+entsprechenden `zdmc_...`-Key aus der Tabelle oben.
+
+---
