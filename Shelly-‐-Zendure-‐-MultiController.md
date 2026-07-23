@@ -1170,16 +1170,11 @@ Spätestens im nächsten Regelzyklus wird der neue Sollwert übernommen
 1️⃣ `input_number` als Bedienelemente anlegen (z. B. Schieberegler -1000 bis 1000 W):
 
 unter /config/zdmc_input_number_helpers.yaml ablegen
-und in configuration yaml aufnehmen
-```
-# in configuration.yaml
-input_number: !include zdmc_input_number_helpers.yaml
-```
 
 ```yaml
 # Zendure Multi-Device Controller - KVS Live-Override Helper
 # Einbinden in configuration.yaml, z. B. per:
-#   input_number: !include zdmc_input_number_helpers.yaml
+# input_number: !include zdmc_input_number_helpers.yaml
 # oder Inhalt direkt unter den bestehenden "input_number:"-Block kopieren.
 
 zdmc_setpoint:
@@ -1244,6 +1239,14 @@ zdmc_charge_spread_above:
   unit_of_measurement: "W"
   icon: mdi:battery-arrow-up
 ```
+und in configuration yaml aufnehmen
+```
+# in configuration.yaml
+input_number: !include zdmc_input_number_helpers.yaml
+```
+
+---
+
 
 2️⃣ Einen `rest_command` anlegen, der die aktuellen Werte an den
    Shelly weiterreicht:
@@ -1294,6 +1297,8 @@ rest_command:
     content_type: "application/json"
     payload: '{"key":"zdmc_charge_spreadAbove","value":{{ states("input_number.zdmc_charge_spread_above") }}}'
 ```
+
+--- 
 
 3️⃣  Eine Automation, die bei jeder Änderung des Sliders den `rest_command`
    auslöst:
