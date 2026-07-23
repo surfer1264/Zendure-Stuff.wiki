@@ -1167,7 +1167,7 @@ Spätestens im nächsten Regelzyklus wird der neue Sollwert übernommen
 
 **Anwendungsbeispiel 2: Home Assistant**
 
-1. Ein `input_number` als Bedienelement anlegen (z. B. Schieberegler
+1️⃣ Ein `input_number` als Bedienelement anlegen (z. B. Schieberegler
    -1000 bis 1000 W):
 
 ```yaml
@@ -1180,8 +1180,10 @@ input_number:
     unit_of_measurement: "W"
 ```
 
-2. Einen `rest_command` anlegen, der den aktuellen Wert des Sliders an den
+2️⃣ Einen `rest_command` anlegen, der den aktuellen Wert des Sliders an den
    Shelly weiterreicht:
+
+Anlage in der configuration.yaml (Top-Level-Key rest_command:), z. B. so:
 
 ```yaml
 rest_command:
@@ -1190,9 +1192,45 @@ rest_command:
     method: POST
     content_type: "application/json"
     payload: '{"key":"zdmc_setpoint","value":{{ states("input_number.zdmc_setpoint") }}}'
+
+  zdmc_set_hysteresis:
+    url: "http://<shelly-ip>/rpc/KVS.Set"
+    method: POST
+    content_type: "application/json"
+    payload: '{"key":"zdmc_hysteresis","value":{{ states("input_number.zdmc_hysteresis") }}}'
+
+  zdmc_set_damping_factor:
+    url: "http://<shelly-ip>/rpc/KVS.Set"
+    method: POST
+    content_type: "application/json"
+    payload: '{"key":"zdmc_dampingFactor","value":{{ states("input_number.zdmc_damping_factor") }}}'
+
+  zdmc_set_discharge_concentrate_below:
+    url: "http://<shelly-ip>/rpc/KVS.Set"
+    method: POST
+    content_type: "application/json"
+    payload: '{"key":"zdmc_discharge_concentrateBelow","value":{{ states("input_number.zdmc_discharge_concentrate_below") }}}'
+
+  zdmc_set_discharge_spread_above:
+    url: "http://<shelly-ip>/rpc/KVS.Set"
+    method: POST
+    content_type: "application/json"
+    payload: '{"key":"zdmc_discharge_spreadAbove","value":{{ states("input_number.zdmc_discharge_spread_above") }}}'
+
+  zdmc_set_charge_concentrate_below:
+    url: "http://<shelly-ip>/rpc/KVS.Set"
+    method: POST
+    content_type: "application/json"
+    payload: '{"key":"zdmc_charge_concentrateBelow","value":{{ states("input_number.zdmc_charge_concentrate_below") }}}'
+
+  zdmc_set_charge_spread_above:
+    url: "http://<shelly-ip>/rpc/KVS.Set"
+    method: POST
+    content_type: "application/json"
+    payload: '{"key":"zdmc_charge_spreadAbove","value":{{ states("input_number.zdmc_charge_spread_above") }}}'
 ```
 
-3. Eine Automation, die bei jeder Änderung des Sliders den `rest_command`
+3️⃣  Eine Automation, die bei jeder Änderung des Sliders den `rest_command`
    auslöst:
 
 ```yaml
@@ -1205,9 +1243,3 @@ automation:
       - service: rest_command.zdmc_set_setpoint
 ```
 
-Die übrigen sechs Parameter (`hysteresis`, `dampingFactor`,
-`discharge`/`charge`-Schwellen) lassen sich nach demselben Muster anbinden –
-jeweils ein `input_number` plus passender `rest_command` mit dem
-entsprechenden `zdmc_...`-Key aus der Tabelle oben.
-
----
