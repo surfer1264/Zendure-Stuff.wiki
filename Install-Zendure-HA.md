@@ -1,4 +1,5 @@
-Nochbausführlicher:
+Noch ausführlicher:
+
 https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Installation-Zendure-Home-Assistant-integration-%E2%80%93-Tutorial
 
 In kurz hier
