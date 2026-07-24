@@ -251,7 +251,8 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 `CONFIG.devices` muss mindestens `ip` gesetzt werden. Alle anderen Werte sind
 optional und mit sinnvollen Standardwerten vorbelegt.
 
-Um Konfigurationsfehler zu vermeiden, werden folgende Validierungen durchgeführt und ggf. Werte bei Regelverstoß angepasst
+Um Konfigurationsfehler zu vermeiden, werden folgende Validierungen durchgeführt und ggf. Werte bei Regelverstoß angepasst.
+
 **Plausibilitätsprüfungen (CONFIG-Validierung beim Start)**
 
 | Parameter | Regel | Korrektur bei Verstoß |
@@ -830,23 +831,6 @@ werden soll.
 **Zustand:** Jede Richtung führt einen eigenen Zähler:
 `state.discharge.holdCycles` bzw. `state.charge.holdCycles`.
 
-**`updateMode()` pro Zyklus, nur relevant solange der aktuelle Modus
-`"spread"` ist** (`cfg` ist dabei `CONFIG.discharge` oder `CONFIG.charge`,
-`directionState` der zugehörige `state.discharge`/`state.charge`):
-
-- `target > cfg.spreadAbove` → `directionState.holdCycles = 0` (echter
-  Ausschlag nach oben – Zähler zurücksetzen), Modus bleibt `"spread"`.
-- `target < cfg.concentrateBelow` → `directionState.holdCycles += 1`.
-  Erreicht der Zähler dabei `CONCENTRATE_HOLD_CYCLES`, wird auf `"single"`
-  gewechselt und der Zähler auf 0 zurückgesetzt.
-- Liegt `target` **zwischen** `concentrateBelow` und `spreadAbove` (Totzone),
-  bleibt der Zähler **unverändert** (eingefroren) und der Modus bleibt
-  `"spread"` – weder Fortschritt Richtung Wechsel noch ein Reset.
-
-Ist der aktuelle Modus bereits `"single"`, gilt weiterhin nur die einfache
-Schwelle: `target > cfg.spreadAbove` → sofortiger Wechsel auf `"spread"`
-(und `holdCycles` wird dabei auf 0 gesetzt, damit die nächste
-`spread`→`single`-Bewertung wieder frisch beginnt).
 
 **Umrechnung Minuten → Zyklen:** Einmalig beim Start berechnet:
 
@@ -856,14 +840,6 @@ CONCENTRATE_HOLD_CYCLES = max(1, round(concentrateHoldMinutes * 60000 / interval
 
 Bei den Standardwerten (`concentrateHoldMinutes: 3`, `interval: 4000`) ergibt
 das `CONCENTRATE_HOLD_CYCLES = 45` Zyklen.
-
-**Zyklen statt echter Zeit:** Der Zähler wird pro **Zyklus**, nicht pro
-verstrichener Millisekunde, erhöht. Ein übersprungener Zyklus ("Vorheriger
-Zyklus laeuft noch", siehe 8.1) zählt also nicht mit – die tatsächlich
-verstrichene Zeit bis zum Wechsel wird dadurch im Zweifel leicht
-**unterschätzt** (der Wechsel dauert real minimal länger als
-`concentrateHoldMinutes`), nie überschätzt. Das ist bewusst so gewählt, da es
-die konservativere Richtung ist.
 
 **Zusammenspiel mit dem Kapazitäts-Override:** Reicht das aktuell aktive
 Einzelgerät (`maxOutput`/`maxInputPower`) für das Ziel nicht mehr aus, wird
