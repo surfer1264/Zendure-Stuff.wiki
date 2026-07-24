@@ -266,7 +266,7 @@ Um Konfigurationsfehler zu vermeiden, werden folgende Validierungen durchgeführ
 | Parameter | Regel | Korrektur bei Verstoß |
 |---|---|---|
 | `interval` | ≥ 2500 ms | auf `2500` gesetzt |
-| `watchdog` | ≥ 2 × `interval` | auf `2 × interval` gesetzt |
+| `watchdog` | ≥ 2.5 × `interval` | auf `2.5 × interval` gesetzt |
 | `dampingFactor` | zwischen `0.1` und `1` | auf `0.1` bzw. `1` geklemmt |
 | `concentrateBelow` (discharge/charge) | ≥ `100` | auf `100` gesetzt |
 | `spreadAbove` (discharge/charge) | ≥ `200` | auf `200` gesetzt |
@@ -1172,7 +1172,7 @@ reverseStopPower: 10,
 
 ## 13) Live-Override der Regelparameter per KVS (z. B. Home Assistant)
 
-Um diese Funktionen zu nutze, muss folgende Version installiert werden. Diese ist gedacht für User, die Einfluss auf die Regelparameter nehmen wollen, ohne die Shelly Konfiguration im Script erneuern zu müssen, sozusagen "online" "on the fly"
+Um diese Funktionen zu nutzen, muss folgende Version installiert werden. Diese ist gedacht für User, die Einfluss auf die Regelparameter nehmen wollen, ohne die Shelly Konfiguration im Script erneuern zu müssen, sozusagen "online" "on the fly"
 
 [Download KVS Variante](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi_kvs.js)
 
