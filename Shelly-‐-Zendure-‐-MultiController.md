@@ -161,6 +161,10 @@ Was die Regelung kann:
   - Shelly PlugS Gen3 - **nicht** erfolgreich getestet (out of memory)
 - Einen **Smartmeter** für den aktuellen Netz-Leistungswert (siehe **Kapitel 5** für Details
   je Betriebsart).
+  - Shelly 3EMPro
+  - Zendure D0
+  - Zendure CT
+  - alle REST API fähigen Smartmeter, Tasmota….  
 - Ein oder mehrere **Zendure-Geräte** im selben lokalen Netz, jeweils mit
   fester/bekannter IP-Adresse. Die lokale HTTP-API muss aktiv sein
   (`/properties/report`, `/properties/write`). => **siehe Kapitel 12 Test-Setup**
