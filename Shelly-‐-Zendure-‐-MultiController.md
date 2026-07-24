@@ -276,6 +276,8 @@ Um Konfigurationsfehler zu vermeiden, werden folgende Validierungen durchgeführ
 | `spreadAbove` (discharge/charge) | ≥ `200` | auf `200` gesetzt |
 | `concentrateBelow` vs. `spreadAbove` | `concentrateBelow` <= `spreadAbove` | `spreadAbove = concentrateBelow + 100` |
 | `reverseStartupPower` vs. `reverseStopPower` | `reverseStartupPower` > `reverseStopPower` | `reverseStartupPower = reverseStopPower + 10` |
+`setpoint` | -50 < setpoint < 50 | -50 = setpoint = 50
+`hysterese` |  5 < hysterese < 50 | 5 = hysterese = 50
 
 Details zur technischen Umsetzung dieser Prüfungen: siehe Kapitel 8.9.
 
@@ -431,6 +433,7 @@ Achtung **BEISPIEL**
 ```
 
 Hier ist `power` das gesuchte Feld, aber in einer geschachtelten Struktur, die in `gridSourceField` mitzugeben ist... die Namen VOR den geschweiften Klammern sind WICHTIG
+Wir müssen die Felder VOR den öffnenden geschweiften Klammern heraussuchen und in der angegebenen Form in das das Feld `gridSourceField` eintragen.
 
 Wenn obiges also die Antwort ist, dann
 
@@ -1191,18 +1194,15 @@ Fehlerbehandlung: siehe Kapitel 8.9.
 
 | KVS-Key | überschreibt | Gültigkeitsbereich |
 |---|---|---|
-| `zdmc_setpoint` | `CONFIG.setpoint` | beliebige Zahl (W) |
-| `zdmc_hysteresis` | `CONFIG.hysteresis` | ≥ 0 (W) |
+| `zdmc_setpoint` | `CONFIG.setpoint` | -50 ...50 (W) |
+| `zdmc_hysteresis` | `CONFIG.hysteresis` | ≥ 5 ...50 (W) |
 | `zdmc_dampingFactor` | `CONFIG.dampingFactor` | 0,1 ≤ x ≤ 1 (Werte außerhalb werden verworfen, letzter gültiger Wert bleibt bestehen) |
 | `zdmc_devN_dischargeAllowed` | `CONFIG.devices[N].dischargeAllowed` | `0` oder `1` – `N` = Array-Index des Geräts (siehe `[devN]` im Start-Banner, Kapitel 8.7). Ein Key pro Gerät, z. B. `zdmc_dev0_dischargeAllowed`, `zdmc_dev1_dischargeAllowed`, ... |
 | `zdmc_devN_reverse` | `CONFIG.devices[N].reverse` | `0` oder `1` – `N` = Array-Index des Geräts (siehe `[devN]` im Start-Banner, Kapitel 8.7). Ein Key pro Gerät, z. B. `zdmc_dev0_reverse`, `zdmc_dev1_reverse`, ... |
 
-**Hinweis:** `discharge.concentrateBelow`/`spreadAbove` und
-`charge.concentrateBelow`/`spreadAbove` (Kapitel 7) sind **nicht** per KVS
-überschreibbar – diese Schwellen werden nur einmalig beim Start aus `CONFIG`
-gelesen und bleiben zur Laufzeit fix. Sie müssen bei Bedarf im Script
-geändert werden (Kapitel 4b/7b), ein Neustart des Scripts ist danach
-erforderlich.
+```text
+**Hinweis:** Achtung, die Werte im KVS bleiben erhalten, auch wenn das Script gestoppt wird. Ein Neustart überschreibt nicht die KVS Werte. Sie bilden also weiter die Grundlage für die Regelung.
+```
 
 **Anwendungsbeispiel 1: Sollwert per curl setzen**
 
