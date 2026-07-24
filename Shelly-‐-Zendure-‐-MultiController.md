@@ -127,7 +127,7 @@ Was die Regelung kann:
   ausgeschlossen, Geräte bei/über `maxSoc` werden vom Laden ausgeschlossen.,
 - **Laden vom Netz ist optional und pro Gerät einzeln freischaltbar**
   (`reverse: true/false`); Geräte mit `reverse:false` werden nie zum Laden
-  herangezogen.
+  herangezogen. Zur Laufzeit per KVS umschaltbar (Kapitel 13).
 - **Entladen ist optional und pro Gerät einzeln sperrbar**
   (`dischargeAllowed: true/false`); Geräte mit `false` werden nie zum Entladen
   herangezogen, können aber weiterhin (bei `reverse:true`) laden – z. B. um
@@ -226,7 +226,7 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | | `maxOutput` | 800 W | Maximale Entlade-/Exportleistung dieses Geräts – Kappungsgrenze in Konzentrations- und Verteilmodus. |
 | | `minOutput` | 35 W | Mindest-Ausgabewert für dieses Gerät, sobald ihm überhaupt ein positiver Anteil zugewiesen wird (verhindert ineffiziente Kleinstwerte). |
 | | `dischargeAllowed` | `true` | Darf dieses Gerät entladen/exportieren? Geräte mit `false` erhalten in der Entlade-Gewichtung immer 0 und werden nie herangezogen (z. B. um das Laden dieses Geräts zu priorisieren). Laden (`reverse`) bleibt davon unberührt. Zur Laufzeit per KVS umschaltbar, siehe Kapitel 13. |
-| | `reverse` | `false` | Darf dieses Gerät gezielt aus dem Netz geladen werden? Geräte mit `false` erhalten in der Lade-Gewichtung immer 0 und werden nie herangezogen. |
+| | `reverse` | `false` | Darf dieses Gerät gezielt aus dem Netz geladen werden? Geräte mit `false` erhalten in der Lade-Gewichtung immer 0 und werden nie herangezogen. Zur Laufzeit per KVS umschaltbar, siehe Kapitel 13. |
 | | `maxSoc` | 100 % | Obergrenze für das Laden aus dem Netz **dieses Geräts**: ab diesem SOC wird der Ladezweig für dieses Gerät gesperrt (Gewicht 0). Pendant zum globalen `maxSoc` der Einzelgerät-Version, jetzt pro Gerät. Wird zusätzlich beim Start als `socSet` an die Geräte-Firmware synchronisiert (siehe Kapitel 8.6). |
 | | `maxInputPower` | z. B. 1200–2400 W | Maximale Ladeleistung vom Netz für dieses Gerät. |
 | | `dryRun` | `false` | `true` = Gerät wird normal gelesen und fließt vollständig in Gewichtung/Verteilung ein, aber es wird **nie tatsächlich beschrieben**. Siehe Kapitel 4a. |
@@ -893,12 +893,14 @@ automatisch (Tabelle siehe Kapitel 4). Zwei Punkte dazu im Detail:
 
 **Ablauf:** Die Prüfungen laufen einmalig beim Start (eigene Funktion
 `checkBand()` für das `concentrateBelow`/`spreadAbove`-Paar, plus einzelne
-`if`-Checks für die übrigen Werte) und – für die per KVS überschreibbaren
-Werte (`dampingFactor`, `concentrateBelow`, `spreadAbove`) – erneut nach
-jedem Zyklus, sobald ein Live-Override angewendet wurde. Das verhindert,
-dass ein per KVS nur einseitig geänderter Wert (z. B. nur
-`concentrateBelow` hochgesetzt, `spreadAbove` unverändert) eine ungültige
-Kombination erzeugt.
+`if`-Checks für die übrigen Werte). `concentrateBelow`/`spreadAbove` sind
+**nicht** per KVS überschreibbar (siehe Kapitel 13) und werden daher nur
+einmalig beim Start geprüft. Von den per KVS überschreibbaren Werten hat nur
+`dampingFactor` einen Wertebereich mit oberer und unterer Grenze; er wird bei
+jedem Override direkt durch `applyKvsValue()` gegen diesen Bereich geprüft
+(Werte außerhalb werden verworfen, kein Klemmen). `dischargeAllowed` und
+`reverse` sind reine 0/1-Schalter pro Gerät und benötigen keine
+Bereichsprüfung.
 
 **Kein eigenes Logging:** Der Validierungsblock selbst gibt keine
 Korrektur-Meldungen aus – die jeweils gültigen Endwerte sind ohnehin im
@@ -908,9 +910,7 @@ Start-Banner (Kapitel 8.7) sichtbar.
 Für Live-Overrides gelten dieselben Wertebereiche wie beim Start – ein Wert
 außerhalb des gültigen Bereichs wird vom KVS-Override direkt **verworfen**
 (der zuletzt gültige `CONFIG`-Wert bleibt bestehen, siehe Kapitel 13), statt
-wie beim Start automatisch geklemmt zu werden. Nur die Paar-Prüfungen
-(`concentrateBelow`/`spreadAbove`, s. o.) laufen nach jedem Override
-zusätzlich erneut.
+wie beim Start automatisch geklemmt zu werden.
 
 ---
 
@@ -1176,7 +1176,7 @@ Um diese Funktionen zu nutze, muss folgende Version installiert werden. Diese is
 
 [Download KVS Variante](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi_kvs.js)
 
-Sieben globale Werte plus ein Wert **pro Gerät** lassen sich **ohne Neustart
+Drei globale Werte plus zwei Werte **pro Gerät** lassen sich **ohne Neustart
 und ohne Code-Änderung** von außen überschreiben – über den eingebauten
 Key-Value-Store (KVS) des Shelly. Das Script liest die passenden Keys zu
 Beginn jedes Zyklus und übernimmt gültige Werte sofort in `CONFIG`; ist KVS
@@ -1190,16 +1190,15 @@ Fehlerbehandlung: siehe Kapitel 8.9.
 | `zdmc_setpoint` | `CONFIG.setpoint` | beliebige Zahl (W) |
 | `zdmc_hysteresis` | `CONFIG.hysteresis` | ≥ 0 (W) |
 | `zdmc_dampingFactor` | `CONFIG.dampingFactor` | 0,1 ≤ x ≤ 1 (Werte außerhalb werden verworfen, letzter gültiger Wert bleibt bestehen) |
-| `zdmc_discharge_concentrateBelow` | `CONFIG.discharge.concentrateBelow` | ≥ 100 (W) |
-| `zdmc_discharge_spreadAbove` | `CONFIG.discharge.spreadAbove` | ≥ 200 (W) |
-| `zdmc_charge_concentrateBelow` | `CONFIG.charge.concentrateBelow` | ≥ 100 (W) |
-| `zdmc_charge_spreadAbove` | `CONFIG.charge.spreadAbove` | ≥ 200 (W) |
 | `zdmc_devN_dischargeAllowed` | `CONFIG.devices[N].dischargeAllowed` | `0` oder `1` – `N` = Array-Index des Geräts (siehe `[devN]` im Start-Banner, Kapitel 8.7). Ein Key pro Gerät, z. B. `zdmc_dev0_dischargeAllowed`, `zdmc_dev1_dischargeAllowed`, ... |
+| `zdmc_devN_reverse` | `CONFIG.devices[N].reverse` | `0` oder `1` – `N` = Array-Index des Geräts (siehe `[devN]` im Start-Banner, Kapitel 8.7). Ein Key pro Gerät, z. B. `zdmc_dev0_reverse`, `zdmc_dev1_reverse`, ... |
 
-Bei den beiden `concentrateBelow`/`spreadAbove`-Paaren wird zusätzlich nach
-jedem Override erneut geprüft, dass `spreadAbove` mindestens 100 W über
-`concentrateBelow` liegt (siehe Kapitel 8.9) – falls nicht, wird
-`spreadAbove` automatisch angepasst.
+**Hinweis:** `discharge.concentrateBelow`/`spreadAbove` und
+`charge.concentrateBelow`/`spreadAbove` (Kapitel 7) sind **nicht** per KVS
+überschreibbar – diese Schwellen werden nur einmalig beim Start aus `CONFIG`
+gelesen und bleiben zur Laufzeit fix. Sie müssen bei Bedarf im Script
+geändert werden (Kapitel 4b/7b), ein Neustart des Scripts ist danach
+erforderlich.
 
 **Anwendungsbeispiel 1: Sollwert per curl setzen**
 
@@ -1276,11 +1275,62 @@ ist, läuft der Switch optimistisch (Standardverhalten bei fehlendem
 `state`) – er zeigt an, was zuletzt geklickt wurde, ohne Rückmeldung, ob
 der Shelly den Wert tatsächlich übernommen hat.
 
+**Anwendungsbeispiel 1c: Laden vom Netz (`reverse`) für ein Gerät umschalten**
+
+Funktioniert analog zu 1b, nur mit `zdmc_devN_reverse` statt
+`zdmc_devN_dischargeAllowed`. Beispiel: Gerät mit Index `1` (z. B. "SF800")
+soll zusätzlich gezielt aus dem Netz laden dürfen:
+
+```bash
+curl -X POST "http://<shelly-ip>/rpc/KVS.Set" \
+  -H "Content-Type: application/json" \
+  -d '{"key":"zdmc_dev1_reverse","value":1}'
+```
+
+Wieder sperren:
+
+```bash
+curl -X POST "http://<shelly-ip>/rpc/KVS.Set" \
+  -H "Content-Type: application/json" \
+  -d '{"key":"zdmc_dev1_reverse","value":0}'
+```
+
+**In Home Assistant** dasselbe `rest_command` + `switch`-Duo wie in 1b,
+nur mit eigenem Key/Namen:
+
+```yaml
+rest_command:
+  zdmc_set_dev1_reverse:
+    url: "http://<shelly-ip>/rpc/KVS.Set"
+    method: POST
+    content_type: "application/json"
+    payload: '{"key":"zdmc_dev1_reverse","value":{{ value }}}'
+
+template:
+  - switch:
+      - name: "Zendure SF800 Laden vom Netz erlaubt"
+        unique_id: zdmc_dev1_reverse
+        turn_on:
+          - action: rest_command.zdmc_set_dev1_reverse
+            data:
+              value: 1
+        turn_off:
+          - action: rest_command.zdmc_set_dev1_reverse
+            data:
+              value: 0
+```
+
+Auch hier gilt: optimistischer Switch (kein `state`-Template), Hinweise wie
+in Beispiel 1b.
+
 **Anwendungsbeispiel 2: Home Assistant**
 
 Wie in Beispiel 1b: kein separater Helfer und keine Automation nötig. Jede
-Regelgröße bekommt eine `number`-Template-Entity, die den passenden
-`rest_command` direkt in ihrer eigenen `set_value`-Aktion aufruft.
+der drei globalen Regelgrößen (`setpoint`, `hysteresis`, `dampingFactor`)
+bekommt eine `number`-Template-Entity, die den passenden `rest_command`
+direkt in ihrer eigenen `set_value`-Aktion aufruft. Die beiden
+Geräte-Schalter `dischargeAllowed` und `reverse` sind boolesch und daher
+über `switch`-Entities abgedeckt (Beispiel 1b/1c).
 
 1️⃣ `rest_command` anlegen – ein Befehl pro Wert (in `configuration.yaml`,
 Top-Level-Key `rest_command:`):
@@ -1304,30 +1354,6 @@ rest_command:
     method: POST
     content_type: "application/json"
     payload: '{"key":"zdmc_dampingFactor","value":{{ value }}}'
-
-  zdmc_set_discharge_concentrate_below:
-    url: "http://<shelly-ip>/rpc/KVS.Set"
-    method: POST
-    content_type: "application/json"
-    payload: '{"key":"zdmc_discharge_concentrateBelow","value":{{ value }}}'
-
-  zdmc_set_discharge_spread_above:
-    url: "http://<shelly-ip>/rpc/KVS.Set"
-    method: POST
-    content_type: "application/json"
-    payload: '{"key":"zdmc_discharge_spreadAbove","value":{{ value }}}'
-
-  zdmc_set_charge_concentrate_below:
-    url: "http://<shelly-ip>/rpc/KVS.Set"
-    method: POST
-    content_type: "application/json"
-    payload: '{"key":"zdmc_charge_concentrateBelow","value":{{ value }}}'
-
-  zdmc_set_charge_spread_above:
-    url: "http://<shelly-ip>/rpc/KVS.Set"
-    method: POST
-    content_type: "application/json"
-    payload: '{"key":"zdmc_charge_spreadAbove","value":{{ value }}}'
 ```
 
 `value` ist dabei kein Zufallsname – `rest_command` reicht jedes zusätzliche
@@ -1375,57 +1401,9 @@ template:
           - action: rest_command.zdmc_set_damping_factor
             data:
               value: "{{ value }}"
-
-      - name: "Zendure Discharge Concentrate Below"
-        unique_id: zdmc_discharge_concentrate_below
-        min: 100
-        max: 2000
-        step: 50
-        unit_of_measurement: "W"
-        icon: mdi:battery-arrow-down
-        set_value:
-          - action: rest_command.zdmc_set_discharge_concentrate_below
-            data:
-              value: "{{ value }}"
-
-      - name: "Zendure Discharge Spread Above"
-        unique_id: zdmc_discharge_spread_above
-        min: 200
-        max: 2400
-        step: 50
-        unit_of_measurement: "W"
-        icon: mdi:battery-arrow-down
-        set_value:
-          - action: rest_command.zdmc_set_discharge_spread_above
-            data:
-              value: "{{ value }}"
-
-      - name: "Zendure Charge Concentrate Below"
-        unique_id: zdmc_charge_concentrate_below
-        min: 100
-        max: 2000
-        step: 50
-        unit_of_measurement: "W"
-        icon: mdi:battery-arrow-up
-        set_value:
-          - action: rest_command.zdmc_set_charge_concentrate_below
-            data:
-              value: "{{ value }}"
-
-      - name: "Zendure Charge Spread Above"
-        unique_id: zdmc_charge_spread_above
-        min: 200
-        max: 2400
-        step: 50
-        unit_of_measurement: "W"
-        icon: mdi:battery-arrow-up
-        set_value:
-          - action: rest_command.zdmc_set_charge_spread_above
-            data:
-              value: "{{ value }}"
 ```
 
-Alle sieben Entities landen als normale Zahlen-/Schieberegler-Karten im
+Alle drei Entities landen als normale Zahlen-/Schieberegler-Karten im
 Dashboard, ganz ohne `input_number`-Helfer und ohne `automation:`-Block.
 **Hinweis:** Da bewusst kein `state`-Template angegeben ist, laufen die
 Entities im optimistischen Modus (Standardverhalten bei fehlendem `state`)
@@ -1433,3 +1411,7 @@ Entities im optimistischen Modus (Standardverhalten bei fehlendem `state`)
 der Shelly ihn tatsächlich übernommen hat, und ohne Vorbelegung (`initial`)
 direkt nach einem HA-Neustart, bis einmal am Regler gezogen wurde. Der
 zuletzt per KVS gesetzte Wert im Shelly bleibt davon unberührt.
+
+**KVS Store im Shelly**
+
+![alt text](image.png)
