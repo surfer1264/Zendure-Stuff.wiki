@@ -698,10 +698,10 @@ Empfehlung für den Start
 
 | Anzahl Geräte|Bem.|intervall (s)|httptimeout (s)|watchdog (ms)|
 |---|---|---|---|---|
-|1||3000|5|7500|
-|2||3500|5|8750|
+|1||3000|5|6000|
+|2||3500|5|7000|
 |3|default|4000|5|10000|
-|4||4500|5|11250|
+|4||4500|5|10000|
 
 ### 8.4) Fehlerzähler & Benachrichtigung
 
@@ -1015,7 +1015,7 @@ Shelly-Adresse ersetzen):
 
 1️⃣ Parameter `debug: true` setzen
 
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/2ed33bde-ccd8-406f-9233-5b9ffcd7dd8d" />
+<img width="1191" height="643" alt="image" src="https://github.com/user-attachments/assets/2ed33bde-ccd8-406f-9233-5b9ffcd7dd8d" />
 
 **Script starten**
 
@@ -1241,97 +1241,49 @@ curl -X POST "http://<shelly-ip>/rpc/KVS.Set" \
   -d '{"key":"zdmc_dev1_dischargeAllowed","value":1}'
 ```
 
-In Home Assistant lässt sich das analog zu Beispiel 2 über einen
-`input_boolean` + `rest_command` + `automation`-Dreiklang abbilden (Payload
-`{"key":"zdmc_dev1_dischargeAllowed","value":{{ 1 if is_state("input_boolean.zdmc_dev1_discharge_allowed", "on") else 0 }}}`).
+**In Home Assistant** eignet sich dafür ein `rest_command` + `switch`
+(Top-Level-Key `template:`) Duo – ohne separaten Helfer und ohne Automation,
+da der Switch selbst den Aufruf in `turn_on`/`turn_off` auslöst:
+
+```yaml
+rest_command:
+  zdmc_set_dev1_discharge_allowed:
+    url: "http://<shelly-ip>/rpc/KVS.Set"
+    method: POST
+    content_type: "application/json"
+    payload: '{"key":"zdmc_dev1_dischargeAllowed","value":{{ value }}}'
+
+template:
+  - switch:
+      - name: "Zendure SF800 Entladen erlaubt"
+        unique_id: zdmc_dev1_discharge_allowed
+        turn_on:
+          - action: rest_command.zdmc_set_dev1_discharge_allowed
+            data:
+              value: 1
+        turn_off:
+          - action: rest_command.zdmc_set_dev1_discharge_allowed
+            data:
+              value: 0
+```
+
+Den Switch als normale Schalter-/Button-Karte ins Dashboard legen – ein
+Klick löst sofort den KVS-Aufruf aus, keine zusätzliche Automation nötig.
+Für weitere Geräte das Duo duplizieren und `dev1`/`SF800` durch den
+jeweiligen Index/Namen ersetzen (Key, `rest_command`-Name und Switch-Entity
+konsistent halten). **Hinweis:** Da bewusst kein `state`-Template angegeben
+ist, läuft der Switch optimistisch (Standardverhalten bei fehlendem
+`state`) – er zeigt an, was zuletzt geklickt wurde, ohne Rückmeldung, ob
+der Shelly den Wert tatsächlich übernommen hat.
 
 **Anwendungsbeispiel 2: Home Assistant**
 
-1️⃣ `input_number` als Bedienelemente anlegen (z. B. Schieberegler -1000 bis 1000 W):
+Wie in Beispiel 1b: kein separater Helfer und keine Automation nötig. Jede
+Regelgröße bekommt eine `number`-Template-Entity, die den passenden
+`rest_command` direkt in ihrer eigenen `set_value`-Aktion aufruft.
 
-unter /config/zdmc_input_number_helpers.yaml ablegen
-
-```yaml
-# Zendure Multi-Device Controller - KVS Live-Override Helper
-# Einbinden in configuration.yaml, z. B. per:
-# input_number: !include zdmc_input_number_helpers.yaml
-# oder Inhalt direkt unter den bestehenden "input_number:"-Block kopieren.
-
-zdmc_setpoint:
-  name: "Zendure Setpoint"
-  min: -50
-  max: 50
-  step: 10
-  initial: 0
-  unit_of_measurement: "W"
-  icon: mdi:transmission-tower
-
-zdmc_hysteresis:
-  name: "Zendure Hysteresis"
-  min: 0
-  max: 50
-  step: 10
-  initial: 10
-  unit_of_measurement: "W"
-  icon: mdi:sine-wave
-
-zdmc_damping_factor:
-  name: "Zendure Damping Factor"
-  min: 0.1
-  max: 1.0
-  step: 0.1
-  initial: 0.6
-  icon: mdi:speedometer-slow
-
-zdmc_discharge_concentrate_below:
-  name: "Zendure Discharge Concentrate Below"
-  min: 0
-  max: 2000
-  step: 50
-  initial: 2000
-  unit_of_measurement: "W"
-  icon: mdi:battery-arrow-down
-
-zdmc_discharge_spread_above:
-  name: "Zendure Discharge Spread Above"
-  min: 0
-  max: 2400
-  step: 50
-  initial: 2400
-  unit_of_measurement: "W"
-  icon: mdi:battery-arrow-down
-
-zdmc_charge_concentrate_below:
-  name: "Zendure Charge Concentrate Below"
-  min: 0
-  max: 2000
-  step: 50
-  initial: 2000
-  unit_of_measurement: "W"
-  icon: mdi:battery-arrow-up
-
-zdmc_charge_spread_above:
-  name: "Zendure Charge Spread Above"
-  min: 0
-  max: 2400
-  step: 50
-  initial: 2400
-  unit_of_measurement: "W"
-  icon: mdi:battery-arrow-up
-```
-und in configuration yaml aufnehmen
-```
-# in configuration.yaml
-input_number: !include zdmc_input_number_helpers.yaml
-```
-
----
-
-
-2️⃣ Einen `rest_command` anlegen, der die aktuellen Werte an den
-   Shelly weiterreicht:
-
-Anlage in der configuration.yaml (Top-Level-Key `rest_command:`), z. B. so:
+1️⃣ `rest_command` anlegen – ein Befehl pro Wert (in `configuration.yaml`,
+Top-Level-Key `rest_command:`):
 
 ```yaml
 rest_command:
@@ -1339,56 +1291,145 @@ rest_command:
     url: "http://<shelly-ip>/rpc/KVS.Set"
     method: POST
     content_type: "application/json"
-    payload: '{"key":"zdmc_setpoint","value":{{ states("input_number.zdmc_setpoint") }}}'
+    payload: '{"key":"zdmc_setpoint","value":{{ value }}}'
 
   zdmc_set_hysteresis:
     url: "http://<shelly-ip>/rpc/KVS.Set"
     method: POST
     content_type: "application/json"
-    payload: '{"key":"zdmc_hysteresis","value":{{ states("input_number.zdmc_hysteresis") }}}'
+    payload: '{"key":"zdmc_hysteresis","value":{{ value }}}'
 
   zdmc_set_damping_factor:
     url: "http://<shelly-ip>/rpc/KVS.Set"
     method: POST
     content_type: "application/json"
-    payload: '{"key":"zdmc_dampingFactor","value":{{ states("input_number.zdmc_damping_factor") }}}'
+    payload: '{"key":"zdmc_dampingFactor","value":{{ value }}}'
 
   zdmc_set_discharge_concentrate_below:
     url: "http://<shelly-ip>/rpc/KVS.Set"
     method: POST
     content_type: "application/json"
-    payload: '{"key":"zdmc_discharge_concentrateBelow","value":{{ states("input_number.zdmc_discharge_concentrate_below") }}}'
+    payload: '{"key":"zdmc_discharge_concentrateBelow","value":{{ value }}}'
 
   zdmc_set_discharge_spread_above:
     url: "http://<shelly-ip>/rpc/KVS.Set"
     method: POST
     content_type: "application/json"
-    payload: '{"key":"zdmc_discharge_spreadAbove","value":{{ states("input_number.zdmc_discharge_spread_above") }}}'
+    payload: '{"key":"zdmc_discharge_spreadAbove","value":{{ value }}}'
 
   zdmc_set_charge_concentrate_below:
     url: "http://<shelly-ip>/rpc/KVS.Set"
     method: POST
     content_type: "application/json"
-    payload: '{"key":"zdmc_charge_concentrateBelow","value":{{ states("input_number.zdmc_charge_concentrate_below") }}}'
+    payload: '{"key":"zdmc_charge_concentrateBelow","value":{{ value }}}'
 
   zdmc_set_charge_spread_above:
     url: "http://<shelly-ip>/rpc/KVS.Set"
     method: POST
     content_type: "application/json"
-    payload: '{"key":"zdmc_charge_spreadAbove","value":{{ states("input_number.zdmc_charge_spread_above") }}}'
+    payload: '{"key":"zdmc_charge_spreadAbove","value":{{ value }}}'
 ```
 
---- 
+`value` ist dabei kein Zufallsname – `rest_command` reicht jedes zusätzliche
+Datenfeld aus dem Aktionsaufruf 1:1 als Template-Variable in den `payload`
+durch (siehe Schritt 2, `data: value: ...`).
 
-3️⃣  Eine Automation, die bei jeder Änderung des Sliders den `rest_command`
-   auslöst:
+2️⃣ `number`-Template-Entities anlegen (Top-Level-Key `template:`), je eine
+pro Regelgröße, mit sinnvollen Slider-Grenzen (die eigentliche Absicherung
+bleibt aber die KVS-Validierung im Script selbst, siehe Kapitel 4/8.9):
 
 ```yaml
-automation:
-  - alias: "Zendure Sollwert an Shelly uebertragen"
-    trigger:
-      - platform: state
-        entity_id: input_number.zdmc_setpoint
-    action:
-      - service: rest_command.zdmc_set_setpoint
+template:
+  - number:
+      - name: "Zendure Setpoint"
+        unique_id: zdmc_setpoint
+        min: -1000
+        max: 1000
+        step: 10
+        unit_of_measurement: "W"
+        icon: mdi:transmission-tower
+        set_value:
+          - action: rest_command.zdmc_set_setpoint
+            data:
+              value: "{{ value }}"
+
+      - name: "Zendure Hysteresis"
+        unique_id: zdmc_hysteresis
+        min: 0
+        max: 100
+        step: 10
+        unit_of_measurement: "W"
+        icon: mdi:sine-wave
+        set_value:
+          - action: rest_command.zdmc_set_hysteresis
+            data:
+              value: "{{ value }}"
+
+      - name: "Zendure Damping Factor"
+        unique_id: zdmc_damping_factor
+        min: 0.1
+        max: 1.0
+        step: 0.1
+        icon: mdi:speedometer-slow
+        set_value:
+          - action: rest_command.zdmc_set_damping_factor
+            data:
+              value: "{{ value }}"
+
+      - name: "Zendure Discharge Concentrate Below"
+        unique_id: zdmc_discharge_concentrate_below
+        min: 100
+        max: 2000
+        step: 50
+        unit_of_measurement: "W"
+        icon: mdi:battery-arrow-down
+        set_value:
+          - action: rest_command.zdmc_set_discharge_concentrate_below
+            data:
+              value: "{{ value }}"
+
+      - name: "Zendure Discharge Spread Above"
+        unique_id: zdmc_discharge_spread_above
+        min: 200
+        max: 2400
+        step: 50
+        unit_of_measurement: "W"
+        icon: mdi:battery-arrow-down
+        set_value:
+          - action: rest_command.zdmc_set_discharge_spread_above
+            data:
+              value: "{{ value }}"
+
+      - name: "Zendure Charge Concentrate Below"
+        unique_id: zdmc_charge_concentrate_below
+        min: 100
+        max: 2000
+        step: 50
+        unit_of_measurement: "W"
+        icon: mdi:battery-arrow-up
+        set_value:
+          - action: rest_command.zdmc_set_charge_concentrate_below
+            data:
+              value: "{{ value }}"
+
+      - name: "Zendure Charge Spread Above"
+        unique_id: zdmc_charge_spread_above
+        min: 200
+        max: 2400
+        step: 50
+        unit_of_measurement: "W"
+        icon: mdi:battery-arrow-up
+        set_value:
+          - action: rest_command.zdmc_set_charge_spread_above
+            data:
+              value: "{{ value }}"
 ```
+
+Alle sieben Entities landen als normale Zahlen-/Schieberegler-Karten im
+Dashboard, ganz ohne `input_number`-Helfer und ohne `automation:`-Block.
+**Hinweis:** Da bewusst kein `state`-Template angegeben ist, laufen die
+Entities im optimistischen Modus (Standardverhalten bei fehlendem `state`)
+– der angezeigte Wert ist der zuletzt eingestellte, ohne Rückmeldung, ob
+der Shelly ihn tatsächlich übernommen hat, und ohne Vorbelegung (`initial`)
+direkt nach einem HA-Neustart, bis einmal am Regler gezogen wurde. Der
+zuletzt per KVS gesetzte Wert im Shelly bleibt davon unberührt.
