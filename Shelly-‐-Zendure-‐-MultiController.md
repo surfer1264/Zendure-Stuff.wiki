@@ -251,6 +251,21 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 `CONFIG.devices` muss mindestens `ip` gesetzt werden. Alle anderen Werte sind
 optional und mit sinnvollen Standardwerten vorbelegt.
 
+Um Konfigurationsfehler zu vermeiden, werden folgende Validierungen durchgeführt und ggf. Werte bei Regelverstoß angepasst
+**Plausibilitätsprüfungen (CONFIG-Validierung beim Start)**
+
+| Parameter | Regel | Korrektur bei Verstoß |
+|---|---|---|
+| `interval` | ≥ 2500 ms | auf `2500` gesetzt |
+| `watchdog` | ≥ 2.5 × `interval` | auf `2.5 × interval` gesetzt |
+| `dampingFactor` | zwischen `0.1` und `1` | auf `0.1` bzw. `1` geklemmt |
+| `concentrateBelow` (discharge/charge) | ≥ `100` | auf `100` gesetzt |
+| `spreadAbove` (discharge/charge) | ≥ `200` | auf `200` gesetzt |
+| `concentrateBelow` vs. `spreadAbove` | `concentrateBelow` <= `spreadAbove` | `spreadAbove = concentrateBelow + 100` |
+| `reverseStartupPower` vs. `reverseStopPower` | `reverseStartupPower` >= `reverseStopPower` | `reverseStartupPower = reverseStopPower + 10` |
+
+Die Korrekturen laufen einmalig beim Start (`checkBand()`-Funktion + einzelne Checks) und zusätzlich erneut nach jedem Live-Override über die KVS (falls per KVS nur eine Seite eines Paares geändert wird). Die gültigen Endwerte werden im Start-Banner angezeigt, daher gibt es im Validierungsblock selbst keine eigenen Log-Ausgaben.
+
 ### 4a) gridSource / Smartmeterkonfiguration
 
 Siehe Kapitel 5
