@@ -40,6 +40,7 @@ Zendure-Geräten im lokalen Netz.
     - [8.6) SoC-Grenzwert-Synchronisierung beim Start](#86-soc-grenzwert-synchronisierung-beim-start)
     - [8.7) Startprotokoll (Banner)](#87-startprotokoll-banner)
     - [8.8) Zeitlich gekoppelte Hysterese (spread → single)](#88-zeitlich-gekoppelte-hysterese-spread--single)
+    - [8.9) Plausibilitätsprüfungen (CONFIG-Validierung)](#89-plausibilitätsprüfungen-config-validierung)
   - [9) Ablauf der Regelung (Diagramm)](#9-ablauf-der-regelung-diagramm)
   - [10) Hinweis: Performance, Grenzen und Status-Prüfung des Shelly](#10-hinweis-performance-grenzen-und-status-prüfung-des-shelly)
     - [10.1) Debug](#101-debug)
@@ -62,6 +63,7 @@ Zendure-Geräten im lokalen Netz.
   - maximale Leistung je Gerät
   - Minimale und Maximale Soc-Einstellung mit Übergabe an die Solarflows
   - AC-Laden/Überschussladen aktivierbar (reverse: false)
+  - Entladen pro Gerät sperrbar, um z. B. das Laden zu priorisieren (dischargeAllowed: false)
   - Ladeleistung einstellbar
   - Benachrichtigungsfunktion aktivierbar (Signal, Whatsapp...über Callmebot)
 
@@ -126,6 +128,11 @@ Was die Regelung kann:
 - **Laden vom Netz ist optional und pro Gerät einzeln freischaltbar**
   (`reverse: true/false`); Geräte mit `reverse:false` werden nie zum Laden
   herangezogen.
+- **Entladen ist optional und pro Gerät einzeln sperrbar**
+  (`dischargeAllowed: true/false`); Geräte mit `false` werden nie zum Entladen
+  herangezogen, können aber weiterhin (bei `reverse:true`) laden – z. B. um
+  ein Gerät gezielt fürs Laden zu reservieren. Zur Laufzeit per KVS
+  umschaltbar (Kapitel 13).
 - **SoC Balancing, Ausgleich** zwischen mehreren Geräten im
   Konzentrationsmodus: Ein dauerhafter, ausreichend großer SOC-Vorsprung eines
   anderen Geräts führt zu einem Wechsel des aktiven Geräts.
@@ -218,6 +225,7 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | | `minSoc` | 15–18 % (Beispiel) | Unterhalb dieses Ladezustands wird **dieses Gerät** von der Entlade-Verteilung ausgeschlossen (Gewicht 0, siehe Kapitel 6a). Pendant zum globalen `minSoc` der Einzelgerät-Version, jetzt individuell pro Gerät einstellbar. |
 | | `maxOutput` | 800 W | Maximale Entlade-/Exportleistung dieses Geräts – Kappungsgrenze in Konzentrations- und Verteilmodus. |
 | | `minOutput` | 35 W | Mindest-Ausgabewert für dieses Gerät, sobald ihm überhaupt ein positiver Anteil zugewiesen wird (verhindert ineffiziente Kleinstwerte). |
+| | `dischargeAllowed` | `true` | Darf dieses Gerät entladen/exportieren? Geräte mit `false` erhalten in der Entlade-Gewichtung immer 0 und werden nie herangezogen (z. B. um das Laden dieses Geräts zu priorisieren). Laden (`reverse`) bleibt davon unberührt. Zur Laufzeit per KVS umschaltbar, siehe Kapitel 13. |
 | | `reverse` | `false` | Darf dieses Gerät gezielt aus dem Netz geladen werden? Geräte mit `false` erhalten in der Lade-Gewichtung immer 0 und werden nie herangezogen. |
 | | `maxSoc` | 100 % | Obergrenze für das Laden aus dem Netz **dieses Geräts**: ab diesem SOC wird der Ladezweig für dieses Gerät gesperrt (Gewicht 0). Pendant zum globalen `maxSoc` der Einzelgerät-Version, jetzt pro Gerät. Wird zusätzlich beim Start als `socSet` an die Geräte-Firmware synchronisiert (siehe Kapitel 8.6). |
 | | `maxInputPower` | z. B. 1200–2400 W | Maximale Ladeleistung vom Netz für dieses Gerät. |
@@ -258,14 +266,14 @@ Um Konfigurationsfehler zu vermeiden, werden folgende Validierungen durchgeführ
 | Parameter | Regel | Korrektur bei Verstoß |
 |---|---|---|
 | `interval` | ≥ 2500 ms | auf `2500` gesetzt |
-| `watchdog` | ≥ 2.5 × `interval` | auf `2.5 × interval` gesetzt |
+| `watchdog` | ≥ 2 × `interval` | auf `2 × interval` gesetzt |
 | `dampingFactor` | zwischen `0.1` und `1` | auf `0.1` bzw. `1` geklemmt |
 | `concentrateBelow` (discharge/charge) | ≥ `100` | auf `100` gesetzt |
 | `spreadAbove` (discharge/charge) | ≥ `200` | auf `200` gesetzt |
 | `concentrateBelow` vs. `spreadAbove` | `concentrateBelow` <= `spreadAbove` | `spreadAbove = concentrateBelow + 100` |
-| `reverseStartupPower` vs. `reverseStopPower` | `reverseStartupPower` >= `reverseStopPower` | `reverseStartupPower = reverseStopPower + 10` |
+| `reverseStartupPower` vs. `reverseStopPower` | `reverseStartupPower` > `reverseStopPower` | `reverseStartupPower = reverseStopPower + 10` |
 
-Die Korrekturen laufen einmalig beim Start (`checkBand()`-Funktion + einzelne Checks) und zusätzlich erneut nach jedem Live-Override über die KVS (falls per KVS nur eine Seite eines Paares geändert wird). Die gültigen Endwerte werden im Start-Banner angezeigt, daher gibt es im Validierungsblock selbst keine eigenen Log-Ausgaben.
+Details zur technischen Umsetzung dieser Prüfungen: siehe Kapitel 8.9.
 
 ### 4a) gridSource / Smartmeterkonfiguration
 
@@ -435,9 +443,12 @@ gridSourceInvert: false   // erstmal so lassen
 
 ### 6a) Entladen
 
-1. Für jedes verfügbare Gerät wird ein **Gewicht** berechnet:
-   `SOC − minSoc`. Ein Gerät bei oder unter `minSoc` bekommt Gewicht 0 und
-   wird von der Verteilung automatisch ausgeschlossen.
+1. Nur Geräte mit `dischargeAllowed: true` (Standard) nehmen überhaupt teil;
+   Geräte mit `false` bekommen automatisch Gewicht 0 und werden nie zum
+   Entladen herangezogen – unabhängig vom SOC. Für jedes übrige, verfügbare
+   Gerät wird ein **Gewicht** berechnet: `SOC − minSoc`. Ein Gerät bei oder
+   unter `minSoc` bekommt ebenfalls Gewicht 0 und wird von der Verteilung
+   automatisch ausgeschlossen.
 2. Anhand des kombinierten Ziel-Werts wird entschieden, ob **ein einzelnes
    Gerät** (Konzentrationsmodus) oder **alle verfügbaren Geräte gemeinsam**
    (Verteilmodus) angesprochen werden – siehe Kapitel 7 für die genaue
@@ -687,10 +698,10 @@ Empfehlung für den Start
 
 | Anzahl Geräte|Bem.|intervall (s)|httptimeout (s)|watchdog (ms)|
 |---|---|---|---|---|
-|1||3000|5|6000|
-|2||3500|5|7000|
+|1||3000|5|7500|
+|2||3500|5|8750|
 |3|default|4000|5|10000|
-|4||4500|5|10000|
+|4||4500|5|11250|
 
 ### 8.4) Fehlerzähler & Benachrichtigung
 
@@ -793,15 +804,18 @@ SoC-Grenzwert-Properties des Zendure-Geräts:
 ### 8.7) Startprotokoll (Banner)
 
 Beim Scriptstart werden alle aktiven Konfigurationswerte einmalig ins Log
-geschrieben – u. a. Geräteliste (Label, IP, `minSoc`, `maxOutput`,
-`minOutput`, Lade-vom-Netz-Status inkl. `maxInputPower`/`maxSoc`,
-DRYRUN-Kennzeichnung), Grid-Quelle (bei `remote` inkl. IP, bei `http_json`
-inkl. URL/Feldname/Invert-Status), Intervall, Watchdog, HTTP-Timeout,
-Sollwert, Hysterese, Dämpfungsfaktor, Verteil-Schwellen für Entladen und
-Laden, Ausgleichs-Schwelle, Reverse-Start/Stop-Werte, Fehlerschwelle,
-Debug- und Signal-Status. Die Ausgabe erfolgt zeilenweise über eine leicht
-zeitversetzte Timer-Kette (`printBannerLine`, 150 ms Abstand), um
-Truncation/Verlust einzelner Zeilen in der Shelly-Konsole zu vermeiden.
+geschrieben – u. a. Geräteliste (Array-Index als `[devN]`, Label, IP,
+Entladen-Status (`dischargeAllowed`), `minSoc`, `maxOutput`, `minOutput`,
+Lade-vom-Netz-Status inkl. `maxInputPower`/`maxSoc`, DRYRUN-Kennzeichnung),
+Grid-Quelle (bei `remote` inkl. IP, bei `http_json` inkl.
+URL/Feldname/Invert-Status), Intervall, Watchdog, HTTP-Timeout, Sollwert,
+Hysterese, Dämpfungsfaktor, Verteil-Schwellen für Entladen und Laden,
+Ausgleichs-Schwelle, Reverse-Start/Stop-Werte, Fehlerschwelle, Debug- und
+Signal-Status. Der `[devN]`-Index im Banner entspricht dem Array-Index in
+`CONFIG.devices` und damit dem `N` in den per-Geräte-KVS-Keys
+(`zdmc_devN_...`, siehe Kapitel 13). Die Ausgabe erfolgt zeilenweise über
+eine leicht zeitversetzte Timer-Kette (`printBannerLine`, 150 ms Abstand),
+um Truncation/Verlust einzelner Zeilen in der Shelly-Konsole zu vermeiden.
 
 Reihenfolge beim Start:
 
@@ -856,6 +870,47 @@ fällt danach wieder auf 1800 W zurück: Der Zähler zählt ab hier weiter bei 3
 – nach weiteren 15 Zyklen (45 insgesamt) erfolgt der Wechsel auf `"single"`.
 Wäre das Ziel stattdessen kurz auf 2500 W gestiegen (über `spreadAbove`),
 hätte der Zähler auf 0 zurückgesetzt und wäre komplett neu gestartet.
+
+### 8.9) Plausibilitätsprüfungen (CONFIG-Validierung)
+
+Damit ein Tippfehler oder eine unglückliche Werte-Kombination in `CONFIG`
+nicht zu einer instabilen oder dauerschreibenden Regelung führt, prüft das
+Script beim Start eine Reihe von Werten und korrigiert sie bei Bedarf
+automatisch (Tabelle siehe Kapitel 4). Zwei Punkte dazu im Detail:
+
+- **`concentrateBelow`/`spreadAbove` bekommen bei Verstoß einen Abstand von
+  mindestens 100 W** (`spreadAbove = concentrateBelow + 100`), statt beide
+  Werte einfach gleichzusetzen. Grund: Zwischen beiden Schwellen liegt die in
+  Kapitel 7/8.8 beschriebene Totzone, die den Moduswechsel `spread`↔`single`
+  vor Flackern schützt. Wären beide Werte identisch, gäbe es keine Totzone
+  mehr.
+- **`reverseStartupPower`/`reverseStopPower` funktionieren nach demselben
+  Prinzip**: Statt `reverseStopPower` bei Verstoß einfach auf
+  `reverseStartupPower` abzusenken, wird stattdessen `reverseStartupPower`
+  auf `reverseStopPower + 10` angehoben – der konfigurierte Stop-Wert bleibt
+  dadurch erhalten, und es bleibt ein Mindestabstand zwischen Start- und
+  Stop-Schwelle bestehen (siehe Kapitel 6b).
+
+**Ablauf:** Die Prüfungen laufen einmalig beim Start (eigene Funktion
+`checkBand()` für das `concentrateBelow`/`spreadAbove`-Paar, plus einzelne
+`if`-Checks für die übrigen Werte) und – für die per KVS überschreibbaren
+Werte (`dampingFactor`, `concentrateBelow`, `spreadAbove`) – erneut nach
+jedem Zyklus, sobald ein Live-Override angewendet wurde. Das verhindert,
+dass ein per KVS nur einseitig geänderter Wert (z. B. nur
+`concentrateBelow` hochgesetzt, `spreadAbove` unverändert) eine ungültige
+Kombination erzeugt.
+
+**Kein eigenes Logging:** Der Validierungsblock selbst gibt keine
+Korrektur-Meldungen aus – die jeweils gültigen Endwerte sind ohnehin im
+Start-Banner (Kapitel 8.7) sichtbar.
+
+**KVS-Override und Validierung sind getrennte, aufeinanderfolgende Schritte:**
+Für Live-Overrides gelten dieselben Wertebereiche wie beim Start – ein Wert
+außerhalb des gültigen Bereichs wird vom KVS-Override direkt **verworfen**
+(der zuletzt gültige `CONFIG`-Wert bleibt bestehen, siehe Kapitel 13), statt
+wie beim Start automatisch geklemmt zu werden. Nur die Paar-Prüfungen
+(`concentrateBelow`/`spreadAbove`, s. o.) laufen nach jedem Override
+zusätzlich erneut.
 
 ---
 
@@ -960,7 +1015,7 @@ Shelly-Adresse ersetzen):
 
 1️⃣ Parameter `debug: true` setzen
 
-<img width="1191" height="643" alt="image" src="https://github.com/user-attachments/assets/2ed33bde-ccd8-406f-9233-5b9ffcd7dd8d" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/2ed33bde-ccd8-406f-9233-5b9ffcd7dd8d" />
 
 **Script starten**
 
@@ -1048,6 +1103,7 @@ label: "SF2400AC1", // short name, used in logs/messages
   minSoc: 15,               // no discharge below this SOC (%)
   maxOutput: 2400,           // max discharge/export power (W)
   minOutput: 35,            // don't bother writing values below this (W)
+  dischargeAllowed: true,   // may this device discharge/export at all?
 
   reverse: true,            // may this device charge from the grid?
   maxSoc: 100,               // no charging from grid at/above this SOC (%)
@@ -1062,6 +1118,7 @@ label: "SF2400AC1", // short name, used in logs/messages
   minSoc: 15,
   maxOutput: 2400,
   minOutput: 35,
+  dischargeAllowed: true,
 
   reverse: true,           // this device is never charged from the grid
   maxSoc: 100,
@@ -1076,6 +1133,7 @@ label: "SF2400AC1", // short name, used in logs/messages
   minSoc: 15,
   maxOutput: 2400,
   minOutput: 35,
+  dischargeAllowed: true,
 
   reverse: true,           // this device is never charged from the grid
   maxSoc: 100,
@@ -1118,10 +1176,11 @@ Um diese Funktionen zu nutze, muss folgende Version installiert werden. Diese is
 
 [Download KVS Variante](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi_kvs.js)
 
-Sieben Werte lassen sich **ohne Neustart und ohne Code-Änderung** von außen
-überschreiben – über den eingebauten Key-Value-Store (KVS) des Shelly. Das
-Script liest die passenden Keys zu Beginn jedes Zyklus und übernimmt gültige
-Werte sofort in `CONFIG`; ist KVS nicht erreichbar oder ein Key ungültig,
+Sieben globale Werte plus ein Wert **pro Gerät** lassen sich **ohne Neustart
+und ohne Code-Änderung** von außen überschreiben – über den eingebauten
+Key-Value-Store (KVS) des Shelly. Das Script liest die passenden Keys zu
+Beginn jedes Zyklus und übernimmt gültige Werte sofort in `CONFIG`; ist KVS
+nicht erreichbar oder ein Key ungültig (außerhalb des Gültigkeitsbereichs),
 bleibt der zuletzt gültige Wert unverändert – die Regelung läuft immer
 unbeeinflusst weiter. Technischer Hintergrund, Validierung und
 Fehlerbehandlung: siehe Kapitel 8.9.
@@ -1130,11 +1189,17 @@ Fehlerbehandlung: siehe Kapitel 8.9.
 |---|---|---|
 | `zdmc_setpoint` | `CONFIG.setpoint` | beliebige Zahl (W) |
 | `zdmc_hysteresis` | `CONFIG.hysteresis` | ≥ 0 (W) |
-| `zdmc_dampingFactor` | `CONFIG.dampingFactor` | 0 < x ≤ 1 (> 1 wird automatisch auf 1 gekappt) |
-| `zdmc_discharge_concentrateBelow` | `CONFIG.discharge.concentrateBelow` | ≥ 0 (W) |
-| `zdmc_discharge_spreadAbove` | `CONFIG.discharge.spreadAbove` | ≥ 0 (W) |
-| `zdmc_charge_concentrateBelow` | `CONFIG.charge.concentrateBelow` | ≥ 0 (W) |
-| `zdmc_charge_spreadAbove` | `CONFIG.charge.spreadAbove` | ≥ 0 (W) |
+| `zdmc_dampingFactor` | `CONFIG.dampingFactor` | 0,1 ≤ x ≤ 1 (Werte außerhalb werden verworfen, letzter gültiger Wert bleibt bestehen) |
+| `zdmc_discharge_concentrateBelow` | `CONFIG.discharge.concentrateBelow` | ≥ 100 (W) |
+| `zdmc_discharge_spreadAbove` | `CONFIG.discharge.spreadAbove` | ≥ 200 (W) |
+| `zdmc_charge_concentrateBelow` | `CONFIG.charge.concentrateBelow` | ≥ 100 (W) |
+| `zdmc_charge_spreadAbove` | `CONFIG.charge.spreadAbove` | ≥ 200 (W) |
+| `zdmc_devN_dischargeAllowed` | `CONFIG.devices[N].dischargeAllowed` | `0` oder `1` – `N` = Array-Index des Geräts (siehe `[devN]` im Start-Banner, Kapitel 8.7). Ein Key pro Gerät, z. B. `zdmc_dev0_dischargeAllowed`, `zdmc_dev1_dischargeAllowed`, ... |
+
+Bei den beiden `concentrateBelow`/`spreadAbove`-Paaren wird zusätzlich nach
+jedem Override erneut geprüft, dass `spreadAbove` mindestens 100 W über
+`concentrateBelow` liegt (siehe Kapitel 8.9) – falls nicht, wird
+`spreadAbove` automatisch angepasst.
 
 **Anwendungsbeispiel 1: Sollwert per curl setzen**
 
@@ -1155,6 +1220,30 @@ curl "http://<shelly-ip>/rpc/KVS.Get?key=zdmc_setpoint"
 
 Spätestens im nächsten Regelzyklus wird der neue Sollwert übernommen
 (sichtbar auch im Shelly-Log).
+
+**Anwendungsbeispiel 1b: Ein Gerät gezielt vom Entladen ausschließen**
+
+Den Array-Index `N` des gewünschten Geräts vorher im Start-Banner ablesen
+(`[devN]`-Präfix vor dem Label, Kapitel 8.7). Beispiel: Gerät mit Index `1`
+(z. B. "SF800") soll nicht mehr entladen, aber weiter laden dürfen:
+
+```bash
+curl -X POST "http://<shelly-ip>/rpc/KVS.Set" \
+  -H "Content-Type: application/json" \
+  -d '{"key":"zdmc_dev1_dischargeAllowed","value":0}'
+```
+
+Wieder freigeben:
+
+```bash
+curl -X POST "http://<shelly-ip>/rpc/KVS.Set" \
+  -H "Content-Type: application/json" \
+  -d '{"key":"zdmc_dev1_dischargeAllowed","value":1}'
+```
+
+In Home Assistant lässt sich das analog zu Beispiel 2 über einen
+`input_boolean` + `rest_command` + `automation`-Dreiklang abbilden (Payload
+`{"key":"zdmc_dev1_dischargeAllowed","value":{{ 1 if is_state("input_boolean.zdmc_dev1_discharge_allowed", "on") else 0 }}}`).
 
 **Anwendungsbeispiel 2: Home Assistant**
 
@@ -1303,4 +1392,3 @@ automation:
     action:
       - service: rest_command.zdmc_set_setpoint
 ```
-
