@@ -1,3 +1,8 @@
+Nochbausführlicher:
+https://github.com/Kieft-C/Zendure-BKW-PV/wiki/Installation-Zendure-Home-Assistant-integration-%E2%80%93-Tutorial
+
+In kurz hier
+
 **INFO**
 - ab HA Core 2026.2.0 funktioniert nur Z-HA ab Version 1.2.5
 
