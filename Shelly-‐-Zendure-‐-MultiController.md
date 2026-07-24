@@ -1019,7 +1019,7 @@ Shelly-Adresse ersetzen):
 
 1️⃣ Parameter `debug: true` setzen
 
-<img width="1191" height="643" alt="image" src="https://github.com/user-attachments/assets/2ed33bde-ccd8-406f-9233-5b9ffcd7dd8d" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/2ed33bde-ccd8-406f-9233-5b9ffcd7dd8d" />
 
 **Script starten**
 
