@@ -278,9 +278,9 @@ Um Konfigurationsfehler zu vermeiden, werden folgende Validierungen durchgeführ
 | `spreadAbove` (discharge/charge) | ≥ `50` | auf `50` gesetzt |
 | `concentrateBelow` vs. `spreadAbove` | `concentrateBelow` <= `spreadAbove` | `spreadAbove = concentrateBelow + 10` |
 | `reverseStartupPower` vs. `reverseStopPower` | `reverseStartupPower` > `reverseStopPower` | `reverseStartupPower = reverseStopPower + 10` |
-|`setpoint` | -50 < setpoint < 50 | -50 = setpoint = 50|
-|`hysterese` |  5 < hysterese < 50 | 5 = hysterese = 50|
-|`socMargin` |  3 < socMargin < 25 | 3 = socMargin = 35|
+|`setpoint` | -50 < `setpoint `< 50 | -50 = `setpoint `= 50|
+|`hysterese` |  5 < `hysterese `< 50 | 5 = `hysterese `= 50|
+|`socMargin` |  3 < `socMargin `< 25 | 3 = `socMargin `= 35|
 
 Details zur technischen Umsetzung dieser Prüfungen: siehe Kapitel 8.9.
 
