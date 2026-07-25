@@ -269,6 +269,8 @@ optional und mit sinnvollen Standardwerten vorbelegt.
 Um Konfigurationsfehler zu vermeiden, werden folgende Validierungen & ggf. Korrekturen durchgeführt um Parameter in sinnvolle Wertebereich zu bringen.
 Die Regel in folgender Tabelle beschreibt den gültigen Wertebereich. Wird dagegen verstoßen, werden die Parameter auf die jeweiligen Grenzen gesetzt.
 
+⚠️ Die Validierung findet nur beim Start statt.
+
 | Parameter | Regel | Korrektur bei Verstoß |
 |---|---|---|
 | `interval` | ≥ 2500 ms | auf `2500` gesetzt |
