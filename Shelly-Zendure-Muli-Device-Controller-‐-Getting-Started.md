@@ -98,6 +98,8 @@ Entweder die Standardwerte (erstmal) verwenden (für den Start Gut Genug), oder
 - Signal-/WhatsApp-Benachrichtigung – [Kapitel 8.5](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#85-signal-benachrichtigung-callmebot--inkl-whatsapp)
 - Live-Override der Regelparameter per KVS (z. B. Home Assistant) – [Kapitel 13](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#13-live-override-der-regelparameter-per-kvs-z-b-home-assistant)
 
+---
+
 ### Wie gehts dem Shelly?
 
 **Befehle zur Statusprüfung** (im Browser aufrufen, `<IP>` durch die
