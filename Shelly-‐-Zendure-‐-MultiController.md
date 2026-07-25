@@ -53,7 +53,7 @@ Zendure-Geräten im lokalen Netz.
 
 **In Kürze**
 
-- **Install & Run:** Pro Gerät nur die IP-Adresse in `CONFIG.devices[]` eintragen – und die Grundeinstellungen pro Gerät, wie SoC-Grenzen und Leistungswerte, alles andere ist sinnvoll voreingestellt. [Download Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi.js)
+- **Install & Run:** Pro Gerät nur die IP-Adresse in `CONFIG.devices[]` eintragen – und die Grundeinstellungen pro Gerät, wie SoC-Grenzen und Leistungswerte, alles andere ist sinnvoll voreingestellt. [Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi_kvs.js)
 - Konfigurierbar ist aber z.B.:
   - Sollwert
   - Hysterese
@@ -186,7 +186,7 @@ Was die Regelung kann:
 
 ## 4) Konfiguration
 
-[Download Script](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi.js)
+[Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi_kvs.js)
 
 ℹ️ INFO: [Wie das mit den Scripte im Shelly funktioniert](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen#wie-das-mit-den-scripten-funktioniert)
 
@@ -1183,7 +1183,7 @@ reverseStopPower: 10,
 
 Um diese Funktionen zu nutzen, muss folgende Version installiert werden. Diese ist gedacht für User, die Einfluss auf die Regelparameter nehmen wollen, ohne die Shelly Konfiguration im Script erneuern zu müssen, sozusagen "online" "on the fly"
 
-[Download KVS Variante](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi_kvs.js)
+[Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi_kvs.js)
 
 Drei globale Werte plus zwei Werte **pro Gerät** lassen sich **ohne Neustart
 und ohne Code-Änderung** von außen überschreiben – über den eingebauten
