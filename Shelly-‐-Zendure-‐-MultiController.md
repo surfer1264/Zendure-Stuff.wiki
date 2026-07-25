@@ -1181,7 +1181,9 @@ reverseStopPower: 10,
 
 ## 13) Live-Override der Regelparameter per KVS (z. B. Home Assistant)
 
-Um diese Funktionen zu nutzen, muss folgende Version installiert werden. Diese ist gedacht für User, die Einfluss auf die Regelparameter nehmen wollen, ohne die Shelly Konfiguration im Script erneuern zu müssen, sozusagen "online" "on the fly"
+**KVS = Key-Value Store**
+
+...ist gedacht für User, die Einfluss auf die Regelparameter nehmen wollen, ohne die Shelly Konfiguration im Script erneuern zu müssen, sozusagen "online" "on the fly"
 
 [Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi_kvs.js)
 
