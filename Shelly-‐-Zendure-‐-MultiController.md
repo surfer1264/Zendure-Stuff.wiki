@@ -18,7 +18,7 @@ Zendure-Geräten im lokalen Netz.
   - [2) Möglichkeiten und Flexibilität](#2-möglichkeiten-und-flexibilität)
   - [3) Voraussetzungen](#3-voraussetzungen)
   - [4) Konfiguration](#4-konfiguration)
-    - [4a) gridSource / Smartmeterkonfiguration](#4a-gridsource--smartmeterkonfiguration)
+    - [4a) Plausibilitätsprüfungen (CONFIG-Validierung beim Start)](#4a-gridsource--smartmeterkonfiguration)
     - [4b) Mehrere Solarflow-Geräte einpflegen](#4b-mehrere-solarflow-geräte-einpflegen)
     - [4c) Testmodus: `dryRun`](#4c-testmodus-dryrun)
   - [5) Smartmeter Anbindung - Die drei Grid-Quellen im Überblick](#5-smartmeter-anbindung---die-drei-grid-quellen-im-überblick)
@@ -40,7 +40,6 @@ Zendure-Geräten im lokalen Netz.
     - [8.6) SoC-Grenzwert-Synchronisierung beim Start](#86-soc-grenzwert-synchronisierung-beim-start)
     - [8.7) Startprotokoll (Banner)](#87-startprotokoll-banner)
     - [8.8) Zeitlich gekoppelte Hysterese (spread → single)](#88-zeitlich-gekoppelte-hysterese-spread--single)
-    - [8.9) Plausibilitätsprüfungen (CONFIG-Validierung)](#89-plausibilitätsprüfungen-config-validierung)
   - [9) Ablauf der Regelung (Diagramm)](#9-ablauf-der-regelung-diagramm)
   - [10) Hinweis: Performance, Grenzen und Status-Prüfung des Shelly](#10-hinweis-performance-grenzen-und-status-prüfung-des-shelly)
     - [10.1) Debug](#101-debug)
@@ -265,9 +264,9 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 `CONFIG.devices` muss mindestens `ip` gesetzt werden. Alle anderen Werte sind
 optional und mit sinnvollen Standardwerten vorbelegt.
 
-Um Konfigurationsfehler zu vermeiden, werden folgende Validierungen durchgeführt und ggf. Werte bei Regelverstoß angepasst.
+### 4a) Plausibilitätsprüfungen (CONFIG-Validierung beim Start)
 
-**Plausibilitätsprüfungen (CONFIG-Validierung beim Start)**
+Um Konfigurationsfehler zu vermeiden, werden folgende Validierungen durchgeführt und ggf. Werte bei Regelverstoß angepasst.
 
 | Parameter | Regel | Korrektur bei Verstoß |
 |---|---|---|
@@ -282,11 +281,9 @@ Um Konfigurationsfehler zu vermeiden, werden folgende Validierungen durchgeführ
 |`hysterese` |  5 < `hysterese `< 50 | 5 = `hysterese `= 50|
 |`socMargin` |  3 < `socMargin `< 25 | 3 = `socMargin `= 35|
 
-Details zur technischen Umsetzung dieser Prüfungen: siehe Kapitel 8.9.
-
-### 4a) gridSource / Smartmeterkonfiguration
-
-Siehe Kapitel 5
+**Kein eigenes Logging:** Der Validierungsblock selbst gibt keine
+Korrektur-Meldungen aus – die jeweils gültigen Endwerte sind ohnehin im
+Start-Banner (Kapitel 8.7) sichtbar.
 
 ### 4b) Mehrere Solarflow-Geräte einpflegen
 
@@ -880,47 +877,6 @@ fällt danach wieder auf 1800 W zurück: Der Zähler zählt ab hier weiter bei 3
 – nach weiteren 15 Zyklen (45 insgesamt) erfolgt der Wechsel auf `"single"`.
 Wäre das Ziel stattdessen kurz auf 2500 W gestiegen (über `spreadAbove`),
 hätte der Zähler auf 0 zurückgesetzt und wäre komplett neu gestartet.
-
-### 8.9) Plausibilitätsprüfungen (CONFIG-Validierung)
-
-Damit ein Tippfehler oder eine unglückliche Werte-Kombination in `CONFIG`
-nicht zu einer instabilen oder dauerschreibenden Regelung führt, prüft das
-Script beim Start eine Reihe von Werten und korrigiert sie bei Bedarf
-automatisch (Tabelle siehe Kapitel 4). Zwei Punkte dazu im Detail:
-
-- **`concentrateBelow`/`spreadAbove` bekommen bei Verstoß einen Abstand von
-  mindestens 100 W** (`spreadAbove = concentrateBelow + 100`), statt beide
-  Werte einfach gleichzusetzen. Grund: Zwischen beiden Schwellen liegt die in
-  Kapitel 7/8.8 beschriebene Totzone, die den Moduswechsel `spread`↔`single`
-  vor Flackern schützt. Wären beide Werte identisch, gäbe es keine Totzone
-  mehr.
-- **`reverseStartupPower`/`reverseStopPower` funktionieren nach demselben
-  Prinzip**: Statt `reverseStopPower` bei Verstoß einfach auf
-  `reverseStartupPower` abzusenken, wird stattdessen `reverseStartupPower`
-  auf `reverseStopPower + 10` angehoben – der konfigurierte Stop-Wert bleibt
-  dadurch erhalten, und es bleibt ein Mindestabstand zwischen Start- und
-  Stop-Schwelle bestehen (siehe Kapitel 6b).
-
-**Ablauf:** Die Prüfungen laufen einmalig beim Start (eigene Funktion
-`checkBand()` für das `concentrateBelow`/`spreadAbove`-Paar, plus einzelne
-`if`-Checks für die übrigen Werte). `concentrateBelow`/`spreadAbove` sind
-**nicht** per KVS überschreibbar (siehe Kapitel 13) und werden daher nur
-einmalig beim Start geprüft. Von den per KVS überschreibbaren Werten hat nur
-`dampingFactor` einen Wertebereich mit oberer und unterer Grenze; er wird bei
-jedem Override direkt durch `applyKvsValue()` gegen diesen Bereich geprüft
-(Werte außerhalb werden verworfen, kein Klemmen). `dischargeAllowed` und
-`reverse` sind reine 0/1-Schalter pro Gerät und benötigen keine
-Bereichsprüfung.
-
-**Kein eigenes Logging:** Der Validierungsblock selbst gibt keine
-Korrektur-Meldungen aus – die jeweils gültigen Endwerte sind ohnehin im
-Start-Banner (Kapitel 8.7) sichtbar.
-
-**KVS-Override und Validierung sind getrennte, aufeinanderfolgende Schritte:**
-Für Live-Overrides gelten dieselben Wertebereiche wie beim Start – ein Wert
-außerhalb des gültigen Bereichs wird vom KVS-Override direkt **verworfen**
-(der zuletzt gültige `CONFIG`-Wert bleibt bestehen, siehe Kapitel 13), statt
-wie beim Start automatisch geklemmt zu werden.
 
 ---
 
