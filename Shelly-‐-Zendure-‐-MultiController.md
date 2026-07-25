@@ -253,6 +253,8 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 |**Timer&DEBUG** | `httpTimeout` | `5` s | Timeout **pro einzelner HTTP-Anfrage**. Sollte spürbar kürzer sein als `watchdog`, damit jeder einzelne Call sicher abgeschlossen (erfolgreich oder fehlgeschlagen) ist, bevor der Watchdog überhaupt greifen könnte.  |
 | | `watchdog` | `10000` ms | Maximale Zeit für einen **vollständigen** Zyklus (Netz lesen + alle Geräte lesen + Verteilung berechnen + alle Schreibvorgänge), bevor er zwangsweise zurückgesetzt wird. Siehe Kapitel 8.3. |
 | | `errorThreshold` | `5` | Anzahl aufeinanderfolgender Fehler desselben Typs (global oder pro Gerät), bevor eine Signal-/WhatsApp-Benachrichtigung ausgelöst wird. Siehe Kapitel 8.4. |
+| **KVS** (Live-Override, siehe Kapitel 13) | `kvsEnabled` | `true` | Hauptschalter für das gesamte KVS-Live-Override-Feature. `false` = kein `KVS.GetMany`-Aufruf mehr pro Zyklus, kein Seeding beim Start – alle Live-Override-Parameter (`setpoint`, `hysteresis`, `dampingFactor`, `dischargeAllowed`, `reverse`) bleiben dann fest auf den CONFIG-Werten, ein `KVS.Set` von außen hat keine Wirkung mehr. |
+| | `kvsForceReseed` | `false` | Nur relevant bei `kvsEnabled: true`. `true` = bei **jedem** Skriptstart werden alle `zdmc_*`-KVS-Keys mit den aktuellen CONFIG-Werten überschrieben, bereits live per KVS gesetzte Werte gehen dabei verloren. ⚠️ Siehe Warnhinweis in Kapitel 13. |
 | | `debug` | `false` | Ausführliches Logging der Schreib-Anfragen (exakte URL/Body, vollständige Fehlerantwort) sowie Zyklus-Timing-Meldungen. Für Diagnosezwecke temporär aktivieren, im Normalbetrieb `false` lassen. |
 | **Signal / WhatsApp** (CallMeBot) | `signal.enabled` | `false` | Aktiviert/deaktiviert Benachrichtigungen insgesamt. |
 | | `signal.typ` | `"SIGNAL"` | `"SIGNAL"` oder `"WHATSAPP"` – wählt den CallMeBot-Endpunkt/Messenger aus. Details siehe Kapitel 8.5. |
@@ -1192,6 +1194,19 @@ bleibt der zuletzt gültige Wert unverändert – die Regelung läuft immer
 unbeeinflusst weiter. Technischer Hintergrund, Validierung und
 Fehlerbehandlung: siehe Kapitel 8.9.
 
+**Zwei zusätzliche Steuerparameter im Script (`CONFIG`, nicht per KVS überschreibbar)**
+
+Neben den fünf live-überschreibbaren Werten unten gibt es zwei Schalter, die
+das KVS-Feature selbst steuern. Diese werden **nur im Script** (`CONFIG`-Block,
+siehe auch Kapitel 4) gesetzt, nicht per `KVS.Set` von außen:
+
+| CONFIG-Parameter | Standard | Wirkung |
+|---|---|---|
+| `kvsEnabled` | `true` | Hauptschalter für das gesamte Feature. `false` deaktiviert `KVS.GetMany` pro Zyklus und das Seeding beim Start komplett – alle fünf Werte unten sind dann fest auf die CONFIG-Werte eingefroren, ein `KVS.Set` von außen bleibt wirkungslos. Sinnvoll, wenn niemand (Home Assistant, curl, ...) diese Keys tatsächlich nutzt, um den zusätzlichen lokalen RPC-Call pro Zyklus zu sparen. |
+| `kvsForceReseed` | `false` | Nur relevant bei `kvsEnabled: true`. Steuert das Verhalten beim **Start**: `false` (Standard) befüllt nur fehlende Keys mit den CONFIG-Werten, vorhandene (auch live gesetzte) Werte bleiben unangetastet. `true` überschreibt bei **jedem** Start **alle** Keys mit den aktuellen CONFIG-Werten – z. B. nützlich, um nach einer CONFIG-Änderung einen alten Override gezielt zurückzusetzen. Danach unbedingt wieder auf `false` stellen, siehe Warnhinweis unten. |
+
+**Die fünf live-überschreibbaren Werte:**
+
 | KVS-Key | überschreibt | Gültigkeitsbereich |
 |---|---|---|
 | `zdmc_setpoint` | `CONFIG.setpoint` | -50 ...50 (W) |
@@ -1200,9 +1215,40 @@ Fehlerbehandlung: siehe Kapitel 8.9.
 | `zdmc_devN_dischargeAllowed` | `CONFIG.devices[N].dischargeAllowed` | `0` oder `1` – `N` = Array-Index des Geräts (siehe `[devN]` im Start-Banner, Kapitel 8.7). Ein Key pro Gerät, z. B. `zdmc_dev0_dischargeAllowed`, `zdmc_dev1_dischargeAllowed`, ... |
 | `zdmc_devN_reverse` | `CONFIG.devices[N].reverse` | `0` oder `1` – `N` = Array-Index des Geräts (siehe `[devN]` im Start-Banner, Kapitel 8.7). Ein Key pro Gerät, z. B. `zdmc_dev0_reverse`, `zdmc_dev1_reverse`, ... |
 
-```text
-**Hinweis:** Achtung, die Werte im KVS bleiben erhalten, auch wenn das Script gestoppt wird. Ein Neustart überschreibt nicht die KVS Werte. Sie bilden also weiter die Grundlage für die Regelung.
-```
+> ⚠️ **Warnhinweis: Schreibvorgänge in den KVS-Speicher des Shelly**
+>
+> Der KVS ist **Flash-gestützt** – der interne Speicherchip des Shelly
+> verträgt nur eine begrenzte Anzahl an Schreibzyklen. Das betrifft
+> ausschließlich **Schreibvorgänge** (`KVS.Set`), **nicht** Lesevorgänge:
+>
+> - **Lesen** (`KVS.GetMany`) passiert **jeden Zyklus** (alle paar Sekunden)
+>   – das belastet den Flash-Speicher **nicht**.
+> - **Geschrieben** wird vom Script selbst nur **einmal beim Start**
+>   (Seeding, siehe Kapitel 4/8.6): normalerweise nur für tatsächlich
+>   fehlende Keys, bei `kvsForceReseed: true` dagegen bei **jedem** Neustart
+>   für **alle** Keys neu.
+> - Der eigentliche Verschleiß entsteht durch **externe** Schreibvorgänge,
+>   z. B. aus Home Assistant. Gelegentliche, bewusste Bedienung (Klick auf
+>   einen Switch/Regler) ist unkritisch – problematisch wird es erst, wenn
+>   eine Automation **regelmäßig** (z. B. sekündlich per Polling oder bei
+>   jedem Sensor-Update) automatisch schreibt, statt nur bei tatsächlicher
+>   Nutzer-Interaktion.
+>
+> **Empfehlungen:**
+> - `kvsForceReseed` nur kurzzeitig auf `true` setzen, einmal neu starten
+>   lassen, danach **wieder auf `false`** zurückstellen – sonst schreibt
+>   **jeder** künftige Neustart (Redeploy, Stromausfall, Watchdog-Reset, ...)
+>   unnötig alle Keys neu.
+> - Home-Assistant-Automationen so bauen, dass `KVS.Set` nur bei
+>   tatsächlicher Nutzer-Interaktion feuert (siehe Beispiele unten,
+>   optimistische `switch`/`number`-Entities) – nicht zyklisch/gepollt.
+> - Wird das Feature gar nicht genutzt: `kvsEnabled: false` setzen (siehe
+>   oben) – dann entfällt auch der lesende Aufruf pro Zyklus vollständig.
+>
+> Unabhängig davon gilt: Die Werte im KVS bleiben auch bei gestopptem
+> Script erhalten. Ein normaler Neustart (`kvsForceReseed: false`)
+> überschreibt sie **nicht** – sie bilden weiterhin die Grundlage der
+> Regelung.
 
 **Anwendungsbeispiel 1: Sollwert per curl setzen**
 
