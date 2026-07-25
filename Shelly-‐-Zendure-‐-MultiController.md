@@ -232,7 +232,7 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | | `reverse` | `false` | Darf dieses Gerät gezielt aus dem Netz geladen werden? Geräte mit `false` erhalten in der Lade-Gewichtung immer 0 und werden nie herangezogen. Zur Laufzeit per KVS umschaltbar, siehe Kapitel 13. |
 | | `maxSoc` | 100 % | Obergrenze für das Laden aus dem Netz **dieses Geräts**: ab diesem SOC wird der Ladezweig für dieses Gerät gesperrt (Gewicht 0). Pendant zum globalen `maxSoc` der Einzelgerät-Version, jetzt pro Gerät. Wird zusätzlich beim Start als `socSet` an die Geräte-Firmware synchronisiert (siehe Kapitel 8.6). |
 | | `maxInputPower` | z. B. 1200–2400 W | Maximale Ladeleistung vom Netz für dieses Gerät. |
-| | `dryRun` | `false` | `true` = Gerät wird normal gelesen und fließt vollständig in Gewichtung/Verteilung ein, aber es wird **nie tatsächlich beschrieben**. Siehe Kapitel 4a. |
+| | `dryRun` | `false` | `true` = Gerät wird normal gelesen und fließt vollständig in Gewichtung/Verteilung ein, aber es wird **nie tatsächlich beschrieben**. Siehe Kapitel 4c. |
 | **Netzquelle** (global) | `gridSource` | `"local"` | Betriebsart der Netzleistungsmessung: `"local"` = Script läuft direkt auf dem Shelly Pro 3EM; `"remote"` = Script läuft auf einem beliebigen anderen Shelly-Gerät und liest den Pro 3EM per RPC über das Netzwerk aus; `"http_json"` = Script liest die Netzleistung generisch per HTTP GET von einem beliebigen JSON-Smart-Meter. Details siehe Kapitel 5. |
 | (**remote**)| `gridSourceIp` | – | IP-Adresse des Shelly Pro 3EM. **Nur** relevant, wenn `gridSource = "remote"`. |
 | (**local/remote**)| `gridSourceEmId` | `0` | EM-Kanal-ID am Pro 3EM (in der Regel `0`). relevant, wenn `gridSource = "local" or "remote"`. |
@@ -303,7 +303,7 @@ sondern nur einen weiteren Eintrag im `CONFIG.devices`-Array:
 4. `reverse`, `maxSoc`, `maxInputPower` nur relevant, falls dieses Gerät auch
    aus dem Netz laden darf.
 5. `dryRun: false` für reale Geräte setzen (`true` nur zu Testzwecken, siehe
-   Kapitel 4a).
+   Kapitel 4c).
 6. Optional: `discharge`/`charge` → `concentrateBelow`/`spreadAbove` neu
    berechnen, da diese Schwellen von der Geräteanzahl `N` abhängen (Faustformel
    in Kapitel 7b: `spreadAbove = N × optimalPowerGerät`).
@@ -629,7 +629,7 @@ schaltet den Konzentrationsmodus aus, es laufen immer alle Geräte in jedem Last
    fließen entsprechend nicht in die Verteilung ein.
 5. `calculate()` bildet die kombinierte Zielgröße:
    - `sumZen` = Summe der Ist-Leistung aller **verfügbaren** Geräte, dedupliziert
-     nach `ip` (siehe Kapitel 4a).
+     nach `ip` .
    - Sind gar keine Geräte verfügbar, wird der Zyklus ohne Schreibversuch
      beendet ("Kein Geraet erreichbar").
    - `raw = round((gridPower − setpoint) + sumZen)`.
@@ -644,7 +644,7 @@ schaltet den Konzentrationsmodus aus, es laufen immer alle Geräte in jedem Last
 6. `applyOutputs()` vergleicht für **jedes** Gerät den neuen Wert mit dem
    zuletzt geschriebenen `outputLimit`: Änderung < `hysteresis` → kein neuer
    Schreibvorgang für dieses Gerät. `dryRun`-Geräte werden nur geloggt, nie
-   geschrieben (siehe 4a).
+   geschrieben (siehe 4c).
 7. `writeAllDevices()` schreibt die verbleibenden Geräte **sequenziell** per
    HTTP POST `/properties/write` (`acMode`, `outputLimit`/`inputLimit`,
    `smartMode: 1`). Erfolg/Fehlschlag wird pro Gerät im Fehlerzähler `write`
