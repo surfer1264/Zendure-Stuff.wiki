@@ -266,20 +266,21 @@ optional und mit sinnvollen Standardwerten vorbelegt.
 
 ### 4a) Plausibilitätsprüfungen (CONFIG-Validierung beim Start)
 
-Um Konfigurationsfehler zu vermeiden, werden folgende Validierungen durchgeführt und ggf. Werte bei Regelverstoß angepasst.
+Um Konfigurationsfehler zu vermeiden, werden folgende Validierungen & ggf. Korrekturen durchgeführt um Parameter in sinnvolle Wertebereich zu bringen.
+Die Regel in folgender Tabelle beschreibt den gültigen Wertebereich. Wird dagegen verstoßen, werden die Parameter auf die jeweiligen Grenzen gesetzt.
 
 | Parameter | Regel | Korrektur bei Verstoß |
 |---|---|---|
 | `interval` | ≥ 2500 ms | auf `2500` gesetzt |
 | `watchdog` | ≥ 2.5 × `interval` | auf `2.5 × interval` gesetzt |
-| `dampingFactor` | zwischen `0.1` und `1` | auf `0.1` bzw. `1` geklemmt |
+| `dampingFactor` | zwischen `0.1` und `1` | auf `0.1` bzw. `1` gesetzt |
 | `concentrateBelow` (discharge/charge) | ≥ `35` | auf `35` gesetzt |
 | `spreadAbove` (discharge/charge) | ≥ `50` | auf `50` gesetzt |
 | `concentrateBelow` vs. `spreadAbove` | `concentrateBelow` <= `spreadAbove` | `spreadAbove = concentrateBelow + 10` |
 | `reverseStartupPower` vs. `reverseStopPower` | `reverseStartupPower` > `reverseStopPower` | `reverseStartupPower = reverseStopPower + 10` |
 |`setpoint` | -50 < `setpoint `< 50 | -50 = `setpoint `= 50|
 |`hysterese` |  5 < `hysterese `< 50 | 5 = `hysterese `= 50|
-|`socMargin` |  3 < `socMargin `< 25 | 3 = `socMargin `= 35|
+|`socMargin` |  3 < `socMargin `< 25 | 3 = `socMargin `= 25|
 
 **Kein eigenes Logging:** Der Validierungsblock selbst gibt keine
 Korrektur-Meldungen aus – die jeweils gültigen Endwerte sind ohnehin im
