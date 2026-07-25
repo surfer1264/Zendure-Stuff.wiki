@@ -31,9 +31,6 @@ verlinkt.
 
 ## Schritt 2 – Minimalkonfiguration (~5 Min)
 
-Nur diese drei Stellen im `CONFIG`-Block anpassen, alles andere hat
-sinnvolle Standardwerte.
-
 ### 2a) Geräteblock
 
 Vollständiger Geräteeintrag (ein Feld pro Zeile, Kommentar dahinter) – pro
