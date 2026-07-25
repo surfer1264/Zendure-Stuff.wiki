@@ -18,7 +18,7 @@ Zendure-Geräten im lokalen Netz.
   - [2) Möglichkeiten und Flexibilität](#2-möglichkeiten-und-flexibilität)
   - [3) Voraussetzungen](#3-voraussetzungen)
   - [4) Konfiguration](#4-konfiguration)
-    - [4a) Plausibilitätsprüfungen (CONFIG-Validierung beim Start)](#4a-gridsource--smartmeterkonfiguration)
+    - [4a) Plausibilitätsprüfungen (CONFIG-Validierung beim Start)](#4a-plausibilitätsprüfungen-config-validierung-beim-start)
     - [4b) Mehrere Solarflow-Geräte einpflegen](#4b-mehrere-solarflow-geräte-einpflegen)
     - [4c) Testmodus: `dryRun`](#4c-testmodus-dryrun)
   - [5) Smartmeter Anbindung - Die drei Grid-Quellen im Überblick](#5-smartmeter-anbindung---die-drei-grid-quellen-im-überblick)
