@@ -274,12 +274,13 @@ Um Konfigurationsfehler zu vermeiden, werden folgende Validierungen durchgeführ
 | `interval` | ≥ 2500 ms | auf `2500` gesetzt |
 | `watchdog` | ≥ 2.5 × `interval` | auf `2.5 × interval` gesetzt |
 | `dampingFactor` | zwischen `0.1` und `1` | auf `0.1` bzw. `1` geklemmt |
-| `concentrateBelow` (discharge/charge) | ≥ `100` | auf `100` gesetzt |
-| `spreadAbove` (discharge/charge) | ≥ `200` | auf `200` gesetzt |
-| `concentrateBelow` vs. `spreadAbove` | `concentrateBelow` <= `spreadAbove` | `spreadAbove = concentrateBelow + 100` |
+| `concentrateBelow` (discharge/charge) | ≥ `35` | auf `35` gesetzt |
+| `spreadAbove` (discharge/charge) | ≥ `50` | auf `50` gesetzt |
+| `concentrateBelow` vs. `spreadAbove` | `concentrateBelow` <= `spreadAbove` | `spreadAbove = concentrateBelow + 10` |
 | `reverseStartupPower` vs. `reverseStopPower` | `reverseStartupPower` > `reverseStopPower` | `reverseStartupPower = reverseStopPower + 10` |
-`setpoint` | -50 < setpoint < 50 | -50 = setpoint = 50
-`hysterese` |  5 < hysterese < 50 | 5 = hysterese = 50
+|`setpoint` | -50 < setpoint < 50 | -50 = setpoint = 50|
+|`hysterese` |  5 < hysterese < 50 | 5 = hysterese = 50|
+|`socMargin` |  3 < socMargin < 25 | 3 = socMargin = 35|
 
 Details zur technischen Umsetzung dieser Prüfungen: siehe Kapitel 8.9.
 
