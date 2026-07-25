@@ -3,7 +3,7 @@
 Diese Kurzanleitung deckt nur das ab, was für einen **funktionierenden ersten
 Lauf** nötig ist. Alles Weitere (mehrere Geräte, Signal-/WhatsApp-Meldungen, 
 KVS-Live-Override, Debug, Feinabstimmung) ist bewusst ausgeklammert und wird
-in der [[Gesamtdokumentation]([https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-%E2%80%90-Zendure-%E2%80%90-MultiController))
+in der [Gesamtdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController)
 verlinkt.
 
 ---
