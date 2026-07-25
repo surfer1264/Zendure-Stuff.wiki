@@ -12,6 +12,9 @@ Infrastruktur (Server, Cloud, App) außer dem Shelly selbst und den
 Zendure-Geräten im lokalen Netz.
 
 ## Inhaltsverzeichnis
+
+
+---- [Zendure Multi-Device Controller – Gesamtdokumentation](#zendure-multi-device-controller--gesamtdokumentation)
 - [Zendure Multi-Device Controller – Gesamtdokumentation](#zendure-multi-device-controller--gesamtdokumentation)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [1) Zweck](#1-zweck)
@@ -40,6 +43,7 @@ Zendure-Geräten im lokalen Netz.
     - [8.6) SoC-Grenzwert-Synchronisierung beim Start](#86-soc-grenzwert-synchronisierung-beim-start)
     - [8.7) Startprotokoll (Banner)](#87-startprotokoll-banner)
     - [8.8) Zeitlich gekoppelte Hysterese (spread → single)](#88-zeitlich-gekoppelte-hysterese-spread--single)
+    - [8.9) Logausgaben](#89-logausgaben)
   - [9) Ablauf der Regelung (Diagramm)](#9-ablauf-der-regelung-diagramm)
   - [10) Hinweis: Performance, Grenzen und Status-Prüfung des Shelly](#10-hinweis-performance-grenzen-und-status-prüfung-des-shelly)
     - [10.1) Debug](#101-debug)
@@ -47,8 +51,6 @@ Zendure-Geräten im lokalen Netz.
   - [12) getestete Beispielkonfiguration](#12-getestete-beispielkonfiguration)
   - [13) Live-Override der Regelparameter per KVS (z. B. Home Assistant)](#13-live-override-der-regelparameter-per-kvs-z-b-home-assistant)
 
-
----
 
 **In Kürze**
 
@@ -883,6 +885,28 @@ hätte der Zähler auf 0 zurückgesetzt und wäre komplett neu gestartet.
 
 ---
 
+### 8.9) Logausgaben
+
+Hier ist die Übersicht aller im Skript definierten Log-Ausgaben, unterteilt nach ihrem Verhalten im Normalbetrieb, bei Statusänderungen, im Simulationsmodus (`dryRun`), im Debug-Modus und im Fehlerfall:
+
+| Kategorisierung | Log-Ausgabe in der Konsole | Bedingung / Auslöser |
+| --- | --- | --- |
+| **Standard (Jeder Zyklus)** | `Grid: [Power] W | Summe Geraete: [Power] W | Kombiniertes Ziel (gedaempft): [Target] W` | **Standard in jedem erfolgreichen Zyklus.** Wird am Ende der Berechnung in `calculate()` ausgegeben.
+| **Schreibvorgang** | `[Label]: Leistung gesetzt: [Power] W (Export/Laden vom Netz)` | Ein Sollwert wurde erfolgreich via HTTP-POST an das Gerät übermittelt (Abweichung > Hysterese).
+| **Vorschau / Simulation** | `  [Label]: [DRYRUN] wuerde schreiben: [Power] W (Export/Laden vom Netz)` | Gerät ist auf `dryRun: true` gesetzt. Der Schreibvorgang wird nur simuliert.
+| **Vorschau (Zeile 2)** | `  [Label]: SOC [SoC]% | Ist [Power] W | Soll [Power] W | acMode [Mode] ([ModeText]) [DRYRUN...]` | Wird in `applyOutputs()` vor jedem möglichen Schreibvorgang für jedes Gerät in der Konsole ausgegeben.
+| **Logik: Moduswechsel** | `Ziel uebersteigt maxOutput von [Label] - wechsle sofort in den Mehrere-Geraete-Modus` | Das Leistungsziel ist höher als die maximale Entladeleistung des aktiven Einzelgeräts.
+| **Logik: Moduswechsel** | `Ladebedarf uebersteigt maxInputPower von [Label] - wechsle sofort in den Mehrere-Geraete-Modus` | Der Ladebedarf ist höher als die maximale Ladeleistung des aktiven Einzelgeräts.
+| **Logik: Rebalancing** | `Ausgleich: bevorzugtes Geraet wechselt zu [Label] (Vorsprung [N] Prozentpunkte)` | Ein anderes Gerät hat beim SoC einen Vorsprung, der die Schwelle `rebalance.socMargin` erreicht/übersteigt.
+| **Status: SoC-Limit** | `[Label]: SOC-Obergrenze erreicht ([SoC]% >= [MaxSoc]%) - Laden vom Netz gesperrt` | SoC des Geräts hat `maxSoc` erreicht. Laden über das Netz wird gesperrt (wird nur einmalig bei Erreichen geloggt).
+| **Status: SoC-Limit** | `[Label]: SOC wieder unter Obergrenze ([SoC]% < [MaxSoc]%) - Laden bei Bedarf wieder moeglich` | SoC ist wieder unter `maxSoc` gefallen (wird nur einmalig bei Unterschreitung geloggt).
+| **Fehler: Abbruch** | `Kein Geraet erreichbar - Zyklus uebersprungen` | Im aktuellen Zyklus konnte keines der konfigurierten Geräte erfolgreich abgefragt werden.
+| **Fehler: Überwachung** | `FEHLER ([Label]/[Type]): [Message] - aufeinanderfolgende Fehler: [Count]` | Ein HTTP-, JSON-, Seriennummern- oder Watchdog-Fehler ist aufgetreten.
+| **KVS (Live-Overrides)** | `KVS [Key]: Wert uebernommen ([Old] -> [New])` | `kvsEnabled: true`, `debug: true` und ein KVS-Key wurde erfolgreich geändert und geladen.
+| **Debug: Zyklus-Start** | `DEBUG Zyklus [ID] gestartet` | `CONFIG.debug: true` ist aktiv beim Starten eines neuen Zyklus.
+| **Debug: Zyklus-Ende** | `DEBUG Zyklus [ID] abgeschlossen nach [MS] ms` | `CONFIG.debug: true` ist aktiv beim erfolgreichen Abschluss eines Zyklus.
+| **Debug: HTTP POST** | `DEBUG httpPost -> url: [URL] | body: [Body]` | `CONFIG.debug: true` ist aktiv vor jedem HTTP-POST-Request.
+
 ## 9) Ablauf der Regelung (Diagramm)
 
 ```mermaid
@@ -1153,8 +1177,7 @@ Key-Value-Store (KVS) des Shelly. Das Script liest die passenden Keys zu
 Beginn jedes Zyklus und übernimmt gültige Werte sofort in `CONFIG`; ist KVS
 nicht erreichbar oder ein Key ungültig (außerhalb des Gültigkeitsbereichs),
 bleibt der zuletzt gültige Wert unverändert – die Regelung läuft immer
-unbeeinflusst weiter. Technischer Hintergrund, Validierung und
-Fehlerbehandlung: siehe Kapitel 8.9.
+unbeeinflusst weiter. 
 
 **Zwei zusätzliche Steuerparameter im Script (`CONFIG`, nicht per KVS überschreibbar)**
 
@@ -1374,7 +1397,7 @@ durch (siehe Schritt 2, `data: value: ...`).
 
 2️⃣ `number`-Template-Entities anlegen (Top-Level-Key `template:`), je eine
 pro Regelgröße, mit sinnvollen Slider-Grenzen (die eigentliche Absicherung
-bleibt aber die KVS-Validierung im Script selbst, siehe Kapitel 4/8.9):
+bleibt aber die KVS-Validierung im Script selbst, siehe Kapitel 4):
 
 ```yaml
 template:
