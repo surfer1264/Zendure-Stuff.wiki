@@ -97,3 +97,15 @@ Entweder die Standardwerte (erstmal) verwenden (für den Start Gut Genug), oder
 - Testmodus `dryRun` – [Kapitel 4c](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#4c-testmodus-dryrun)
 - Signal-/WhatsApp-Benachrichtigung – [Kapitel 8.5](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#85-signal-benachrichtigung-callmebot--inkl-whatsapp)
 - Live-Override der Regelparameter per KVS (z. B. Home Assistant) – [Kapitel 13](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#13-live-override-der-regelparameter-per-kvs-z-b-home-assistant)
+
+### Wie gehts dem Shelly?
+
+**Befehle zur Statusprüfung** (im Browser aufrufen, `<IP>` durch die
+Shelly-Adresse ersetzen):
+
+| Zweck | Befehl |
+|---|---|
+| Laufende Scripts auflisten (IDs, Name, Status) | `http://<IP>/rpc/Script.List` |
+| Speicherverbrauch eines bestimmten Scripts | `http://<IP>/rpc/Script.GetStatus?id=<ID>` |
+| Geräte-Betriebszeit, RAM des Gesamtsystems | `http://<IP>/rpc/Sys.GetStatus` |
+
