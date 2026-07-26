@@ -11,6 +11,8 @@ läuft direkt als Shelly-Script auf einem Shelly Gen2/3/4-Gerät – ohne zusät
 Infrastruktur (Server, Cloud, App) außer dem Shelly selbst und den
 Zendure-Geräten im lokalen Netz.
 
+[Getting Started hier](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Muli-Device-Controller-‐-Getting-Started)
+
 ## Inhaltsverzeichnis
 
 - [Zendure Multi-Device Controller – Gesamtdokumentation](#zendure-multi-device-controller--gesamtdokumentation)
