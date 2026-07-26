@@ -191,7 +191,7 @@ Was die Regelung kann:
 
 ## 4) Konfiguration
 
-[Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi_kvs.js)
+[Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs.js)
 
 ℹ️ INFO: [Wie das mit den Scripte im Shelly funktioniert](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen#wie-das-mit-den-scripten-funktioniert)
 
