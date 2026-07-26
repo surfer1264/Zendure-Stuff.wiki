@@ -13,8 +13,6 @@ Zendure-Geräten im lokalen Netz.
 
 ## Inhaltsverzeichnis
 
-
----- [Zendure Multi-Device Controller – Gesamtdokumentation](#zendure-multi-device-controller--gesamtdokumentation)
 - [Zendure Multi-Device Controller – Gesamtdokumentation](#zendure-multi-device-controller--gesamtdokumentation)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [1) Zweck](#1-zweck)
@@ -43,13 +41,16 @@ Zendure-Geräten im lokalen Netz.
     - [8.6) SoC-Grenzwert-Synchronisierung beim Start](#86-soc-grenzwert-synchronisierung-beim-start)
     - [8.7) Startprotokoll (Banner)](#87-startprotokoll-banner)
     - [8.8) Zeitlich gekoppelte Hysterese (spread → single)](#88-zeitlich-gekoppelte-hysterese-spread--single)
-    - [8.9) Logausgaben](#89-logausgaben)
+    - [8.9) Start/Stop-Hysterese (Laden \& Entladen)](#89-startstop-hysterese-laden--entladen)
+    - [8.10) Logausgaben](#810-logausgaben)
+    - [8.11) Cooldown-Timer für Richtungswechsel (Beispiel)](#811-cooldown-timer-für-richtungswechsel-beispiel)
   - [9) Ablauf der Regelung (Diagramm)](#9-ablauf-der-regelung-diagramm)
   - [10) Hinweis: Performance, Grenzen und Status-Prüfung des Shelly](#10-hinweis-performance-grenzen-und-status-prüfung-des-shelly)
     - [10.1) Debug](#101-debug)
   - [11) Bekannte Einschränkung](#11-bekannte-einschränkung)
   - [12) getestete Beispielkonfiguration](#12-getestete-beispielkonfiguration)
   - [13) Live-Override der Regelparameter per KVS (z. B. Home Assistant)](#13-live-override-der-regelparameter-per-kvs-z-b-home-assistant)
+
 
 
 **In Kürze**
@@ -60,9 +61,10 @@ Zendure-Geräten im lokalen Netz.
   - Hysterese
   - Dämpfung
   - Taktung
-  - Minimale Leistung je Gerät
   - maximale Leistung je Gerät
   - Minimale und Maximale Soc-Einstellung mit Übergabe an die Solarflows
+  - Start/Stop-Schwellen für Laden und Entladen (global, siehe Kapitel 8.9)
+  - Cooldown-Timer gegen zu häufige Richtungswechsel (siehe Kapitel 9.1)
   - AC-Laden/Überschussladen aktivierbar (reverse: false)
   - Entladen pro Gerät sperrbar, um z. B. das Laden zu priorisieren (dischargeAllowed: false)
   - Ladeleistung einstellbar
@@ -198,19 +200,26 @@ Was die Regelung kann:
 ip: "192.168.68.XXX",         // Die IP-Adresse Eures Hubs
 label: "SF2400AC",            // ein Name, frei wählbar
 
-  minSoc: 15,                 // die erlaubte Entladegrenzeno (%)
+  minSoc: 15,                 // die erlaubte Entladegrenze (%)
   maxOutput: 2400,            // MaxPower Eures Hubs (W)
-  minOutput: 35,              // untere Entladewert, Minimum (W)
 
   reverse: true,              // true, wenn Euer Hub auch AC-Laden kann und darf, sonst false
-  maxSoc: 100,                // die obere Ladegrenzeno (%)
+  maxSoc: 100,                // die obere Ladegrenze (%)
   maxInputPower: 2400,        // maximale Ladeleistung (W)
+
+  dischargeAllowed: true,     // true = darf entladen/exportieren, false = nur laden (Priorisierung)
 
   dryRun: false               // false ist Standard, true ist für Simulationszwecke
 },
 ```
 
-Habt Ihr mehrere Hubs am Laufen? Block mit geschweiften Klammen und abschließendem Komma kopieren und anpassen, => Siehe **Kapitel 4b**
+ℹ️ **Kein `minOutput` mehr pro Gerät:** Die frühere Mindestleistung ist ab
+Version `1.5.9`/`2.0.0` durch zwei **globale** Start/Stop-Schwellen ersetzt
+(`dischargeStartupPower`/`dischargeStopPower`, siehe Kapitel 8.9) – ein
+Gerät läuft dadurch entweder mit sinnvoller Leistung oder gar nicht, nie
+dauerhaft mit winzigen, ineffizienten Werten.
+
+ Habt Ihr mehrere Hubs am Laufen? Block mit geschweiften Klammen und abschließendem Komma kopieren und anpassen, => Siehe **Kapitel 4b**
 
 2️⃣ **Zweiter** wichtiger Schritt: Die Konfiguration Eures Smartmeters => **siehe Kapitel 5**
 
@@ -229,7 +238,6 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | | `label` | – | Freier Name für Logs und Benachrichtigungen (z. B. "SF800", "SF2400"). Hat keine Auswirkung auf die Regelung selbst. |
 | | `minSoc` | 15–18 % (Beispiel) | Unterhalb dieses Ladezustands wird **dieses Gerät** von der Entlade-Verteilung ausgeschlossen (Gewicht 0, siehe Kapitel 6a). Pendant zum globalen `minSoc` der Einzelgerät-Version, jetzt individuell pro Gerät einstellbar. |
 | | `maxOutput` | 800 W | Maximale Entlade-/Exportleistung dieses Geräts – Kappungsgrenze in Konzentrations- und Verteilmodus. |
-| | `minOutput` | 35 W | Mindest-Ausgabewert für dieses Gerät, sobald ihm überhaupt ein positiver Anteil zugewiesen wird (verhindert ineffiziente Kleinstwerte). |
 | | `dischargeAllowed` | `true` | Darf dieses Gerät entladen/exportieren? Geräte mit `false` erhalten in der Entlade-Gewichtung immer 0 und werden nie herangezogen (z. B. um das Laden dieses Geräts zu priorisieren). Laden (`reverse`) bleibt davon unberührt. Zur Laufzeit per KVS umschaltbar, siehe Kapitel 13. |
 | | `reverse` | `false` | Darf dieses Gerät gezielt aus dem Netz geladen werden? Geräte mit `false` erhalten in der Lade-Gewichtung immer 0 und werden nie herangezogen. Zur Laufzeit per KVS umschaltbar, siehe Kapitel 13. |
 | | `maxSoc` | 100 % | Obergrenze für das Laden aus dem Netz **dieses Geräts**: ab diesem SOC wird der Ladezweig für dieses Gerät gesperrt (Gewicht 0). Pendant zum globalen `maxSoc` der Einzelgerät-Version, jetzt pro Gerät. Wird zusätzlich beim Start als `socSet` an die Geräte-Firmware synchronisiert (siehe Kapitel 8.6). |
@@ -251,6 +259,9 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | **SoC Ausgleich** | `rebalance.socMargin` | `10` Prozentpunkte | Nötiger Gewichts-Vorsprung eines anderen Geräts gegenüber dem aktuell aktiven Gerät im Konzentrationsmodus, damit ein Wechsel ausgelöst wird. **Hinweis:** Im aktuellen Script (`zerooutput_multi.js`) ist dies das *einzige* `rebalance`-Feld – ein `holdMinutes`-Parameter existiert im `CONFIG`-Objekt nicht (mehr). Der Wechsel erfolgt **sofort**, sobald der Vorsprung erreicht ist, siehe Kapitel 6c und 8.5. |
 | **Netzladen** (global) | `reverseStartupPower` | `30` W | Mindest-Ladebedarf (kombiniert, systemweit), ab dem das Laden vom Netz überhaupt erst gestartet wird – Totzone gegen unnötiges Anspringen. |
 | | `reverseStopPower` | `10` W | Bedarfs-/Leistungsschwelle, unterhalb derer das Laden wieder gestoppt wird (muss ≤ `reverseStartupPower` sein – wird beim Start automatisch korrigiert). |
+| **Entladen** (global) | `dischargeStartupPower` | `35` W | Mindest-Entladebedarf (kombiniert, systemweit), ab dem das Entladen überhaupt erst gestartet wird – Pendant zu `reverseStartupPower`, aber für die Entladerichtung. Wirkt **einmalig auf Aggregatebene** in `calculate()`, nicht pro Geräteanteil. Ersetzt das frühere pro-Geräte `minOutput`. Details und Beispiel siehe Kapitel 8.9. |
+| | `dischargeStopPower` | `15` W | Leistungsschwelle **pro Gerät/Geräteanteil**, unterhalb derer dieses Gerät auf 0 W gesetzt wird (muss < `dischargeStartupPower` sein – wird beim Start automatisch korrigiert). Gilt sowohl im Konzentrations- als auch im Verteilmodus, für jedes Gerät einzeln. |
+| **AC-Richtungswechsel** (global) | `directionChangeCooldown` | `8000` ms | Mindestzeit nach einem echten `acMode`-Wechsel (Laden↔Entladen) an einem Gerät, bevor dieses Gerät die Richtung erneut wechseln darf. Schützt Solarflows ohne eigene smarte Umschaltrampe vor zu häufigem Hin-und-Her, z. B. bei sekündlich springenden Smartmeter-Werten. Während der Sperre wird die **alte** Richtung mit 0 W gehalten. `0` = Feature deaktiviert. Details und Beispiel siehe Kapitel 8.11 |
 |**Timer&DEBUG** | `httpTimeout` | `5` s | Timeout **pro einzelner HTTP-Anfrage**. Sollte spürbar kürzer sein als `watchdog`, damit jeder einzelne Call sicher abgeschlossen (erfolgreich oder fehlgeschlagen) ist, bevor der Watchdog überhaupt greifen könnte.  |
 | | `watchdog` | `10000` ms | Maximale Zeit für einen **vollständigen** Zyklus (Netz lesen + alle Geräte lesen + Verteilung berechnen + alle Schreibvorgänge), bevor er zwangsweise zurückgesetzt wird. Siehe Kapitel 8.3. |
 | | `errorThreshold` | `5` | Anzahl aufeinanderfolgender Fehler desselben Typs (global oder pro Gerät), bevor eine Signal-/WhatsApp-Benachrichtigung ausgelöst wird. Siehe Kapitel 8.4. |
@@ -280,8 +291,12 @@ Die Regel in folgender Tabelle beschreibt den gültigen Wertebereich. Wird dageg
 | `dampingFactor` | zwischen `0.1` und `1` | auf `0.1` bzw. `1` gesetzt |
 | `concentrateBelow` (discharge/charge) | ≥ `35` | auf `35` gesetzt |
 | `spreadAbove` (discharge/charge) | ≥ `50` | auf `50` gesetzt |
-| `concentrateBelow` vs. `spreadAbove` | `concentrateBelow` <= `spreadAbove` | `spreadAbove = concentrateBelow + 10` |
+| `concentrateBelow` vs. `spreadAbove` | `concentrateBelow` <= `spreadAbove` | `spreadAbove = concentrateBelow + 15` |
 | `reverseStartupPower` vs. `reverseStopPower` | `reverseStartupPower` > `reverseStopPower` | `reverseStartupPower = reverseStopPower + 10` |
+| `dischargeStopPower` | ≥ `0` | auf `0` gesetzt |
+| `dischargeStartupPower` vs. `dischargeStopPower` | `dischargeStartupPower` > `dischargeStopPower` | `dischargeStartupPower = dischargeStopPower + 10` |
+| `directionChangeCooldown` | > `0` | auf `0` gesetzt |
+| `directionChangeCooldown` vs. `interval` | `directionChangeCooldown` ≥ `1.5 × interval` (sofern nicht `0`/deaktiviert) | `directionChangeCooldown = 1.5 × interval` |
 |`setpoint` | -50 < `setpoint `< 50 | -50 = `setpoint `= 50|
 |`hysterese` |  5 < `hysterese `< 50 | 5 = `hysterese `= 50|
 |`socMargin` |  3 < `socMargin `< 25 | 3 = `socMargin `= 25|
@@ -289,6 +304,17 @@ Die Regel in folgender Tabelle beschreibt den gültigen Wertebereich. Wird dageg
 **Kein eigenes Logging:** Der Validierungsblock selbst gibt keine
 Korrektur-Meldungen aus – die jeweils gültigen Endwerte sind ohnehin im
 Start-Banner (Kapitel 8.7) sichtbar.
+
+**Warum `1.5 × interval` bei `directionChangeCooldown`:** Ein Cooldown, der
+kleiner oder gleich `interval` ist, wäre spätestens beim nächsten Poll schon
+wieder abgelaufen (`elapsed ≥ cooldown` träfe sofort zu) und hätte dann de
+facto **keine** Wirkung, obwohl aktiv konfiguriert – eine stille
+Fehlkonfiguration. `1.5×` ist die kleinste Marge, die noch deterministisch
+**mindestens einen vollen Zyklus** blockiert. Der Faktor ist bewusst kleiner
+als der `2.5×`-Faktor bei `watchdog`: Letzterer deckt die gesamte
+Zyklus-**Verarbeitungszeit** ab (alle Geräte-Reads/-Writes können bei
+mehreren Geräten länger als ein `interval` dauern), während der
+Cooldown-Vergleich nur an der reinen Poll-**Taktung** hängt.
 
 ### 4b) Mehrere Solarflow-Geräte einpflegen
 
@@ -299,7 +325,7 @@ sondern nur einen weiteren Eintrag im `CONFIG.devices`-Array:
    vorherigen Eintrag nicht vergessen).
 2. Mindestens `ip` setzen, `label` sinnvoll benennen (taucht so in Logs und
    Benachrichtigungen auf).
-3. `minSoc`, `maxOutput`, `minOutput` passend zum jeweiligen Gerätetyp
+3. `minSoc`, `maxOutput` passend zum jeweiligen Gerätetyp
    einstellen (z. B. 800 W als optimale Momentanleistung für ein SF2400AC/2400Pro,
    siehe Empfehlung in Kapitel 7b).
 4. `reverse`, `maxSoc`, `maxInputPower` nur relevant, falls dieses Gerät auch
@@ -477,12 +503,25 @@ gridSourceInvert: false   // erstmal so lassen
    `maxOutput`, wird es auf diesen Wert gedeckelt und der verbleibende Rest
    auf die übrigen, noch nicht gedeckelten Geräte neu verteilt (iterativ, bis
    nichts mehr übrig ist oder niemand mehr Kapazität hat).
-5. Ein berechneter Anteil unterhalb von `minOutput` wird auf `minOutput`
-   angehoben (bei sehr ungleichen Gewichten kann die tatsächlich gelieferte
-   Summe dadurch etwas über dem Ziel liegen).
+5. **Start/Stop-Hysterese (global):** Bevor überhaupt entladen wird, muss der
+   kombinierte Bedarf die systemweite Schwelle `dischargeStartupPower`
+   überschreiten (Anlaufschwelle gegen Flackern bei minimalem Bedarf) –
+   **außer** es wird bereits entladen, dann genügt zum Weiterlaufen die
+   niedrigere Schwelle `dischargeStopPower`. Diese Start-Prüfung wirkt
+   **einmalig auf die Gesamtsumme**, bevor die Verteilung überhaupt beginnt.
+   Zusätzlich wird **pro Gerät/Geräteanteil** geprüft: Fällt der einem Gerät
+   zugewiesene Anteil unter `dischargeStopPower`, wird dieses Gerät auf 0 W
+   gesetzt statt auf einen Mindestwert hochgezogen – ein Gerät läuft entweder
+   mit sinnvoller Leistung oder gar nicht. Ausführliches Beispiel mit allen
+   vier Start/Stop-Schwellen (Laden **und** Entladen) siehe Kapitel 8.9.
 6. Reicht die addierte Kapazität aller verfügbaren Geräte nicht für das Ziel
    aus, liefert das Script einfach so viel wie möglich – der Rest bleibt
    ungedeckt, es gibt keine Fehlermeldung dafür.
+7. **Nach der Verteilung:** Bevor ein berechneter Wert tatsächlich an ein
+   Gerät geschrieben wird, prüft `applyOutputs()`/`writeDevice()` zusätzlich
+   den `directionChangeCooldown` – wechselt die Richtung (`acMode`) dieses
+   Geräts gegenüber dem zuletzt geschriebenen Wert, kann der Schreibvorgang
+   kurzzeitig zurückgehalten werden. Details und Beispiel siehe Kapitel 9.1.
 
 ### 6b) Laden (vom Netz)
 
@@ -497,7 +536,10 @@ gridSourceInvert: false   // erstmal so lassen
 4. Danach gilt exakt dieselbe Logik wie beim Entladen (Konzentration vs.
    Verteilung inkl. der zeitlich gekoppelten Hysterese aus `concentrateHoldMinutes`,
    Sticky-Auswahl, Wasserfüllung, Kapazitäts-Override), nur gespiegelt und
-   gedeckelt auf `maxInputPower` statt `maxOutput`
+   gedeckelt auf `maxInputPower` statt `maxOutput`. Vergleichendes Beispiel
+   beider Richtungen (Laden **und** Entladen) mit allen vier Start/Stop-Werten
+   siehe Kapitel 8.9. Zum abschließenden Cooldown vor dem eigentlichen
+   Schreibvorgang siehe Kapitel 9.1.
 
 ### 6c) Sanfter Ausgleich (Rebalance)
 
@@ -551,8 +593,8 @@ Beim **Verharren nach fallendem Ziel** sinkt die
 Last bis auf `concentrateBelow / N` – dieser Wert entscheidet über das
 Verlassen des Modus, nicht `spreadAbove`.
 
-**Beispiel** (3 Geräte, `maxOutput 2400 W`, `minOutput 35 W`, gleiches
-Gewicht), `concentrateBelow: 1440`, `spreadAbove: 2400`:
+**Beispiel** (3 Geräte, `maxOutput 2400 W`,
+gleiches Gewicht), `concentrateBelow: 1440`, `spreadAbove: 2400`:
 
 **Aufwärts (600 → 3000 W):**
 
@@ -582,6 +624,11 @@ Gewicht), `concentrateBelow: 1440`, `spreadAbove: 2400`:
   Beleg der Hysterese.
 - Tiefster Punkt: 500 W (bei Ziel 1500 W) ≈ `concentrateBelow / N = 480 W` –
   nicht die vollen `spreadAbove / N = 800 W`.
+
+ℹ️ Dieses Beispiel ist unabhängig von den Start/Stop-Schwellen
+(`dischargeStartupPower`/`dischargeStopPower`, Kapitel 8.9) – alle gezeigten
+Werte liegen weit über deren Standard-Bereich (35 W/15 W) und wären in der
+Praxis in jedem Fall aktiv.
 
 ### 7b) Empfehlung für Ersteinstellung
 
@@ -637,7 +684,10 @@ schaltet den Konzentrationsmodus aus, es laufen immer alle Geräte in jedem Last
    - `raw = round((gridPower − setpoint) + sumZen)`.
    - Dämpfung des **kombinierten** Werts auf `state.smoothedOutput` (siehe
      8.2), daraus `target = round(state.smoothedOutput)`.
-   - `target ≥ 0` → `distributeDischarge(target)` (Kapitel 6a).
+   - `target ≥ 0`, und entweder bereits am Entladen (`sumZen > 0`) oder
+     Bedarf ≥ `dischargeStartupPower` → `distributeDischarge(target)`
+     (Kapitel 6a). Sonst (Bedarf zu klein, noch nicht am Entladen) → alle
+     Geräte auf 0 W (Anlauf-Totzone, systemweit, siehe Kapitel 8.9).
    - `target < 0` und kein Gerät `reverse`-fähig → alle Geräte auf 0 W.
    - `target < 0`, mind. ein Gerät `reverse`-fähig, aber noch nicht am Laden
      (`sumZen ≥ 0`) und Bedarf unterhalb `reverseStartupPower` → alle Geräte
@@ -645,12 +695,18 @@ schaltet den Konzentrationsmodus aus, es laufen immer alle Geräte in jedem Last
    - Sonst → `distributeCharge(target)` (Kapitel 6b).
 6. `applyOutputs()` vergleicht für **jedes** Gerät den neuen Wert mit dem
    zuletzt geschriebenen `outputLimit`: Änderung < `hysteresis` → kein neuer
-   Schreibvorgang für dieses Gerät. `dryRun`-Geräte werden nur geloggt, nie
-   geschrieben (siehe 4c).
+   Schreibvorgang für dieses Gerät. Zusätzlich wird geprüft, ob sich dabei
+   die Richtung (`acMode`) ändert – falls ja und `directionChangeCooldown`
+   seit dem letzten echten Richtungswechsel dieses Geräts noch nicht
+   abgelaufen ist, wird die **alte** Richtung mit 0 W gehalten statt
+   umzuschalten (siehe Kapitel 9.1). `dryRun`-Geräte werden nur geloggt
+   (inkl. simulierter Cooldown-Zustand), nie tatsächlich geschrieben (siehe
+   4c).
 7. `writeAllDevices()` schreibt die verbleibenden Geräte **sequenziell** per
    HTTP POST `/properties/write` (`acMode`, `outputLimit`/`inputLimit`,
-   `smartMode: 1`). Erfolg/Fehlschlag wird pro Gerät im Fehlerzähler `write`
-   erfasst.
+   `smartMode: 1`); der Cooldown wird dabei mit einem frischen Zeitstempel
+   unmittelbar vor dem eigentlichen Schreibvorgang nochmals geprüft. Erfolg/
+   Fehlschlag wird pro Gerät im Fehlerzähler `write` erfasst.
 8. Am Ende jedes Pfades wird `unlock()` aufgerufen: `state.busy = false`,
    Watchdog-Timer wird gelöscht.
 
@@ -817,17 +873,19 @@ SoC-Grenzwert-Properties des Zendure-Geräts:
 
 Beim Scriptstart werden alle aktiven Konfigurationswerte einmalig ins Log
 geschrieben – u. a. Geräteliste (Array-Index als `[devN]`, Label, IP,
-Entladen-Status (`dischargeAllowed`), `minSoc`, `maxOutput`, `minOutput`,
+Entladen-Status (`dischargeAllowed`), `minSoc`, `maxOutput`,
 Lade-vom-Netz-Status inkl. `maxInputPower`/`maxSoc`, DRYRUN-Kennzeichnung),
 Grid-Quelle (bei `remote` inkl. IP, bei `http_json` inkl.
 URL/Feldname/Invert-Status), Intervall, Watchdog, HTTP-Timeout, Sollwert,
 Hysterese, Dämpfungsfaktor, Verteil-Schwellen für Entladen und Laden,
-Ausgleichs-Schwelle, Reverse-Start/Stop-Werte, Fehlerschwelle, Debug- und
-Signal-Status. Der `[devN]`-Index im Banner entspricht dem Array-Index in
-`CONFIG.devices` und damit dem `N` in den per-Geräte-KVS-Keys
-(`zdmc_devN_...`, siehe Kapitel 13). Die Ausgabe erfolgt zeilenweise über
-eine leicht zeitversetzte Timer-Kette (`printBannerLine`, 150 ms Abstand),
-um Truncation/Verlust einzelner Zeilen in der Shelly-Konsole zu vermeiden.
+Ausgleichs-Schwelle, Reverse-Start/Stop-Werte, Discharge-Start/Stop-Werte
+(Kapitel 8.9), Richtungswechsel-Cooldown (Kapitel 9.1), Fehlerschwelle,
+Debug- und Signal-Status. Der `[devN]`-Index im Banner entspricht dem
+Array-Index in `CONFIG.devices` und damit dem `N` in den
+per-Geräte-KVS-Keys (`zdmc_devN_...`, siehe Kapitel 13). Die Ausgabe erfolgt
+zeilenweise über eine leicht zeitversetzte Timer-Kette (`printBannerLine`,
+150 ms Abstand), um Truncation/Verlust einzelner Zeilen in der
+Shelly-Konsole zu vermeiden.
 
 Reihenfolge beim Start:
 
@@ -885,16 +943,91 @@ hätte der Zähler auf 0 zurückgesetzt und wäre komplett neu gestartet.
 
 ---
 
-### 8.9) Logausgaben
+### 8.9) Start/Stop-Hysterese (Laden & Entladen)
+
+Sowohl Laden als auch Entladen kennen je **zwei globale Schwellen** – eine
+Start- und eine (niedrigere) Stop-Schwelle. Beide Schwellenpaare sind nach
+demselben Prinzip aufgebaut, wirken aber auf zwei unterschiedlichen Ebenen:
+
+| Schwelle | Wert (Standard) | Ebene |
+|---|---|---|
+| `dischargeStartupPower` | 35 W | **Aggregat** – einmal pro Zyklus, auf die Summe aller Geräte |
+| `dischargeStopPower` | 15 W | **Pro Gerät/Geräteanteil** – jedes Mal, für jedes Gerät einzeln |
+| `reverseStartupPower` | 30 W | **Aggregat** – einmal pro Zyklus, auf die Summe aller Geräte |
+| `reverseStopPower` | 10 W | **Pro Gerät/Geräteanteil** – jedes Mal, für jedes Gerät einzeln |
+
+**Die Start-Schwelle wirkt nur einmal, ganz oben in `calculate()`:**
+
+```js
+let alreadyDischarging = sumZen > 0;
+if (!alreadyDischarging && target < CONFIG.dischargeStartupPower) {
+  output = zeroOutputs();     // Anlauf-Totzone: gar nicht erst starten
+} else {
+  output = distributeDischarge(target);
+}
+```
+
+Sie prüft die **Gesamtsumme** (`target`), nicht den Anteil eines einzelnen
+Geräts. Läuft die Entladung bereits (`sumZen > 0`, aus der zuletzt
+gemessenen Ist-Leistung), greift die Start-Schwelle gar nicht mehr – dann
+zählt nur noch die (niedrigere) Stop-Schwelle.
+
+**Die Stop-Schwelle wirkt dagegen wiederholt, für jedes Gerät einzeln** – im
+Konzentrationsmodus direkt in `distributeDischarge()`, im Verteilmodus am
+Ende von `waterFillDischarge()` (analog `waterFillCharge()` auf der
+Ladeseite):
+
+```js
+if (o < CONFIG.dischargeStopPower) {
+  o = 0;   // Anteil zu klein -> AUS, nicht auf einen Mindestwert angehoben
+}
+```
+
+Das ersetzt das frühere pro-Gerät `minOutput`: Ein Gerät läuft entweder mit
+sinnvoller Leistung oder gar nicht, nie dauerhaft mit winzigen,
+ineffizienten Werten.
+
+**Beispiel – ein Gerät, Entladen (`dischargeStartupPower: 35`,
+`dischargeStopPower: 15`):**
+
+| Zyklus | Ziel | Zustand vorher | Ergebnis | Warum |
+|---:|---:|---|---:|---|
+| 1 | 30 W | aus | **0 W** | unter Start-Schwelle (35 W), noch nicht aktiv → bleibt aus |
+| 2 | 40 W | aus | **40 W** | ≥ Start-Schwelle (35 W) → läuft sofort mit vollem Zielwert an |
+| 3 | 20 W | aktiv (40 W) | **20 W** | bereits aktiv, 20 W ≥ Stop-Schwelle (15 W) → bleibt an |
+| 4 | 10 W | aktiv (20 W) | **0 W** | bereits aktiv, aber 10 W < Stop-Schwelle (15 W) → schaltet ab |
+| 5 | 30 W | aus | **0 W** | wieder aus dem Stand: 30 W < Start-Schwelle (35 W) → bleibt aus |
+
+Auffällig: Zyklus 3 (20 W) und Zyklus 5 (30 W) erhalten trotz höheren
+Zielwerts unterschiedliche Ergebnisse – reiner Beleg der Start≠Stop-Hysterese
+(Zyklus 3 profitiert davon, dass das Gerät bereits lief).
+
+**Dieselbe Logik gespiegelt für Laden** (`reverseStartupPower: 30`,
+`reverseStopPower: 10`) – nur mit umgekehrtem Vorzeichen und
+`maxInputPower` statt `maxOutput` als Kappungsgrenze; siehe Kapitel 6b.
+
+**Verteilmodus – ein wichtiger Randfall:** Die Stop-Schwelle wird **pro
+Geräteanteil** geprüft, nicht auf die Summe. Sind mehrere Geräte gleichzeitig
+aktiv (Verteilmodus) und der jeweilige Anteil jedes einzelnen Geräts liegt
+unter der Stop-Schwelle, werden **alle** betroffenen Geräte auf 0 gesetzt –
+auch wenn die Summe aller Anteile noch über der Start-Schwelle läge. Das ist
+bewusst so (identisch zum bestehenden Verhalten von `waterFillCharge()`):
+kein Sonderfall zwingt ein einzelnes Gerät zu einer Mindestleistung, wenn
+sein fairer Anteil eigentlich zu klein wäre.
+
+---
+
+### 8.10) Logausgaben
 
 Hier ist die Übersicht aller im Skript definierten Log-Ausgaben, unterteilt nach ihrem Verhalten im Normalbetrieb, bei Statusänderungen, im Simulationsmodus (`dryRun`), im Debug-Modus und im Fehlerfall:
 
 | Kategorisierung | Log-Ausgabe in der Konsole | Bedingung / Auslöser |
 | --- | --- | --- |
 | **Standard (Jeder Zyklus)** | `Grid: [Power] W | Summe Geraete: [Power] W | Kombiniertes Ziel (gedaempft): [Target] W` | **Standard in jedem erfolgreichen Zyklus.** Wird am Ende der Berechnung in `calculate()` ausgegeben.
-| **Schreibvorgang** | `[Label]: Leistung gesetzt: [Power] W (Export/Laden vom Netz)` | Ein Sollwert wurde erfolgreich via HTTP-POST an das Gerät übermittelt (Abweichung > Hysterese).
-| **Vorschau / Simulation** | `  [Label]: [DRYRUN] wuerde schreiben: [Power] W (Export/Laden vom Netz)` | Gerät ist auf `dryRun: true` gesetzt. Der Schreibvorgang wird nur simuliert.
-| **Vorschau (Zeile 2)** | `  [Label]: SOC [SoC]% | Ist [Power] W | Soll [Power] W | acMode [Mode] ([ModeText]) [DRYRUN...]` | Wird in `applyOutputs()` vor jedem möglichen Schreibvorgang für jedes Gerät in der Konsole ausgegeben.
+| **Schreibvorgang** | `[Label]: Leistung gesetzt: [Power] W (Export/Laden vom Netz)` | Ein Sollwert wurde erfolgreich via HTTP-POST an das Gerät übermittelt (Abweichung > Hysterese). `[Power]` ist der **effektiv geschriebene** Wert – bei aktivem `directionChangeCooldown` kann das 0 W sein, auch wenn der berechnete Zielwert ungleich 0 war (siehe Kapitel 9.1).
+| **Vorschau / Simulation** | `  [Label]: [DRYRUN] wuerde schreiben: [Power] W (Export/Laden vom Netz)` | Gerät ist auf `dryRun: true` gesetzt. Der Schreibvorgang wird nur simuliert – inkl. simuliertem Cooldown-Zustand (`[Power]` berücksichtigt bereits einen ggf. aktiven Cooldown).
+| **Vorschau (Zeile 2)** | `  [Label]: SOC [SoC]% | Ist [Power] W | Soll [Power] W | acMode [Mode] ([ModeText]) [Cooldown haelt Richtung] [DRYRUN...]` | Wird in `applyOutputs()` vor jedem möglichen Schreibvorgang für jedes Gerät in der Konsole ausgegeben. Das optionale `[Cooldown haelt Richtung]` erscheint nur, wenn `directionChangeCooldown` den ursprünglich berechneten Richtungswechsel für dieses Gerät in diesem Zyklus zurückhält.
+| **Logik: Cooldown** | `Cooldown aktiv ([N]s verbleibend) - Richtungswechsel blockiert, halte [ModeText]` | `CONFIG.debug: true` ist aktiv **und** `directionChangeCooldown` blockiert für dieses Gerät in diesem Zyklus einen Richtungswechsel (Laden↔Entladen). Siehe Kapitel 9.1.
 | **Logik: Moduswechsel** | `Ziel uebersteigt maxOutput von [Label] - wechsle sofort in den Mehrere-Geraete-Modus` | Das Leistungsziel ist höher als die maximale Entladeleistung des aktiven Einzelgeräts.
 | **Logik: Moduswechsel** | `Ladebedarf uebersteigt maxInputPower von [Label] - wechsle sofort in den Mehrere-Geraete-Modus` | Der Ladebedarf ist höher als die maximale Ladeleistung des aktiven Einzelgeräts.
 | **Logik: Rebalancing** | `Ausgleich: bevorzugtes Geraet wechselt zu [Label] (Vorsprung [N] Prozentpunkte)` | Ein anderes Gerät hat beim SoC einen Vorsprung, der die Schwelle `rebalance.socMargin` erreicht/übersteigt.
@@ -906,6 +1039,80 @@ Hier ist die Übersicht aller im Skript definierten Log-Ausgaben, unterteilt nac
 | **Debug: Zyklus-Start** | `DEBUG Zyklus [ID] gestartet` | `CONFIG.debug: true` ist aktiv beim Starten eines neuen Zyklus.
 | **Debug: Zyklus-Ende** | `DEBUG Zyklus [ID] abgeschlossen nach [MS] ms` | `CONFIG.debug: true` ist aktiv beim erfolgreichen Abschluss eines Zyklus.
 | **Debug: HTTP POST** | `DEBUG httpPost -> url: [URL] | body: [Body]` | `CONFIG.debug: true` ist aktiv vor jedem HTTP-POST-Request.
+
+### 8.11) Cooldown-Timer für Richtungswechsel (Beispiel)
+
+
+**Warum überhaupt nötig:**  Solarflows (ohne eigene
+smarte Umschaltrampe) können bei sehr schnellen Vorzeichenwechseln des
+Smartmeters (z. B. Sekundenbruchteil-Sprung von deutlichem Import auf
+deutlichen Export) unnötig oft zwischen Laden und Entladen hin- und
+herschalten. `directionChangeCooldown` bremst **nur** diesen Richtungs-
+wechsel (`acMode` 1↔2) – Leistungsänderungen **innerhalb** derselben
+Richtung sind davon nicht betroffen und laufen weiterhin sofort (nur über
+die normale `hysteresis` gefiltert).
+Ob ein Cooldown-Timer nötig ist (oder nicht), kann nur der Hersteller beantworten. Zumindest ist hier im Script die Möglichkeit geschaffen einen kontrollierten Übergang zu ermöglichen.
+
+**Zwei Werte pro Gerät, intern gepflegt:**
+
+- `ds.acMode` – die zuletzt **tatsächlich geschriebene** (oder bei `dryRun`
+  simulierte) Richtung.
+- `ds.acModeChangedAt` – Zeitpunkt des letzten **echten** Wechsels dieser
+  Richtung.
+
+**Ablauf, wenn ein Richtungswechsel ansteht:**
+
+1. Die Verteilung (Kapitel 6/8.1) berechnet wie gewohnt den rohen Zielwert
+   für ein Gerät (`rawPlan`), unabhängig vom Cooldown.
+2. `enforceDirectionCooldown()` vergleicht `rawPlan.acMode` mit
+   `ds.acMode`:
+   - **Gleich** → nichts passiert, der Zielwert geht unverändert durch.
+   - **Unterschiedlich** und seit `ds.acModeChangedAt` sind weniger als
+     `directionChangeCooldown` ms vergangen → der Plan wird überschrieben:
+     **alte** Richtung (`ds.acMode`) wird beibehalten, aber mit **0 W**. Es
+     erfolgt **kein** `acMode`-Wechsel am Gerät.
+   - **Unterschiedlich** und die Sperrzeit ist abgelaufen → der rohe Plan
+     geht unverändert durch, **direkt mit dem vollen aktuellen Zielwert**
+     der neuen Richtung (kein schrittweises Hochfahren).
+
+**Beispiel** (`interval: 4000` ms, `directionChangeCooldown: 8000` ms –
+Faktor 2, siehe Faustregel unten):
+
+| Zeit | Ziel (roh) | tatsächlich geschrieben | `acModeChangedAt` |
+|---:|---:|---:|---:|
+| t = 0 s | +500 W (Entladen) | `acMode 2`, **500 W** | wird auf 0 s gesetzt |
+| t = 4 s | −500 W (Laden) | `acMode 2` **gehalten**, **0 W** ← Cooldown blockiert (4 s < 8 s) | bleibt bei 0 s |
+| t = 8 s | −500 W (Laden) | `acMode 1`, **−500 W** ← Sperrzeit abgelaufen (8 s ≥ 8 s), sofort voller Wert | wird auf 8 s gesetzt |
+
+Zwischen t=4s und t=8s wird effektiv nur **einmal** geschrieben (der
+Übergang auf 0 W bei t=4s) – der eigentliche Richtungswechsel bei t=8s wird
+trotz unverändertem Zielwert **nicht** durch die normale `hysteresis`
+gefiltert, weil sich der effektiv geschriebene Wert dabei wirklich ändert
+(0 W → −500 W).
+
+**Dimensionierung – Verhältnis zu `interval`:** Die Sperrzeit wird nur bei
+jedem Poll geprüft (Vielfache von `interval`). Ist `directionChangeCooldown`
+zu klein gewählt, hat sie **keine** Wirkung, da sie beim nächstfolgenden
+Poll bereits abgelaufen wäre. Faustregel:
+
+```
+Anzahl geblockter Zyklen ≈ floor(directionChangeCooldown / interval)
+```
+
+Bei `interval: 4000` und `directionChangeCooldown: 8000` (Faktor 2) wird
+also **genau 1 voller Zyklus** geblockt, der Wechsel selbst erfolgt beim
+zweiten Poll nach dem erkannten Flip. Die Validierung in Kapitel 4a stellt
+lediglich sicher, dass `directionChangeCooldown` **mindestens** `1.5 ×
+interval` beträgt (≥ 1 blockierter Zyklus); für mehr Sicherheitsabstand
+(z. B. 2 volle Zyklen) `directionChangeCooldown` entsprechend höher wählen,
+z. B. `interval × 3` plus etwas Marge, um die Gleichheits-Grenze sauber zu
+vermeiden.
+
+**Wichtig, was der Cooldown NICHT tut:** Er sieht den eigentlichen
+Sekundenbruchteil-Flip beim Smartmeter selbst nie – der liegt schneller als
+die Abtastrate des Scripts. Er verhindert stattdessen, dass das Script bei
+mehreren aufeinanderfolgenden, aber echten Polls mit wechselndem Vorzeichen
+jedes Mal sofort real umschaltet.
 
 ## 9) Ablauf der Regelung (Diagramm)
 
@@ -966,6 +1173,8 @@ flowchart TD
     AF --> A
 ```
 
+
+
 ## 10) Hinweis: Performance, Grenzen und Status-Prüfung des Shelly
 
 **Performance & Grenzen**
@@ -1024,12 +1233,12 @@ Shelly-Adresse ersetzen):
 anbei ein Auszug
 
 ```
-Version    : 1.0.2
 --------------------------------
+Verion 2.0.0 KVS (direction change cooldown)
 Zendure Multi-Device Controller gestartet
 Geraete    : 2
-  - SF2400 (192.168.178.143): minSoc 18%, maxOutput 2400 W, minOutput 35 W, Laden vom Netz nein
-  - SF800 (192.168.178.143): minSoc 15%, maxOutput 800 W, minOutput 35 W, Laden vom Netz ja (maxInput 1200 W, maxSoc 100%)  [DRY RUN]
+  - [dev0] SF2400 (192.168.178.143): Entladen ja, minSoc 18%, maxOutput 800 W, Laden vom Netz ja (maxInput 2400 W, maxSoc 100%)
+  - [dev1] Fatamorgana (192.168.178.143): Entladen nein, minSoc 15%, maxOutput 800 W, Laden vom Netz ja (maxInput 1200 W, maxSoc 100%)  [DRYRUN]
 Grid source: local
 Interval   : 4000 ms
 Watchdog   : 10000 ms
@@ -1042,31 +1251,46 @@ Laden      : ein Geraet unter 600 W, verteilen ueber 800 W
 Konzentrieren-Haltezeit: 3 min (45 Zyklen) - gilt fuer spread->single, discharge+charge
 Ausgleich  : ab 10 Prozentpunkten Vorsprung, sofort
 Reverse Start/Stop: 30 W / 10 W
+Discharge Start/Stop: 35 W / 15 W
+Richtungswechsel-Cooldown: 8 s (pro Geraet)
 Err.Thresh : 5
 Debug      : aktiviert
 Signal     : deaktiviert
+KVS-Feature: DEAKTIVIERT (kein Live-Override, kein Seeding)
 --------------------------------
 Synchronisiere SoC-Grenzwerte (minSoc/maxSoc) einmalig mit allen Geraeten...
 DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XXXXXXX","properties":{"minSoc":180,"socSet":1000}}
   SF2400: SoC-Grenzwerte synchronisiert (minSoc 18%, maxSoc 100%)
-  SF800: [DRYRUN] SoC-Grenzwerte werden nicht geschrieben
-SoC-Sync abgeschlossen - starte Regelbetrieb.
+  Fatamorgana: [DRYRUN] SoC-Grenzwerte werden nicht geschrieben
+SoC-Sync abgeschlossen.
+Pruefe KVS auf fehlende Default-Werte (einmalig)...
+KVS-Seed uebersprungen - kvsEnabled: false
+KVS-Seed abgeschlossen - starte Regelbetrieb.
 --------------------------------
 DEBUG Zyklus 1 gestartet
-Grid: -18.841 W | Summe Geraete: 0 W | Kombiniertes Ziel (gedaempft): -19 W
-  SF2400: SOC 27% | Ist 0 W | Soll 0 W
-  SF800: SOC 27% | Ist 0 W | Soll 0 W [DRYRUN - wird nicht geschrieben]
-  SF800: [DRYRUN] wuerde schreiben: 0 W (Export)
+Grid: 520 W | Summe Geraete: 0 W | Kombiniertes Ziel (gedaempft): 520 W
+  SF2400: SOC 62% | Ist 0 W | Soll 520 W | acMode 2 (Export)
+  Fatamorgana: SOC 34% | Ist 0 W | Soll 0 W | acMode 1 (Import/Idle) [DRYRUN - wird nicht geschrieben]
+  Fatamorgana: [DRYRUN] wuerde schreiben: 0 W (Laden vom Netz)
+DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XXXXXXX","properties":{"acMode":2,"outputLimit":520,"inputLimit":0,"smartMode":1}}
+SF2400: Leistung gesetzt: 520 W (Export)
+DEBUG Zyklus 1 abgeschlossen nach 1180.4 ms
+DEBUG Zyklus 2 gestartet
+Grid: -480 W | Summe Geraete: 520 W | Kombiniertes Ziel (gedaempft): -68 W
+Cooldown aktiv (4s verbleibend) - Richtungswechsel blockiert, halte Export
+  SF2400: SOC 62% | Ist 520 W | Soll -68 W | acMode 2 (Export) [Cooldown haelt Richtung]
 DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XXXXXXX","properties":{"acMode":2,"outputLimit":0,"inputLimit":0,"smartMode":1}}
 SF2400: Leistung gesetzt: 0 W (Export)
-DEBUG Zyklus 1 abgeschlossen nach 1755.73388671875 ms
-DEBUG Zyklus 2 gestartet
-Grid: 29.911 W | Summe Geraete: 0 W | Kombiniertes Ziel (gedaempft): 10 W
-  SF2400: SOC 27% | Ist 0 W | Soll 0 W
-  SF800: SOC 27% | Ist 0 W | Soll 35 W [DRYRUN - wird nicht geschrieben]
-  SF800: [DRYRUN] wuerde schreiben: 35 W (Export)
-DEBUG Zyklus 2 abgeschlossen nach 1260.37182617187 ms
+DEBUG Zyklus 2 abgeschlossen nach 980.2 ms
 ```
+
+Im Beispiel wechselt das Grid-Signal von starkem Export- auf Ladebedarf
+(Zyklus 1 → 2). `SF2400` hatte gerade erst umgeschaltet (`acModeChangedAt`
+bei t≈0), daher blockiert `directionChangeCooldown` den sofortigen
+Rückwechsel auf Laden in Zyklus 2 – das Gerät hält `Export` bei 0 W statt
+direkt auf `Laden vom Netz` zu springen (siehe Kapitel 9.1 für den vollen
+zeitlichen Ablauf).
+
 
 ---
 
@@ -1095,7 +1319,6 @@ label: "SF2400AC1", // short name, used in logs/messages
 
   minSoc: 15,               // no discharge below this SOC (%)
   maxOutput: 2400,           // max discharge/export power (W)
-  minOutput: 35,            // don't bother writing values below this (W)
   dischargeAllowed: true,   // may this device discharge/export at all?
 
   reverse: true,            // may this device charge from the grid?
@@ -1110,7 +1333,6 @@ label: "SF2400AC1", // short name, used in logs/messages
 
   minSoc: 15,
   maxOutput: 2400,
-  minOutput: 35,
   dischargeAllowed: true,
 
   reverse: true,           // this device is never charged from the grid
@@ -1125,7 +1347,6 @@ label: "SF2400AC1", // short name, used in logs/messages
 
   minSoc: 15,
   maxOutput: 2400,
-  minOutput: 35,
   dischargeAllowed: true,
 
   reverse: true,           // this device is never charged from the grid
@@ -1161,6 +1382,11 @@ concentrateHoldMinutes: 3,
 
 reverseStartupPower: 30,
 reverseStopPower: 10,
+
+dischargeStartupPower: 35,
+dischargeStopPower: 15,
+
+directionChangeCooldown: 8000,
 ```
 
 ## 13) Live-Override der Regelparameter per KVS (z. B. Home Assistant)
