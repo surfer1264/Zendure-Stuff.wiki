@@ -105,9 +105,9 @@ Regelung, pro Gerät einzeln zuschaltbar).
 - **Reaktive Regelung:** Alle paar Sekunden wird die aktuelle Netzleistung
   gemessen sowie der Zustand aller Geräte abgefragt, und die kombinierte
   Ziel-Leistung wird gedämpft nachgeführt und auf die Geräte verteilt.
-- **Ausfallerkennung:** Fehlerhafte Messwerte, nicht erreichbare Geräte oder
+- **Benachrichtigung:** Fehlerhafte Messwerte, nicht erreichbare Geräte oder
   fehlgeschlagene Schreibvorgänge werden – global und pro Gerät – erkannt,
-  gezählt und optional per Signal- oder WhatsApp-Nachricht gemeldet.
+  gezählt und optional per Signal-, WhatsApp-Nachricht oder Webhook gemeldet.
 
 ---
 
@@ -149,7 +149,7 @@ Was die Regelung kann:
   mit echten Live-Daten zu testen, ohne eine reale Schreib-Aktion auszulösen.
 - **Automatische Fehlererkennung und -erholung** pro Gerät und global
   (Verbindung, Antwortformat, Seriennummer, Schreibvorgang, Netzmesswert,
-  Watchdog), inklusive optionaler Signal-/WhatsApp-Benachrichtigung nach
+  Watchdog), inklusive optionaler Signal-/WhatsApp/Webhook-Benachrichtigung nach
   mehreren aufeinanderfolgenden Fehlschlägen.
 - **Debug-Logging** ein-/ausschaltbar über `CONFIG.debug`, ohne Code
   löschen/wieder einfügen zu müssen.
@@ -811,15 +811,15 @@ CallMeBot-API per HTTP GET. Die Funktion ist inaktiv, solange
 vollständig unabhängig. Sonderzeichen werden über `simpleEncode()`
 URL-kodiert (Leerzeichen, Umlaute, Satzzeichen etc.).
 
-**Neu in der Multi-Version:** Über `CONFIG.signal.typ` lässt sich zwischen
-**SIGNAL** ODER **WHATSAPP** wählen.
+Über `CONFIG.signal.typ` lässt sich zwischen **SIGNAL**, **WHATSAPP** oder **WEBHOOK** wählen.
 
 ```js
 signal: {
   enabled: true,
-  typ: "SIGNAL",          // "SIGNAL" oder "WHATSAPP"
+  typ: "SIGNAL",          // "SIGNAL" oder "WHATSAPP" oder "WEBHOOK"
   phone: "PHONE-STRING",  // Telefonnummer bzw. Phone-ID von CallMeBot
   apiKey: "YOUR_API_KEY"
+  webhookUrl: "http://<IP-ADRESSE>:8123/api/webhook/<deine-webhook-id>" // only webhook
 }
 ```
 
@@ -858,6 +858,34 @@ Prinzip ist identisch): [Shelly-Script-Akkudaten-auslesen – Wiki](https://gith
   Gerät inkl. `label` (siehe 8.4).
 - Als „behoben"-Meldung, sobald ein zuvor gemeldeter Fehler sich wieder
   erholt.
+
+**Webhook**
+
+WAs ist das? Ein Webhook ist eine automatisierte, ereignisgesteuerte Schnittstelle, die Daten in Echtzeit über HTTP von einer Anwendung an eine andere sendet. 
+
+Um Webhook im HomeAssistent verarbeiten zu können, muss man sich eine Automation anlegen, damit die Nachrichten des Shelly Controller aufgefangen werden können, anbei die relevante yaml-Datei, mit der die Automation getestet wurde. Die Webhook-Id vergibt Home Assistent, oder Ihr definiert diese.
+
+```yaml
+alias: Webhook
+description: ""
+triggers:
+  - trigger: webhook
+    allowed_methods:
+      - POST
+      - PUT
+    local_only: true
+    webhook_id: "<deine-webhook-id>"
+conditions: []
+actions:
+  - action: notify.notify
+    metadata: {}
+    data:
+      message: "{{ trigger.json.message }}"
+      title: Zendure Controller
+mode: single
+```
+
+
 
 ### 8.6) SoC-Grenzwert-Synchronisierung beim Start
 
