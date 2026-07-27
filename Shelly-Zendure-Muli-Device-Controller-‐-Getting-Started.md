@@ -37,8 +37,8 @@ Vollständiger Geräteeintrag (ein Feld pro Zeile, Kommentar dahinter) – pro
 Zendure-Gerät ein solcher Block in `CONFIG.devices[]`:
 
 ```js
-     {
-      ip: "192.168.178.143",    // Zendure IP address
+   {
+      ip: "192.168.178.xxx",    // Zendure IP address
       label: "SF2400",          // short name, used in logs/messages
 
       minSoc: 18,               // no discharge below this SOC (%)
@@ -49,7 +49,7 @@ Zendure-Gerät ein solcher Block in `CONFIG.devices[]`:
       maxOutput: 800,          // max discharge/export power (W)
       
       dryRun: false              // only simulation; true = read + calculate only, never write
-    },
+   },
 ```
 
 Für den ersten Lauf reicht es, `ip` korrekt zu setzen – die übrigen Werte
