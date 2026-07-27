@@ -37,21 +37,19 @@ Vollständiger Geräteeintrag (ein Feld pro Zeile, Kommentar dahinter) – pro
 Zendure-Gerät ein solcher Block in `CONFIG.devices[]`:
 
 ```js
-{
-  ip: "192.168.x.x",           // IP-Adresse des Zendure-Geräts im lokalen Netz
-  label: "SF2400",             // Name für Logs/Meldungen, frei wählbar
+     {
+      ip: "192.168.178.143",    // Zendure IP address
+      label: "SF2400",          // short name, used in logs/messages
 
-  minSoc: 15,                  // untere Entladegrenze (%) - darunter wird nicht entladen
-  maxOutput: 2400,             // maximale Entlade-/Exportleistung dieses Geräts (W)
-  minOutput: 35,               // Mindest-Ausgabewert, sobald ein Anteil zugewiesen wird (W)
-  dischargeAllowed: true,      // darf dieses Gerät entladen/exportieren?
-
-  reverse: true,               // darf dieses Gerät gezielt aus dem Netz laden?
-  maxSoc: 100,                 // obere Ladegrenze (%) - ab hier wird nicht mehr geladen
-  maxInputPower: 2400,         // maximale Ladeleistung vom Netz für dieses Gerät (W)
-
-  dryRun: false                // true = nur lesen/simulieren, nie tatsächlich schreiben
-}
+      minSoc: 18,               // no discharge below this SOC (%)
+      maxSoc: 100,               // no charging from grid at/above this SOC (%)
+      dischargeAllowed: true,   // may this device discharge/export at all? (KVS-live-overridable)
+      reverse: true,            // may this device charge from the grid? (KVS-live-overridable)
+      maxInputPower: 2400,       // max charge power from grid (W)
+      maxOutput: 800,          // max discharge/export power (W)
+      
+      dryRun: false              // only simulation; true = read + calculate only, never write
+    },
 ```
 
 Für den ersten Lauf reicht es, `ip` korrekt zu setzen – die übrigen Werte
