@@ -1161,9 +1161,12 @@ flowchart TD
     H --> I["Kombiniertes Ziel: raw = Grid - Setpoint + Summe, gedaempft"]
     I --> J{"Ziel >= 0?"}
 
-    J -->|"ja: Entladen"| K["Gewicht je Geraet = SOC - minSoc"]
+    J -->|"ja: Entladen"| J1{"Bereits am Entladen ODER Bedarf ueber dischargeStartupPower?"}
+    J1 -->|"nein"| M["Alle Geraete: 0 W"]
+    J1 -->|"ja"| K["Gewicht je Geraet = SOC - minSoc"]
+
     J -->|"nein: evtl. Laden"| L1{"Mind. 1 Geraet mit reverse:true?"}
-    L1 -->|"nein"| M["Alle Geraete: 0 W"]
+    L1 -->|"nein"| M
     L1 -->|"ja"| L2{"Bereits am Laden ODER Bedarf ueber reverseStartupPower?"}
     L2 -->|"nein"| M
     L2 -->|"ja"| N["Gewicht je Geraet = maxSoc - SOC, nur reverse:true"]
@@ -1172,13 +1175,13 @@ flowchart TD
     N --> P{"Modus: Hysterese ueber concentrateBelow / spreadAbove + Haltezeit (spread->single)"}
 
     O -->|"Konzentration"| Q["Sticky-Geraet waehlen: hoechstes Gewicht, sanfter Ausgleich"]
-    O -->|"Verteilung"| R["Wasserfuellung, gedeckelt an maxOutput"]
+    O -->|"Verteilung"| R["Wasserfuellung, gedeckelt an maxOutput (< dischargeStopPower wird 0)"]
     P -->|"Konzentration"| S["Sticky-Geraet waehlen: hoechstes Gewicht, sanfter Ausgleich"]
     P -->|"Verteilung"| T["Wasserfuellung, gedeckelt an maxInputPower (< reverseStopPower wird 0)"]
 
     Q --> U{"maxOutput des Geraets reicht?"}
     U -->|"nein, sofort"| R
-    U -->|"ja"| V["Sollwerte je Geraet"]
+    U -->|"ja"| V["Sollwerte je Geraet (< dischargeStopPower wird 0)"]
     R --> V
 
     S --> W{"maxInputPower des Geraets reicht?"}
@@ -1186,15 +1189,22 @@ flowchart TD
     W -->|"ja"| X["Sollwerte je Geraet (< reverseStopPower wird 0)"]
     T --> X
 
-    V --> Y
-    X --> Y
-    M --> Y
+    V --> CD1
+    X --> CD1
+    M --> CD1
 
-    Y["Pro Geraet: Aenderung mind. CONFIG.hysteresis?"] --> Z{"dryRun?"}
-    Z -->|"ja"| AA["Nur loggen: wuerde schreiben X W"]
-    Z -->|"nein"| AB["Schreiben: POST an Geraet"]
+    CD1{"Pro Geraet: Richtungswechsel (acMode) noetig?"}
+    CD1 -->|"nein"| Y
+    CD1 -->|"ja"| CD2{"directionChangeCooldown seit letztem echten Wechsel abgelaufen?"}
+    CD2 -->|"ja"| Y
+    CD2 -->|"nein"| CD3["Alte Richtung halten: 0 W (kein Umschalten)"]
+    CD3 --> Y
+
+    Y["Pro Geraet: Aenderung ggue. zuletzt EFFEKTIV geschriebenem Wert mind. CONFIG.hysteresis?"] --> Z{"dryRun?"}
+    Z -->|"ja"| AA["Nur loggen (inkl. simuliertem acMode/Cooldown): wuerde schreiben X W"]
+    Z -->|"nein"| AB["Schreiben: POST an Geraet (Cooldown hier nochmals mit frischem Zeitstempel geprueft)"]
     AB --> AC{"Erfolgreich, code 200?"}
-    AC -->|"ja"| AD["outputLimit uebernehmen, Fehlerzaehler zuruecksetzen"]
+    AC -->|"ja"| AD["acMode & outputLimit uebernehmen, Fehlerzaehler zuruecksetzen"]
     AC -->|"nein"| AE["Fehler zaehlen, naechster Zyklus: erneuter Versuch"]
 
     AD --> AF["unlock, Watchdog stoppen"]
@@ -1202,7 +1212,6 @@ flowchart TD
     AA --> AF
     AF --> A
 ```
-
 
 
 ## 10) Hinweis: Performance, Grenzen und Status-Prüfung des Shelly
