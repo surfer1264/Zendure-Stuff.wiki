@@ -276,9 +276,6 @@ let sunsetOffset  = 0;    // Minuten
 
 Nach dem Scriptstart seht Ihr in der Konsole erste Daten.
 
-**Achtung:** Die Datenbereitstellung kann dauern, erst recht bei mehreren Akkus. Gebt dem Script also Zeit.
-
-<img width="607" alt="image" src="https://github.com/user-attachments/assets/559c51ed-a4e4-4fc1-822e-216fce850da6" />
 
 **Beispiel einer Log-Ausgabe** (MQTT-Script, hier `Shelly_Akku_Volt_Status` mit einem Hub und zwei Packs — die Reihenfolge kann leicht variieren, da Signal-Versand und MQTT-Nachrichten asynchron eintreffen):
 
