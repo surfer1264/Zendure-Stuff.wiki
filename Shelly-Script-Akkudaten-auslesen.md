@@ -207,6 +207,69 @@ Wenn Ihr eigene Nachrichten kreiert, achtet auf EINFACHE Texte: Shelly bzw. der 
 
 Die Multi-Device-Variante prüft beim Webhook-Kanal inzwischen den tatsächlichen HTTP-Statuscode der Antwort (nicht nur, ob der Request technisch rausging) und kann bei aktiviertem Debug-Modus den Antwort-Body mitloggen — das hilft, genau diese Art von „stillem“ Fehler schnell zu erkennen.
 
+### Konfiguration (MQTT-Scripte: SF1200/2000 und Hyper)
+
+Die vier klassischen Scripte (`Shelly_Akku_Volt`, `Shelly_Akku_Volt_Hyper_Temp`, `Shelly_Akku_Volt_Status`, `Shelly_Volt_Akku_Hyper_Temp_Status`) sprechen die Geräte **nicht lokal per REST** an, sondern über die **MQTT-Verbindung zum Zendure-Server** (siehe Abschnitte 1 und 2 oben, `AppKey`/`AppSecret`). Sie sind **Einzelgerät-Scripte** ohne `devices[]`-Liste — jede Instanz überwacht genau einen `AppKey`-Kontext. Die Konfiguration erfolgt über einzelne `let`-Variablen am Scriptanfang, nicht über einen `CONFIG`-Block.
+
+**Welches Script hat welche Einstellungen:**
+
+| Einstellung | Shelly_Akku_Volt | Shelly_Akku_Volt_Hyper_Temp | Shelly_Akku_Volt_Status | Shelly_Volt_Akku_Hyper_Temp_Status |
+|---|---|---|---|---|
+| `mqttTopic` | ✅ | ✅ | ✅ | ✅ |
+| `signalPhone` / `signalKey` | ✅ | ✅ | ✅ | ✅ |
+| `useSignal` (an/aus-Schalter) | ✅ | ⚠️ **fehlt** | ✅ | ✅ |
+| `vollSchwelle` / `entladeReset` / `minVoltWarn` / `minVoltReset` | ✅ | ✅ | ✅ | ✅ |
+| `tempWarn` / `tempReset` | – | ✅ | – | ✅ |
+| `sunriseOffset` / `sunsetOffset` + Sammel-Status | – | – | ✅ | ✅ |
+
+⚠️ **Bei `Shelly_Akku_Volt_Hyper_Temp` gibt es keinen `useSignal`-Schalter** — Nachrichten werden immer verschickt. Wer das deaktivieren will, muss den Aufruf `sendSignalMessage(...)` im Code selbst auskommentieren.
+
+1️⃣ **MQTT-Topic** (euer `AppKey` aus Schritt 1):
+
+```js
+let mqttTopic = "MYAppKEY/#";
+```
+
+`MYAppKEY` durch den echten AppKey ersetzen, den ihr in Schritt 1 von Zendure erhalten habt. Das `/#`-Suffix bleibt stehen (MQTT-Wildcard für alle Unter-Themen).
+
+2️⃣ **Signal/CallMeBot-Zugangsdaten** (in allen vier Scripten gleich benannt):
+
+```js
+let signalPhone = "PHONE-STRING";    // z. B. +4917XXXXXXXX oder UUID
+let signalKey   = "YOUR_API_KEY";
+```
+
+3️⃣ **Messaging an/aus** (wo vorhanden, siehe Tabelle oben):
+
+```js
+let useSignal = true;
+```
+
+4️⃣ **Schwellwerte** (in allen vier Scripten vorhanden):
+
+```js
+let vollSchwelle = 99;    // Prozent, ab wann Akku als "voll" gilt
+let entladeReset = 95;    // Prozent, ab wann erneute Vollmeldung erlaubt ist
+let minVoltWarn  = 3.0;   // Volt, Unterspannungsgrenze
+let minVoltReset = 3.1;   // Volt, Erholungsgrenze
+```
+
+Nur in den beiden Hyper-Varianten zusätzlich:
+
+```js
+let tempWarn  = 40.0;     // °C, Temperaturgrenze für Alarm
+let tempReset = 30.0;     // °C, Grenze für Rücksetzen der Warnung
+```
+
+5️⃣ **Sonnenaufgang/-untergang-Offsets** (nur in den beiden „_Status“-Varianten):
+
+```js
+let sunriseOffset = 0;    // Minuten (negativ = davor, positiv = danach)
+let sunsetOffset  = 0;    // Minuten
+```
+
+**Wichtiger Unterschied zur Multi-Device-Variante:** Der Sammel-Status dieser vier Scripte listet **alle Zell-Packs des einen angeschlossenen Hubs** einzeln auf (eine Zeile pro Pack, mit SOC und minV) — nicht mehrere Geräte. Da hier immer nur ein Hub pro Script-Instanz überwacht wird, ist Nachrichtenlänge in der Praxis kein Thema; die feste Kurzform aus der Multi-Device-Variante (letzte 4 SN-Zeichen, ein Wert pro Kennzahl) wurde hier bewusst nicht übernommen, weil sie für diesen Anwendungsfall keinen Vorteil bringt.
+
 
 ## Script starten
 
@@ -215,6 +278,21 @@ Nach dem Scriptstart seht Ihr in der Konsole erste Daten.
 **Achtung:** Die Datenbereitstellung kann dauern, erst recht bei mehreren Akkus. Gebt dem Script also Zeit.
 
 <img width="607" alt="image" src="https://github.com/user-attachments/assets/559c51ed-a4e4-4fc1-822e-216fce850da6" />
+
+**Beispiel einer Log-Ausgabe** (MQTT-Script, hier `Shelly_Akku_Volt_Status` mit einem Hub und zwei Packs — die Reihenfolge kann leicht variieren, da Signal-Versand und MQTT-Nachrichten asynchron eintreffen):
+
+```
+⚡ Starte AkkuVolt-Watchdog — bitte vorsichtig benutzen!
+✅ Sunrise Schedule (@sunrise+0) erstellt
+✅ Sunset Schedule (@sunset+0) erstellt
+📨 Sende Signal-Nachricht...
+📡 Überwachung aktiv. Astro-Berichte geplant.
+✅ Nachricht erfolgreich gesendet.
+UNKN JO2A00000000000: 74% 3.32V .. 3.43V 27.1°
+UNKN JO2A00000000001: 77% 3.31V .. 3.42V 27.3°
+```
+
+Für die Multi-Device-Variante (mehrere zenSDK-Hubs gleichzeitig) sieht das Start-Banner deutlich ausführlicher aus und es gibt zusätzlich eine kompakte Pro-Gerät-Zeile nach jedem Poll-Zyklus — siehe „Beispielausgaben“ direkt im Anschluss.
 
 ## Beispielausgaben
 
@@ -237,6 +315,15 @@ MinVolt-Warn: 2.9V (Reset bei 3.1V)
 Temp-Warn  : 45 Grad C (Reset bei 30 Grad C)
 Nachrichten: aktiviert (SIGNAL)
 --------------------------------
+```
+
+**Konsolen-Ausgabe pro Zyklus** (nicht als Nachricht, nur im Log — eine Zeile pro Gerät nach jedem Poll-Durchlauf, mit Label zur besseren Lesbarkeit):
+
+```
+Geraete-Status:
+  SF2400 (CD56: 75%, 28.4grd, 3.25V)
+  Fatamorgana (EF78: 72%, 38.4grd, 3.15V)
+  Hub3 (GH90: n/a, n/a, n/a)
 ```
 
 **Sammel-Status zum Sonnenaufgang/-untergang** (eine Nachricht, alle Geräte, feste Zeilenlänge pro Gerät — die letzten 4 Zeichen der Seriennummer identifizieren das Gerät):
