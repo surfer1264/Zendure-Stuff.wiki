@@ -8,47 +8,57 @@
 > Verwende es also **auf eigene Verantwortung!**
 > **Teste ordentlich**
 
-
 ## Was macht der AkkuWatchDog?
-✅ Das Script liest einige Akkudaten der am Solarflow angeschlossenen Akkus aus. (`minVol`, `maxVol`,`soclevel`, `temperatur`). Es werden alle Akkus automatisch gefunden. (Temperatur des Hypers auch dabei) 
 
-✅ **WARNUNG:** Wenn der `electriclevel `des Systems größer 99% erreicht, wird eine Nachricht an einen Messenger geschickt.
+✅ Das Script liest die Akkudaten der angeschlossenen Akkus aus (`minVol`, `maxVol`, `socLevel`, Temperatur). Alle Packs eines Geräts werden automatisch gefunden (Temperatur des Hyper/Hubs ist ebenfalls dabei).
 
-✅ **WARNUNG:** Wenn `minVol `unter einen Schwellwert fällt, wird eine Nachricht an einen Messenger geschickt. 
+✅ **NEU — Multi-Device:** Für zenSDK-Geräte kann eine **beliebige Anzahl Hubs** gleichzeitig überwacht werden (einfach als Liste in der Konfiguration eintragen). Das Script skaliert ohne Codeänderung von 1 auf N Geräte.
 
-✅ **STATUS:** Sendet zum Sonnenaufgang `+Offset` und zum Sonnenaufgang `+Offset` eine Zustandsmeldung an einen Messenger.  (`minVol`, `soclevel`)
+✅ **WARNUNG:** Wenn das `electricLevel` eines Geräts über die Vollschwelle steigt, wird eine Nachricht verschickt — **pro Gerät einzeln**, mit Label zur Identifikation.
 
-✅ Alle nötigen Konfigurationsparameter sind im Script einstellbar.
+✅ **WARNUNG:** Wenn `minVol` einer Zelle unter den Schwellwert fällt, wird eine Nachricht verschickt — **pro Gerät einzeln**.
 
-✅ Benachrichtigungen für „Akku voll“ und „Zelle unter 3 V“ funktionieren hier mit **Signal** (aber anpassbar für **Whatsapp**, **Telegram**)
+✅ **NEU — Übertemperatur:** Wenn die Geräte-Temperatur (Hyper/Hub) den Schwellwert überschreitet, wird ebenfalls eine eigene Warnung verschickt — pro Gerät einzeln.
 
-✅ Die Schwellwerte für die Benachrichtigungen der zu überwachenden Werte sind als Variablen definiert und können im Script angepasst werden 
+✅ Alle Warnschwellen (Voll, Unterspannung, Temperatur) gelten **global für alle konfigurierten Geräte gleichermaßen** — es gibt bewusst keine Schwellwerte pro Gerät, um die Konfiguration einfach zu halten.
+
+✅ **STATUS:** Sendet zum Sonnenaufgang (`+Offset`) und zum Sonnenuntergang (`+Offset`) **eine einzige Sammel-Nachricht für alle Geräte gemeinsam**. Jede Zeile zeigt SOC, Geräte-Temperatur und die kleinste Zellspannung eines Geräts, identifiziert über die letzten 4 Zeichen seiner Seriennummer. Die Zeilenlänge pro Gerät ist fest, dadurch bleibt die Nachricht auch bei vielen Geräten kurz und wird nicht zum Problem für Messenger-APIs mit Längenlimits (mehr dazu unten unter „Beispielausgaben“).
+
+✅ **NEU — Robustheit:** Wiederholungsversuche bei Verbindungsfehlern (konfigurierbar), ein Zyklus-Watchdog gegen hängende Durchläufe, und ein Fehler-Schwellenwert: Ist ein Gerät mehrfach in Folge nicht erreichbar, wird das **einmalig gemeldet** (inkl. automatischer „Fehler behoben“-Meldung, sobald es wieder erreichbar ist) — statt bei jedem Zyklus erneut zu spammen.
+
+✅ Alle nötigen Konfigurationsparameter sind zentral in einem `CONFIG`-Block am Scriptanfang einstellbar.
+
+✅ Benachrichtigungen funktionieren wahlweise über **Signal**, **WhatsApp** (beide via [Callmebot](https://www.callmebot.com)) oder einen **generischen Webhook** (z. B. für Home Assistant) — es ist immer genau **ein** Kanal gleichzeitig aktiv, umschaltbar über einen einzigen Konfigurationswert. (Telegram/Facebook werden von Callmebot ebenfalls angeboten, sind in diesem Script aber nicht als eigener Kanal verdrahtet — lassen sich nach demselben Muster ergänzen, oder laufen einfach über den Webhook-Kanal.)
+
+✅ Die Schwellwerte für alle überwachten Werte sind als Konfigurationswerte definiert und jederzeit anpassbar.
 
 ## Systeme
+
 - SF1200/SF2000
 - Hyper
-- **NEU:** alle ZenSDK-Devices (ab 2025, z.B. SF800, SF2400Pro, usw.)
+- alle ZenSDK-Devices (ab 2025, z. B. SF800, SF2400Pro, usw.) — **inklusive Multi-Device-Betrieb mit mehreren Hubs gleichzeitig**
 
 ## Was muss ich tun? (Kurzfassung)
 
-- 1️⃣ Besorge Dir den Zugang zu den Serverdiensten von Zendure mit Script
-- 2️⃣ Richte mit diesen Zugangsdaten eine Verbindung in einem Shelly Device ein!
-- 3️⃣ Richte eine Verbindung zu einem Messenger Dienst ein [Callmebot](https://www.callmebot.com) (optional)
-  - ohne einen Messenger Dienst werden die Daten nur auf der Shelly Konsole ausgegeben 
+- 1️⃣ Besorge Dir den Zugang zu den Serverdiensten von Zendure mit Script (nur für SF1200/2000 und Hyper nötig)
+- 2️⃣ Richte mit diesen Zugangsdaten eine Verbindung in einem Shelly Device ein! (nur für SF1200/2000 und Hyper)
+- 3️⃣ Richte eine Verbindung zu einem Messenger-Dienst ein [Callmebot](https://www.callmebot.com) (optional)
+  - ohne einen Messenger-Dienst werden die Daten nur auf der Shelly-Konsole ausgegeben
 - 4️⃣ Richte nun das **WatchDog-Script** ein.
-
 
 ## 1. Voraussetzung (Zugangsdaten)
 
 **Achtung1:** Hast du bereits Deinen `APPKey` und `APPSecret`, dann kannst Du diesen Schritt überspringen! Gehe direkt zu 2.
 
-**Achtung2:** Nur relevant für SF1200/2000 und Hyper, alle ZenSDK Geräte werden lokal angesprochen! Gehe direkt zu 3.
+**Achtung2:** Nur relevant für SF1200/2000 und Hyper, alle ZenSDK-Geräte werden lokal angesprochen! Gehe direkt zu 3.
 
-Im Shelly Device muss eine MQTT Verbindung zum Zendure Server hergestellt werden. Dafür braucht man die Zugangsdaten.
+Im Shelly Device muss eine MQTT-Verbindung zum Zendure-Server hergestellt werden. Dafür braucht man die Zugangsdaten.
 
-- [fertiges Script für Shelly zum Abfragen der Credentials](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/GetSecretfromZendure), (⚠️ die Shelly Devices sollen direkt im WLAN/LAN hängen, nicht versteckt hinter irgendwelchen Power—LAN Repeatern, das ist eine häufige Fehlerquelle beim Request der Credentials).
+D:\Uspace\git\Zendure-Stuff\shelly_script\AkkuWatchDogMulti
 
-Für dieses Script braucht Ihr die **Seriennummer** Eures Hubs und die **EMail Adresse** mit der Euer Hub registriert ist. Die Daten sind im Script an entsprechender Stelle zu ersetzen.
+- [fertiges Script für Shelly zum Abfragen der Credentials](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/AkkuWatchDogMulti/GetSecretfromZendure), (⚠️ die Shelly Devices sollen direkt im WLAN/LAN hängen, nicht versteckt hinter irgendwelchen Power-LAN Repeatern, das ist eine häufige Fehlerquelle beim Request der Credentials).
+
+Für dieses Script braucht Ihr die **Seriennummer** Eures Hubs und die **EMail-Adresse** mit der Euer Hub registriert ist. Die Daten sind im Script an entsprechender Stelle zu ersetzen.
 
 ```
 // Seriennummer & Account hier eintragen:
@@ -56,7 +66,7 @@ let SN = "SERIENNUMMER_HUB";
 let ACCOUNT = "EMAIL_HUB_ANMELDUNG";
 ```
 
-Dieses Script ladet Ihr nun in die Script Engine des Shelly Devices und startet es.
+Dieses Script ladet Ihr nun in die Script-Engine des Shelly Devices und startet es.
 
 [Wie bringe ich Scripte in ein Shelly-Device?](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen#wie-das-mit-den-scripten-funktioniert)
 
@@ -66,7 +76,7 @@ Dieses Script ladet Ihr nun in die Script Engine des Shelly Devices und startet 
 
 ```
 // ============= Ende Secret =============
-// richtige Antwort von Zendure: 
+// richtige Antwort von Zendure:
 // {"code":200,"success":true,"data":
 // {"appKey":"myAPPKEY","secret":"mySECRET",
 // "mqttUrl":"myMQTTURL","port":1883},"msg":"Operation successful"}
@@ -82,152 +92,198 @@ Daten gut speichern!
 
 ## 2. Verbindung einrichten (Shelly Device)
 
-**Achtung:** Nur relevant für SF1200/2000 und Hyper, alle ZenSDK Geräte werden lokal angesprochen! Gehe direkt zu 3
+**Achtung:** Nur relevant für SF1200/2000 und Hyper, alle ZenSDK-Geräte werden lokal angesprochen! Gehe direkt zu 3.
 
-Mit diesen Daten richtet man dann auf dem Shelly-Device zunächst eine MQTT-Verbindung ein. Achtet auf korrekte Schreibweise von `Serveradresse `und `AppKey `und `AppSecret`
+Mit diesen Daten richtet man dann auf dem Shelly-Device zunächst eine MQTT-Verbindung ein. Achtet auf korrekte Schreibweise von `Serveradresse`, `AppKey` und `AppSecret`.
 
 <img height="600" alt="image" src="https://github.com/user-attachments/assets/694b05b0-878e-4629-9544-9c73f905a521" />
 
-Nach SAVE und REBOOT sollte da Device is connected stehen. 
+Nach SAVE und REBOOT sollte „Device is connected“ stehen.
 
 <img height="600" alt="image" src="https://github.com/user-attachments/assets/255fb4f4-63c7-46a2-9ad2-6f9367f73576" />
 
-## 3. Messenger Deiner Wahl anbinden 
+## 3. Messenger Deiner Wahl anbinden
 
 **Achtung:** Wer kein Messaging möchte, kann das im AkkuWatchDog deaktivieren und diesen Punkt hier überspringen. Gehe direkt zu Punkt 4.
 
-Über [Callmebot](https://www.callmebot.com) organisiert man sich einen kostenfreien API-Key für den Messenger seiner Wahl
+Über [Callmebot](https://www.callmebot.com) organisiert man sich einen kostenfreien API-Key für den Messenger seiner Wahl (Signal, Telegram, Whatsapp, Facebook).
 
-- Signal
-- Telegram
-- Whatsapp
-- Facebook
+(WIE?: man sendet eine Nachricht an den BOT von **seinem Messenger** und erhält den API-Key und eine PHONE-ID zurück, siehe Webseite von CallMeBot.)
 
-(WIE?: man sendet eine Nachricht an den BOT von **seinem Messenger** und erhält den API-Key und eine PHONE-ID zurück, siehe Webseite von CallMeBot).
-
-Hier das Beispiel für Signal-Messenger
+Hier das Beispiel für Signal-Messenger:
 ```
-Richtet im Messenger (hier Signal) einen Kontakt ein mit +34 644 52 74 88 (Nennt den Kontakt wie ihr wollt)
-Sendet folgende Nachricht mit dem Messenger (hier Signal) an den neuen Kontakt: "I allow callmebot to send me messages" 
+Richtet im Messenger (hier Signal) einen Kontakt ein mit +34 644 52 74 88 (nennt den Kontakt wie ihr wollt)
+Sendet folgende Nachricht mit dem Messenger (hier Signal) an den neuen Kontakt: "I allow callmebot to send me messages"
 Der BOT antwortet mit dem persönlichen apikey
 ```
 
-_Info: die Phone-ID, die zurückkommt ist ggf. eine eindeutige 🆔, die so aussehen kann (nur Beispiel): 25a7d32b-0c51-44d8-b11b-c5bc73294abc. Ihr könnt die API mit der UUID anstelle der Telefonnummer verwenden._
-
-Die Kommunikation sieht beispielhaft so aus:
+_Info: die Phone-ID, die zurückkommt, ist ggf. eine eindeutige 🆔, die so aussehen kann (nur Beispiel): 25a7d32b-0c51-44d8-b11b-c5bc73294abc. Ihr könnt die API mit der UUID anstelle der Telefonnummer verwenden._
 
 <img width="450" height="467" alt="image" src="https://github.com/user-attachments/assets/e4849b80-851e-4e43-9c47-50db11ecd77b" />
 
+**Alternative — Webhook (z. B. Home Assistant):** Statt Signal/WhatsApp kann das Script eine Nachricht auch per POST-Request an eine beliebige Webhook-URL senden (JSON-Body `{"message": "..."}`). Praktisch, wenn du ohnehin Home Assistant nutzt: dort per `persistent_notification.create` oder `notify.notify` weiterverarbeiten. Kein CallMeBot-Account nötig, dafür muss der Webhook in deinem Zielsystem existieren.
 
 Wenn Ihr einen anderen Messenger nutzt, schaut auf [Callmebot](https://www.callmebot.com) nach.
 
-
 ## 4. Das Shelly Script — Der AkkuWatchDog
 
-**IMMER** den aktuellen Code verwenden, es gibt Varianten 
+**IMMER** den aktuellen Code verwenden, es gibt Varianten:
 
 - für alle zenSDK Hubs (ab SF800 aufwärts)
-  - [Warnung- und Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zenSDKWatchDog) 
+  - [Warnung- und Statusmeldungen, Einzelgerät](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/AkkuWatchDogMulti/zenSDKWatchDog)
+  - **NEU:** Multi-Device-Variante (beliebig viele Geräte, Sammel-Status, Robustheits-Features) — Kurzanleitung siehe `README_zenSDKWatchDog_multi.md` in diesem Repo
 
-- SF1200/2000: 
-  - [nur Warnung, ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt)
-  - [Warnung- und Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Status)
+- SF1200/2000:
+  - [nur Warnung, ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/AkkuWatchDogMulti/Shelly_Akku_Volt)
+  - [Warnung- und Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/AkkuWatchDogMulti/Shelly_Akku_Volt_Status)
 
 - Hyper: (Überwachung der Gerätetemperatur des Hyper ist ontop dabei)
-  - [nur Warnung, ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Akku_Volt_Hyper_Temp)
-  - [Warnung- und Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Shelly_Volt_Akku_Hyper_Temp_Status)
+  - [nur Warnung, ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/AkkuWatchDogMulti/Shelly_Akku_Volt_Hyper_Temp)
+  - [Warnung- und Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/AkkuWatchDogMulti/Shelly_Volt_Akku_Hyper_Temp_Status)
 
-### Konfiguration
+### Konfiguration (Multi-Device-Variante)
 
-Das Script ist noch zu konfigurieren:
+Das Script ist noch zu konfigurieren — alles zentral im `CONFIG`-Block am Anfang der Datei.
 
-1️⃣ 
-**Daten aus Schritt 1:**
+1️⃣ **Geräte eintragen** (ersetzt die frühere einzelne `url`-Zeile):
 
-🅰️ Nur relevant für SF1200/2000 und Hyper
+```js
+devices: [
+  { ip: "192.168.178.143", label: "SF2400",     enabled: true },
+  { ip: "192.168.178.144", label: "Fatamorgana", enabled: true },
+  { ip: "192.168.178.145", label: "Hub3",        enabled: true }
+],
+```
 
-Den `Appkey` im Script für "MyAppKey" einsetzen.
+Pro Gerät: die IP-Adresse des Hubs, ein frei wählbares Label für Logs/Meldungen, und `enabled` zum schnellen Ein-/Ausschalten ohne das Gerät aus der Liste zu löschen. Beliebig viele Einträge möglich.
 
-	// MQTT-Topic deines BMS oder Gateways:
-	let mqttTopic   = "MYAppKEY/#";
+2️⃣ **Nachrichtenkanal wählen:**
 
-🅱️ relevant für alle zenSDK Geräte (ab 2025, SF800 bis SF2400Pro): die IP Adresse Eures Hubs eingeben.
+```js
+signal: {
+  enabled: true,                // Benachrichtigungen an/aus
+  typ: "SIGNAL",                 // "SIGNAL", "WHATSAPP" oder "WEBHOOK"
+  phone: "PHONE-STRING",         // nur SIGNAL/WHATSAPP
+  apiKey: "YOUR_API_KEY",        // nur SIGNAL/WHATSAPP
+  webhookUrl: "http://<IP>:8123/api/webhook/<deine-webhook-id>"  // nur WEBHOOK
+},
+```
 
-       url: "http://192.168.178.143/properties/report", // Change your IP HERE 
+Genau ein `typ` ist zur gleichen Zeit aktiv.
 
-2️⃣ 
-**Daten aus Schritt 3:**
+3️⃣ **Schwellwerte** (gelten global für alle Geräte):
 
-`API-Key` und `Phone-String` in den entsprechenden zwei Zeilen ersetzen (beispielhaft hier für Signal)
+```js
+vollSchwelle: 99,    // % - ab wann ein Gerät als "voll" gilt
+entladeReset: 90,    // % - ab wann eine erneute Vollmeldung wieder möglich ist
+minVoltWarn: 2.9,     // V - Unterspannungsgrenze je Zelle
+minVoltReset: 3.1,    // V - Erholungsgrenze
+tempWarn: 45.0,       // Grad C - Übertemperatur-Warnung
+tempReset: 30.0,      // Grad C - Erholungsgrenze
+sunriseOffset: 0,     // Minuten (negativ = davor, positiv = danach)
+sunsetOffset: 0,
+```
 
-Falls Ihr die Signalisierung nicht nutzen wollt, könnt Ihr diesen Punkt überspringen.
+Es wird so lange keine erneute Meldung geschickt, bis der jeweilige Reset-Wert wieder über-/unterschritten wurde.
 
-	// Signal (CallMeBot) Einstellungen:
-	let signalPhone = "PHONE-STRING";    // z. B. +4917XXXXXXXX oder UID
-	let signalKey   = "YOUR_API_KEY";    // dein API Key
+4️⃣ **Betriebsparameter** (Neu gegenüber der Einzelgerät-Version, betreffen Stabilität beim Skalieren):
 
+```js
+pollIntervalMs: 60000,   // Zyklus-Intervall - Minimum 60000 ms, wird sonst automatisch angehoben
+httpTimeout: 8,          // Sekunden pro Geräte-Anfrage
+maxRetries: 3,           // Wiederholungen bei Verbindungsfehlern
+retryDelayMs: 2000,      // Wartezeit zwischen Wiederholungen
+errorThreshold: 5,       // Meldung erst nach so vielen Fehlversuchen in Folge
+watchdog: 30000,         // Notbremse für einen kompletten Zyklus (wird ggf. automatisch angehoben)
+```
 
-Für Whatsapp und andere Dienste sieht der String, bzw- die Reihenfolge ggf. etwas anders aus (die Beispiele seht Ihr auf der Webseite von [Callmebot](https://www.callmebot.com))
+⚠️ Nutzt die Schwellwerte zum Testen, ihr könnt sie auf andere Werte setzen, um zu schauen, ob alles funktioniert. DO IT.
 
-Dies ist der Aufruf für Signal. der url-Aufbau/Aufruf für die anderen Messenger ist leicht anzupassen.
+5️⃣ **Achtung: Struktur einer Messengernachricht**
 
-	// Signal-Nachricht senden:
-	function sendSignalMessage(text) {
-		let url = "https://api.callmebot.com/signal/send.php" +
-				  "?phone=" + signalPhone +
-				  "&apikey=" + signalKey +
-				  "&text=" + text;
+Nur relevant, wenn ihr selbst was an den Nachrichtentexten ändert.
 
-3️⃣ 
-**Schwellwerte**
+Wenn Ihr eigene Nachrichten kreiert, achtet auf EINFACHE Texte: Shelly bzw. der Empfänger kann einen Request ggf. stillschweigend ablehnen (kein HTTP-Fehler, weil der Aufruf formal gültig ist, aber der Server die Anfrage verwirft oder ignoriert).
 
-Stellt Euch die Schwellwerte entsprechend ein. 
-Eine Meldung wird geschickt beim Erreichen des Schwellwertes/Warnschwelle. Es wird so lange keine Meldung mehr geschickt bis der jeweilige RESET-Wert wieder über-/unterschritten wird.
+Die Multi-Device-Variante prüft beim Webhook-Kanal inzwischen den tatsächlichen HTTP-Statuscode der Antwort (nicht nur, ob der Request technisch rausging) und kann bei aktiviertem Debug-Modus den Antwort-Body mitloggen — das hilft, genau diese Art von „stillem“ Fehler schnell zu erkennen.
 
-	// Schwellwerte:
-	let vollSchwelle = 99;               // Prozent, ab wann Akku als „voll“ gilt, größer als....!!!
-	let entladeReset = 95;               // Prozent, ab wann erneute Vollmeldung erlaubt ist
-	let minVoltWarn  = 3.0;              // Volt, Unterspannungsgrenze, kleiner als...!!!
-	let minVoltReset = 3.1;              // Volt, Erholungsgrenze zum Zurücksetzen der Warnung
- 	// Statusmeldungen zum Sunrise, Sundown mit Offset
-	let sunriseOffset = -5;              // Minuten (negativ = davor, positiv = danach)
-	let sunsetOffset  = 10;              // Minuten
-
-
-4️⃣
-**Messaging aktivieren/deaktivieren**
-
-Falls Ihr die Signalisierung über Messages nicht nutzen wollt, müsst Ihr folgenden Parameter auf `false` setzen.
-
-	// Messagesteuerung:
-	let useSignal = true;                // Signal-Benachrichtigungen aktivieren/deaktivieren
-
-⚠️ Benutzt die Schwellwerte zum Testen, ihr könnt sie auf andere Werte setzen, um zu schauen, ob alles funktioniert. DO IT.
-
-
-5️⃣ 
-**Achtung: Struktur einer Messengernachricht**
-
-Nur relevant, wenn ihr was ändert!
-
-Wenn Ihr selber Nachrichten für Euren Messenger kreiert, dann achtet daher auf EINFACHE Texte: 
-
-Shelly bricht den Request ggf. stillschweigend ab (gibt keinen HTTP-Fehler, weil der Aufruf formal gültig ist, aber der Server die Anfrage verwirft).
-
-
-[Doku des Shelly Scriptes](https://github.com/surfer1264/Zendure-Stuff/wiki/Doku-Shelly-Script) - in einer seiner ersten Fassungen
 
 ## Script starten
 
 Nach dem Scriptstart seht Ihr in der Konsole erste Daten.
 
-**Achtung:** Die Datenbereitstellung kann dauern, erst Recht bei mehreren Akkus. Gebt dem Script also Zeit
+**Achtung:** Die Datenbereitstellung kann dauern, erst recht bei mehreren Akkus. Gebt dem Script also Zeit.
 
 <img width="607" alt="image" src="https://github.com/user-attachments/assets/559c51ed-a4e4-4fc1-822e-216fce850da6" />
 
+## Beispielausgaben
 
+**Start-Banner in der Konsole** (Auszug, 3 Geräte konfiguriert):
 
+```
+--------------------------------
+Version 1.0 Multi-Device
+AkkuVolt Watchdog Multi-Device gestartet
+Geraete    : 3 konfiguriert, 3 aktiv
+  - [dev0] SF2400 (192.168.178.143)
+  - [dev1] Fatamorgana (192.168.178.144)
+  - [dev2] Hub3 (192.168.178.145)
+Intervall  : 60000 ms
+HTTP-Timeout: 8 s | Retries: 3 | Retry-Delay: 2000 ms
+Watchdog   : 68000 ms
+Err.Thresh : 5
+Voll ab    : 99% (Reset bei 90%)
+MinVolt-Warn: 2.9V (Reset bei 3.1V)
+Temp-Warn  : 45 Grad C (Reset bei 30 Grad C)
+Nachrichten: aktiviert (SIGNAL)
+--------------------------------
+```
 
+**Sammel-Status zum Sonnenaufgang/-untergang** (eine Nachricht, alle Geräte, feste Zeilenlänge pro Gerät — die letzten 4 Zeichen der Seriennummer identifizieren das Gerät):
+
+```
+🌅 Morgen-Update:
+CD56: 75%, 28.4grd, 3.25V
+EF78: 72%, 38.4grd, 3.15V
+GH90: 52%, 36.4grd, 2.90V
+```
+
+Nicht erreichbare Geräte bleiben in der Liste, zeigen aber `n/a` für alle Werte statt veralteter Zahlen:
+
+```
+🌇 Abend-Update (Sonnenuntergang):
+CD56: 78%, 27.1grd, 3.28V
+EF78: n/a, n/a, n/a
+GH90: 55%, 35.0grd, 2.95V
+```
+
+**Einzelmeldungen** (jeweils pro Gerät, mit Label zur Zuordnung):
+
+```
+🔋 SF2400: Akku ist jetzt voll (99%)
+```
+```
+⚠️ Fatamorgana: Zelle JO2A00000000000 hat nur 2.87V!
+```
+```
+🔥 Hub3: Achtung! Geraete-Temperatur zu hoch: 47.2 °C
+```
+
+**Fehler-Schwellenwert erreicht** (nach `errorThreshold` aufeinanderfolgenden Fehlversuchen, inkl. automatischer Erholungs-Meldung):
+
+```
+Fatamorgana Fehler (connect): Geraet nicht erreichbar (...)
+5 Versuche in Folge fehlgeschlagen.
+```
+```
+Fatamorgana: Fehler (connect) behoben, laeuft wieder normal.
+```
+
+**Start-Meldung** (einmalig, unabhängig vom ersten Poll-Zyklus):
+
+```
+✅ AkkuVolt Watchdog Multi-Device gestartet (3 von 3 Geraeten aktiv).
+```
 
 ## Wie das mit den Scripten funktioniert?
 
@@ -241,13 +297,18 @@ Rufe die Shelly-Cloud-Umgebung auf und folge den Anweisungen entsprechend der Bi
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/4cf57245-f1e7-4b2b-bd77-070d5bdc1326" />
 
-
 ## Insight
 
-HTTP://192.168.178.143/properties/report
+`HTTP://192.168.178.143/properties/report`
 
-http://192.YYY.XXX.ZZZ/properties/report liefert für einen SF2400Pro
+`http://192.YYY.XXX.ZZZ/properties/report` liefert für einen SF2400Pro:
 
-```
+```json
 {"timestamp":1777649723,"messageId":157,"sn":"EEEEEEEEEEEEEE","version":2,"product":"solarFlow2400Pro","properties":{"heatState":0,"packInputPower":0,"outputPackPower":0,"outputHomePower":0,"remainOutTime":59940,"packState":0,"electricLevel":100,"gridInputPower":0,"solarInputPower":0,"solarPower1":0,"solarPower2":0,"solarPower3":0,"solarPower4":0,"pass":0,"reverseState":0,"socStatus":0,"hyperTmp":2991,"gridOffPower":0,"dcStatus":0,"pvStatus":0,"acStatus":0,"dataReady":1,"gridState":1,"BatVolt":5095,"socLimit":1,"faultLevel":0,"acCouplingState":57344,"offGridState":0,"dryNodeState":1,"writeRsp":0,"acMode":1,"inputLimit":50,"outputLimit":0,"socSet":1000,"minSoc":200,"gridStandard":0,"gridReverse":2,"inverseMaxPower":1200,"lampSwitch":1,"gridOffMode":2,"IOTState":2,"Fanmode":0,"Fanspeed":0,"bindstate":0,"factoryModeState":0,"OTAState":0,"LCNState":0,"oldMode":0,"VoltWakeup":0,"ts":1777649146,"tsZone":14,"smartMode":1,"chargeMaxLimit":2400,"phaseSwitch":1,"batCalTime":0,"packNum":1,"rssi":-57,"is_error":0},"packData":[{"sn":"JO2A00000000000","packType":500,"socLevel":100,"state":0,"power":0,"maxTemp":3001,"totalVol":5090,"batcur":0,"maxVol":343,"minVol":336,"softVersion":4352}]}
 ```
+
+**Wichtig fürs Script-Verständnis:** Es gibt **zwei verschiedene Seriennummern** in dieser Antwort:
+- `sn` auf der obersten Ebene (hier `"EEEEEEEEEEEEEE"`) = Seriennummer des **Hubs selbst**. Wird in der Multi-Device-Sammel-Nachricht (letzte 4 Zeichen) zur Identifikation verwendet.
+- `packData[].sn` (hier `"JO2A00000000000"`) = Seriennummer des **einzelnen Akku-Packs**. Wird in den Unterspannungs-Warnungen verwendet, da ein Hub mehrere Packs haben kann.
+
+Wer das Script anpasst: `sn` liegt auf oberster Ebene, **nicht** innerhalb von `properties` — ein leicht zu übersehender Stolperstein.
