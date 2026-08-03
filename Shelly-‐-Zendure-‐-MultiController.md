@@ -40,12 +40,12 @@ Zendure-Geräten im lokalen Netz.
     - [8.3) Watchdog / Timer](#83-watchdog--timer)
     - [8.4) Fehlerzähler \& Benachrichtigung](#84-fehlerzähler--benachrichtigung)
     - [8.5) Signal-Benachrichtigung (CallMeBot) – inkl. WhatsApp](#85-signal-benachrichtigung-callmebot--inkl-whatsapp)
-    - [8.6) SoC-Grenzwert-Synchronisierung beim Start](#86-soc-grenzwert-synchronisierung-beim-start)
+    - [8.6) SoC-Grenzwerte: Start-Synchronisierung \& Laufzeit-Meldung (`socLimit`)](#86-soc-grenzwerte-start-synchronisierung--laufzeit-meldung-soclimit)
     - [8.7) Startprotokoll (Banner)](#87-startprotokoll-banner)
     - [8.8) Zeitlich gekoppelte Hysterese (spread → single)](#88-zeitlich-gekoppelte-hysterese-spread--single)
     - [8.9) Start/Stop-Hysterese (Laden \& Entladen)](#89-startstop-hysterese-laden--entladen)
     - [8.10) Logausgaben](#810-logausgaben)
-    - [8.11) Cooldown-Timer für Richtungswechsel (Beispiel)](#811-cooldown-timer-für-richtungswechsel-beispiel)
+    - [8.11) Richtungswechsel-Bremse (Beispiel)](#811-richtungswechsel-bremse-beispiel)
   - [9) Ablauf der Regelung (Diagramm)](#9-ablauf-der-regelung-diagramm)
   - [10) Hinweis: Performance, Grenzen und Status-Prüfung des Shelly](#10-hinweis-performance-grenzen-und-status-prüfung-des-shelly)
     - [10.1) Debug](#101-debug)
@@ -57,7 +57,7 @@ Zendure-Geräten im lokalen Netz.
 
 **In Kürze**
 
-- **Install & Run:** Pro Gerät nur die IP-Adresse in `CONFIG.devices[]` eintragen – und die Grundeinstellungen pro Gerät, wie SoC-Grenzen und Leistungswerte, alles andere ist sinnvoll voreingestellt. [Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi_kvs.js)
+- **Install & Run:** Pro Gerät nur die IP-Adresse in `CONFIG.devices[]` eintragen – und die Grundeinstellungen pro Gerät, wie SoC-Grenzen und Leistungswerte, alles andere ist sinnvoll voreingestellt. [Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs.js)
 - Konfigurierbar ist aber z.B.:
   - Sollwert
   - Hysterese
@@ -66,7 +66,7 @@ Zendure-Geräten im lokalen Netz.
   - maximale Leistung je Gerät
   - Minimale und Maximale Soc-Einstellung mit Übergabe an die Solarflows
   - Start/Stop-Schwellen für Laden und Entladen (global, siehe Kapitel 8.9)
-  - Cooldown-Timer gegen zu häufige Richtungswechsel (siehe Kapitel 9.1)
+  - Zyklenbasierte Bremse gegen zu häufige Richtungswechsel (siehe Kapitel 8.11)
   - AC-Laden/Überschussladen aktivierbar (reverse: false)
   - Entladen pro Gerät sperrbar, um z. B. das Laden zu priorisieren (dischargeAllowed: false)
   - Ladeleistung einstellbar
@@ -258,16 +258,17 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | **Verteil-Schwellen** | `discharge.concentrateBelow` / `discharge.spreadAbove` | `600` / `800` W | Schwellen für die Umschaltung zwischen einem Gerät (Konzentration) und allen Geräten (Verteilung) beim Entladen – siehe Kapitel 7. |
 | | `charge.concentrateBelow` / `charge.spreadAbove` | `600` / `800` W |  Schwellen für die Umschaltung zwischen einem Gerät (Konzentration) und allen Geräten (Verteilung) beim Laden  |
 | | `concentrateHoldMinutes` | `3` min | Zeitlich gekoppelte Hysterese **nur** für den Wechsel von Verteil- auf Konzentrationsmodus (`spread`→`single`): Der Zielwert muss ununterbrochen (mit Einfrieren in der Totzone zwischen den Schwellen) für diese Zeit unter `concentrateBelow` bleiben, bevor gewechselt wird. Gilt gemeinsam für `discharge` und `charge`. Wird beim Start in Zyklen umgerechnet (`CONCENTRATE_HOLD_CYCLES = concentrateHoldMinutes × 60000 / interval`, siehe Kapitel 8.8). Der umgekehrte Wechsel (`single`→`spread`) bleibt davon unberührt und weiterhin sofort. |
-| **SoC Ausgleich** | `rebalance.socMargin` | `10` Prozentpunkte | Nötiger Gewichts-Vorsprung eines anderen Geräts gegenüber dem aktuell aktiven Gerät im Konzentrationsmodus, damit ein Wechsel ausgelöst wird. **Hinweis:** Im aktuellen Script (`zerooutput_multi.js`) ist dies das *einzige* `rebalance`-Feld – ein `holdMinutes`-Parameter existiert im `CONFIG`-Objekt nicht (mehr). Der Wechsel erfolgt **sofort**, sobald der Vorsprung erreicht ist, siehe Kapitel 6c und 8.5. |
+| **SoC Ausgleich** | `rebalance.socMargin` | `10` Prozentpunkte | Nötiger Gewichts-Vorsprung eines anderen Geräts gegenüber dem aktuell aktiven Gerät im Konzentrationsmodus, damit ein Wechsel ausgelöst wird. **Hinweis:** Dies ist das *einzige* `rebalance`-Feld – ein `holdMinutes`-Parameter existiert im `CONFIG`-Objekt nicht. Der Wechsel erfolgt **sofort**, sobald der Vorsprung erreicht ist, siehe Kapitel 6c und 8.5. |
 | **Netzladen** (global) | `reverseStartupPower` | `30` W | Mindest-Ladebedarf (kombiniert, systemweit), ab dem das Laden vom Netz überhaupt erst gestartet wird – Totzone gegen unnötiges Anspringen. |
 | | `reverseStopPower` | `10` W | Bedarfs-/Leistungsschwelle, unterhalb derer das Laden wieder gestoppt wird (muss ≤ `reverseStartupPower` sein – wird beim Start automatisch korrigiert). |
 | **Entladen** (global) | `dischargeStartupPower` | `35` W | Mindest-Entladebedarf (kombiniert, systemweit), ab dem das Entladen überhaupt erst gestartet wird – Pendant zu `reverseStartupPower`, aber für die Entladerichtung. Wirkt **einmalig auf Aggregatebene** in `calculate()`, nicht pro Geräteanteil. Ersetzt das frühere pro-Geräte `minOutput`. Details und Beispiel siehe Kapitel 8.9. |
 | | `dischargeStopPower` | `15` W | Leistungsschwelle **pro Gerät/Geräteanteil**, unterhalb derer dieses Gerät auf 0 W gesetzt wird (muss < `dischargeStartupPower` sein – wird beim Start automatisch korrigiert). Gilt sowohl im Konzentrations- als auch im Verteilmodus, für jedes Gerät einzeln. |
-| **AC-Richtungswechsel** (global) | `directionChangeCooldown` | `8000` ms | Mindestzeit nach einem echten `acMode`-Wechsel (Laden↔Entladen) an einem Gerät, bevor dieses Gerät die Richtung erneut wechseln darf. Schützt Solarflows ohne eigene smarte Umschaltrampe vor zu häufigem Hin-und-Her, z. B. bei sekündlich springenden Smartmeter-Werten. Während der Sperre wird die **alte** Richtung mit 0 W gehalten. `0` = Feature deaktiviert. Details und Beispiel siehe Kapitel 8.11 |
+| **AC-Richtungswechsel** (global) | `directionChangeHoldCycles` | `2` Zyklen | Anzahl aufeinanderfolgender Regelzyklen, für die ein angeforderter Richtungswechsel (`acMode`, Laden↔Entladen) an einem Gerät zunächst zurückgehalten wird, bevor er tatsächlich ausgeführt wird. Während der Zurückhaltung wird das Gerät auf Standby gesetzt (`acMode 1`, 0 W) statt sofort umzuschalten. Der Zähler läuft nur so lange, wie durchgehend ein Wechsel angefordert wird – kehrt der Zielwert zwischenzeitlich auf 0 W zurück oder stimmt die angeforderte Richtung wieder mit der zuletzt tatsächlich geschriebenen Richtung überein, wird der Zähler zurückgesetzt. `0` = Feature deaktiviert. Details und Beispiel siehe Kapitel 8.11. |
+| | `standbySmartModeZero` | `true` | Legt fest, welcher `smartMode`-Wert beim Schreiben von 0 W (Standby: `acMode 1`, `outputLimit 0`, `inputLimit 0`) an das Gerät übertragen wird: `true` → `smartMode 0`, `false` → `smartMode 1`. Außerhalb des Standby-Falls (aktives Laden oder Entladen) wird stets `smartMode 1` geschrieben. |
 |**Timer&DEBUG** | `httpTimeout` | `5` s | Timeout **pro einzelner HTTP-Anfrage**. Sollte spürbar kürzer sein als `watchdog`, damit jeder einzelne Call sicher abgeschlossen (erfolgreich oder fehlgeschlagen) ist, bevor der Watchdog überhaupt greifen könnte.  |
 | | `watchdog` | `10000` ms | Maximale Zeit für einen **vollständigen** Zyklus (Netz lesen + alle Geräte lesen + Verteilung berechnen + alle Schreibvorgänge), bevor er zwangsweise zurückgesetzt wird. Siehe Kapitel 8.3. |
 | | `errorThreshold` | `5` | Anzahl aufeinanderfolgender Fehler desselben Typs (global oder pro Gerät), bevor eine Signal-/WhatsApp-Benachrichtigung ausgelöst wird. Siehe Kapitel 8.4. |
-| **KVS** (Live-Override, siehe Kapitel 13) | `kvsEnabled` | `true` | Hauptschalter für das gesamte KVS-Live-Override-Feature. `false` = kein `KVS.GetMany`-Aufruf mehr pro Zyklus, kein Seeding beim Start – alle Live-Override-Parameter (`setpoint`, `hysteresis`, `dampingFactor`, `dischargeAllowed`, `reverse`) bleiben dann fest auf den CONFIG-Werten, ein `KVS.Set` von außen hat keine Wirkung mehr. |
+| **KVS** (Live-Override, siehe Kapitel 13) | `kvsEnabled` | `false` | Hauptschalter für das gesamte KVS-Live-Override-Feature. `false` = kein `KVS.GetMany`-Aufruf mehr pro Zyklus, kein Seeding beim Start – alle Live-Override-Parameter (`setpoint`, pro Gerät `dischargeAllowed`, `reverse`) bleiben dann fest auf den CONFIG-Werten, ein `KVS.Set` von außen hat keine Wirkung mehr. |
 | | `kvsForceReseed` | `false` | Nur relevant bei `kvsEnabled: true`. `true` = bei **jedem** Skriptstart werden alle `zdmc_*`-KVS-Keys mit den aktuellen CONFIG-Werten überschrieben, bereits live per KVS gesetzte Werte gehen dabei verloren. ⚠️ Siehe Warnhinweis in Kapitel 13. |
 | | `debug` | `false` | Ausführliches Logging der Schreib-Anfragen (exakte URL/Body, vollständige Fehlerantwort) sowie Zyklus-Timing-Meldungen. Für Diagnosezwecke temporär aktivieren, im Normalbetrieb `false` lassen. |
 | **Signal / WhatsApp** (CallMeBot) | `signal.enabled` | `false` | Aktiviert/deaktiviert Benachrichtigungen insgesamt. |
@@ -297,8 +298,7 @@ Die Regel in folgender Tabelle beschreibt den gültigen Wertebereich. Wird dageg
 | `reverseStartupPower` vs. `reverseStopPower` | `reverseStartupPower` > `reverseStopPower` | `reverseStartupPower = reverseStopPower + 10` |
 | `dischargeStopPower` | ≥ `0` | auf `0` gesetzt |
 | `dischargeStartupPower` vs. `dischargeStopPower` | `dischargeStartupPower` > `dischargeStopPower` | `dischargeStartupPower = dischargeStopPower + 10` |
-| `directionChangeCooldown` | > `0` | auf `0` gesetzt |
-| `directionChangeCooldown` vs. `interval` | `directionChangeCooldown` ≥ `1.5 × interval` (sofern nicht `0`/deaktiviert) | `directionChangeCooldown = 1.5 × interval` |
+| `directionChangeHoldCycles` | zwischen `0` und `20` | auf `0` bzw. `20` gesetzt |
 |`setpoint` | -50 < `setpoint `< 50 | -50 = `setpoint `= 50|
 |`hysterese` |  5 < `hysterese `< 50 | 5 = `hysterese `= 50|
 |`socMargin` |  3 < `socMargin `< 25 | 3 = `socMargin `= 25|
@@ -306,17 +306,6 @@ Die Regel in folgender Tabelle beschreibt den gültigen Wertebereich. Wird dageg
 **Kein eigenes Logging:** Der Validierungsblock selbst gibt keine
 Korrektur-Meldungen aus – die jeweils gültigen Endwerte sind ohnehin im
 Start-Banner (Kapitel 8.7) sichtbar.
-
-**Warum `1.5 × interval` bei `directionChangeCooldown`:** Ein Cooldown, der
-kleiner oder gleich `interval` ist, wäre spätestens beim nächsten Poll schon
-wieder abgelaufen (`elapsed ≥ cooldown` träfe sofort zu) und hätte dann de
-facto **keine** Wirkung, obwohl aktiv konfiguriert – eine stille
-Fehlkonfiguration. `1.5×` ist die kleinste Marge, die noch deterministisch
-**mindestens einen vollen Zyklus** blockiert. Der Faktor ist bewusst kleiner
-als der `2.5×`-Faktor bei `watchdog`: Letzterer deckt die gesamte
-Zyklus-**Verarbeitungszeit** ab (alle Geräte-Reads/-Writes können bei
-mehreren Geräten länger als ein `interval` dauern), während der
-Cooldown-Vergleich nur an der reinen Poll-**Taktung** hängt.
 
 ### 4b) Mehrere Solarflow-Geräte einpflegen
 
@@ -483,11 +472,13 @@ gridSourceInvert: false   // erstmal so lassen
 
 ### 6a) Entladen
 
-1. Nur Geräte mit `dischargeAllowed: true` (Standard) nehmen überhaupt teil;
-   Geräte mit `false` bekommen automatisch Gewicht 0 und werden nie zum
-   Entladen herangezogen – unabhängig vom SOC. Für jedes übrige, verfügbare
-   Gerät wird ein **Gewicht** berechnet: `SOC − minSoc`. Ein Gerät bei oder
-   unter `minSoc` bekommt ebenfalls Gewicht 0 und wird von der Verteilung
+1. Nur Geräte mit `dischargeAllowed: true` (Standard) **und** ohne aktive,
+   vom Gerät selbst gemeldete Entladesperre (`socLimit = 2`, siehe Kapitel
+   8.6) nehmen überhaupt teil; Geräte mit `dischargeAllowed: false` oder
+   `socLimit = 2` bekommen automatisch Gewicht 0 und werden nie zum Entladen
+   herangezogen – unabhängig vom SOC. Für jedes übrige, verfügbare Gerät wird
+   ein **Gewicht** berechnet: `SOC − minSoc`. Ein Gerät bei oder unter
+   `minSoc` bekommt ebenfalls Gewicht 0 und wird von der Verteilung
    automatisch ausgeschlossen.
 2. Anhand des kombinierten Ziel-Werts wird entschieden, ob **ein einzelnes
    Gerät** (Konzentrationsmodus) oder **alle verfügbaren Geräte gemeinsam**
@@ -520,15 +511,17 @@ gridSourceInvert: false   // erstmal so lassen
    aus, liefert das Script einfach so viel wie möglich – der Rest bleibt
    ungedeckt, es gibt keine Fehlermeldung dafür.
 7. **Nach der Verteilung:** Bevor ein berechneter Wert tatsächlich an ein
-   Gerät geschrieben wird, prüft `applyOutputs()`/`writeDevice()` zusätzlich
-   den `directionChangeCooldown` – wechselt die Richtung (`acMode`) dieses
-   Geräts gegenüber dem zuletzt geschriebenen Wert, kann der Schreibvorgang
-   kurzzeitig zurückgehalten werden. Details und Beispiel siehe Kapitel 9.1.
+   Gerät geschrieben wird, prüft `applyOutputs()` zusätzlich die
+   Richtungswechsel-Bremse (`directionChangeHoldCycles`) – weicht die
+   Richtung (`acMode`) dieses Geräts von der zuletzt tatsächlich geschriebenen
+   Richtung ab, wird der Schreibvorgang für die konfigurierte Anzahl Zyklen
+   zurückgehalten (Standby, 0 W). Details und Beispiel siehe Kapitel 8.11.
 
 ### 6b) Laden (vom Netz)
 
-1. Nur Geräte mit `reverse: true` nehmen überhaupt teil; alle anderen bekommen
-   automatisch Gewicht 0.
+1. Nur Geräte mit `reverse: true` **und** ohne aktive, vom Gerät selbst
+   gemeldete Ladesperre (`socLimit = 1`, siehe Kapitel 8.6) nehmen überhaupt
+   teil; alle anderen bekommen automatisch Gewicht 0.
 2. Das Gewicht ist gespiegelt zum Entladen: `maxSoc − SOC`. Ein Gerät bei/über
    `maxSoc` bekommt Gewicht 0.
 3. Bevor überhaupt geladen wird, muss der Bedarf die systemweite Schwelle
@@ -540,8 +533,8 @@ gridSourceInvert: false   // erstmal so lassen
    Sticky-Auswahl, Wasserfüllung, Kapazitäts-Override), nur gespiegelt und
    gedeckelt auf `maxInputPower` statt `maxOutput`. Vergleichendes Beispiel
    beider Richtungen (Laden **und** Entladen) mit allen vier Start/Stop-Werten
-   siehe Kapitel 8.9. Zum abschließenden Cooldown vor dem eigentlichen
-   Schreibvorgang siehe Kapitel 9.1.
+   siehe Kapitel 8.9. Zur abschließenden Richtungswechsel-Bremse vor dem
+   eigentlichen Schreibvorgang siehe Kapitel 8.11.
 
 ### 6c) Sanfter Ausgleich (Rebalance)
 
@@ -672,8 +665,9 @@ schaltet den Konzentrationsmodus aus, es laufen immer alle Geräte in jedem Last
    `em` gemeldet, `unlock()` aufgerufen und der Zyklus abgebrochen – **ohne**
    dass überhaupt ein Gerät gelesen wird.
 4. `readAllDevices()` fragt **sequenziell** (ein Gerät nach dem anderen, nicht
-   parallel) für jedes konfigurierte Gerät `/properties/report` ab: SOC,
-   aktuelle Ist-Leistung (`zenPower`, aus `acMode`/`outputHomePower`/
+   parallel) für jedes konfigurierte Gerät `/properties/report` ab: SOC, das
+   geräteseitig gemeldete `socLimit` (0/1/2, siehe Kapitel 8.6), aktuelle
+   Ist-Leistung (`zenPower`, aus `acMode`/`outputHomePower`/
    `gridInputPower` abgeleitet), Seriennummer. Nicht erreichbare, nicht
    parsbare oder Geräte ohne Seriennummer werden übersprungen (Fehlerzähler
    `connect`/`json`/`serial` pro Gerät), bleiben aber `available = false` und
@@ -695,20 +689,27 @@ schaltet den Konzentrationsmodus aus, es laufen immer alle Geräte in jedem Last
      (`sumZen ≥ 0`) und Bedarf unterhalb `reverseStartupPower` → alle Geräte
      auf 0 W (Anlauf-Totzone, systemweit).
    - Sonst → `distributeCharge(target)` (Kapitel 6b).
-6. `applyOutputs()` vergleicht für **jedes** Gerät den neuen Wert mit dem
-   zuletzt geschriebenen `outputLimit`: Änderung < `hysteresis` → kein neuer
-   Schreibvorgang für dieses Gerät. Zusätzlich wird geprüft, ob sich dabei
-   die Richtung (`acMode`) ändert – falls ja und `directionChangeCooldown`
-   seit dem letzten echten Richtungswechsel dieses Geräts noch nicht
-   abgelaufen ist, wird die **alte** Richtung mit 0 W gehalten statt
-   umzuschalten (siehe Kapitel 9.1). `dryRun`-Geräte werden nur geloggt
-   (inkl. simulierter Cooldown-Zustand), nie tatsächlich geschrieben (siehe
+6. Für **jedes** Gerät wird zunächst der rohe Plan (`acMode`, `outputLimit`/
+   `inputLimit`, `smartMode`) aus dem Zielwert abgeleitet. Weicht die
+   angeforderte Richtung (`acMode`) dabei von der zuletzt tatsächlich
+   geschriebenen Richtung dieses Geräts ab, greift die Richtungswechsel-Bremse
+   (`directionChangeHoldCycles`, siehe Kapitel 8.11): Der Plan wird für die
+   konfigurierte Anzahl Zyklen durch einen Standby-Plan (`acMode 1`, 0 W)
+   ersetzt, bevor der eigentliche Wechsel zugelassen wird. Ein Zielwert von
+   0 W setzt den Zähler dieser Bremse sofort zurück.
+   `applyOutputs()` vergleicht anschließend für **jedes** Gerät den
+   resultierenden Wert mit dem zuletzt geschriebenen `outputLimit`: Nur wenn
+   die Änderung **unter** `hysteresis` liegt **und** sich weder `acMode` noch
+   `smartMode` gegenüber dem zuletzt geschriebenen Zustand ändern, entfällt
+   der Schreibvorgang für dieses Gerät. `dryRun`-Geräte werden nur geloggt
+   (inkl. simuliertem Standby-Zustand), nie tatsächlich geschrieben (siehe
    4c).
 7. `writeAllDevices()` schreibt die verbleibenden Geräte **sequenziell** per
    HTTP POST `/properties/write` (`acMode`, `outputLimit`/`inputLimit`,
-   `smartMode: 1`); der Cooldown wird dabei mit einem frischen Zeitstempel
-   unmittelbar vor dem eigentlichen Schreibvorgang nochmals geprüft. Erfolg/
-   Fehlschlag wird pro Gerät im Fehlerzähler `write` erfasst.
+   `smartMode`) – alle drei Werte stammen aus dem bereits in Schritt 6
+   berechneten Plan, sodass Log-Vorschau und tatsächlicher Schreibvorgang
+   stets denselben Stand verwenden. Erfolg/Fehlschlag wird pro Gerät im
+   Fehlerzähler `write` erfasst.
 8. Am Ende jedes Pfades wird `unlock()` aufgerufen: `state.busy = false`,
    Watchdog-Timer wird gelöscht.
 
@@ -783,6 +784,7 @@ gemeinsamen Zähler-Objekt lagen, sind die Zähler hier in **global** und
 |---|---|---|
 | Global (`state.errors`) | `em` | Netzmesswert nicht verfügbar (`local`: `em:0` fehlt; `remote`: Pro 3EM nicht erreichbar/Antwort ungültig; `http_json`: Meter nicht erreichbar, Antwort nicht als JSON parsbar, oder konfiguriertes `gridSourceField` fehlt) |
 | Global (`state.errors`) | `watchdog` | Zyklus durch Watchdog abgebrochen (siehe 8.3) |
+| Global (`state.errors`) | `kvs` | `KVS.GetMany` fehlgeschlagen (nur relevant bei `kvsEnabled: true`, siehe Kapitel 13) |
 | Pro Gerät (`ds.errors`) | `connect` | Gerät nicht erreichbar (HTTP-Fehler) |
 | Pro Gerät (`ds.errors`) | `json` | Antwort des Geräts nicht als JSON parsbar |
 | Pro Gerät (`ds.errors`) | `serial` | Keine Seriennummer in der Geräte-Antwort |
@@ -887,17 +889,37 @@ mode: single
 
 
 
-### 8.6) SoC-Grenzwert-Synchronisierung beim Start
+### 8.6) SoC-Grenzwerte: Start-Synchronisierung & Laufzeit-Meldung (`socLimit`)
 
-`syncSocLimitsAll()` läuft **einmalig beim Script-Start**, bevor der reguläre
-Regelbetrieb (der `interval`-Timer) startet, und schreibt für **jedes**
-konfigurierte Gerät (außer `dryRun`-Einträge, die dabei nur geloggt werden)
-die konfigurierten `minSoc`/`maxSoc`-Werte direkt in die Firmware-eigenen
-SoC-Grenzwert-Properties des Zendure-Geräts:
+**Einmalige Synchronisierung beim Start:** `syncSocLimitsAll()` läuft
+**einmalig beim Script-Start**, bevor der reguläre Regelbetrieb (der
+`interval`-Timer) startet, und schreibt für **jedes** konfigurierte Gerät
+(außer `dryRun`-Einträge, die dabei nur geloggt werden) die konfigurierten
+`minSoc`/`maxSoc`-Werte direkt in die Firmware-eigenen SoC-Grenzwert-
+Properties des Zendure-Geräts:
 
 - `minSoc` (Script) → `minSoc`-Property (Zendure, ×10, z. B. 15 % → `150`)
 - `maxSoc` (Script) → `socSet`-Property (Zendure, ×10, z. B. 100 % →
   `1000`)
+
+**Laufzeit-Rückmeldung über `socLimit`:** Zusätzlich liest `readDevice()` in
+**jedem** Regelzyklus das vom Gerät selbst zurückgemeldete Feld
+`properties.socLimit` aus `/properties/report` und speichert es in
+`ds.socLimit`:
+
+| `socLimit` | Bedeutung | Auswirkung |
+|---:|---|---|
+| `0` | keine Einschränkung | Laden und Entladen wie gewohnt möglich |
+| `1` | Ladesperre vom Gerät gemeldet | Gerät erhält in `computeChargeWeights()` immer Gewicht 0 (Laden vom Netz gesperrt), Entladen bleibt unberührt |
+| `2` | Entladesperre vom Gerät gemeldet | Gerät erhält in `computeDischargeWeights()` immer Gewicht 0 (Entladen gesperrt), Laden bleibt unberührt |
+
+Ändert sich `socLimit` gegenüber dem vorherigen Zyklus, wird das einmalig
+geloggt (`[Label]: socLimit=1 vom Geraet gemeldet - Laden vom Netz gesperrt
+(Entladen weiterhin moeglich)` bzw. sinngemäß für `socLimit=2` und die
+Rückkehr auf `0`). Der aktuelle Wert erscheint außerdem in jeder
+Vorschau-Zeile in `applyOutputs()` (siehe Kapitel 8.10). Dieser Mechanismus
+ist unabhängig von den lokal konfigurierten `minSoc`/`maxSoc`-Grenzen aus
+Kapitel 4 – beide Sperren wirken parallel und additiv.
 
 ### 8.7) Startprotokoll (Banner)
 
@@ -909,8 +931,8 @@ Grid-Quelle (bei `remote` inkl. IP, bei `http_json` inkl.
 URL/Feldname/Invert-Status), Intervall, Watchdog, HTTP-Timeout, Sollwert,
 Hysterese, Dämpfungsfaktor, Verteil-Schwellen für Entladen und Laden,
 Ausgleichs-Schwelle, Reverse-Start/Stop-Werte, Discharge-Start/Stop-Werte
-(Kapitel 8.9), Richtungswechsel-Cooldown (Kapitel 9.1), Fehlerschwelle,
-Debug- und Signal-Status. Der `[devN]`-Index im Banner entspricht dem
+(Kapitel 8.9), Richtungswechsel-Bremse (Kapitel 8.11), Fehlerschwelle,
+Debug-, Signal- und KVS-Status. Der `[devN]`-Index im Banner entspricht dem
 Array-Index in `CONFIG.devices` und damit dem `N` in den
 per-Geräte-KVS-Keys (`zdmc_devN_...`, siehe Kapitel 13). Die Ausgabe erfolgt
 zeilenweise über eine leicht zeitversetzte Timer-Kette (`printBannerLine`,
@@ -1054,15 +1076,18 @@ Hier ist die Übersicht aller im Skript definierten Log-Ausgaben, unterteilt nac
 | Kategorisierung | Log-Ausgabe in der Konsole | Bedingung / Auslöser |
 | --- | --- | --- |
 | **Standard (Jeder Zyklus)** | `Grid: [Power] W | Summe Geraete: [Power] W | Kombiniertes Ziel (gedaempft): [Target] W` | **Standard in jedem erfolgreichen Zyklus.** Wird am Ende der Berechnung in `calculate()` ausgegeben.
-| **Schreibvorgang** | `[Label]: Leistung gesetzt: [Power] W (Export/Laden vom Netz)` | Ein Sollwert wurde erfolgreich via HTTP-POST an das Gerät übermittelt (Abweichung > Hysterese). `[Power]` ist der **effektiv geschriebene** Wert – bei aktivem `directionChangeCooldown` kann das 0 W sein, auch wenn der berechnete Zielwert ungleich 0 war (siehe Kapitel 9.1).
-| **Vorschau / Simulation** | `  [Label]: [DRYRUN] wuerde schreiben: [Power] W (Export/Laden vom Netz)` | Gerät ist auf `dryRun: true` gesetzt. Der Schreibvorgang wird nur simuliert – inkl. simuliertem Cooldown-Zustand (`[Power]` berücksichtigt bereits einen ggf. aktiven Cooldown).
-| **Vorschau (Zeile 2)** | `  [Label]: SOC [SoC]% | Ist [Power] W | Soll [Power] W | acMode [Mode] ([ModeText]) [Cooldown haelt Richtung] [DRYRUN...]` | Wird in `applyOutputs()` vor jedem möglichen Schreibvorgang für jedes Gerät in der Konsole ausgegeben. Das optionale `[Cooldown haelt Richtung]` erscheint nur, wenn `directionChangeCooldown` den ursprünglich berechneten Richtungswechsel für dieses Gerät in diesem Zyklus zurückhält.
-| **Logik: Cooldown** | `Cooldown aktiv ([N]s verbleibend) - Richtungswechsel blockiert, halte [ModeText]` | `CONFIG.debug: true` ist aktiv **und** `directionChangeCooldown` blockiert für dieses Gerät in diesem Zyklus einen Richtungswechsel (Laden↔Entladen). Siehe Kapitel 9.1.
+| **Schreibvorgang** | `[Label]: Leistung gesetzt: [Power] W (Export/Laden vom Netz/Idle, smartMode [N])` | Ein Sollwert wurde erfolgreich via HTTP-POST an das Gerät übermittelt (Abweichung ≥ Hysterese, oder `acMode`/`smartMode` haben sich geändert). `[Power]` ist der **effektiv geschriebene** Wert – bei aktiver Richtungswechsel-Bremse kann das 0 W sein, auch wenn der berechnete Zielwert ungleich 0 war (siehe Kapitel 8.11).
+| **Vorschau / Simulation** | `  [Label]: [DRYRUN] wuerde schreiben: [Power] W (Export/Laden vom Netz)` | Gerät ist auf `dryRun: true` gesetzt. Der Schreibvorgang wird nur simuliert – inkl. simuliertem Standby-Zustand (`[Power]` berücksichtigt bereits eine ggf. aktive Richtungswechsel-Bremse).
+| **Vorschau (Zeile 2)** | `  [Label]: SOC [SoC]% | socLimit [0/1/2] | Ist [Power] W | Soll [Power] W | acMode [Mode] ([ModeText]) [Cooldown haelt Standby] [DRYRUN...]` | Wird in `applyOutputs()` vor jedem möglichen Schreibvorgang für jedes Gerät in der Konsole ausgegeben. Das optionale `[Cooldown haelt Standby]` erscheint nur, wenn die Richtungswechsel-Bremse den ursprünglich berechneten Richtungswechsel für dieses Gerät in diesem Zyklus zurückhält.
+| **Logik: Richtungswechsel-Bremse** | `Richtungswechsel blockiert ([N]/[Max]), halte Standby` | `CONFIG.debug: true` ist aktiv **und** `directionChangeHoldCycles` blockiert für dieses Gerät in diesem Zyklus einen Richtungswechsel (Laden↔Entladen). `[N]` ist der aktuelle Zähler, `[Max]` der konfigurierte Grenzwert. Siehe Kapitel 8.11.
 | **Logik: Moduswechsel** | `Ziel uebersteigt maxOutput von [Label] - wechsle sofort in den Mehrere-Geraete-Modus` | Das Leistungsziel ist höher als die maximale Entladeleistung des aktiven Einzelgeräts.
 | **Logik: Moduswechsel** | `Ladebedarf uebersteigt maxInputPower von [Label] - wechsle sofort in den Mehrere-Geraete-Modus` | Der Ladebedarf ist höher als die maximale Ladeleistung des aktiven Einzelgeräts.
 | **Logik: Rebalancing** | `Ausgleich: bevorzugtes Geraet wechselt zu [Label] (Vorsprung [N] Prozentpunkte)` | Ein anderes Gerät hat beim SoC einen Vorsprung, der die Schwelle `rebalance.socMargin` erreicht/übersteigt.
-| **Status: SoC-Limit** | `[Label]: SOC-Obergrenze erreicht ([SoC]% >= [MaxSoc]%) - Laden vom Netz gesperrt` | SoC des Geräts hat `maxSoc` erreicht. Laden über das Netz wird gesperrt (wird nur einmalig bei Erreichen geloggt).
-| **Status: SoC-Limit** | `[Label]: SOC wieder unter Obergrenze ([SoC]% < [MaxSoc]%) - Laden bei Bedarf wieder moeglich` | SoC ist wieder unter `maxSoc` gefallen (wird nur einmalig bei Unterschreitung geloggt).
+| **Status: SoC-Limit (lokal)** | `[Label]: SOC-Obergrenze erreicht ([SoC]% >= [MaxSoc]%) - Laden vom Netz gesperrt` | SoC des Geräts hat das lokal konfigurierte `maxSoc` erreicht. Laden über das Netz wird gesperrt (wird nur einmalig bei Erreichen geloggt).
+| **Status: SoC-Limit (lokal)** | `[Label]: SOC wieder unter Obergrenze ([SoC]% < [MaxSoc]%) - Laden bei Bedarf wieder moeglich` | SoC ist wieder unter das lokal konfigurierte `maxSoc` gefallen (wird nur einmalig bei Unterschreitung geloggt).
+| **Status: SoC-Limit (Geraet)** | `[Label]: socLimit=1 vom Geraet gemeldet - Laden vom Netz gesperrt (Entladen weiterhin moeglich)` | Das Gerät selbst meldet über `properties.socLimit` eine Ladesperre (siehe Kapitel 8.6). Wird nur bei Änderung geloggt.
+| **Status: SoC-Limit (Geraet)** | `[Label]: socLimit=2 vom Geraet gemeldet - Entladen gesperrt (Laden weiterhin moeglich)` | Das Gerät selbst meldet über `properties.socLimit` eine Entladesperre (siehe Kapitel 8.6). Wird nur bei Änderung geloggt.
+| **Status: SoC-Limit (Geraet)** | `[Label]: socLimit wieder 0 - Laden und Entladen uneingeschraenkt moeglich` | Das Gerät meldet, dass eine zuvor aktive `socLimit`-Sperre wieder aufgehoben ist. Wird nur bei Änderung geloggt.
 | **Fehler: Abbruch** | `Kein Geraet erreichbar - Zyklus uebersprungen` | Im aktuellen Zyklus konnte keines der konfigurierten Geräte erfolgreich abgefragt werden.
 | **Fehler: Überwachung** | `FEHLER ([Label]/[Type]): [Message] - aufeinanderfolgende Fehler: [Count]` | Ein HTTP-, JSON-, Seriennummern- oder Watchdog-Fehler ist aufgetreten.
 | **KVS (Live-Overrides)** | `KVS [Key]: Wert uebernommen ([Old] -> [New])` | `kvsEnabled: true`, `debug: true` und ein KVS-Key wurde erfolgreich geändert und geladen.
@@ -1070,79 +1095,69 @@ Hier ist die Übersicht aller im Skript definierten Log-Ausgaben, unterteilt nac
 | **Debug: Zyklus-Ende** | `DEBUG Zyklus [ID] abgeschlossen nach [MS] ms` | `CONFIG.debug: true` ist aktiv beim erfolgreichen Abschluss eines Zyklus.
 | **Debug: HTTP POST** | `DEBUG httpPost -> url: [URL] | body: [Body]` | `CONFIG.debug: true` ist aktiv vor jedem HTTP-POST-Request.
 
-### 8.11) Cooldown-Timer für Richtungswechsel (Beispiel)
+### 8.11) Richtungswechsel-Bremse (Beispiel)
 
-
-**Warum überhaupt nötig:**  Solarflows (ohne eigene
-smarte Umschaltrampe) können bei sehr schnellen Vorzeichenwechseln des
-Smartmeters (z. B. Sekundenbruchteil-Sprung von deutlichem Import auf
-deutlichen Export) unnötig oft zwischen Laden und Entladen hin- und
-herschalten. `directionChangeCooldown` bremst **nur** diesen Richtungs-
-wechsel (`acMode` 1↔2) – Leistungsänderungen **innerhalb** derselben
-Richtung sind davon nicht betroffen und laufen weiterhin sofort (nur über
-die normale `hysteresis` gefiltert).
-Ob ein Cooldown-Timer nötig ist (oder nicht), kann nur der Hersteller beantworten. Zumindest ist hier im Script die Möglichkeit geschaffen einen kontrollierten Übergang zu ermöglichen.
+**Warum überhaupt nötig:** Solarflows (ohne eigene smarte Umschaltrampe)
+können bei sehr schnellen Vorzeichenwechseln des Smartmeters (z. B.
+Sekundenbruchteil-Sprung von deutlichem Import auf deutlichen Export)
+unnötig oft zwischen Laden und Entladen hin- und herschalten.
+`directionChangeHoldCycles` bremst **nur** diesen Richtungswechsel (`acMode`
+1↔2) – Leistungsänderungen **innerhalb** derselben Richtung sind davon nicht
+betroffen und laufen weiterhin sofort (nur über die normale `hysteresis`
+gefiltert). Ob eine solche Bremse nötig ist (oder nicht), kann nur der
+Hersteller des jeweiligen Geräts beantworten. Das Script schafft hierfür
+lediglich die Möglichkeit eines kontrollierten Übergangs.
 
 **Zwei Werte pro Gerät, intern gepflegt:**
 
-- `ds.acMode` – die zuletzt **tatsächlich geschriebene** (oder bei `dryRun`
-  simulierte) Richtung.
-- `ds.acModeChangedAt` – Zeitpunkt des letzten **echten** Wechsels dieser
-  Richtung.
+- `ds.realDirection` – die zuletzt **tatsächlich mit Leistung ≠ 0**
+  geschriebene (oder bei `dryRun` simulierte) Richtung. Wird **nicht**
+  aktualisiert, solange das Gerät im Standby (0 W) gehalten wird.
+- `ds.reversalHoldCount` – Anzahl der Zyklen in Folge, in denen durchgehend
+  ein Wechsel weg von `ds.realDirection` angefordert wurde.
 
-**Ablauf, wenn ein Richtungswechsel ansteht:**
+**Ablauf, wenn ein Richtungswechsel ansteht (`enforceDirectionCooldown()`):**
 
 1. Die Verteilung (Kapitel 6/8.1) berechnet wie gewohnt den rohen Zielwert
-   für ein Gerät (`rawPlan`), unabhängig vom Cooldown.
-2. `enforceDirectionCooldown()` vergleicht `rawPlan.acMode` mit
-   `ds.acMode`:
-   - **Gleich** → nichts passiert, der Zielwert geht unverändert durch.
-   - **Unterschiedlich** und seit `ds.acModeChangedAt` sind weniger als
-     `directionChangeCooldown` ms vergangen → der Plan wird überschrieben:
-     **alte** Richtung (`ds.acMode`) wird beibehalten, aber mit **0 W**. Es
-     erfolgt **kein** `acMode`-Wechsel am Gerät.
-   - **Unterschiedlich** und die Sperrzeit ist abgelaufen → der rohe Plan
-     geht unverändert durch, **direkt mit dem vollen aktuellen Zielwert**
-     der neuen Richtung (kein schrittweises Hochfahren).
+   für ein Gerät (`rawPlan`), unabhängig von der Bremse.
+2. Ist der Zielwert **0 W** → `reversalHoldCount` wird zurückgesetzt, der
+   Plan geht unverändert durch.
+3. Stimmt die angeforderte Richtung mit `ds.realDirection` überein (oder
+   existiert noch keine `realDirection`, z. B. direkt nach Scriptstart) →
+   `reversalHoldCount` wird zurückgesetzt, der Plan geht unverändert durch.
+4. Andernfalls (echter Richtungswechsel angefordert) wird
+   `reversalHoldCount` um 1 erhöht:
+   - Ist der neue Zählerstand **größer** als `directionChangeHoldCycles` →
+     die Bremszeit ist abgelaufen, der rohe Plan geht unverändert durch,
+     **direkt mit dem vollen aktuellen Zielwert** der neuen Richtung (kein
+     schrittweises Hochfahren). `ds.realDirection` wird nach erfolgreichem
+     Schreiben auf die neue Richtung aktualisiert.
+   - Sonst → der Plan wird überschrieben: **Standby** (`acMode 1`, 0 W,
+     `smartMode` gemäß `standbySmartModeZero`). Es erfolgt **kein**
+     `acMode`-Wechsel am Gerät.
 
-**Beispiel** (`interval: 4000` ms, `directionChangeCooldown: 8000` ms –
-Faktor 2, siehe Faustregel unten):
+**Beispiel** (`interval: 4000` ms, `directionChangeHoldCycles: 2`):
 
-| Zeit | Ziel (roh) | tatsächlich geschrieben | `acModeChangedAt` |
-|---:|---:|---:|---:|
-| t = 0 s | +500 W (Entladen) | `acMode 2`, **500 W** | wird auf 0 s gesetzt |
-| t = 4 s | −500 W (Laden) | `acMode 2` **gehalten**, **0 W** ← Cooldown blockiert (4 s < 8 s) | bleibt bei 0 s |
-| t = 8 s | −500 W (Laden) | `acMode 1`, **−500 W** ← Sperrzeit abgelaufen (8 s ≥ 8 s), sofort voller Wert | wird auf 8 s gesetzt |
+| Zyklus | Ziel (roh) | `reversalHoldCount` danach | tatsächlich geschrieben | `realDirection` danach |
+|---:|---:|---:|---:|---:|
+| 1 | +500 W (Entladen) | 0 (keine `realDirection` vorhanden) | `acMode 2`, **500 W** | `2` |
+| 2 | −500 W (Laden) | 1 (1 ≤ 2 → Bremse aktiv) | `acMode 1` **Standby**, **0 W** | bleibt `2` |
+| 3 | −500 W (Laden) | 2 (2 ≤ 2 → Bremse weiter aktiv) | `acMode 1` **Standby**, **0 W** (kein neuer Schreibvorgang, da Wert/`acMode`/`smartMode` gegenüber Zyklus 2 unverändert) | bleibt `2` |
+| 4 | −500 W (Laden) | 3 (3 > 2 → Bremse abgelaufen) | `acMode 1`, **−500 W**, sofort voller Wert | `1` |
 
-Zwischen t=4s und t=8s wird effektiv nur **einmal** geschrieben (der
-Übergang auf 0 W bei t=4s) – der eigentliche Richtungswechsel bei t=8s wird
-trotz unverändertem Zielwert **nicht** durch die normale `hysteresis`
-gefiltert, weil sich der effektiv geschriebene Wert dabei wirklich ändert
-(0 W → −500 W).
+Über zwei Zyklen (2 und 3) wird das Gerät im Standby gehalten, der eigentliche
+Richtungswechsel erfolgt im dritten angeforderten Zyklus (Zyklus 4) – die
+konfigurierten `directionChangeHoldCycles: 2` entsprechen also **zwei**
+zurückgehaltenen Zyklen, bevor der Wechsel im übernächsten Zyklus zugelassen
+wird.
 
-**Dimensionierung – Verhältnis zu `interval`:** Die Sperrzeit wird nur bei
-jedem Poll geprüft (Vielfache von `interval`). Ist `directionChangeCooldown`
-zu klein gewählt, hat sie **keine** Wirkung, da sie beim nächstfolgenden
-Poll bereits abgelaufen wäre. Faustregel:
-
-```
-Anzahl geblockter Zyklen ≈ floor(directionChangeCooldown / interval)
-```
-
-Bei `interval: 4000` und `directionChangeCooldown: 8000` (Faktor 2) wird
-also **genau 1 voller Zyklus** geblockt, der Wechsel selbst erfolgt beim
-zweiten Poll nach dem erkannten Flip. Die Validierung in Kapitel 4a stellt
-lediglich sicher, dass `directionChangeCooldown` **mindestens** `1.5 ×
-interval` beträgt (≥ 1 blockierter Zyklus); für mehr Sicherheitsabstand
-(z. B. 2 volle Zyklen) `directionChangeCooldown` entsprechend höher wählen,
-z. B. `interval × 3` plus etwas Marge, um die Gleichheits-Grenze sauber zu
-vermeiden.
-
-**Wichtig, was der Cooldown NICHT tut:** Er sieht den eigentlichen
+**Wichtig, was die Bremse NICHT tut:** Sie sieht den eigentlichen
 Sekundenbruchteil-Flip beim Smartmeter selbst nie – der liegt schneller als
-die Abtastrate des Scripts. Er verhindert stattdessen, dass das Script bei
+die Abtastrate des Scripts. Sie verhindert stattdessen, dass das Script bei
 mehreren aufeinanderfolgenden, aber echten Polls mit wechselndem Vorzeichen
-jedes Mal sofort real umschaltet.
+jedes Mal sofort real umschaltet. Anders als eine reine Zeit-Sperre zählt sie
+ausschließlich **Regelzyklen mit tatsächlich angefordertem Wechsel** – pendelt
+der Zielwert zwischendurch auf 0 W zurück, beginnt die Zählung von vorn.
 
 ## 9) Ablauf der Regelung (Diagramm)
 
@@ -1163,13 +1178,13 @@ flowchart TD
 
     J -->|"ja: Entladen"| J1{"Bereits am Entladen ODER Bedarf ueber dischargeStartupPower?"}
     J1 -->|"nein"| M["Alle Geraete: 0 W"]
-    J1 -->|"ja"| K["Gewicht je Geraet = SOC - minSoc"]
+    J1 -->|"ja"| K["Gewicht je Geraet = SOC - minSoc (0 bei dischargeAllowed:false oder socLimit=2)"]
 
     J -->|"nein: evtl. Laden"| L1{"Mind. 1 Geraet mit reverse:true?"}
     L1 -->|"nein"| M
     L1 -->|"ja"| L2{"Bereits am Laden ODER Bedarf ueber reverseStartupPower?"}
     L2 -->|"nein"| M
-    L2 -->|"ja"| N["Gewicht je Geraet = maxSoc - SOC, nur reverse:true"]
+    L2 -->|"ja"| N["Gewicht je Geraet = maxSoc - SOC, nur reverse:true (0 bei socLimit=1)"]
 
     K --> O{"Modus: Hysterese ueber concentrateBelow / spreadAbove + Haltezeit (spread->single)"}
     N --> P{"Modus: Hysterese ueber concentrateBelow / spreadAbove + Haltezeit (spread->single)"}
@@ -1193,18 +1208,23 @@ flowchart TD
     X --> CD1
     M --> CD1
 
-    CD1{"Pro Geraet: Richtungswechsel (acMode) noetig?"}
-    CD1 -->|"nein"| Y
-    CD1 -->|"ja"| CD2{"directionChangeCooldown seit letztem echten Wechsel abgelaufen?"}
-    CD2 -->|"ja"| Y
-    CD2 -->|"nein"| CD3["Alte Richtung halten: 0 W (kein Umschalten)"]
-    CD3 --> Y
+    CD1{"Pro Geraet: Zielwert = 0 W?"}
+    CD1 -->|"ja"| CD1z["reversalHoldCount = 0"]
+    CD1z --> Y
+    CD1 -->|"nein"| CD1b{"Richtung weicht von realDirection ab? (letzte tats. Nicht-Null-Richtung)"}
+    CD1b -->|"nein"| CD1y["reversalHoldCount = 0"]
+    CD1y --> Y
+    CD1b -->|"ja"| CD2["reversalHoldCount + 1"]
+    CD2 --> CD3{"reversalHoldCount > directionChangeHoldCycles?"}
+    CD3 -->|"ja"| Y
+    CD3 -->|"nein"| CD4["Standby erzwingen: acMode 1, 0 W (kein Umschalten)"]
+    CD4 --> Y
 
-    Y["Pro Geraet: Aenderung ggue. zuletzt EFFEKTIV geschriebenem Wert mind. CONFIG.hysteresis?"] --> Z{"dryRun?"}
-    Z -->|"ja"| AA["Nur loggen (inkl. simuliertem acMode/Cooldown): wuerde schreiben X W"]
-    Z -->|"nein"| AB["Schreiben: POST an Geraet (Cooldown hier nochmals mit frischem Zeitstempel geprueft)"]
+    Y["Pro Geraet: Aenderung ggue. zuletzt EFFEKTIV geschriebenem Wert mind. CONFIG.hysteresis, ODER acMode/smartMode geaendert?"] --> Z{"dryRun?"}
+    Z -->|"ja"| AA["Nur loggen (inkl. simuliertem acMode/Standby): wuerde schreiben X W"]
+    Z -->|"nein"| AB["Schreiben: POST an Geraet (acMode, outputLimit/inputLimit, smartMode)"]
     AB --> AC{"Erfolgreich, code 200?"}
-    AC -->|"ja"| AD["acMode & outputLimit uebernehmen, Fehlerzaehler zuruecksetzen"]
+    AC -->|"ja"| AD["acMode, outputLimit & smartMode uebernehmen, realDirection ggf. aktualisieren, Fehlerzaehler zuruecksetzen"]
     AC -->|"nein"| AE["Fehler zaehlen, naechster Zyklus: erneuter Versuch"]
 
     AD --> AF["unlock, Watchdog stoppen"]
@@ -1273,7 +1293,7 @@ anbei ein Auszug
 
 ```
 --------------------------------
-Verion 2.0.0 KVS (direction change cooldown)
+Verion 2.3.0 KVS
 Zendure Multi-Device Controller gestartet
 Geraete    : 2
   - [dev0] SF2400 (192.168.178.143): Entladen ja, minSoc 18%, maxOutput 800 W, Laden vom Netz ja (maxInput 2400 W, maxSoc 100%)
@@ -1291,7 +1311,7 @@ Konzentrieren-Haltezeit: 3 min (45 Zyklen) - gilt fuer spread->single, discharge
 Ausgleich  : ab 10 Prozentpunkten Vorsprung, sofort
 Reverse Start/Stop: 30 W / 10 W
 Discharge Start/Stop: 35 W / 15 W
-Richtungswechsel-Cooldown: 8 s (pro Geraet)
+Richtungswechsel-Bremse: 2 Takt(e) (pro Geraet)
 Err.Thresh : 5
 Debug      : aktiviert
 Signal     : deaktiviert
@@ -1302,33 +1322,32 @@ DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XX
   SF2400: SoC-Grenzwerte synchronisiert (minSoc 18%, maxSoc 100%)
   Fatamorgana: [DRYRUN] SoC-Grenzwerte werden nicht geschrieben
 SoC-Sync abgeschlossen.
-Pruefe KVS auf fehlende Default-Werte (einmalig)...
-KVS-Seed uebersprungen - kvsEnabled: false
-KVS-Seed abgeschlossen - starte Regelbetrieb.
+KVS-Funktion ist deaktiviert (CONFIG.kvsEnabled = false) - KVS wird ignoriert.
+Starte Regelbetrieb.
 --------------------------------
 DEBUG Zyklus 1 gestartet
 Grid: 520 W | Summe Geraete: 0 W | Kombiniertes Ziel (gedaempft): 520 W
-  SF2400: SOC 62% | Ist 0 W | Soll 520 W | acMode 2 (Export)
-  Fatamorgana: SOC 34% | Ist 0 W | Soll 0 W | acMode 1 (Import/Idle) [DRYRUN - wird nicht geschrieben]
+  SF2400: SOC 62% | socLimit 0 | Ist 0 W | Soll 520 W | acMode 2 (Export)
+  Fatamorgana: SOC 34% | socLimit 0 | Ist 0 W | Soll 0 W | acMode 1 (Import/Idle) [DRYRUN - wird nicht geschrieben]
   Fatamorgana: [DRYRUN] wuerde schreiben: 0 W (Laden vom Netz)
 DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XXXXXXX","properties":{"acMode":2,"outputLimit":520,"inputLimit":0,"smartMode":1}}
-SF2400: Leistung gesetzt: 520 W (Export)
+SF2400: Leistung gesetzt: 520 W (Export, smartMode 1)
 DEBUG Zyklus 1 abgeschlossen nach 1180.4 ms
 DEBUG Zyklus 2 gestartet
-Grid: -480 W | Summe Geraete: 520 W | Kombiniertes Ziel (gedaempft): -68 W
-Cooldown aktiv (4s verbleibend) - Richtungswechsel blockiert, halte Export
-  SF2400: SOC 62% | Ist 520 W | Soll -68 W | acMode 2 (Export) [Cooldown haelt Richtung]
-DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XXXXXXX","properties":{"acMode":2,"outputLimit":0,"inputLimit":0,"smartMode":1}}
-SF2400: Leistung gesetzt: 0 W (Export)
-DEBUG Zyklus 2 abgeschlossen nach 980.2 ms
+SF2400: socLimit=2 vom Geraet gemeldet - Entladen gesperrt (Laden weiterhin moeglich)
+Grid: 480 W | Summe Geraete: 520 W | Kombiniertes Ziel (gedaempft): 495 W
+  SF2400: SOC 100% | socLimit 2 | Ist 520 W | Soll 0 W | acMode 1 (Import/Idle)
+DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XXXXXXX","properties":{"acMode":1,"outputLimit":0,"inputLimit":0,"smartMode":0}}
+SF2400: Leistung gesetzt: 0 W (Idle, smartMode 0)
+DEBUG Zyklus 2 abgeschlossen nach 990.7 ms
 ```
 
-Im Beispiel wechselt das Grid-Signal von starkem Export- auf Ladebedarf
-(Zyklus 1 → 2). `SF2400` hatte gerade erst umgeschaltet (`acModeChangedAt`
-bei t≈0), daher blockiert `directionChangeCooldown` den sofortigen
-Rückwechsel auf Laden in Zyklus 2 – das Gerät hält `Export` bei 0 W statt
-direkt auf `Laden vom Netz` zu springen (siehe Kapitel 9.1 für den vollen
-zeitlichen Ablauf).
+Im Beispiel meldet `SF2400` in Zyklus 2 über `socLimit=2`, dass das Gerät
+selbst eine Entladesperre erreicht hat (siehe Kapitel 8.6). Da `Fatamorgana`
+ohnehin `dischargeAllowed: false` gesetzt hat, steht in diesem Zyklus kein
+entladefähiges Gerät mehr zur Verfügung – das kombinierte Ziel bleibt zwar
+positiv (495 W), es wird aber niemand angesprochen und `SF2400` geht in den
+Standby (`acMode 1`, 0 W, `smartMode 0` gemäß `standbySmartModeZero`).
 
 
 ---
@@ -1425,7 +1444,8 @@ reverseStopPower: 10,
 dischargeStartupPower: 35,
 dischargeStopPower: 15,
 
-directionChangeCooldown: 8000,
+directionChangeHoldCycles: 2,
+standbySmartModeZero: true,
 ```
 
 ## 13) Live-Override der Regelparameter per KVS (z. B. Home Assistant)
@@ -1434,9 +1454,9 @@ directionChangeCooldown: 8000,
 
 ...ist gedacht für User, die Einfluss auf die Regelparameter nehmen wollen, ohne die Shelly Konfiguration im Script erneuern zu müssen, sozusagen "online" "on the fly"
 
-[Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zerooutput_multi_kvs.js)
+[Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs.js)
 
-Drei globale Werte plus zwei Werte **pro Gerät** lassen sich **ohne Neustart
+Ein globaler Wert plus zwei Werte **pro Gerät** lassen sich **ohne Neustart
 und ohne Code-Änderung** von außen überschreiben – über den eingebauten
 Key-Value-Store (KVS) des Shelly. Das Script liest die passenden Keys zu
 Beginn jedes Zyklus und übernimmt gültige Werte sofort in `CONFIG`; ist KVS
@@ -1446,24 +1466,25 @@ unbeeinflusst weiter.
 
 **Zwei zusätzliche Steuerparameter im Script (`CONFIG`, nicht per KVS überschreibbar)**
 
-Neben den fünf live-überschreibbaren Werten unten gibt es zwei Schalter, die
+Neben den drei live-überschreibbaren Werten unten gibt es zwei Schalter, die
 das KVS-Feature selbst steuern. Diese werden **nur im Script** (`CONFIG`-Block,
 siehe auch Kapitel 4) gesetzt, nicht per `KVS.Set` von außen:
 
 | CONFIG-Parameter | Standard | Wirkung |
 |---|---|---|
-| `kvsEnabled` | `true` | Hauptschalter für das gesamte Feature. `false` deaktiviert `KVS.GetMany` pro Zyklus und das Seeding beim Start komplett – alle fünf Werte unten sind dann fest auf die CONFIG-Werte eingefroren, ein `KVS.Set` von außen bleibt wirkungslos. Sinnvoll, wenn niemand (Home Assistant, curl, ...) diese Keys tatsächlich nutzt, um den zusätzlichen lokalen RPC-Call pro Zyklus zu sparen. |
+| `kvsEnabled` | `false` | Hauptschalter für das gesamte Feature. `false` (Standard) deaktiviert `KVS.GetMany` pro Zyklus und das Seeding beim Start komplett – alle drei Werte unten sind dann fest auf die CONFIG-Werte eingefroren, ein `KVS.Set` von außen bleibt wirkungslos. Muss explizit auf `true` gesetzt werden, wenn die Live-Overrides (z. B. via Home Assistant) genutzt werden sollen. |
 | `kvsForceReseed` | `false` | Nur relevant bei `kvsEnabled: true`. Steuert das Verhalten beim **Start**: `false` (Standard) befüllt nur fehlende Keys mit den CONFIG-Werten, vorhandene (auch live gesetzte) Werte bleiben unangetastet. `true` überschreibt bei **jedem** Start **alle** Keys mit den aktuellen CONFIG-Werten – z. B. nützlich, um nach einer CONFIG-Änderung einen alten Override gezielt zurückzusetzen. Danach unbedingt wieder auf `false` stellen, siehe Warnhinweis unten. |
 
-**Die fünf live-überschreibbaren Werte:**
+**Die drei live-überschreibbaren Werte:**
 
 | KVS-Key | überschreibt | Gültigkeitsbereich |
 |---|---|---|
 | `zdmc_setpoint` | `CONFIG.setpoint` | -50 ...50 (W) |
-| `zdmc_hysteresis` | `CONFIG.hysteresis` | ≥ 5 ...50 (W) |
-| `zdmc_dampingFactor` | `CONFIG.dampingFactor` | 0,1 ≤ x ≤ 1 (Werte außerhalb werden verworfen, letzter gültiger Wert bleibt bestehen) |
 | `zdmc_devN_dischargeAllowed` | `CONFIG.devices[N].dischargeAllowed` | `0` oder `1` – `N` = Array-Index des Geräts (siehe `[devN]` im Start-Banner, Kapitel 8.7). Ein Key pro Gerät, z. B. `zdmc_dev0_dischargeAllowed`, `zdmc_dev1_dischargeAllowed`, ... |
 | `zdmc_devN_reverse` | `CONFIG.devices[N].reverse` | `0` oder `1` – `N` = Array-Index des Geräts (siehe `[devN]` im Start-Banner, Kapitel 8.7). Ein Key pro Gerät, z. B. `zdmc_dev0_reverse`, `zdmc_dev1_reverse`, ... |
+
+`hysteresis` und `dampingFactor` sind reine `CONFIG`-Werte und aktuell
+**nicht** per KVS überschreibbar.
 
 > ⚠️ **Warnhinweis: Schreibvorgänge in den KVS-Speicher des Shelly**
 >
@@ -1625,15 +1646,14 @@ in Beispiel 1b.
 
 **Anwendungsbeispiel 2: Home Assistant**
 
-Wie in Beispiel 1b: kein separater Helfer und keine Automation nötig. Jede
-der drei globalen Regelgrößen (`setpoint`, `hysteresis`, `dampingFactor`)
-bekommt eine `number`-Template-Entity, die den passenden `rest_command`
-direkt in ihrer eigenen `set_value`-Aktion aufruft. Die beiden
-Geräte-Schalter `dischargeAllowed` und `reverse` sind boolesch und daher
-über `switch`-Entities abgedeckt (Beispiel 1b/1c).
+Wie in Beispiel 1b: kein separater Helfer und keine Automation nötig. Die
+globale Regelgröße `setpoint` bekommt eine `number`-Template-Entity, die den
+passenden `rest_command` direkt in ihrer eigenen `set_value`-Aktion aufruft.
+Die beiden Geräte-Schalter `dischargeAllowed` und `reverse` sind boolesch
+und daher über `switch`-Entities abgedeckt (Beispiel 1b/1c).
 
-1️⃣ `rest_command` anlegen – ein Befehl pro Wert (in `configuration.yaml`,
-Top-Level-Key `rest_command:`):
+1️⃣ `rest_command` anlegen (in `configuration.yaml`, Top-Level-Key
+`rest_command:`):
 
 ```yaml
 rest_command:
@@ -1642,27 +1662,15 @@ rest_command:
     method: POST
     content_type: "application/json"
     payload: '{"key":"zdmc_setpoint","value":{{ value }}}'
-
-  zdmc_set_hysteresis:
-    url: "http://<shelly-ip>/rpc/KVS.Set"
-    method: POST
-    content_type: "application/json"
-    payload: '{"key":"zdmc_hysteresis","value":{{ value }}}'
-
-  zdmc_set_damping_factor:
-    url: "http://<shelly-ip>/rpc/KVS.Set"
-    method: POST
-    content_type: "application/json"
-    payload: '{"key":"zdmc_dampingFactor","value":{{ value }}}'
 ```
 
 `value` ist dabei kein Zufallsname – `rest_command` reicht jedes zusätzliche
 Datenfeld aus dem Aktionsaufruf 1:1 als Template-Variable in den `payload`
 durch (siehe Schritt 2, `data: value: ...`).
 
-2️⃣ `number`-Template-Entities anlegen (Top-Level-Key `template:`), je eine
-pro Regelgröße, mit sinnvollen Slider-Grenzen (die eigentliche Absicherung
-bleibt aber die KVS-Validierung im Script selbst, siehe Kapitel 4):
+2️⃣ `number`-Template-Entity anlegen (Top-Level-Key `template:`), mit
+sinnvollen Slider-Grenzen (die eigentliche Absicherung bleibt aber die
+KVS-Validierung im Script selbst, siehe Kapitel 4):
 
 ```yaml
 template:
@@ -1678,37 +1686,14 @@ template:
           - action: rest_command.zdmc_set_setpoint
             data:
               value: "{{ value }}"
-
-      - name: "Zendure Hysteresis"
-        unique_id: zdmc_hysteresis
-        min: 0
-        max: 100
-        step: 10
-        unit_of_measurement: "W"
-        icon: mdi:sine-wave
-        set_value:
-          - action: rest_command.zdmc_set_hysteresis
-            data:
-              value: "{{ value }}"
-
-      - name: "Zendure Damping Factor"
-        unique_id: zdmc_damping_factor
-        min: 0.1
-        max: 1.0
-        step: 0.1
-        icon: mdi:speedometer-slow
-        set_value:
-          - action: rest_command.zdmc_set_damping_factor
-            data:
-              value: "{{ value }}"
 ```
 
-Alle drei Entities landen als normale Zahlen-/Schieberegler-Karten im
-Dashboard, ganz ohne `input_number`-Helfer und ohne `automation:`-Block.
-**Hinweis:** Da bewusst kein `state`-Template angegeben ist, laufen die
-Entities im optimistischen Modus (Standardverhalten bei fehlendem `state`)
-– der angezeigte Wert ist der zuletzt eingestellte, ohne Rückmeldung, ob
-der Shelly ihn tatsächlich übernommen hat, und ohne Vorbelegung (`initial`)
+Die Entity landet als normale Zahlen-/Schieberegler-Karte im Dashboard, ganz
+ohne `input_number`-Helfer und ohne `automation:`-Block. **Hinweis:** Da
+bewusst kein `state`-Template angegeben ist, läuft die Entity im
+optimistischen Modus (Standardverhalten bei fehlendem `state`) – der
+angezeigte Wert ist der zuletzt eingestellte, ohne Rückmeldung, ob der
+Shelly ihn tatsächlich übernommen hat, und ohne Vorbelegung (`initial`)
 direkt nach einem HA-Neustart, bis einmal am Regler gezogen wurde. Der
 zuletzt per KVS gesetzte Wert im Shelly bleibt davon unberührt.
 
