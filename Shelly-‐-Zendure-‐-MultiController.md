@@ -165,6 +165,7 @@ Was die Regelung kann:
   - Shelly 1PM Gen4 - erfolgreich getestet
   - Shelly PM1Plus - erfolgreich getestet (Vorgänger von 1PM Gen3)
   - Shelly PlugS Gen3 - **nicht** erfolgreich getestet (out of memory)
+  - Shelly Plus PlugS - erfolgreich getestet
 - Einen **Smartmeter** für den aktuellen Netz-Leistungswert (siehe **Kapitel 5** für Details
   je Betriebsart).
   - Shelly 3EMPro
