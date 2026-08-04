@@ -395,20 +395,6 @@ von `[DRYRUN] wuerde schreiben: X W (Export)` bzw. `(Laden vom Netz)`.
 | **Netzwerk nötig?** | nein | ja, zum Pro 3EM | ja, zum jeweiligen Meter |
 | **Besonderheit** | schnellste & robusteste Variante, da kein HTTP-Fehlerfall möglich | Pro 3EM bleibt unangetastet mit Standard-Firmware; Script selbst kann auf schwächerer Hardware laufen | **Vorzeichen vorher prüfen!** Nicht jeder Hersteller definiert „positiv = Bezug vom Netz" gleich – ggf. `gridSourceInvert: true` setzen |
 
-### Vorzeichen bei `"http_json"` prüfen
-
-Das Script erwartet durchgängig: **positiv = Import/Bezug vom Netz, negativ =
-Export ins Netz**. Bei `"local"` und `"remote"` ist das durch die
-Shelly-eigene `total_act_power`-Definition automatisch korrekt. Bei
-`"http_json"` hängt es vom jeweiligen Hersteller ab – das muss einmalig
-geprüft werden:
-
-1. `gridSourceInvert: false` lassen und Script starten.
-2. Einen größeren Verbraucher im Haus einschalten (mehr Netzbezug erwartet).
-3. In der Shelly-Konsole die Zeile `Grid: ... W` beobachten.
-4. Wird der Wert **positiver** → Vorzeichen passt, nichts weiter zu tun.
-5. Wird der Wert **negativer** → `gridSourceInvert: true` setzen und erneut
-   testen.
 
 ### Eigene/weitere Smart Meter einbinden “http_json”
 
@@ -467,6 +453,21 @@ gridSourceUrl: "http://<IP-des-Geraets>/cm?cmnd=STATUS%2010",
 gridSourceField: ["StatusSNS", "DVS7420", "power"],
 gridSourceInvert: false   // erstmal so lassen
 ```
+
+### Vorzeichen bei `"http_json"` prüfen
+
+Das Script erwartet durchgängig: **positiv = Import/Bezug vom Netz, negativ =
+Export ins Netz**. Bei `"local"` und `"remote"` ist das durch die
+Shelly-eigene `total_act_power`-Definition automatisch korrekt. Bei
+`"http_json"` hängt es vom jeweiligen Hersteller ab – das muss einmalig
+geprüft werden:
+
+1. `gridSourceInvert: false` lassen und Script starten.
+2. Einen größeren Verbraucher im Haus einschalten (mehr Netzbezug erwartet).
+3. In der Shelly-Konsole die Zeile `Grid: ... W` beobachten.
+4. Wird der Wert **positiver** → Vorzeichen passt, nichts weiter zu tun.
+5. Wird der Wert **negativer** → `gridSourceInvert: true` setzen und erneut
+   testen.
 
 ---
 
