@@ -14,8 +14,7 @@ Zendure-Geräten im lokalen Netz.
 [Getting Started hier](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Muli-Device-Controller-‐-Getting-Started)
 
 ## Inhaltsverzeichnis
-
-- [Zendure Multi-Device Controller – Gesamtdokumentation](#zendure-multi-device-controller--gesamtdokumentation)
+- [Zendure Multi-Device Controller – Gesamtdokumentation  - V2.3.0](#zendure-multi-device-controller--gesamtdokumentation----v230)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [1) Zweck](#1-zweck)
   - [2) Möglichkeiten und Flexibilität](#2-möglichkeiten-und-flexibilität)
@@ -25,8 +24,8 @@ Zendure-Geräten im lokalen Netz.
     - [4b) Mehrere Solarflow-Geräte einpflegen](#4b-mehrere-solarflow-geräte-einpflegen)
     - [4c) Testmodus: `dryRun`](#4c-testmodus-dryrun)
   - [5) Smartmeter Anbindung - Die drei Grid-Quellen im Überblick](#5-smartmeter-anbindung---die-drei-grid-quellen-im-überblick)
-    - [Vorzeichen bei `"http_json"` prüfen](#vorzeichen-bei-http_json-prüfen)
     - [Eigene/weitere Smart Meter einbinden “http\_json”](#eigeneweitere-smart-meter-einbinden-http_json)
+    - [Vorzeichen bei `"http_json"` prüfen](#vorzeichen-bei-http_json-prüfen)
   - [6) Regelverhalten](#6-regelverhalten)
     - [6a) Entladen](#6a-entladen)
     - [6b) Laden (vom Netz)](#6b-laden-vom-netz)
@@ -46,6 +45,7 @@ Zendure-Geräten im lokalen Netz.
     - [8.9) Start/Stop-Hysterese (Laden \& Entladen)](#89-startstop-hysterese-laden--entladen)
     - [8.10) Logausgaben](#810-logausgaben)
     - [8.11) Richtungswechsel-Bremse (Beispiel)](#811-richtungswechsel-bremse-beispiel)
+    - [8.12) Bedeutung von `smartMode` (0 vs. 1)](#812-bedeutung-von-smartmode-0-vs-1)
   - [9) Ablauf der Regelung (Diagramm)](#9-ablauf-der-regelung-diagramm)
   - [10) Hinweis: Performance, Grenzen und Status-Prüfung des Shelly](#10-hinweis-performance-grenzen-und-status-prüfung-des-shelly)
     - [10.1) Debug](#101-debug)
@@ -266,7 +266,7 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | **Entladen** (global) | `dischargeStartupPower` | `35` W | Mindest-Entladebedarf (kombiniert, systemweit), ab dem das Entladen überhaupt erst gestartet wird – Pendant zu `reverseStartupPower`, aber für die Entladerichtung. Wirkt **einmalig auf Aggregatebene** in `calculate()`, nicht pro Geräteanteil. Ersetzt das frühere pro-Geräte `minOutput`. Details und Beispiel siehe Kapitel 8.9. |
 | | `dischargeStopPower` | `15` W | Leistungsschwelle **pro Gerät/Geräteanteil**, unterhalb derer dieses Gerät auf 0 W gesetzt wird (muss < `dischargeStartupPower` sein – wird beim Start automatisch korrigiert). Gilt sowohl im Konzentrations- als auch im Verteilmodus, für jedes Gerät einzeln. |
 | **AC-Richtungswechsel** (global) | `directionChangeHoldCycles` | `2` Zyklen | Anzahl aufeinanderfolgender Regelzyklen, für die ein angeforderter Richtungswechsel (`acMode`, Laden↔Entladen) an einem Gerät zunächst zurückgehalten wird, bevor er tatsächlich ausgeführt wird. Während der Zurückhaltung wird das Gerät auf Standby gesetzt (`acMode 1`, 0 W) statt sofort umzuschalten. Der Zähler läuft nur so lange, wie durchgehend ein Wechsel angefordert wird – kehrt der Zielwert zwischenzeitlich auf 0 W zurück oder stimmt die angeforderte Richtung wieder mit der zuletzt tatsächlich geschriebenen Richtung überein, wird der Zähler zurückgesetzt. `0` = Feature deaktiviert. Details und Beispiel siehe Kapitel 8.11. |
-| | `standbySmartModeZero` | `true` | Legt fest, welcher `smartMode`-Wert beim Schreiben von 0 W (Standby: `acMode 1`, `outputLimit 0`, `inputLimit 0`) an das Gerät übertragen wird: `true` → `smartMode 0`, `false` → `smartMode 1`. Außerhalb des Standby-Falls (aktives Laden oder Entladen) wird stets `smartMode 1` geschrieben. |
+| | `standbySmartModeZero` | `false` | Legt fest, welcher `smartMode`-Wert beim Schreiben von 0 W (Standby: `acMode 1`, `outputLimit 0`, `inputLimit 0`) an das Gerät übertragen wird: `true` → `smartMode 0`, `false` → `smartMode 1`. Außerhalb des Standby-Falls (aktives Laden oder Entladen) wird stets `smartMode 1` geschrieben. |
 |**Timer&DEBUG** | `httpTimeout` | `5` s | Timeout **pro einzelner HTTP-Anfrage**. Sollte spürbar kürzer sein als `watchdog`, damit jeder einzelne Call sicher abgeschlossen (erfolgreich oder fehlgeschlagen) ist, bevor der Watchdog überhaupt greifen könnte.  |
 | | `watchdog` | `10000` ms | Maximale Zeit für einen **vollständigen** Zyklus (Netz lesen + alle Geräte lesen + Verteilung berechnen + alle Schreibvorgänge), bevor er zwangsweise zurückgesetzt wird. Siehe Kapitel 8.3. |
 | | `errorThreshold` | `5` | Anzahl aufeinanderfolgender Fehler desselben Typs (global oder pro Gerät), bevor eine Signal-/WhatsApp-Benachrichtigung ausgelöst wird. Siehe Kapitel 8.4. |
@@ -1161,6 +1161,78 @@ mehreren aufeinanderfolgenden, aber echten Polls mit wechselndem Vorzeichen
 jedes Mal sofort real umschaltet. Anders als eine reine Zeit-Sperre zählt sie
 ausschließlich **Regelzyklen mit tatsächlich angefordertem Wechsel** – pendelt
 der Zielwert zwischendurch auf 0 W zurück, beginnt die Zählung von vorn.
+
+### 8.12) Bedeutung von `smartMode` (0 vs. 1)
+
+Bei jedem Schreibvorgang (`/properties/write`) übermittelt das Script neben
+`acMode`, `outputLimit` und `inputLimit` immer auch ein Feld `smartMode`.
+Dieses Kapitel fasst zusammen, wann das Script welchen Wert setzt und was
+das bewirkt. 
+
+**Wo `smartMode` im Code gesetzt wird – `planWrite()`:**
+
+```js
+function planWrite(target, cfg, ds) {
+  if (target === 0) {
+    // Standby (auch Volltank): immer acMode 1
+    return { acMode: 1, outputLimit: 0, inputLimit: 0,
+      smartMode: CONFIG.standbySmartModeZero ? 0 : 1 };
+  }
+
+  if (target > 0) {
+    return { acMode: 2, outputLimit: target, inputLimit: 0, smartMode: 1 }; // export
+  }
+
+  return { acMode: 1, outputLimit: 0, inputLimit: Math.abs(target), smartMode: 1 }; // laden
+}
+```
+
+Die identische Fallunterscheidung findet sich zusätzlich in
+`enforceDirectionCooldown()` (Kapitel 8.11), wenn dort anstelle des
+eigentlichen Plans ein Standby-Ersatzplan zurückgegeben wird – auch dieser
+synthetische 0-W-Plan setzt `smartMode` nach genau derselben Regel.
+
+**Die Regel in Worten:**
+
+| Situation | `acMode` | `smartMode` |
+|---|---|---|
+| Zielwert = 0 W (Standby, inkl. durch die Richtungswechsel-Bremse erzwungenem Standby) | `1` | `CONFIG.standbySmartModeZero ? 0 : 1` |
+| Entladen/Export (Zielwert > 0 W) | `2` | immer `1` |
+| Laden vom Netz (Zielwert < 0 W) | `1` | immer `1` |
+
+Außerhalb des Standby-Falls schreibt das Script also **immer** `smartMode: 1`
+– das ist im Code nicht konfigurierbar. Variabel ist ausschließlich der Wert
+für den 0-W-Standby-Fall, gesteuert über den einen CONFIG-Schalter
+`standbySmartModeZero` (siehe Kapitel 4):
+
+```js
+// 0W: true->smartMode 0, false->1
+standbySmartModeZero: true,
+```
+
+- `standbySmartModeZero: true` → im Standby wird `smartMode: 0` geschrieben.
+- `standbySmartModeZero: false` → im Standby wird ebenfalls `smartMode: 1`
+  geschrieben, also derselbe Wert wie beim aktiven Laden/Entladen.
+
+**Wirkung auf Geräteseite:** Zendure dokumentiert die genaue Bedeutung von
+`smartMode` nicht offiziell öffentlich; das folgende basiert auf dem
+Verhalten, das in den Testläufen mit dieser Script-Familie beobachtet wurde,
+und ist daher als Erfahrungswert zu verstehen, nicht als garantierte
+Herstellerspezifikation.  Beobachtet werden konnte, dass Solarflows mit `smartmode =1`nicht in den Standby gehen und weiter aktiv  sind mit geringen Leistungsabgaben (z.B. 21W). Die Nutzung von `smartmode = 0`erscheint hier als Lösungsoption.
+
+- **`smartMode: 1`** – das Gerät übernimmt Daten in den RAM des Gerätes. 
+- **`smartMode: 0`** – die Daten werden in den Flashspeicher des Gerätes geschrieben. Dies wird ausschließlich im 0-W-Standby-Fall
+  verwendet (sofern `standbySmartModeZero: true` gesetzt ist). Ob und wie
+  stark sich das Geräteverhalten dadurch gegenüber `smartMode: 1` bei 0 W
+  unterscheidet, hängt vom jeweiligen Gerätetyp/Firmwarestand ab und wurde
+  im Rahmen dieser Doku nicht abschließend untersucht.
+
+Da `standbySmartModeZero` nur den Standby-Fall betrifft, hat der Schalter
+**keinen** Einfluss auf das eigentliche Regelverhalten (Verteilung,
+Hysterese, Richtungswechsel-Bremse) – er ändert ausschließlich, mit welchem
+`smartMode`-Wert ein Gerät bei 0 W geparkt wird. 
+
+> Achtung: das hochfrequente Schreiben von Daten mit `smartmode = 0` darf nicht erfolgen und kann den Flashspeicher schädigen. Wer kein ungewöhnliches Verhalten feststellt, sollte `standbySmartModeZero: false` setzen
 
 ## 9) Ablauf der Regelung (Diagramm)
 
