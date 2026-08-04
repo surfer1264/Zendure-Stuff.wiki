@@ -1,4 +1,4 @@
-# Zendure Multi-Device Controller – Gesamtdokumentation  - V2.3.0
+# Zendure Multi-Device Controller – Gesamtdokumentation  - V2.3.1
 
 Steuerskript zur lokalen, **cloud-unabhängigen** Regelung der Lade-/Entladeleistung
 von **einem oder mehreren** Zendure-SolarFlow-Systemen. Das Script unterstützt alle Zendure-Geräte mit
@@ -14,7 +14,7 @@ Zendure-Geräten im lokalen Netz.
 [Getting Started hier](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Muli-Device-Controller-‐-Getting-Started)
 
 ## Inhaltsverzeichnis
-- [Zendure Multi-Device Controller – Gesamtdokumentation  - V2.3.0](#zendure-multi-device-controller--gesamtdokumentation----v230)
+- [Zendure Multi-Device Controller – Gesamtdokumentation  - V2.3.1](#zendure-multi-device-controller--gesamtdokumentation----v231)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [1) Zweck](#1-zweck)
   - [2) Möglichkeiten und Flexibilität](#2-möglichkeiten-und-flexibilität)
@@ -35,7 +35,7 @@ Zendure-Geräten im lokalen Netz.
     - [7b) Empfehlung für Ersteinstellung](#7b-empfehlung-für-ersteinstellung)
   - [8) Detailfunktionalität](#8-detailfunktionalität)
     - [8.1) Ablauf eines Regelzyklus](#81-ablauf-eines-regelzyklus)
-    - [8.2) Dämpfung des kombinierten Signals](#82-dämpfung-des-kombinierten-signals)
+    - [8.2) Dämpfung der Lade-/Entladesignale](#82-dämpfung-der-lade-entladesignale)
     - [8.3) Watchdog / Timer](#83-watchdog--timer)
     - [8.4) Fehlerzähler \& Benachrichtigung](#84-fehlerzähler--benachrichtigung)
     - [8.5) Signal-Benachrichtigung (CallMeBot) – inkl. WhatsApp](#85-signal-benachrichtigung-callmebot--inkl-whatsapp)
@@ -72,6 +72,7 @@ Zendure-Geräten im lokalen Netz.
   - Ladeleistung einstellbar
   - Benachrichtigungsfunktion aktivierbar (Signal, Whatsapp...über Callmebot)
 
+
 ---
 
 ## 1) Zweck
@@ -81,8 +82,10 @@ Zendure-Speichern automatisch so, dass der Netzbezug/-export des Haushalts
 möglichst auf einen gewünschten Zielwert (in der Regel 0 W) ausgeglichen wird
 (Nulldurchgangsregelung / Eigenverbrauchsoptimierung). Es liest den aktuellen
 Netzwert und den Zustand aller konfigurierten Zendure-Geräte, berechnet daraus
-einen gemeinsamen Leistungs-Sollwert und verteilt diesen anschließend nach
-konfigurierbaren Regeln auf die einzelnen Geräte. Optional kann die/können die
+**getrennte Sollwerte für Entladen und Laden** (siehe Kapitel 8.1/8.2) und
+verteilt diese anschließend nach konfigurierbaren Regeln auf die einzelnen
+Geräte – bei gemischten Konfigurationen können dabei auch **gleichzeitig**
+manche Geräte laden und andere entladen. Optional kann die/können die
 Batterie(n) bei Bedarf auch **aktiv aus dem Netz geladen** werden (bidirektionale
 Regelung, pro Gerät einzeln zuschaltbar).
 
@@ -103,8 +106,9 @@ Regelung, pro Gerät einzeln zuschaltbar).
   Netz geladen werden – sinnvoll z. B. wenn ein weiterer Wechselrichter im
   Hausnetz einspeist und ein rechnerisches Defizit entsteht.
 - **Reaktive Regelung:** Alle paar Sekunden wird die aktuelle Netzleistung
-  gemessen sowie der Zustand aller Geräte abgefragt, und die kombinierte
-  Ziel-Leistung wird gedämpft nachgeführt und auf die Geräte verteilt.
+  gemessen sowie der Zustand aller Geräte abgefragt, daraus werden ein
+  Entlade- und ein Ladeziel getrennt gedämpft nachgeführt (siehe Kapitel
+  8.1/8.2) und anschließend auf die Geräte verteilt.
 - **Benachrichtigung:** Fehlerhafte Messwerte, nicht erreichbare Geräte oder
   fehlgeschlagene Schreibvorgänge werden – global und pro Gerät – erkannt,
   gezählt und optional per Signal-, WhatsApp-Nachricht oder Webhook gemeldet.
@@ -254,16 +258,16 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | (**http_json**) | `gridSourceField` | `"total_power"` | Name des JSON-Felds mit der gesamten Netzleistung in Watt. **Nur** relevant, wenn `gridSource = "http_json"`. |
 |(**http_json**) | `gridSourceInvert` | `false` | `true`, falls das Vorzeichen von `gridSourceField` umgekehrt zur Erwartung des Scripts ist. Siehe Kapitel 5 zur Vorzeichenprüfung. |
 | **Regelverhalten** (global) | `interval` | `4000` ms | Zykluszeit der Regelschleife. Bei mehreren Geräten steigt die tatsächliche Zyklusdauer, da alle Geräte-Anfragen sequenziell laufen (siehe Kapitel 10) – bei Bedarf großzügiger wählen. |
-| | `setpoint` | `0` W | Ziel-Netzleistung, auf die geregelt wird (0 = Nullregelung; negativ = leichter Export; positiv = leichter Import erlaubt). Gilt für die **kombinierte** Leistung aller Geräte zusammen. |
+| | `setpoint` | `0` W | Ziel-Netzleistung, auf die geregelt wird (0 = Nullregelung; negativ = leichter Export; positiv = leichter Import erlaubt). Fließt seit V2.3.1 in **beide** getrennt berechneten Ziele ein (Entladeziel und Ladeziel, siehe Kapitel 8.1/8.2), nicht mehr in ein einzelnes kombiniertes Ziel. |
 | | `hysteresis` | `10` W | Mindeständerung **pro Gerät** gegenüber dem zuletzt an dieses Gerät geschriebenen Wert, bevor ein neuer Schreibvorgang an dieses Gerät ausgelöst wird. Wird für jedes Gerät individuell geprüft. |
-| | `dampingFactor` | `0.6` | Dämpfungs-/Verstärkungsfaktor (`0 < x ≤ 1`) des **kombinierten** Sollwerts, bevor dieser auf die Geräte verteilt wird. Der Wert springt nicht direkt zum berechneten Ziel, sondern nähert sich ihm pro Zyklus nur um diesen Anteil der Restdifferenz an. `1.0` = keine Dämpfung. Details und Unterschied zur Einzelgerät-Version siehe Kapitel 8.2. |
+| | `dampingFactor` | `0.6` | Dämpfungs-/Verstärkungsfaktor (`0 < x ≤ 1`), seit V2.3.1 gleichzeitig und unabhängig angewendet auf **zwei** getrennte Sollwerte (Entladeziel und Ladeziel), jeweils bevor diese auf die Geräte verteilt werden. Der Wert springt nicht direkt zum berechneten Ziel, sondern nähert sich ihm pro Zyklus nur um diesen Anteil der Restdifferenz an. `1.0` = keine Dämpfung. Details siehe Kapitel 8.2. |
 | **Verteil-Schwellen** | `discharge.concentrateBelow` / `discharge.spreadAbove` | `600` / `800` W | Schwellen für die Umschaltung zwischen einem Gerät (Konzentration) und allen Geräten (Verteilung) beim Entladen – siehe Kapitel 7. |
 | | `charge.concentrateBelow` / `charge.spreadAbove` | `600` / `800` W |  Schwellen für die Umschaltung zwischen einem Gerät (Konzentration) und allen Geräten (Verteilung) beim Laden  |
 | | `concentrateHoldMinutes` | `3` min | Zeitlich gekoppelte Hysterese **nur** für den Wechsel von Verteil- auf Konzentrationsmodus (`spread`→`single`): Der Zielwert muss ununterbrochen (mit Einfrieren in der Totzone zwischen den Schwellen) für diese Zeit unter `concentrateBelow` bleiben, bevor gewechselt wird. Gilt gemeinsam für `discharge` und `charge`. Wird beim Start in Zyklen umgerechnet (`CONCENTRATE_HOLD_CYCLES = concentrateHoldMinutes × 60000 / interval`, siehe Kapitel 8.8). Der umgekehrte Wechsel (`single`→`spread`) bleibt davon unberührt und weiterhin sofort. |
 | **SoC Ausgleich** | `rebalance.socMargin` | `10` Prozentpunkte | Nötiger Gewichts-Vorsprung eines anderen Geräts gegenüber dem aktuell aktiven Gerät im Konzentrationsmodus, damit ein Wechsel ausgelöst wird. **Hinweis:** Dies ist das *einzige* `rebalance`-Feld – ein `holdMinutes`-Parameter existiert im `CONFIG`-Objekt nicht. Der Wechsel erfolgt **sofort**, sobald der Vorsprung erreicht ist, siehe Kapitel 6c und 8.5. |
-| **Netzladen** (global) | `reverseStartupPower` | `30` W | Mindest-Ladebedarf (kombiniert, systemweit), ab dem das Laden vom Netz überhaupt erst gestartet wird – Totzone gegen unnötiges Anspringen. |
+| **Netzladen** (global) | `reverseStartupPower` | `30` W | Mindest-Ladebedarf (aggregiert über alle `reverse:true`-Geräte, systemweit bezogen auf das seit V2.3.1 getrennt berechnete Ladeziel, siehe Kapitel 8.1/8.2), ab dem das Laden vom Netz überhaupt erst gestartet wird – Totzone gegen unnötiges Anspringen. |
 | | `reverseStopPower` | `10` W | Bedarfs-/Leistungsschwelle, unterhalb derer das Laden wieder gestoppt wird (muss ≤ `reverseStartupPower` sein – wird beim Start automatisch korrigiert). |
-| **Entladen** (global) | `dischargeStartupPower` | `35` W | Mindest-Entladebedarf (kombiniert, systemweit), ab dem das Entladen überhaupt erst gestartet wird – Pendant zu `reverseStartupPower`, aber für die Entladerichtung. Wirkt **einmalig auf Aggregatebene** in `calculate()`, nicht pro Geräteanteil. Ersetzt das frühere pro-Geräte `minOutput`. Details und Beispiel siehe Kapitel 8.9. |
+| **Entladen** (global) | `dischargeStartupPower` | `35` W | Mindest-Entladebedarf (aggregiert über alle verfügbaren Geräte, systemweit bezogen auf das seit V2.3.1 getrennt berechnete Entladeziel, siehe Kapitel 8.1/8.2), ab dem das Entladen überhaupt erst gestartet wird – Pendant zu `reverseStartupPower`, aber für die Entladerichtung. Wirkt **einmalig auf Aggregatebene** in `calculate()`, nicht pro Geräteanteil. Ersetzt das frühere pro-Geräte `minOutput`. Details und Beispiel siehe Kapitel 8.9. |
 | | `dischargeStopPower` | `15` W | Leistungsschwelle **pro Gerät/Geräteanteil**, unterhalb derer dieses Gerät auf 0 W gesetzt wird (muss < `dischargeStartupPower` sein – wird beim Start automatisch korrigiert). Gilt sowohl im Konzentrations- als auch im Verteilmodus, für jedes Gerät einzeln. |
 | **AC-Richtungswechsel** (global) | `directionChangeHoldCycles` | `2` Zyklen | Anzahl aufeinanderfolgender Regelzyklen, für die ein angeforderter Richtungswechsel (`acMode`, Laden↔Entladen) an einem Gerät zunächst zurückgehalten wird, bevor er tatsächlich ausgeführt wird. Während der Zurückhaltung wird das Gerät auf Standby gesetzt (`acMode 1`, 0 W) statt sofort umzuschalten. Der Zähler läuft nur so lange, wie durchgehend ein Wechsel angefordert wird – kehrt der Zielwert zwischenzeitlich auf 0 W zurück oder stimmt die angeforderte Richtung wieder mit der zuletzt tatsächlich geschriebenen Richtung überein, wird der Zähler zurückgesetzt. `0` = Feature deaktiviert. Details und Beispiel siehe Kapitel 8.11. |
 | | `standbySmartModeZero` | `false` | Legt fest, welcher `smartMode`-Wert beim Schreiben von 0 W (Standby: `acMode 1`, `outputLimit 0`, `inputLimit 0`) an das Gerät übertragen wird: `true` → `smartMode 0`, `false` → `smartMode 1`. Außerhalb des Standby-Falls (aktives Laden oder Entladen) wird stets `smartMode 1` geschrieben. |
@@ -475,15 +479,27 @@ geprüft werden:
 
 ### 6a) Entladen
 
-1. Nur Geräte mit `dischargeAllowed: true` (Standard) **und** ohne aktive,
+ℹ️ Seit V2.3.1 wird die Entladeverteilung **nach** der Ladeverteilung
+berechnet (siehe 6b) und bekommt deren Ergebnis als Ausschlussliste
+(`chargeExclude`) übergeben: Jedes Gerät, dem im selben Zyklus bereits eine
+Ladeleistung ≠ 0 zugewiesen wurde, bekommt in der Entlade-Gewichtung
+zusätzlich Gewicht 0 – so kann ein Gerät nicht im selben Zyklus gleichzeitig
+laden **und** entladen sollen. Andere, nicht ladende Geräte können in
+demselben Zyklus dennoch ganz normal entladen; Laden und Entladen sind seit
+2.3.1 also **keine** sich systemweit gegenseitig ausschließenden Zustände
+mehr, sondern werden pro Gerät entschieden.
+
+1. Nur Geräte mit `dischargeAllowed: true` (Standard), ohne aktive,
    vom Gerät selbst gemeldete Entladesperre (`socLimit = 2`, siehe Kapitel
-   8.6) nehmen überhaupt teil; Geräte mit `dischargeAllowed: false` oder
-   `socLimit = 2` bekommen automatisch Gewicht 0 und werden nie zum Entladen
-   herangezogen – unabhängig vom SOC. Für jedes übrige, verfügbare Gerät wird
+   8.6) **und** ohne bereits im selben Zyklus zugewiesene Ladeleistung
+   (`chargeExclude`, s. o.) nehmen überhaupt teil; alle anderen bekommen
+   automatisch Gewicht 0 und werden nie zum Entladen herangezogen –
+   unabhängig vom SOC. Für jedes übrige, verfügbare Gerät wird
    ein **Gewicht** berechnet: `SOC − minSoc`. Ein Gerät bei oder unter
    `minSoc` bekommt ebenfalls Gewicht 0 und wird von der Verteilung
    automatisch ausgeschlossen.
-2. Anhand des kombinierten Ziel-Werts wird entschieden, ob **ein einzelnes
+2. Anhand des (getrennt berechneten, siehe Kapitel 8.1/8.2) **Entladeziel-
+   Werts** wird entschieden, ob **ein einzelnes
    Gerät** (Konzentrationsmodus) oder **alle verfügbaren Geräte gemeinsam**
    (Verteilmodus) angesprochen werden – siehe Kapitel 7 für die genaue
    Schwellenlogik. Der Wechsel auf ein einzelnes Gerät ist dabei **zeitlich
@@ -499,8 +515,9 @@ geprüft werden:
    `maxOutput`, wird es auf diesen Wert gedeckelt und der verbleibende Rest
    auf die übrigen, noch nicht gedeckelten Geräte neu verteilt (iterativ, bis
    nichts mehr übrig ist oder niemand mehr Kapazität hat).
-5. **Start/Stop-Hysterese (global):** Bevor überhaupt entladen wird, muss der
-   kombinierte Bedarf die systemweite Schwelle `dischargeStartupPower`
+5. **Start/Stop-Hysterese (global):** Bevor überhaupt entladen wird, muss das
+   (getrennt berechnete, siehe Kapitel 8.1/8.2) **Entladeziel**
+   (`dischargeTarget`) die systemweite Schwelle `dischargeStartupPower`
    überschreiten (Anlaufschwelle gegen Flackern bei minimalem Bedarf) –
    **außer** es wird bereits entladen, dann genügt zum Weiterlaufen die
    niedrigere Schwelle `dischargeStopPower`. Diese Start-Prüfung wirkt
@@ -522,12 +539,21 @@ geprüft werden:
 
 ### 6b) Laden (vom Netz)
 
+ℹ️ Seit V2.3.1 wird das **Ladeziel** (`chargeTarget`) als eigenes,
+unabhängig gedämpftes Signal berechnet – aus der Ist-Leistung **nur** der
+Geräte mit `reverse: true` (`sumZenReverse`), nicht mehr aus der Ist-Leistung
+aller Geräte. Das verhindert, dass reine Entlade-Geräte (`reverse: false`)
+das Ladeziel verfälschen. Die Ladeverteilung läuft in `calculate()` **vor**
+der Entladeverteilung; Geräte, die dabei tatsächlich eine Ladeleistung ≠ 0
+zugewiesen bekommen, werden anschließend von der Entladeverteilung
+ausgeschlossen (`chargeExclude`, siehe Kapitel 6a).
+
 1. Nur Geräte mit `reverse: true` **und** ohne aktive, vom Gerät selbst
    gemeldete Ladesperre (`socLimit = 1`, siehe Kapitel 8.6) nehmen überhaupt
    teil; alle anderen bekommen automatisch Gewicht 0.
 2. Das Gewicht ist gespiegelt zum Entladen: `maxSoc − SOC`. Ein Gerät bei/über
    `maxSoc` bekommt Gewicht 0.
-3. Bevor überhaupt geladen wird, muss der Bedarf die systemweite Schwelle
+3. Bevor überhaupt geladen wird, muss das Ladeziel die systemweite Schwelle
    `reverseStartupPower` überschreiten (Anlaufschwelle gegen Flackern bei
    minimalem Überschuss). Läuft das Laden bereits, genügt zum Weiterlaufen die
    niedrigere Schwelle `reverseStopPower`.
@@ -675,23 +701,36 @@ schaltet den Konzentrationsmodus aus, es laufen immer alle Geräte in jedem Last
    parsbare oder Geräte ohne Seriennummer werden übersprungen (Fehlerzähler
    `connect`/`json`/`serial` pro Gerät), bleiben aber `available = false` und
    fließen entsprechend nicht in die Verteilung ein.
-5. `calculate()` bildet die kombinierte Zielgröße:
-   - `sumZen` = Summe der Ist-Leistung aller **verfügbaren** Geräte, dedupliziert
-     nach `ip` .
+5. `calculate()` bildet **zwei getrennte** Zielgrößen (seit V2.3.1, siehe
+   auch den Hinweis am Dokumentanfang und Kapitel 8.2):
+   - `sumZen` = Summe der Ist-Leistung **aller verfügbaren** Geräte,
+     dedupliziert nach `ip` – Basis für das **Entladeziel**.
+   - `sumZenReverse` = Summe der Ist-Leistung **nur der Geräte mit
+     `reverse: true`**, ebenfalls dedupliziert nach `ip` – Basis für das
+     **Ladeziel**.
    - Sind gar keine Geräte verfügbar, wird der Zyklus ohne Schreibversuch
      beendet ("Kein Geraet erreichbar").
-   - `raw = round((gridPower − setpoint) + sumZen)`.
-   - Dämpfung des **kombinierten** Werts auf `state.smoothedOutput` (siehe
-     8.2), daraus `target = round(state.smoothedOutput)`.
-   - `target ≥ 0`, und entweder bereits am Entladen (`sumZen > 0`) oder
-     Bedarf ≥ `dischargeStartupPower` → `distributeDischarge(target)`
-     (Kapitel 6a). Sonst (Bedarf zu klein, noch nicht am Entladen) → alle
-     Geräte auf 0 W (Anlauf-Totzone, systemweit, siehe Kapitel 8.9).
-   - `target < 0` und kein Gerät `reverse`-fähig → alle Geräte auf 0 W.
-   - `target < 0`, mind. ein Gerät `reverse`-fähig, aber noch nicht am Laden
-     (`sumZen ≥ 0`) und Bedarf unterhalb `reverseStartupPower` → alle Geräte
-     auf 0 W (Anlauf-Totzone, systemweit).
-   - Sonst → `distributeCharge(target)` (Kapitel 6b).
+   - **Entladeziel:** `raw = round((gridPower − setpoint) + sumZen)`,
+     gedämpft auf `state.smoothedOutput` → `dischargeTarget`.
+   - **Ladeziel:** `rawCharge = round((gridPower − setpoint) + sumZenReverse)`,
+     unabhängig gedämpft auf `state.smoothedCharge` → `chargeTarget`.
+   - **Laden zuerst:** Ist mind. ein Gerät `reverse`-fähig und ist
+     `chargeTarget < 0` und entweder bereits am Laden (`sumZenReverse < 0`)
+     oder Bedarf ≥ `reverseStartupPower` → `distributeCharge(chargeTarget)`
+     (Kapitel 6b) liefert `chargeOutput`. Alle Geräte mit `chargeOutput ≠ 0`
+     werden in `chargeExclude` vermerkt. Ist kein Gerät `reverse`-fähig oder
+     die Anlauf-Totzone noch nicht erreicht → `chargeOutput` bleibt für alle
+     Geräte 0 W.
+   - **Entladen danach:** Ist `dischargeTarget ≥ 0` und entweder bereits am
+     Entladen (`sumZen > 0`) oder Bedarf ≥ `dischargeStartupPower` →
+     `distributeDischarge(dischargeTarget, chargeExclude)` (Kapitel 6a)
+     liefert `dischargeOutput` – Geräte in `chargeExclude` werden dabei mit
+     Gewicht 0 übersprungen. Sonst bleibt `dischargeOutput` für alle Geräte
+     0 W (Anlauf-Totzone, systemweit, siehe Kapitel 8.9).
+   - **Zusammenführen:** Pro Gerät gilt `output[i] = chargeOutput[i]`, falls
+     das ≠ 0 ist, sonst `dischargeOutput[i]`. Da `chargeExclude` eine
+     Überschneidung verhindert, kann dabei ein Teil der Geräte im selben
+     Zyklus laden, während andere gleichzeitig entladen.
 6. Für **jedes** Gerät wird zunächst der rohe Plan (`acMode`, `outputLimit`/
    `inputLimit`, `smartMode`) aus dem Zielwert abgeleitet. Weicht die
    angeforderte Richtung (`acMode`) dabei von der zuletzt tatsächlich
@@ -716,24 +755,36 @@ schaltet den Konzentrationsmodus aus, es laufen immer alle Geräte in jedem Last
 8. Am Ende jedes Pfades wird `unlock()` aufgerufen: `state.busy = false`,
    Watchdog-Timer wird gelöscht.
 
-### 8.2) Dämpfung des kombinierten Signals
+### 8.2) Dämpfung der Lade-/Entladesignale
+
+Seit V2.3.1 gibt es **zwei unabhängige** Glättungen – eine für das
+Entladeziel, eine für das Ladeziel, beide mit demselben `dampingFactor`,
+aber jeweils auf ihr eigenes Roh-Signal angewendet:
 
 ```
-state.smoothedOutput = state.smoothedOutput + dampingFactor * (raw - state.smoothedOutput)
+state.smoothedOutput = state.smoothedOutput + dampingFactor * (raw       - state.smoothedOutput)   // Entladen
+state.smoothedCharge = state.smoothedCharge + dampingFactor * (rawCharge - state.smoothedCharge)    // Laden
 ```
 
-- Die Dämpfung glättet das Reglerverhalten. Dies verhindert ein Über- oder Unterschwingen der Regelgröße. Die Dämpfung wirkt hier
-  auf das **kombinierte** Roh-Signal (`raw`, aus Netzleistung + Summe aller
-  Geräte), **bevor** dieses auf die einzelnen Geräte verteilt wird – nicht auf
-  den Ausgabewert eines einzelnen Geräts. Ein Gerätewechsel im
-  Konzentrationsmodus oder eine Kapazitätsgrenze eines einzelnen Geräts
-  verändert also nicht die Glättung selbst, sondern nur, wie das bereits
-  geglättete Ziel anschließend verteilt wird.
-- `state.smoothedOutput` wird beim ersten Lauf nach Script-Start direkt auf
-  den ersten berechneten `raw`-Wert gesetzt (kein Einschwingen von 0 aus
-  nötig).
-- `dampingFactor = 1.0` deaktiviert die Dämpfung faktisch (der Zielwert wird
-  sofort 1:1 übernommen).
+- Die Dämpfung glättet das Reglerverhalten und verhindert ein Über- oder
+  Unterschwingen der Regelgröße. Sie wirkt jeweils auf das **rohe**
+  Entlade- bzw. Lade-Signal (`raw` aus Netzleistung + Summe **aller**
+  verfügbaren Geräte, bzw. `rawCharge` aus Netzleistung + Summe **nur der
+  `reverse:true`**-Geräte), **bevor** das jeweilige Ziel auf die einzelnen
+  Geräte verteilt wird – nicht auf den Ausgabewert eines einzelnen Geräts.
+  Ein Gerätewechsel im Konzentrationsmodus oder eine Kapazitätsgrenze eines
+  einzelnen Geräts verändert also nicht die Glättung selbst, sondern nur,
+  wie das bereits geglättete Ziel anschließend verteilt wird.
+- Weil beide Signale unabhängig voneinander geglättet werden, kann sich das
+  Lade- und das Entladeziel in ihrem zeitlichen Verhalten leicht
+  unterscheiden – z. B. wenn nur ein Teil der Geräte `reverse: true` gesetzt
+  hat und deren Ist-Leistung entsprechend nicht (Entladen) bzw. ausschließlich
+  (Laden) in die jeweilige Summe einfließt.
+- Beide Zustände (`state.smoothedOutput`/`state.smoothedCharge`) werden beim
+  ersten Lauf nach Script-Start direkt auf ihren jeweils ersten berechneten
+  Roh-Wert gesetzt (kein Einschwingen von 0 aus nötig).
+- `dampingFactor = 1.0` deaktiviert die Dämpfung faktisch für **beide**
+  Signale gleichzeitig (der jeweilige Zielwert wird sofort 1:1 übernommen).
 
 ### 8.3) Watchdog / Timer
 
@@ -954,13 +1005,14 @@ Reihenfolge beim Start:
 ### 8.8) Zeitlich gekoppelte Hysterese (spread → single)
 
 Die reine Leistungs-Hysterese aus Kapitel 7 (`concentrateBelow`/`spreadAbove`)
-prüft nur den *Momentanwert* des kombinierten Ziels. Bei periodisch
-schwankenden Lasten knapp um diese Schwellen (Wolken/Sonne-Wechsel, taktende
-Großverbraucher wie eine Heißluftfritteuse) reicht das allein nicht aus – das
-Ziel pendelt dann ständig über und unter `concentrateBelow`, und das Script
-würde ohne weitere Absicherung ebenso ständig zwischen Konzentrations- und
-Verteilmodus hin- und herschalten (häufigere Schreibvorgänge, unruhigeres
-Verhalten der Geräte).
+prüft nur den *Momentanwert* des jeweiligen Ziels (Entladeziel bzw.
+Ladeziel, seit V2.3.1 getrennt berechnet, siehe Kapitel 8.1/8.2). Bei
+periodisch schwankenden Lasten knapp um diese Schwellen (Wolken/Sonne-Wechsel,
+taktende Großverbraucher wie eine Heißluftfritteuse) reicht das allein nicht
+aus – das Ziel pendelt dann ständig über und unter `concentrateBelow`, und
+das Script würde ohne weitere Absicherung ebenso ständig zwischen
+Konzentrations- und Verteilmodus hin- und herschalten (häufigere
+Schreibvorgänge, unruhigeres Verhalten der Geräte).
 
 Deshalb ist der Wechsel **`spread` → `single`** zusätzlich an eine Haltezeit
 gekoppelt; der Wechsel **`single` → `spread`** bleibt bewusst sofort, da ein
@@ -1011,21 +1063,26 @@ demselben Prinzip aufgebaut, wirken aber auf zwei unterschiedlichen Ebenen:
 | `reverseStartupPower` | 30 W | **Aggregat** – einmal pro Zyklus, auf die Summe aller Geräte |
 | `reverseStopPower` | 10 W | **Pro Gerät/Geräteanteil** – jedes Mal, für jedes Gerät einzeln |
 
-**Die Start-Schwelle wirkt nur einmal, ganz oben in `calculate()`:**
+**Die Start-Schwelle wirkt nur einmal, für das jeweilige (seit V2.3.1
+getrennte, siehe Kapitel 8.1/8.2) Ziel, ganz oben in `calculate()`:**
 
 ```js
 let alreadyDischarging = sumZen > 0;
-if (!alreadyDischarging && target < CONFIG.dischargeStartupPower) {
-  output = zeroOutputs();     // Anlauf-Totzone: gar nicht erst starten
+if (dischargeTarget >= 0 &&
+    (alreadyDischarging || dischargeTarget >= CONFIG.dischargeStartupPower)) {
+  dischargeOutput = distributeDischarge(dischargeTarget, chargeExclude);
 } else {
-  output = distributeDischarge(target);
+  dischargeOutput = zeroOutputs();   // Anlauf-Totzone: gar nicht erst starten
 }
 ```
 
-Sie prüft die **Gesamtsumme** (`target`), nicht den Anteil eines einzelnen
-Geräts. Läuft die Entladung bereits (`sumZen > 0`, aus der zuletzt
-gemessenen Ist-Leistung), greift die Start-Schwelle gar nicht mehr – dann
-zählt nur noch die (niedrigere) Stop-Schwelle.
+Sie prüft das **Entlade-Gesamtziel** (`dischargeTarget`), nicht den Anteil
+eines einzelnen Geräts. Läuft die Entladung bereits (`sumZen > 0`, aus der
+zuletzt gemessenen Ist-Leistung **aller** verfügbaren Geräte), greift die
+Start-Schwelle gar nicht mehr – dann zählt nur noch die (niedrigere)
+Stop-Schwelle. Die spiegelbildliche Prüfung für das Laden verwendet
+`chargeTarget`/`sumZenReverse` und läuft, wie in Kapitel 6b beschrieben, im
+selben Zyklus **vor** dieser Entlade-Prüfung.
 
 **Die Stop-Schwelle wirkt dagegen wiederholt, für jedes Gerät einzeln** – im
 Konzentrationsmodus direkt in `distributeDischarge()`, im Verteilmodus am
@@ -1078,7 +1135,7 @@ Hier ist die Übersicht aller im Skript definierten Log-Ausgaben, unterteilt nac
 
 | Kategorisierung | Log-Ausgabe in der Konsole | Bedingung / Auslöser |
 | --- | --- | --- |
-| **Standard (Jeder Zyklus)** | `Grid: [Power] W | Summe Geraete: [Power] W | Kombiniertes Ziel (gedaempft): [Target] W` | **Standard in jedem erfolgreichen Zyklus.** Wird am Ende der Berechnung in `calculate()` ausgegeben.
+| **Standard (Jeder Zyklus)** | `Grid: [Power] W | Summe Geraete: [Power] W (netzladefaehig: [Power] W) | Ziel Entladen: [Target] W | Ziel Laden: [Target] W` | **Standard in jedem erfolgreichen Zyklus** (Format seit V2.3.1). Wird am Ende der Berechnung in `calculate()` ausgegeben. `Summe Geraete` ist `sumZen` (alle verfügbaren Geräte), `netzladefaehig` ist `sumZenReverse` (nur `reverse:true`-Geräte). `Ziel Entladen`/`Ziel Laden` sind die getrennt gedämpften Werte `dischargeTarget`/`chargeTarget` (siehe Kapitel 8.1/8.2).
 | **Schreibvorgang** | `[Label]: Leistung gesetzt: [Power] W (Export/Laden vom Netz/Idle, smartMode [N])` | Ein Sollwert wurde erfolgreich via HTTP-POST an das Gerät übermittelt (Abweichung ≥ Hysterese, oder `acMode`/`smartMode` haben sich geändert). `[Power]` ist der **effektiv geschriebene** Wert – bei aktiver Richtungswechsel-Bremse kann das 0 W sein, auch wenn der berechnete Zielwert ungleich 0 war (siehe Kapitel 8.11).
 | **Vorschau / Simulation** | `  [Label]: [DRYRUN] wuerde schreiben: [Power] W (Export/Laden vom Netz)` | Gerät ist auf `dryRun: true` gesetzt. Der Schreibvorgang wird nur simuliert – inkl. simuliertem Standby-Zustand (`[Power]` berücksichtigt bereits eine ggf. aktive Richtungswechsel-Bremse).
 | **Vorschau (Zeile 2)** | `  [Label]: SOC [SoC]% | socLimit [0/1/2] | Ist [Power] W | Soll [Power] W | acMode [Mode] ([ModeText]) [Cooldown haelt Standby] [DRYRUN...]` | Wird in `applyOutputs()` vor jedem möglichen Schreibvorgang für jedes Gerät in der Konsole ausgegeben. Das optionale `[Cooldown haelt Standby]` erscheint nur, wenn die Richtungswechsel-Bremse den ursprünglich berechneten Richtungswechsel für dieses Gerät in diesem Zyklus zurückhält.
@@ -1247,41 +1304,42 @@ flowchart TD
     E -->|"ja"| F["Alle Geraete sequentiell lesen: SOC, Ist-Leistung"]
     F --> G{"Mind. 1 Geraet verfuegbar?"}
     G -->|"nein"| G1["Zyklus ueberspringen, unlock"]
-    G -->|"ja"| H["Summe Geraete berechnen, dedupliziert nach IP"]
-    H --> I["Kombiniertes Ziel: raw = Grid - Setpoint + Summe, gedaempft"]
-    I --> J{"Ziel >= 0?"}
+    G -->|"ja"| H["Summe Geraete berechnen, dedupliziert nach IP: sumZen (alle verfuegbaren) und sumZenReverse (nur reverse:true)"]
+    H --> I1["Entladeziel: raw = Grid - Setpoint + sumZen, gedaempft -> dischargeTarget"]
+    H --> I2["Ladeziel: rawCharge = Grid - Setpoint + sumZenReverse, unabhaengig gedaempft -> chargeTarget"]
 
-    J -->|"ja: Entladen"| J1{"Bereits am Entladen ODER Bedarf ueber dischargeStartupPower?"}
-    J1 -->|"nein"| M["Alle Geraete: 0 W"]
-    J1 -->|"ja"| K["Gewicht je Geraet = SOC - minSoc (0 bei dischargeAllowed:false oder socLimit=2)"]
-
-    J -->|"nein: evtl. Laden"| L1{"Mind. 1 Geraet mit reverse:true?"}
-    L1 -->|"nein"| M
-    L1 -->|"ja"| L2{"Bereits am Laden ODER Bedarf ueber reverseStartupPower?"}
-    L2 -->|"nein"| M
+    I2 --> L1{"Mind. 1 Geraet mit reverse:true?"}
+    L1 -->|"nein"| M2["chargeOutput: alle Geraete 0 W"]
+    L1 -->|"ja"| L2{"chargeTarget < 0 UND (bereits am Laden ODER Bedarf ueber reverseStartupPower)?"}
+    L2 -->|"nein"| M2
     L2 -->|"ja"| N["Gewicht je Geraet = maxSoc - SOC, nur reverse:true (0 bei socLimit=1)"]
-
-    K --> O{"Modus: Hysterese ueber concentrateBelow / spreadAbove + Haltezeit (spread->single)"}
     N --> P{"Modus: Hysterese ueber concentrateBelow / spreadAbove + Haltezeit (spread->single)"}
-
-    O -->|"Konzentration"| Q["Sticky-Geraet waehlen: hoechstes Gewicht, sanfter Ausgleich"]
-    O -->|"Verteilung"| R["Wasserfuellung, gedeckelt an maxOutput (< dischargeStopPower wird 0)"]
     P -->|"Konzentration"| S["Sticky-Geraet waehlen: hoechstes Gewicht, sanfter Ausgleich"]
     P -->|"Verteilung"| T["Wasserfuellung, gedeckelt an maxInputPower (< reverseStopPower wird 0)"]
-
-    Q --> U{"maxOutput des Geraets reicht?"}
-    U -->|"nein, sofort"| R
-    U -->|"ja"| V["Sollwerte je Geraet (< dischargeStopPower wird 0)"]
-    R --> V
-
     S --> W{"maxInputPower des Geraets reicht?"}
     W -->|"nein, sofort"| T
-    W -->|"ja"| X["Sollwerte je Geraet (< reverseStopPower wird 0)"]
+    W -->|"ja"| X["chargeOutput je Geraet (< reverseStopPower wird 0)"]
     T --> X
 
-    V --> CD1
-    X --> CD1
-    M --> CD1
+    X --> X1["chargeExclude: Geraete mit chargeOutput != 0 merken"]
+    M2 --> X1
+
+    I1 --> J1{"dischargeTarget >= 0 UND (bereits am Entladen ODER Bedarf ueber dischargeStartupPower)?"}
+    X1 --> J1
+    J1 -->|"nein"| M["dischargeOutput: alle Geraete 0 W"]
+    J1 -->|"ja"| K["Gewicht je Geraet = SOC - minSoc (0 bei dischargeAllowed:false, socLimit=2 ODER Geraet in chargeExclude)"]
+    K --> O{"Modus: Hysterese ueber concentrateBelow / spreadAbove + Haltezeit (spread->single)"}
+    O -->|"Konzentration"| Q["Sticky-Geraet waehlen: hoechstes Gewicht, sanfter Ausgleich"]
+    O -->|"Verteilung"| R["Wasserfuellung, gedeckelt an maxOutput (< dischargeStopPower wird 0)"]
+    Q --> U{"maxOutput des Geraets reicht?"}
+    U -->|"nein, sofort"| R
+    U -->|"ja"| V["dischargeOutput je Geraet (< dischargeStopPower wird 0)"]
+    R --> V
+
+    V --> Z1["Pro Geraet: chargeOutput != 0? -> chargeOutput verwenden, sonst dischargeOutput"]
+    M --> Z1
+
+    Z1 --> CD1
 
     CD1{"Pro Geraet: Zielwert = 0 W?"}
     CD1 -->|"ja"| CD1z["reversalHoldCount = 0"]
@@ -1368,7 +1426,7 @@ anbei ein Auszug
 
 ```
 --------------------------------
-Verion 2.3.0 KVS
+Verion 2.3.1 KVS (dev2-charge-fix)
 Zendure Multi-Device Controller gestartet
 Geraete    : 2
   - [dev0] SF2400 (192.168.178.143): Entladen ja, minSoc 18%, maxOutput 800 W, Laden vom Netz ja (maxInput 2400 W, maxSoc 100%)
@@ -1401,7 +1459,7 @@ KVS-Funktion ist deaktiviert (CONFIG.kvsEnabled = false) - KVS wird ignoriert.
 Starte Regelbetrieb.
 --------------------------------
 DEBUG Zyklus 1 gestartet
-Grid: 520 W | Summe Geraete: 0 W | Kombiniertes Ziel (gedaempft): 520 W
+Grid: 520 W | Summe Geraete: 0 W (netzladefaehig: 0 W) | Ziel Entladen: 520 W | Ziel Laden: 520 W
   SF2400: SOC 62% | socLimit 0 | Ist 0 W | Soll 520 W | acMode 2 (Export)
   Fatamorgana: SOC 34% | socLimit 0 | Ist 0 W | Soll 0 W | acMode 1 (Import/Idle) [DRYRUN - wird nicht geschrieben]
   Fatamorgana: [DRYRUN] wuerde schreiben: 0 W (Laden vom Netz)
@@ -1410,19 +1468,27 @@ SF2400: Leistung gesetzt: 520 W (Export, smartMode 1)
 DEBUG Zyklus 1 abgeschlossen nach 1180.4 ms
 DEBUG Zyklus 2 gestartet
 SF2400: socLimit=2 vom Geraet gemeldet - Entladen gesperrt (Laden weiterhin moeglich)
-Grid: 480 W | Summe Geraete: 520 W | Kombiniertes Ziel (gedaempft): 495 W
+Grid: 480 W | Summe Geraete: 520 W (netzladefaehig: 520 W) | Ziel Entladen: 495 W | Ziel Laden: 495 W
   SF2400: SOC 100% | socLimit 2 | Ist 520 W | Soll 0 W | acMode 1 (Import/Idle)
 DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XXXXXXX","properties":{"acMode":1,"outputLimit":0,"inputLimit":0,"smartMode":0}}
 SF2400: Leistung gesetzt: 0 W (Idle, smartMode 0)
 DEBUG Zyklus 2 abgeschlossen nach 990.7 ms
 ```
 
+ℹ️ In diesem konkreten Beispiel haben **beide** Geräte `reverse: true`
+gesetzt – deshalb sind `Summe Geraete` und `netzladefaehig` sowie
+`Ziel Entladen` und `Ziel Laden` hier jeweils identisch. Sobald mindestens
+ein Gerät `reverse: false` gesetzt hat, weichen diese Werte voneinander ab
+(siehe Hinweis am Dokumentanfang sowie Kapitel 6, 8.1, 8.2).
+
 Im Beispiel meldet `SF2400` in Zyklus 2 über `socLimit=2`, dass das Gerät
 selbst eine Entladesperre erreicht hat (siehe Kapitel 8.6). Da `Fatamorgana`
 ohnehin `dischargeAllowed: false` gesetzt hat, steht in diesem Zyklus kein
-entladefähiges Gerät mehr zur Verfügung – das kombinierte Ziel bleibt zwar
-positiv (495 W), es wird aber niemand angesprochen und `SF2400` geht in den
-Standby (`acMode 1`, 0 W, `smartMode 0` gemäß `standbySmartModeZero`).
+entladefähiges Gerät mehr zur Verfügung – das Entladeziel bleibt zwar
+positiv (495 W), es wird aber niemand zum Entladen angesprochen; das
+Ladeziel ist ebenfalls positiv (495 W, kein Ladebedarf), daher geht `SF2400`
+in den Standby (`acMode 1`, 0 W, `smartMode 0` gemäß
+`standbySmartModeZero`).
 
 
 ---
