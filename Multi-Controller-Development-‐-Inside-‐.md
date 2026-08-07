@@ -7,7 +7,7 @@ Der **Shelly-Multi-Controller**
 * hat eine extren hohe Transparenz 
 
 Warum ist das so? Weil:
-Der "*Shelly-Multi-Controller** wird mit KI-Support entwickelt wird.
+* Der "*Shelly-Multi-Controller** wird mit KI-Support entwickelt wird.
 
 Mein Skill
 * Elektromonteur
@@ -17,7 +17,7 @@ Mein Skill
 * meine letzte Programmiererfahrung (1990 - Atari 800XE)
 
 Hier gebe ich Euch Einblick in meine Produktenticklung des **Shelly-Multi-Controllers**
-_Antropic Claude_ ist dabei mein KI-Copartner
+* _Antropic Claude_ ist dabei mein KI-Copartner
 
 # Architektur
 Ich bin der Architekt.
