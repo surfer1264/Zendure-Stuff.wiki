@@ -60,7 +60,7 @@ Entwicklung kann heute so einfach sein.
 Auf dieser Basis ist es ziemlich einfach, weitere Features zu entwickeln, Bugs zu analysieren oder den Betrieb von mehreren Systemen zu bewerten.
 Genau das macht Geschwindigkeit aus.
 
-und deshalb ist der Shelly-Multi-Device-Controller aktuell das beste Produkt für die Soalrflows.
+Deshalb ist der **Shelly-Multi-Device-Controller** aktuell **das beste Produkt für die Soalrflows**. **Open Source at its best**
 
 Schauen wir auf zHA (und ich liebe zHA eigentlich, weil ich die Intiative sehr wertgeschätzt habe von FireSon vor über einem Jahr):
 * bis heute nicht dokumentiert
