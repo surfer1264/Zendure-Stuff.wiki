@@ -1,0 +1,76 @@
+Der **Shelly-Multi-Controller**
+* hat die beste Regelgüte unter dem Planeten
+* sorgt für den effizientesten Betrieb der Geräte
+* ist am Besten dokumentiert
+* kommt mit den wenigsten Ressourcen aus (EIN Shelly-Device)
+* ist in 10 Minuten einsatzbereit
+* hat eine extren hohe Transparenz 
+
+Warum ist das so? Weil:
+Der "*Shelly-Multi-Controller** wird mit KI-Support entwickelt wird.
+
+Mein Skill
+* Elektromonteur
+* Regelungstechniker
+* Produktmanager für digitale Produkte
+* seit 30 Jahren der SW-Entwicklung für hoch komplexe Systeme (als Projektmanager) verbunden.
+* meine letzte Programmiererfahrung (1990 - Atari 800XE)
+
+Hier gebe ich Euch Einblick in meine Produktenticklung des **Shelly-Multi-Controllers**
+_Antropic Claude_ ist dabei mein KI-Copartner
+
+# Architektur
+Ich bin der Architekt.
+In einigen  Sessions habe ich mit _Claude_ ein grundlegendes Design überlegt
+Ich habe Anforderungen formuliert, Claude _hat Vorschläge gemacht.
+Erst dann hat _Claude_ iterativ entwickelt
+
+# Test
+1️⃣ 
+Da ich nur einen SF2400Pro beseitze, stand die Frage im Raum, wie kann ich denn den Multi-Controller entwickeln und testen?
+Meine Idee: Baue eine Simulation ein.
+SO entstand das "dryRun" Feature...
+Ich kann 10 Geräte konfigurieren, obwohl ich nur eins habe und die Lastverteilung testen
+
+2️⃣ 
+Ich defiere Skills in _Claude_. Das sind in einfacher Sprache formulierte Testanweisungen, vordefinierte Konfigurationen, Testszenarien und Erwartungen.
+Diese Tests werden mit jedem Feature, aber auch jedem Bug erweitert.
+Diese Tests sind einmal definiert und in _Claude_ hinterlegt.
+Ich werfe einfach einen neuen Codestand rein und Minuten später gibt es ein Ergebnis
+
+# Dokumentation
+Ich definiere die Struktur, den Detailgrad und Tiefe der Dokumentation.
+Den Rest erledigt _Claude_ auf Basis des aktuellen Codestandes für mich. Ich gehe redaktionell rüber. Fertig
+
+So entsteht auch das aktuelle Changelog zum Controller.
+
+# Performance Report
+Analog zu den Test-Skills defiere ich exakt die Auswertelogik und hinterlege sie bei _Claude_
+Die Struktur und Details des Logfiles sind von mir vorgegeben.
+Wenn Large Language Modelle (LLM) etwas gut können, auf Basis strukturierter Daten arbeiten 
+Der Code, das Logfile und die konkrete Konfiguration sind genau dieses Basis.
+Ich nehme eine 10h Logfile und werfe das Claude über den Zaun, 5 Minuten später liegt der Report auf dem Tisch.
+
+# Fazit
+Entwicklung kann heute so einfach sein.
+Auf dieser Basis ist es ziemlich einfach, weitere Features zu entwickeln, Bugs zu analysieren oder den Betrieb von mehreren Systemen zu bewerten.
+Genau das macht Geschwindigkeit aus.
+
+und deshalb ist der Shelly-Multi-Device-Controller aktuell das beste Produkt für die Soalrflows.
+
+Schauen wir auf zHA (und ich liebe zHA eigentlich, weil ich die Intiative sehr wertgeschätzt habe von FireSon vor über einem Jahr):
+* bis heute nicht dokumentiert
+* keine Transparenz
+* keine guten Logfiles
+* nicht konfigurierbar
+* extrem lange Releasezyklen
+* Verbesserungsvorschläge werden nicht angenommen
+* ineffizienter Betrieb von Multisystemen
+* sehr komplizierte Logik ohne wirklichen Mehrwert
+
+Schauen wir auf HEMS:
+* Ich spare mir alle Worte hierzu
+
+
+
+
