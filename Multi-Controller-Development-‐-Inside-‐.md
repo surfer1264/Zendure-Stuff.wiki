@@ -5,9 +5,11 @@ Der **Shelly-Multi-Controller**
 * kommt mit den wenigsten Ressourcen aus ([EIN Shelly-Device](https://github.com/surfer1264/Zendure-Stuff/discussions/61))
 * ist in [10 Minuten](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Muli-Device-Controller-%E2%80%90-Getting-Started) einsatzbereit
 * hat eine extrem hohe Transparenz in dem **WAS** er tut.
+* lokal - lokal - lokal
+* konfigurierbar bis zum Abwinken - höchste Flexibilität.
 
 **Warum ist das so? Weil:**
-* Der „*Shelly-Multi-Controller** wird mit KI-Support entwickelt wird. (_Claude_ von Antropic)
+* Der „*Shelly-Multi-Controller** wird mit KI-Support entwickelt. (_Claude_ von Antropic)
 
 **Mein Skill**
 * gelernter Elektromonteur
@@ -21,7 +23,7 @@ Hier gebe ich Euch **Einblick in meine Produktentwicklung** des **Shelly-Multi-C
 * Warum mache ich das? Antwort: Transparenz für alle, die das Produkt nutzen.
 
 # Architektur
-Ich bin der Architekt für den Controllerj.
+Ich bin der Architekt für den Controller.
 In einigen Sessions habe ich mit _Claude_ ein grundlegendes Design überlegt und die Leitplanken festgelegt.
 Das Prinzip „entweder EINER“ oder „ALLE zusammen“ ist in der Diskussion entstanden, weil meine Vorgabe war „Einfachheit des gesamten Algorithmus." 
 Ich habe Anforderungen formuliert, _Claude_ hat Vorschläge gemacht.
@@ -29,10 +31,10 @@ Erst dann hat _Claude_ iterativ entwickelt.
 
 # Test
 1️⃣ 
-Da ich nur einen SF2400Pro beseitze, stand die Frage im Raum, wie kann ich denn den Multi-Controller entwickeln und testen?
+Da ich nur einen SF2400Pro besitze, stand die Frage im Raum, wie kann ich denn den Multi-Controller entwickeln und testen?
 Meine Idee: Baue eine Simulation ein.
 So entstand das "dryRun" Feature...
-Ich kann 10 Geräte konfigurieren, obwohl ich nur eins habe und die Lastverteilung testen
+Ich kann 10 Geräte konfigurieren, obwohl ich nur eins habe und die Lastverteilung testen.
 
 2️⃣ 
 Ich defiere Skills in _Claude_. Das sind in einfacher Sprache formulierte Testanweisungen, vordefinierte Konfigurationen, Testszenarien und Erwartungen.
