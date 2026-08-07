@@ -7,20 +7,20 @@ Der **Shelly-Multi-Controller**
 * hat eine extren hohe Transparenz 
 
 Warum ist das so? Weil:
-* Der "*Shelly-Multi-Controller** wird mit KI-Support entwickelt wird.
+* Der "*Shelly-Multi-Controller** wird mit KI-Support entwickelt wird. (_Claude_ von Antropic)
 
 Mein Skill
-* Elektromonteur
-* Regelungstechniker
+* gelernter Elektromonteur
+* Regelungstechnik studiert (vor 30 Jahren)
 * Produktmanager für digitale Produkte
 * seit 30 Jahren der SW-Entwicklung für hoch komplexe Systeme (als Projektmanager) verbunden.
 * meine letzte Programmiererfahrung (1990 - Atari 800XE)
 
-Hier gebe ich Euch Einblick in meine Produktenticklung des **Shelly-Multi-Controllers**
+Hier gebe ich Euch Einblick in meine Produktentwicklung des **Shelly-Multi-Controllers**
 * _Antropic Claude_ ist dabei mein KI-Copartner
 
 # Architektur
-Ich bin der Architekt.
+Ich bin der Architekt für den Controller
 In einigen  Sessions habe ich mit _Claude_ ein grundlegendes Design überlegt
 Ich habe Anforderungen formuliert, Claude _hat Vorschläge gemacht.
 Erst dann hat _Claude_ iterativ entwickelt
@@ -37,6 +37,10 @@ Ich defiere Skills in _Claude_. Das sind in einfacher Sprache formulierte Testan
 Diese Tests werden mit jedem Feature, aber auch jedem Bug erweitert.
 Diese Tests sind **einmal definiert** und in _Claude_ hinterlegt.
 Jeder neue Codestand läuft gegen diese Testfälle und Minuten später gibt es ein Ergebnis.
+
+3️⃣ 
+Was _Claude_ gut kann, ist statische Codeanalyse.
+Was _Claude_ nicht gut konnte, ist das Laufzeitverhalten, ohne spezifische Anweisungen von mir zu analysieren. Laufzeitfehler sind die schwersten in asynchronen Systemen. Hier muss man selbst einen Erfahrungsraum mitbringen: "Was kann schiefgehen?". Bestimmte Fehler hätte Claude allein nicht gefunden.
 
 # Dokumentation
 Ich definiere die Struktur, den Detailgrad und Tiefe der Dokumentation.
