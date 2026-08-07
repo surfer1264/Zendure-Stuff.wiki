@@ -17,14 +17,16 @@ Der **Shelly-Multi-Controller**
 * meine letzte Programmiererfahrung (1990 - Atari 800XE)
 
 Hier gebe ich Euch **Einblick in meine Produktentwicklung** des **Shelly-Multi-Controllers**
-* _Antropic Claude_ ist dabei mein KI-Copartner
+* _Antropic Claude_ ist dabei mein KI-Copartner.
+
+Warum mache ich das? Antwort: Transparenz für alle, die das Produkt nutzen.
 
 # Architektur
 Ich bin der Architekt für den Controllerj.
 In einigen Sessions habe ich mit _Claude_ ein grundlegendes Design überlegt und die Leitplanken festgelegt.
 Das Prinzip „entweder EINER“ oder „ALLE zusammen“ ist in der Diskussion entstanden, weil meine Vorgabe war „Einfachheit des gesamten Algorithmus." 
 Ich habe Anforderungen formuliert, _Claude_ hat Vorschläge gemacht.
-Erst dann hat _Claude_ iterativ entwickelt
+Erst dann hat _Claude_ iterativ entwickelt.
 
 # Test
 1️⃣ 
