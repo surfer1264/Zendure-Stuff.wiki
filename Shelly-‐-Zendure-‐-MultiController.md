@@ -12,6 +12,8 @@ Infrastruktur (Server, Cloud, App) außer dem Shelly selbst und den
 Zendure-Geräten im lokalen Netz.
 
 [Getting Started hier](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Muli-Device-Controller-‐-Getting-Started)
+[Changelog](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/ChangLog%20MultiDevice.md)
+[Aktueller Codestand](https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/Controller)
 
 ## Inhaltsverzeichnis
 - [Zendure Multi-Device Controller – Gesamtdokumentation  - V2.3.1](#zendure-multi-device-controller--gesamtdokumentation----v231)
