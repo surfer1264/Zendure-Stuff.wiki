@@ -6,7 +6,7 @@ zenSDK-Schnittstelle (SF800 und neuer).
 
 ![alt](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/shelly_zendure_hero.gif)
 
-Das Script ist als **Alternative** zu Home Assistant oder ähnlichem gedacht und
+Der Controller ist eine **Alternative** zu Home Assistant oder ähnlichem und
 läuft direkt als Shelly-Script auf einem Shelly Gen2/3/4-Gerät – ohne zusätzliche
 Infrastruktur (Server, Cloud, App) außer dem Shelly selbst und den
 Zendure-Geräten im lokalen Netz.
