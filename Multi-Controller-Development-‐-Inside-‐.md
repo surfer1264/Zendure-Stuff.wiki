@@ -42,7 +42,7 @@ Ich werfe einfach einen neuen Codestand rein und Minuten später gibt es ein Erg
 Ich definiere die Struktur, den Detailgrad und Tiefe der Dokumentation.
 Den Rest erledigt _Claude_ auf Basis des aktuellen Codestandes für mich. Ich gehe redaktionell rüber. Fertig
 
-So entsteht auch das aktuelle Changelog zum Controller.
+So entsteht auch das aktuelle [Changelog](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/ChangLog%20MultiDevice.md) zum Controller.
 
 # Performance Report
 Analog zu den Test-Skills defiere ich exakt die Auswertelogik und hinterlege sie bei _Claude_
