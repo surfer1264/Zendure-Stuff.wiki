@@ -3,7 +3,7 @@ Der **Shelly-Multi-Controller**
 * sorgt für den effizientesten Betrieb der Geräte
 * ist am Besten [dokumentiert](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-%E2%80%90-Zendure-%E2%80%90-MultiController)
 * kommt mit den wenigsten Ressourcen aus ([EIN Shelly-Device](https://github.com/surfer1264/Zendure-Stuff/discussions/61))
-* ist in 10 Minuten einsatzbereit
+* ist in [10 Minuten](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Muli-Device-Controller-%E2%80%90-Getting-Started) einsatzbereit
 * hat eine extren hohe Transparenz 
 
 Warum ist das so? Weil:
