@@ -29,14 +29,14 @@ Erst dann hat _Claude_ iterativ entwickelt
 1️⃣ 
 Da ich nur einen SF2400Pro beseitze, stand die Frage im Raum, wie kann ich denn den Multi-Controller entwickeln und testen?
 Meine Idee: Baue eine Simulation ein.
-SO entstand das "dryRun" Feature...
+So entstand das "dryRun" Feature...
 Ich kann 10 Geräte konfigurieren, obwohl ich nur eins habe und die Lastverteilung testen
 
 2️⃣ 
 Ich defiere Skills in _Claude_. Das sind in einfacher Sprache formulierte Testanweisungen, vordefinierte Konfigurationen, Testszenarien und Erwartungen.
 Diese Tests werden mit jedem Feature, aber auch jedem Bug erweitert.
-Diese Tests sind einmal definiert und in _Claude_ hinterlegt.
-Ich werfe einfach einen neuen Codestand rein und Minuten später gibt es ein Ergebnis
+Diese Tests sind **einmal definiert** und in _Claude_ hinterlegt.
+Jeder neue Codestand läuft gegen diese Testfälle und Minuten später gibt es ein Ergebnis.
 
 # Dokumentation
 Ich definiere die Struktur, den Detailgrad und Tiefe der Dokumentation.
@@ -49,7 +49,7 @@ Analog zu den Test-Skills defiere ich exakt die Auswertelogik und hinterlege sie
 Die Struktur und Details des Logfiles sind von mir vorgegeben.
 Wenn Large Language Modelle (LLM) etwas gut können, auf Basis strukturierter Daten arbeiten 
 Der Code, das Logfile und die konkrete Konfiguration sind genau dieses Basis.
-Ich nehme eine 10h Logfile und werfe die _Claude_ über den Zaun, 5 Minuten später liegt der Report auf dem Tisch.
+Ich nehme eine 10h Logfile und werfe die _Claude_ über den Zaun, 5 Minuten später liegt der [Report](https://github.com/surfer1264/Zendure-Stuff/discussions/70) auf dem Tisch.
 
 # Fazit
 Entwicklung kann heute so einfach sein.
