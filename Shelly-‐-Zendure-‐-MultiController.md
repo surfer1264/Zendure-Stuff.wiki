@@ -1,6 +1,6 @@
 # Zendure Multi-Device Controller – Gesamtdokumentation  - V2.3.1
 
-Steuerskript zur lokalen, **cloud-unabhängigen** Regelung der Lade-/Entladeleistung
+**Controller** zur lokalen, **cloud-unabhängigen** Regelung der Lade-/Entladeleistung
 von **einem oder mehreren** Zendure-SolarFlow-Systemen. Das Script unterstützt alle Zendure-Geräte mit
 zenSDK-Schnittstelle (SF800 und neuer).
 
