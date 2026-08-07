@@ -1,7 +1,7 @@
 Der **Shelly-Multi-Controller**
 * hat die beste Regelgüte unter dem Planeten
 * sorgt für den effizientesten Betrieb der Geräte
-* ist am Besten dokumentiert
+* ist am Besten [dokumentiert](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-%E2%80%90-Zendure-%E2%80%90-MultiController)
 * kommt mit den wenigsten Ressourcen aus (EIN Shelly-Device)
 * ist in 10 Minuten einsatzbereit
 * hat eine extren hohe Transparenz 
