@@ -69,7 +69,7 @@ Schauen wir auf zHA (und ich liebe zHA eigentlich, weil ich die Intiative sehr w
 * sehr komplizierte Logik ohne wirklichen Mehrwert
 
 Schauen wir auf HEMS:
-* Das möchte ich micht bewerten.
+* Das möchte ich nicht bewerten.
 
 
 
