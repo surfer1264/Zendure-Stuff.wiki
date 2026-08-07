@@ -49,7 +49,7 @@ Analog zu den Test-Skills defiere ich exakt die Auswertelogik und hinterlege sie
 Die Struktur und Details des Logfiles sind von mir vorgegeben.
 Wenn Large Language Modelle (LLM) etwas gut können, auf Basis strukturierter Daten arbeiten 
 Der Code, das Logfile und die konkrete Konfiguration sind genau dieses Basis.
-Ich nehme eine 10h Logfile und werfe das Claude über den Zaun, 5 Minuten später liegt der Report auf dem Tisch.
+Ich nehme eine 10h Logfile und werfe die _Claude_ über den Zaun, 5 Minuten später liegt der Report auf dem Tisch.
 
 # Fazit
 Entwicklung kann heute so einfach sein.
