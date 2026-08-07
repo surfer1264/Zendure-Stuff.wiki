@@ -14,6 +14,7 @@ Zendure-Geräten im lokalen Netz.
 * [Getting Started hier](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Muli-Device-Controller-‐-Getting-Started)
 * [Changelog](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/ChangLog%20MultiDevice.md)
 * [Aktueller Codestand](https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/Controller)
+* Support über meinen Github Account ([Issues](https://github.com/surfer1264/Zendure-Stuff/issues) bei Problemen, [Discussion](https://github.com/surfer1264/Zendure-Stuff/discussions) für Austausch, Anforderungen, Analysen
 
 ## Inhaltsverzeichnis
 - [Zendure Multi-Device Controller – Gesamtdokumentation  - V2.3.1](#zendure-multi-device-controller--gesamtdokumentation----v231)
