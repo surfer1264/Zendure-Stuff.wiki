@@ -18,8 +18,7 @@ Der **Shelly-Multi-Controller**
 
 Hier gebe ich Euch **Einblick in meine Produktentwicklung** des **Shelly-Multi-Controllers**
 * _Antropic Claude_ ist dabei mein KI-Copartner.
-
-Warum mache ich das? Antwort: Transparenz für alle, die das Produkt nutzen.
+* Warum mache ich das? Antwort: Transparenz für alle, die das Produkt nutzen.
 
 # Architektur
 Ich bin der Architekt für den Controllerj.
