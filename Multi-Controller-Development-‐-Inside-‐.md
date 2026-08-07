@@ -23,7 +23,7 @@ Hier gebe ich Euch **Einblick in meine Produktentwicklung** des **Shelly-Multi-C
 Ich bin der Architekt für den Controllerj.
 In einigen Sessions habe ich mit _Claude_ ein grundlegendes Design überlegt und die Leitplanken festgelegt.
 Das Prinzip „entweder EINER“ oder „ALLE zusammen“ ist in der Diskussion entstanden, weil meine Vorgabe war „Einfachheit des gesamten Algorithmus." 
-Ich habe Anforderungen formuliert, Claude _hat Vorschläge gemacht.
+Ich habe Anforderungen formuliert, _Claude_ hat Vorschläge gemacht.
 Erst dann hat _Claude_ iterativ entwickelt
 
 # Test
