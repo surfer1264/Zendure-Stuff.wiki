@@ -280,7 +280,7 @@ Im betrachteten Fenster (258 Zyklen) waren alle drei Geräte im **Entladen/Expor
 | **ZSF800P1** | Ist folgt Soll ebenfalls eng, inkl. sauberem Übergang Export→Laden ab 13:35:09 (kurzer 2-Zyklen-Lag, danach deckungsgleich). Median-Abweichung Session: **−1 W** |
 | **ZSF800P2** | **Ist bleibt fast durchgehend bei 799–800 W (= maxOutput) hängen**, obwohl Soll von anfangs 444 W in wenigen Zyklen auf 220–320 W absinkt und dort für den Rest des Fensters bleibt. Die Abweichung liegt meist zwischen **480 und 580 W**, erst am Fensterende (13:53:45–13:54:44) fällt Ist abrupt auf 0. |
 
-Das ist im Chart oben gut sichtbar: Bei ZSF2400P1 und ZSF800P1 liegen blaue (Soll) und rote (Ist) Linie praktisch übereinander. Bei ZSF800P2 klafft die rote Linie im gesamten orange markierten Fenster oberhalb der blauen – das Gerät liefert durchgehend rund 500–580 W mehr, als der Regler kommandiert.
+Das ist im Chart unten gut sichtbar: Bei ZSF2400P1 und ZSF800P1 liegen blaue (Soll) und rote (Ist) Linie praktisch übereinander. Bei ZSF800P2 klafft die rote Linie im gesamten orange markierten Fenster oberhalb der blauen – das Gerät liefert durchgehend rund 500–580 W mehr, als der Regler kommandiert.
 
 > Grund: der ZSF800P2 befindet sich im Bypass (soclimit:2)
 > Der Hub wird samit unregelbar und wicht daher vom SOLL ab Dies führt zu Expot von Energie
