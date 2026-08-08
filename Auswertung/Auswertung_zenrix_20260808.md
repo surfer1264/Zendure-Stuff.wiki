@@ -60,20 +60,23 @@ Das Log beginnt bereits mit 2 Zyklen eines vorangegangenen, im Log nicht mehr en
 
 ## 2. Grafik: Regelabweichung
 
-![chart1 regelabweichung](./chart1_regelabweichung.png)
+
+<img width="1000" alt="chart1_regelabweichung" src="https://github.com/user-attachments/assets/089a25e7-d60d-4f5c-9e0d-1f29e47213a3" />
 
 
 Dargestellt sind die rohe Grid-Messung (grau) sowie die geglätteten Regelziele „Ziel Entladen" (rot) und „Ziel Laden" (blau), die pro Zyklus aus `gridPower – Setpoint + Summe Geräte` per Damping-Faktor 0,6 berechnet werden. Im stationären Betrieb pendelt die Grid-Rohmessung eng um 0 W. Auffällig ist der rot hinterlegte Bereich 20:04–20:19 Uhr, in dem die Rohmessung extrem oszilliert (siehe Punkt 10) und dadurch das geglättete Ziel kurzzeitig auf über 10.000 W steigt. Der orange hinterlegte Bereich markiert die unprotokollierte Lücke.
 
 ## 3. Grafik: Regelgröße je Gerät
 
-![chart2 regelgroesse je geraet](./chart2_regelgroesse_je_geraet.png)
+
+<img width="1000" alt="chart2_regelgroesse_je_geraet" src="https://github.com/user-attachments/assets/9ed14d69-19e9-4b87-8928-98003b6772ef" />
 
 Zeigt die tatsächlich befohlene Soll-Leistung je Gerät (positiv = Export/Entladen, negativ = Laden vom Netz). Im Gegensatz zum internen, ungeklemmten Regelziel (Punkt 2) ist die Soll-Leistung je Gerät durch `maxOutput`/`maxInputPower` hart begrenzt – auch während der ?Störung? um 20:04–20:19 Uhr bleibt ZSF2400P1 (blau) korrekt bei maximal 2400 W gedeckelt.
 
 ## 4. Grafik: SoC-Verlauf je Gerät
 
-![chart3 soc verlauf](./chart3_soc_verlauf.png)
+<img width="1000" alt="chart3_soc_verlauf" src="https://github.com/user-attachments/assets/1f9cd814-6690-4124-bf8d-6112e3cd8a40" />
+
 
 Deutlich sichtbar: ZSF800P2 (grün) plateaut zwischen ca. 12:45 und 15:46 Uhr bei ca. 79–80 % (Folge des reduzierten `maxSoc` = 80 % in Session 2, siehe Punkt 10). ZSF2400P1 (blau) zeigt zwischen ca. 19:30 und 20:05 Uhr einen schnellen Abfall von ca. 93 % auf 54 % infolge anhaltend hoher Entladeleistung. 
 
@@ -285,9 +288,7 @@ Das ist im Chart oben gut sichtbar: Bei ZSF2400P1 und ZSF800P1 liegen blaue (Sol
 **Bestätigt durch die Schreib-Logs:** Die HTTP-Schreibvorgänge an ZSF800P2 wurden im Fenster mehrfach erfolgreich quittiert (z. B. 13:35:11 → 301 W, 13:36:05 → 276 W, 13:37:27 → 266 W, 13:42:39 → 299 W, 13:50:31 → 276 W …), das Gerät meldete in seinem `/properties/report` trotzdem weiterhin ~799–800 W tatsächliche Ausgangsleistung. Es handelt sich also nicht um einen fehlenden Schreibbefehl, sondern um eine **Diskrepanz zwischen bestätigtem Soll-Schreibvorgang und tatsächlich gemeldeter Ist-Leistung**.
 
 
-![chart4 regelabweichung](./soll_ist_vergleich_1334_1353.png)
-
-
+<img width="1000" alt="soll_ist_vergleich_1334_1353" src="https://github.com/user-attachments/assets/352b3e5e-7101-4cae-9411-33076f850614" />
 
 
 **Zu klärende Frage:**
