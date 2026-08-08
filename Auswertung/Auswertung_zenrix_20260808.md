@@ -295,5 +295,8 @@ Das ist im Chart oben gut sichtbar: Bei ZSF2400P1 und ZSF800P1 liegen blaue (Sol
 
 Warum wird der Überschuss z.B. nicht von ZSF2400P1 und oder ZSF800P1 aufgenommen, die noch nicht Ihre Ladegrenze erreicht haben?
 
-**Antwort1** Der Hub befindet sich im Bypass (der ist ungeregelt). Der Hb folgt den SOLL-Befehlen nicht mehr 
-**Antwort2** Im Bypass ist SocStatustatus: 1 (für Laden gesperrt),Für die Entlade-Zielberechnung (Ziel Entladen = Grid + Summe Geräte) zählt ZSF800P2s reale 800 W voll mit – der Regler „sieht" also korrekt, dass insgesamt viel Leistung anliegt. Für die Lade-Zielberechnung (Ziel Laden = Grid + netzladefähig) wird ZSF800P2 dagegen komplett herausgerechnet, so als würde es gar nichts liefern.
+**Antwort1** Der Hub befindet sich im Bypass (der ist ungeregelt). Der Hub folgt den SOLL-Befehlen nicht mehr.
+
+**Antwort2** Im Bypass ist SocStatustatus: 1 (für Laden gesperrt),
+
+Für die Entlade-Zielberechnung (Ziel Entladen = Grid + Summe Geräte) zählt ZSF800P2s reale 800 W voll mit – der Regler „sieht" also korrekt, dass insgesamt viel Leistung anliegt. Für die Lade-Zielberechnung (Ziel Laden = Grid + netzladefähig) wird ZSF800P2 dagegen komplett herausgerechnet, so als würde es gar nichts liefern.
