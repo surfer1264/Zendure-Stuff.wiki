@@ -114,7 +114,7 @@ Regelung, pro Gerät einzeln zuschaltbar).
   8.1/8.2) und anschließend auf die Geräte verteilt.
 - **Benachrichtigung:** Fehlerhafte Messwerte, nicht erreichbare Geräte oder
   fehlgeschlagene Schreibvorgänge werden – global und pro Gerät – erkannt,
-  gezählt und optional per Signal-, WhatsApp-Nachricht oder Webhook gemeldet.
+  gezählt und optional per Signal-, WhatsApp-Nachricht oder **Webhook** gemeldet.
 
 ---
 
@@ -168,17 +168,17 @@ Was die Regelung kann:
 - **Shelly-Gen2/3/4-Geräten** mit Script-Engine und ausreichendem Script-Speicher
   - Shelly 3EMPro - erfolgreich getestet
   - Shelly 3EM-63W Gen3 - erfolgreich getestet
-  - Shelly 1PM Gen3 - **nicht** erfolgreich getestet (out of memory)
   - Shelly 1PM Gen4 - erfolgreich getestet
   - Shelly PM1Plus - erfolgreich getestet (Vorgänger von 1PM Gen3)
-  - Shelly PlugS Gen3 - **nicht** erfolgreich getestet (out of memory)
   - Shelly Plus PlugS - erfolgreich getestet
-- Einen **Smartmeter** für den aktuellen Netz-Leistungswert (siehe **Kapitel 5** für Details
+  - Shelly PlugS Gen3 - **nicht** erfolgreich getestet (out of memory)
+  - Shelly 1PM Gen3 - **nicht** erfolgreich getestet (out of memory)
+  - Einen **Smartmeter** für den aktuellen Netz-Leistungswert (siehe **Kapitel 5** für Details
   je Betriebsart).
   - Shelly 3EMPro
   - Zendure D0
   - Zendure CT
-  - alle REST API fähigen Smartmeter, Tasmota….  
+  - alle **REST API** fähigen Smartmeter, **Tasmota**….  
 - Ein oder mehrere **Zendure-Geräte** im selben lokalen Netz, jeweils mit
   fester/bekannter IP-Adresse. Die lokale HTTP-API muss aktiv sein
   (`/properties/report`, `/properties/write`). => **siehe Kapitel 12 Test-Setup**
@@ -224,13 +224,7 @@ label: "SF2400AC",            // ein Name, frei wählbar
 },
 ```
 
-ℹ️ **Kein `minOutput` mehr pro Gerät:** Die frühere Mindestleistung ist ab
-Version `1.5.9`/`2.0.0` durch zwei **globale** Start/Stop-Schwellen ersetzt
-(`dischargeStartupPower`/`dischargeStopPower`, siehe Kapitel 8.9) – ein
-Gerät läuft dadurch entweder mit sinnvoller Leistung oder gar nicht, nie
-dauerhaft mit winzigen, ineffizienten Werten.
-
- Habt Ihr mehrere Hubs am Laufen? Block mit geschweiften Klammen und abschließendem Komma kopieren und anpassen, => Siehe **Kapitel 4b**
+> Habt Ihr mehrere Hubs am Laufen? Block mit geschweiften Klammen und abschließendem Komma kopieren und anpassen, => Siehe **Kapitel 4b**
 
 2️⃣ **Zweiter** wichtiger Schritt: Die Konfiguration Eures Smartmeters => **siehe Kapitel 5**
 
