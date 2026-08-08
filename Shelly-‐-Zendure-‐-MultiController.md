@@ -173,14 +173,14 @@ Was die Regelung kann:
   - Shelly Plus PlugS - erfolgreich getestet
   - Shelly PlugS Gen3 - **nicht** erfolgreich getestet (out of memory)
   - Shelly 1PM Gen3 - **nicht** erfolgreich getestet (out of memory)
-  - Einen **Smartmeter** für den aktuellen Netz-Leistungswert (siehe **Kapitel 5** für Details
+- Einen **Smartmeter** für den aktuellen Netz-Leistungswert (siehe **Kapitel 5** für Details
   je Betriebsart).
-  - Shelly 3EMPro
+  - Shelly 3EMPro (beste Wahl, weil der lokal ohne Netzwerkrequest ausgelesen wird , wenn der Controller zeigleich auf dem Shelly läuft)
   - Zendure D0
   - Zendure CT
   - alle **REST API** fähigen Smartmeter, **Tasmota**….  
 - Ein oder mehrere **Zendure-Geräte** im selben lokalen Netz, jeweils mit
-  fester/bekannter IP-Adresse. Die lokale HTTP-API muss aktiv sein
+  **fester/bekannter IP-Adresse**. Die lokale HTTP-API muss aktiv sein
   (`/properties/report`, `/properties/write`). => **siehe Kapitel 12 Test-Setup**
 - **HEMS-Kopplung entfernen:** Alle Zendure-Geräte müssen in der Zendure-App
   **aus dem HEMS (Home Energy Management System)** entfernt werden, da sonst
