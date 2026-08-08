@@ -1487,6 +1487,15 @@ Ladeziel ist ebenfalls positiv (495 W, kein Ladebedarf), daher geht `SF2400`
 in den Standby (`acMode 1`, 0 W, `smartMode 0` gemäß
 `standbySmartModeZero`).
 
+**Shelly Log aus der Konsole kopieren**
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/8a639d77-8734-448d-9171-7b406ba843a4" />
+
+
+**Langzeitlog erstellen**
+
+siehe: https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/Script_poller
+
 
 ---
 
