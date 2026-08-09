@@ -89,10 +89,11 @@ möglichst auf einen gewünschten Zielwert (in der Regel 0 W) ausgeglichen wird
 Netzwert und den Zustand aller konfigurierten Zendure-Geräte, berechnet daraus
 **getrennte Sollwerte für Entladen und Laden** (siehe Kapitel 8.1/8.2) und
 verteilt diese anschließend nach konfigurierbaren Regeln auf die einzelnen
-Geräte – bei gemischten Konfigurationen können dabei auch **gleichzeitig**
-manche Geräte laden und andere entladen. Optional kann die/können die
-Batterie(n) bei Bedarf auch **aktiv aus dem Netz geladen** werden (bidirektionale
-Regelung, pro Gerät einzeln zuschaltbar).
+Geräte – 
+
+> bei gemischten Konfigurationen können dabei auch **gleichzeitig**
+manche Geräte laden und andere entladen. 
+
 
 **Kernprinzipien**:
 
