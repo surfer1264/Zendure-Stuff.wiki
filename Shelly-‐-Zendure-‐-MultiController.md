@@ -74,9 +74,8 @@ Zendure-Geräten im lokalen Netz.
   - Zyklenbasierte Bremse gegen zu häufige Richtungswechsel (siehe Kapitel 8.11)
   - AC-Laden/Überschussladen aktivierbar (reverse: false)
   - Entladen pro Gerät sperrbar, um z. B. das Laden zu priorisieren (dischargeAllowed: false)
-  - Optionale Hub-seitige Zusatzsperre `gridReverse` als zweite, unabhängige Absicherung gegen Netzladen bei vollem Akku (siehe Kapitel 6d)
-  - Ladeleistung einstellbar
-  - Benachrichtigungsfunktion aktivierbar (Signal, Whatsapp...über Callmebot)
+  - Optionale Hub-seitige Zusatzsperre `gridReverse` als zweite, unabhängige Absicherung gegen Netzexport bei vollem Akku (siehe Kapitel 6d)
+  - Benachrichtigungsfunktion aktivierbar (Signal, Whatsapp...über Callmebot), Webhook
 
 
 ---
