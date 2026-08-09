@@ -61,10 +61,28 @@ Das Log beginnt bereits mit 2 Zyklen eines vorangegangenen, im Log nicht mehr en
 ## 2. Grafik: Regelabweichung
 
 
-<img width="1000" alt="chart1_regelabweichung" src="https://github.com/user-attachments/assets/089a25e7-d60d-4f5c-9e0d-1f29e47213a3" />
+![Regelabweichung](chart1_regelabweichung.png)
+![Regelabweichung](chart_regelabweichung_only.png)
 
 
 Dargestellt sind die rohe Grid-Messung (grau) sowie die geglätteten Regelziele „Ziel Entladen" (rot) und „Ziel Laden" (blau), die pro Zyklus aus `gridPower – Setpoint + Summe Geräte` per Damping-Faktor 0,6 berechnet werden. Im stationären Betrieb pendelt die Grid-Rohmessung eng um 0 W. Auffällig ist der rot hinterlegte Bereich 20:04–20:19 Uhr, in dem die Rohmessung extrem oszilliert (siehe Punkt 10) und dadurch das geglättete Ziel kurzzeitig auf über 10.000 W steigt. Der orange hinterlegte Bereich markiert die unprotokollierte Lücke.
+
+**Statistik der Regelabweichung (n = 7.486 Zyklen)**
+
+
+| Kennzahl | Warum robust | Wert (alle Zyklen) | Wert (ohne 107 Sättigungs-Zyklen) |
+|---|---|---|---|
+| **Median \|Regelabweichung\|** | unempfindlich gegen Ausreißer per Definition | 7,49 W | 7,33 W |
+| **MAD** (Median Absolute Deviation, statt Std.-Abw.) | robustes Streuungsmaß | 5,62 W | 5,47 W |
+| **IQR** (Q3−Q1) | robustes Streuungsmaß | 19,08 W (Q1=3,15 / Q3=22,23) | 17,52 W (Q1=3,08 / Q3=20,60) |
+| **10 %-getrimmter Mittelwert** | Mittelwert-artig, aber Extreme kappen | 22,07 W | 18,76 W |
+| **Anteil innerhalb Toleranzband** (z. B. ≤10/25/50 W) | von Natur aus begrenzt, ausreißerunempfindlich | 58,67 % / 76,26 % / 81,50 % | 59,48 % / 77,33 % / 82,64 % |
+
+
+- **107 von 7.486 Zyklen (1,43 %)** waren kapazitätsgesättigt (61× Entladen, 46× Laden) – dort kann *kein* Regelalgorithmus die Abweichung schließen, unabhängig von dessen Qualität.
+- Diese Zyklen gehören **nicht in eine Bewertung der Regelgüte**, sondern in eine separate Kennzahl zur **Anlagendimensionierung** ("wie oft reicht die installierte Leistung nicht aus").
+
+
 
 ## 3. Grafik: Regelgröße je Gerät
 
