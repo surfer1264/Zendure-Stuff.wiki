@@ -1,4 +1,4 @@
-# Zendure Multi-Device Controller – Gesamtdokumentation  - V2.3.1
+# Zendure Multi-Device Controller – Gesamtdokumentation  - V2.4.0
 
 **Controller** zur lokalen, **cloud-unabhängigen** Regelung der Lade-/Entladeleistung
 von **einem oder mehreren** Zendure-SolarFlow-Systemen. Das Script unterstützt alle Zendure-Geräte mit
@@ -17,7 +17,7 @@ Zendure-Geräten im lokalen Netz.
 * Support über meinen Github Account ([Issues](https://github.com/surfer1264/Zendure-Stuff/issues) bei Problemen, [Discussion](https://github.com/surfer1264/Zendure-Stuff/discussions) für Austausch, Anforderungen, Analysen
 
 ## Inhaltsverzeichnis
-- [Zendure Multi-Device Controller – Gesamtdokumentation  - V2.3.1](#zendure-multi-device-controller--gesamtdokumentation----v231)
+- [Zendure Multi-Device Controller – Gesamtdokumentation  - V2.4.0](#zendure-multi-device-controller--gesamtdokumentation----v240)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [1) Zweck](#1-zweck)
   - [2) Möglichkeiten und Flexibilität](#2-möglichkeiten-und-flexibilität)
@@ -33,6 +33,7 @@ Zendure-Geräten im lokalen Netz.
     - [6a) Entladen](#6a-entladen)
     - [6b) Laden (vom Netz)](#6b-laden-vom-netz)
     - [6c) Sanfter Ausgleich (Rebalance)](#6c-sanfter-ausgleich-rebalance)
+    - [6d) Bypass-Verhalten](#6d-bypass-verhalten)
   - [7) Lastaufteilung / Wie wirken `concentrateBelow` und `spreadAbove`](#7-lastaufteilung--wie-wirken-concentratebelow-und-spreadabove)
     - [7a) Mindestlast ist richtungsabhängig](#7a-mindestlast-ist-richtungsabhängig)
     - [7b) Empfehlung für Ersteinstellung](#7b-empfehlung-für-ersteinstellung)
@@ -72,6 +73,7 @@ Zendure-Geräten im lokalen Netz.
   - Zyklenbasierte Bremse gegen zu häufige Richtungswechsel (siehe Kapitel 8.11)
   - AC-Laden/Überschussladen aktivierbar (reverse: false)
   - Entladen pro Gerät sperrbar, um z. B. das Laden zu priorisieren (dischargeAllowed: false)
+  - Optionale Hub-seitige Zusatzsperre `gridReverse` als zweite, unabhängige Absicherung gegen Netzladen bei vollem Akku (siehe Kapitel 6d)
   - Ladeleistung einstellbar
   - Benachrichtigungsfunktion aktivierbar (Signal, Whatsapp...über Callmebot)
 
@@ -160,6 +162,10 @@ Was die Regelung kann:
   mehreren aufeinanderfolgenden Fehlschlägen.
 - **Debug-Logging** ein-/ausschaltbar über `CONFIG.debug`, ohne Code
   löschen/wieder einfügen zu müssen.
+- **Hub-seitiger GridReverse-Bypass:** Optional kann das Script zusätzlich
+  zur eigenen Regellogik den firmwareeigenen `gridReverse`-Schalter der
+  Hubs setzen und so das Netzladen auf Hardware-Ebene sperren, sobald kein
+  Gerät mehr Kapazität hat – siehe Kapitel 6d.
 
 ---
 
@@ -264,6 +270,8 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | **SoC Ausgleich** | `rebalance.socMargin` | `10` Prozentpunkte | Nötiger Gewichts-Vorsprung eines anderen Geräts gegenüber dem aktuell aktiven Gerät im Konzentrationsmodus, damit ein Wechsel ausgelöst wird. **Hinweis:** Dies ist das *einzige* `rebalance`-Feld – ein `holdMinutes`-Parameter existiert im `CONFIG`-Objekt nicht. Der Wechsel erfolgt **sofort**, sobald der Vorsprung erreicht ist, siehe Kapitel 6c und 8.5. |
 | **Netzladen** (global) | `reverseStartupPower` | `30` W | Mindest-Ladebedarf (aggregiert über alle `reverse:true`-Geräte, systemweit bezogen auf das seit V2.3.1 getrennt berechnete Ladeziel, siehe Kapitel 8.1/8.2), ab dem das Laden vom Netz überhaupt erst gestartet wird – Totzone gegen unnötiges Anspringen. |
 | | `reverseStopPower` | `10` W | Bedarfs-/Leistungsschwelle, unterhalb derer das Laden wieder gestoppt wird (muss ≤ `reverseStartupPower` sein – wird beim Start automatisch korrigiert). |
+| **GridReverse** (Hub-Schalter, siehe Kapitel 6d) | `immerBypass` | `false` | Hauptschalter für die Hub-seitige `gridReverse`-Steuerung. `true` = Feature deaktiviert: `gridReverse` wird beim Start einmalig auf `1` (erlaubt) gesetzt – zusammen mit dem SoC-Sync, siehe Kapitel 8.6 – und danach nie wieder verändert. `false` (Standard) = das Script schaltet `gridReverse` zur Laufzeit aktiv zwischen `1` (erlaubt) und `2` (gesperrt) um, abhängig vom Ladezustand aller `reverse:true`-Geräte. Details siehe Kapitel 6d. |
+| | `chargeResetMargin` | `5` Prozentpunkte | Nur wirksam bei `immerBypass: false`. Hysterese-Abstand unterhalb `maxSoc`: Mindestens ein `reverse:true`-Gerät muss diesen Abstand unterschreiten, damit eine zuvor gesetzte `gridReverse`-Sperre (`2`) wieder auf `1` zurückgesetzt wird. Verhindert wiederholtes Umschalten bei einem SOC, der knapp um `maxSoc` pendelt. Details siehe Kapitel 6d. |
 | **Entladen** (global) | `dischargeStartupPower` | `35` W | Mindest-Entladebedarf (aggregiert über alle verfügbaren Geräte, systemweit bezogen auf das seit V2.3.1 getrennt berechnete Entladeziel, siehe Kapitel 8.1/8.2), ab dem das Entladen überhaupt erst gestartet wird – Pendant zu `reverseStartupPower`, aber für die Entladerichtung. Wirkt **einmalig auf Aggregatebene** in `calculate()`, nicht pro Geräteanteil. Ersetzt das frühere pro-Geräte `minOutput`. Details und Beispiel siehe Kapitel 8.9. |
 | | `dischargeStopPower` | `15` W | Leistungsschwelle **pro Gerät/Geräteanteil**, unterhalb derer dieses Gerät auf 0 W gesetzt wird (muss < `dischargeStartupPower` sein – wird beim Start automatisch korrigiert). Gilt sowohl im Konzentrations- als auch im Verteilmodus, für jedes Gerät einzeln. |
 | **AC-Richtungswechsel** (global) | `directionChangeHoldCycles` | `2` Zyklen | Anzahl aufeinanderfolgender Regelzyklen, für die ein angeforderter Richtungswechsel (`acMode`, Laden↔Entladen) an einem Gerät zunächst zurückgehalten wird, bevor er tatsächlich ausgeführt wird. Während der Zurückhaltung wird das Gerät auf Standby gesetzt (`acMode 1`, 0 W) statt sofort umzuschalten. Der Zähler läuft nur so lange, wie durchgehend ein Wechsel angefordert wird – kehrt der Zielwert zwischenzeitlich auf 0 W zurück oder stimmt die angeforderte Richtung wieder mit der zuletzt tatsächlich geschriebenen Richtung überein, wird der Zähler zurückgesetzt. `0` = Feature deaktiviert. Details und Beispiel siehe Kapitel 8.11. |
@@ -574,6 +582,76 @@ ausgeschlossen (`chargeExclude`, siehe Kapitel 6a).
   `rebalance.socMargin` Prozentpunkte.
 - Entladen (`state.discharge`) und Laden (`state.charge`) haben getrennte,
   unabhängige Zähler/Auswahl.
+
+### 6d) Bypass-Verhalten
+
+Neben der script-internen Steuerung über `minSoc`/`maxSoc`/`exportLimit`
+(Kapitel 6a/6b) besitzen die Solarflow-Hubs einen zusätzlichen, **eigenen**
+Schalter in der Firmware: `gridReverse`. Er erlaubt oder verbietet dem Hub
+grundsätzlich, überhaupt Leistung in das Netz zu exportieren – unabhängig davon,
+was das Script per `exportLimitLimit`/`acMode` gerade anfordert.
+
+| `gridReverse` | Bedeutung |
+|---:|---|
+| `0` | Deaktiviert (Bedeutung laut Hersteller nicht dokumentiert, wird vom Script nie gesetzt) |
+| `1` | Netzexport erlaubt |
+| `2` | Netzexport verboten |
+
+Ob und wie das Script diesen Schalter zusätzlich zur eigenen Regellogik
+setzt, steuert `CONFIG.immerBypass` (Kapitel 4).
+
+**Modus `immerBypass: true`**
+
+- Netzexport erlaubt und erwünscht!
+- Beim Start wird `gridReverse` für jedes Gerät mit `reverse: true` einmalig
+  auf `1` gesetzt – zusammen mit dem regulären `minSoc`/`socSet`-Sync in
+  `syncSocLimitsDevice()`, als Teil desselben HTTP-Schreibvorgangs (siehe
+  Kapitel 8.6).
+- Danach wird `gridReverse` **nie wieder** verändert, unabhängig vom
+  Ladezustand.
+
+
+**Modus `immerBypass: false` (Standard)**
+
+- Netzexport verboten, wenn ALLE Geräte die obere Ladegrenze erreicht haben
+- `gridReverse` wird zur Laufzeit in `computeChargeWeights()` zusätzlich zur
+  normalen Lade-Verteilung aktiv umgeschaltet.
+- **Sperren (`gridReverse = 2`):** sobald **kein** Gerät mit `reverse: true`
+  mehr Lade-Kapazität hat – d. h. für jedes solche Gerät gilt: SOC ≥
+  `maxSoc` (Gewicht 0), **oder** das Gerät meldet selbst eine Ladesperre
+  (`socLimit = 1`, Kapitel 8.6), **oder** das Gerät ist im aktuellen Zyklus
+  nicht erreichbar (`available = false`).
+- **Freigeben (`gridReverse = 1`):** sobald mindestens eines der
+  teilnehmenden Geräte seinen SOC klar unter `maxSoc − chargeResetMargin`
+  gebracht hat, **und** zuvor gesperrt war.
+- Beide Übergänge lösen jeweils **nur einmal pro tatsächlichem
+  Zustandswechsel** einen Schreibvorgang aus (Flankenerkennung über
+  `state.allMaxedLogged`) – kein wiederholtes Schreiben in jedem Zyklus,
+  auch wenn die Bedingung über viele Zyklen hinweg wahr bleibt.
+- Betroffen sind ausschließlich Geräte mit `reverse: true`. Geräte mit
+  `reverse: false` werden von `setGridReverseAll()` grundsätzlich
+  übersprungen und nie beschrieben.
+- Warum so kompliziert? Der Export ist zunächst nötig um anderen Geräten ein Überschussladen zu ermöglichen. Wenn aber alle Geräte 100% erreicht haben, soll der Export unterbunden werden. Daher muss zwischen Erlauben und Verbieten umgeschaltet werden
+
+**Hinweis zur Auslösebedingung:** Die Sperrbedingung nutzt dieselbe
+Gewichtsberechnung wie die normale Ladeverteilung. Eine vorübergehende
+Nichterreichbarkeit eines Geräts (z. B. HTTP-Timeout) zählt dabei technisch
+genauso wie ein voller Akku – ist zufällig **zeitgleich** kein anderes
+Gerät mehr aufnahmefähig, kann das kurzzeitig ebenfalls zu `gridReverse = 2`
+führen. Sobald das betroffene Gerät wieder verfügbar ist und noch
+Ladespielraum hat, wird die Sperre im nächsten Zyklus regulär wieder
+aufgehoben.
+
+**Diagnose:** Schlägt ein `gridReverse`-Schreibvorgang fehl, erscheint
+`[Label]: gridReverse=X fehlgeschlagen` im Log; mit `debug: true`
+zusätzlich die vollständige Antwort/Fehlermeldung (`DEBUG
+[Label]/gridReverse - res: ... | error_code: ... | error_message: ...`),
+siehe Kapitel 10.1.
+
+**Nicht per KVS live-überschreibbar:** `immerBypass` und
+`chargeResetMargin` sind reine `CONFIG`-Werte (siehe Kapitel 13) – anders
+als `setpoint`, `dischargeAllowed` und `reverse` gibt es dafür aktuell
+keinen KVS-Key.
 
 ## 7) Lastaufteilung / Wie wirken `concentrateBelow` und `spreadAbove`
 
@@ -952,6 +1030,11 @@ Properties des Zendure-Geräts:
 - `minSoc` (Script) → `minSoc`-Property (Zendure, ×10, z. B. 15 % → `150`)
 - `maxSoc` (Script) → `socSet`-Property (Zendure, ×10, z. B. 100 % →
   `1000`)
+
+Ist zusätzlich `CONFIG.immerBypass: true` (Standard) und das jeweilige
+Gerät `reverse: true`, wird `gridReverse: 1` in **demselben**
+`properties/write`-Aufruf mitgeschickt (ein HTTP-Request statt zwei) –
+siehe Kapitel 6d.
 
 **Laufzeit-Rückmeldung über `socLimit`:** Zusätzlich liest `readDevice()` in
 **jedem** Regelzyklus das vom Gerät selbst zurückgemeldete Feld
@@ -1515,85 +1598,7 @@ adressiert – ausgeschlossen ist eine Restunschärfe bei sehr knapp getakteten
 8.3).
 
 ## 12) getestete Beispielkonfiguration
-
-```js
-devices: [
-{
-ip: "192.168.68.XXX", // Zendure IP address
-label: "SF2400AC1", // short name, used in logs/messages
-
-  minSoc: 15,               // no discharge below this SOC (%)
-  maxOutput: 2400,           // max discharge/export power (W)
-  dischargeAllowed: true,   // may this device discharge/export at all?
-
-  reverse: true,            // may this device charge from the grid?
-  maxSoc: 100,               // no charging from grid at/above this SOC (%)
-  maxInputPower: 2400,       // max charge power from grid (W)
-
-  dryRun: false             // true = read + calculate only, never write
-},
-{
-  ip: "192.168.68.XXX",
-  label: "SF2400AC2",
-
-  minSoc: 15,
-  maxOutput: 2400,
-  dischargeAllowed: true,
-
-  reverse: true,           // this device is never charged from the grid
-  maxSoc: 100,
-  maxInputPower: 2400,
-
-  dryRun: false
-},
-{
-  ip: "192.168.68.XXX",
-  label: "SF2400Pro",
-
-  minSoc: 15,
-  maxOutput: 2400,
-  dischargeAllowed: true,
-
-  reverse: true,           // this device is never charged from the grid
-  maxSoc: 100,
-  maxInputPower: 2400,
-
-  dryRun: false
-},
-
-interval: 3000,
-watchdog: 8000,
-httpTimout: 5,
-errorThreshold: 5,
-
-setpoint: -40,
-hysteresis: 40,
-dampingFactor: 0.6,
-discharge: {
-  concentrateBelow: 2000, // W - below this combined target, use ONE device
-  spreadAbove: 2400 // W - above this, split across all devices
-},
-
-charge: {
-  concentrateBelow: 2000,
-  spreadAbove: 2400
-},
-
-rebalance: {
-  socMargin: 10, // percentage points of advantage required
-}
-
-concentrateHoldMinutes: 3,
-
-reverseStartupPower: 30,
-reverseStopPower: 10,
-
-dischargeStartupPower: 35,
-dischargeStopPower: 15,
-
-directionChangeHoldCycles: 2,
-standbySmartModeZero: true,
-```
+Kapitel gelöscht
 
 ## 13) Live-Override der Regelparameter per KVS (z. B. Home Assistant)
 
