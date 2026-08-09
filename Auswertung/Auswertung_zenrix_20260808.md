@@ -60,10 +60,9 @@ Das Log beginnt bereits mit 2 Zyklen eines vorangegangenen, im Log nicht mehr en
 
 ## 2. Grafik: Regelabweichung
 
+<img width="1000" alt="chart_regelabweichung_only" src="https://github.com/user-attachments/assets/7d588fdd-7c5e-43b9-aec5-87b530704f64" />
 
-![Regelabweichung](chart1_regelabweichung.png)
-![Regelabweichung](chart_regelabweichung_only.png)
-
+<img width="1000" alt="chart1_regelabweichung" src="https://github.com/user-attachments/assets/f02bc0d8-180f-41b2-bfa4-55bbf932ff5e" />
 
 Dargestellt sind die rohe Grid-Messung (grau) sowie die geglätteten Regelziele „Ziel Entladen" (rot) und „Ziel Laden" (blau), die pro Zyklus aus `gridPower – Setpoint + Summe Geräte` per Damping-Faktor 0,6 berechnet werden. Im stationären Betrieb pendelt die Grid-Rohmessung eng um 0 W. Auffällig ist der rot hinterlegte Bereich 20:04–20:19 Uhr, in dem die Rohmessung extrem oszilliert (siehe Punkt 10) und dadurch das geglättete Ziel kurzzeitig auf über 10.000 W steigt. Der orange hinterlegte Bereich markiert die unprotokollierte Lücke.
 
