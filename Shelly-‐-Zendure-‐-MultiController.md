@@ -89,10 +89,10 @@ möglichst auf einen gewünschten Zielwert (in der Regel 0 W) ausgeglichen wird
 Netzwert und den Zustand aller konfigurierten Zendure-Geräte, berechnet daraus
 **getrennte Sollwerte für Entladen und Laden** (siehe Kapitel 8.1/8.2) und
 verteilt diese anschließend nach konfigurierbaren Regeln auf die einzelnen
-Geräte – 
+Geräte.
 
 > bei gemischten Konfigurationen können dabei auch **gleichzeitig**
-manche Geräte laden und andere entladen. 
+manche Geräte laden und andere entladen. Das ist gewollt und im Sinne der Effizienz der Einzelgeräte. 
 
 
 **Kernprinzipien**:
