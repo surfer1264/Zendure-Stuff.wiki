@@ -49,7 +49,7 @@
 
 Regelabweichung definiert als `Grid-Leistung − Setpoint` (Setpoint = -5 W), entsprechend exakt dem im Quellcode verwendeten Fehlerterm `e` der Regelschleife.
 
-![Regelabweichung](chart_regelabweichung.png)
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/1e34c1d5-737b-43ef-9929-8437622b71d3" />
 
 ---
 
@@ -80,7 +80,8 @@ Regelabweichung definiert als `Grid-Leistung − Setpoint` (Setpoint = -5 W), en
 
 ## 2.2) SOLL/IST-Vergleich des Regeltargets je Gerät
 
-![Soll/Ist-Vergleich je Gerät](chart_soll_ist_vergleich.png)
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/29cac42f-9450-4738-9713-cd47bdb476df" />
+
 
 ---
 
@@ -88,13 +89,15 @@ Regelabweichung definiert als `Grid-Leistung − Setpoint` (Setpoint = -5 W), en
 
 Regelgröße = gemessene Ist-Leistung je Gerät (positiv = Entladen/Export, negativ = Laden vom Netz).
 
-![Regelgröße je Gerät](chart_regelgroesse_je_geraet.png)
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/6a411caa-a03b-41e4-99dd-9018bb9c8fbe" />
+
 
 ---
 
 ## 4) SoC-Verlauf je Gerät
 
-![SoC-Verlauf je Gerät](chart_soc_verlauf.png)
+<img width="1000"  alt="image" src="https://github.com/user-attachments/assets/28335657-4329-4e6c-af97-de0a4f648e91" />
+
 
 ---
 
