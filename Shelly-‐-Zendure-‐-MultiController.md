@@ -17,6 +17,8 @@ Zendure-Geräten im lokalen Netz.
 * Support über meinen Github Account ([Issues](https://github.com/surfer1264/Zendure-Stuff/issues) bei Problemen, [Discussion](https://github.com/surfer1264/Zendure-Stuff/discussions) für Austausch, Anforderungen, Analysen)
 * [Betriebs Protokolle liefern](https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/Script_poller)
 
+> **Achtung:** Ihr betreibt den Controller auf eigene Gefahr ⚠️ und Verantwortung.
+
 ## Inhaltsverzeichnis
 - [Zendure Multi-Device Controller – Gesamtdokumentation  - V2.4.0](#zendure-multi-device-controller--gesamtdokumentation----v240)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
