@@ -14,7 +14,8 @@ Zendure-Geräten im lokalen Netz.
 * [Getting Started hier](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Muli-Device-Controller-‐-Getting-Started)
 * [Changelog](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/ChangLog%20MultiDevice.md)
 * [Aktueller Codestand](https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/Controller)
-* Support über meinen Github Account ([Issues](https://github.com/surfer1264/Zendure-Stuff/issues) bei Problemen, [Discussion](https://github.com/surfer1264/Zendure-Stuff/discussions) für Austausch, Anforderungen, Analysen
+* Support über meinen Github Account ([Issues](https://github.com/surfer1264/Zendure-Stuff/issues) bei Problemen, [Discussion](https://github.com/surfer1264/Zendure-Stuff/discussions) für Austausch, Anforderungen, Analysen)
+* [Betriebs Protokolle liefern](https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/Script_poller)
 
 ## Inhaltsverzeichnis
 - [Zendure Multi-Device Controller – Gesamtdokumentation  - V2.4.0](#zendure-multi-device-controller--gesamtdokumentation----v240)
@@ -73,9 +74,8 @@ Zendure-Geräten im lokalen Netz.
   - Zyklenbasierte Bremse gegen zu häufige Richtungswechsel (siehe Kapitel 8.11)
   - AC-Laden/Überschussladen aktivierbar (reverse: false)
   - Entladen pro Gerät sperrbar, um z. B. das Laden zu priorisieren (dischargeAllowed: false)
-  - Optionale Hub-seitige Zusatzsperre `gridReverse` als zweite, unabhängige Absicherung gegen Netzladen bei vollem Akku (siehe Kapitel 6d)
-  - Ladeleistung einstellbar
-  - Benachrichtigungsfunktion aktivierbar (Signal, Whatsapp...über Callmebot)
+  - Optionale Hub-seitige Zusatzsperre `gridReverse` als zweite, unabhängige Absicherung gegen Netzexport bei vollem Akku (siehe Kapitel 6d)
+  - Benachrichtigungsfunktion aktivierbar (Signal, Whatsapp...über Callmebot), Webhook
 
 
 ---
@@ -89,10 +89,11 @@ möglichst auf einen gewünschten Zielwert (in der Regel 0 W) ausgeglichen wird
 Netzwert und den Zustand aller konfigurierten Zendure-Geräte, berechnet daraus
 **getrennte Sollwerte für Entladen und Laden** (siehe Kapitel 8.1/8.2) und
 verteilt diese anschließend nach konfigurierbaren Regeln auf die einzelnen
-Geräte – bei gemischten Konfigurationen können dabei auch **gleichzeitig**
-manche Geräte laden und andere entladen. Optional kann die/können die
-Batterie(n) bei Bedarf auch **aktiv aus dem Netz geladen** werden (bidirektionale
-Regelung, pro Gerät einzeln zuschaltbar).
+Geräte.
+
+> bei gemischten Konfigurationen können dabei auch **gleichzeitig**
+manche Geräte laden und andere entladen. Das ist gewollt und im Sinne der Effizienz der Einzelgeräte. 
+
 
 **Kernprinzipien**:
 
@@ -100,27 +101,20 @@ Regelung, pro Gerät einzeln zuschaltbar).
   gemessen, die Kommunikation mit den Zendure-Geräten erfolgt per lokaler
   HTTP-API. Kein Umweg über die Zendure-Cloud – das Script funktioniert auch
   bei Internetausfall.
-- **Flexibler Einsatzort:** Über die Betriebsart `gridSource` kann das Script
-  entweder direkt auf einem Shelly Pro 3EM laufen (`"local"`), auf einem
-  beliebigen anderen Shelly-Gerät laufen und die Netzleistung per RPC von
-  einem Pro 3EM abrufen (`"remote"`), oder die Netzleistung generisch von
-  **jedem** Smart Meter mit einer JSON-über-HTTP-Schnittstelle beziehen
-  (`"http_json"`, z. B. Zendure Smart Meter 3CT). Details siehe Kapitel 5.
-- **Laden (optional, pro Gerät):** Neben dem normalen Export/Entladen
-  kann jedes Gerät einzeln über `reverse: true` bei Bedarf auch gezielt aus dem
-  Netz geladen werden – sinnvoll z. B. wenn ein weiterer Wechselrichter im
-  Hausnetz einspeist und ein rechnerisches Defizit entsteht.
-- **Reaktive Regelung:** Alle paar Sekunden wird die aktuelle Netzleistung
+- **Takt:** Alle paar Sekunden wird die aktuelle Netzleistung
   gemessen sowie der Zustand aller Geräte abgefragt, daraus werden ein
   Entlade- und ein Ladeziel getrennt gedämpft nachgeführt (siehe Kapitel
-  8.1/8.2) und anschließend auf die Geräte verteilt.
-- **Benachrichtigung:** Fehlerhafte Messwerte, nicht erreichbare Geräte oder
-  fehlgeschlagene Schreibvorgänge werden – global und pro Gerät – erkannt,
-  gezählt und optional per Signal-, WhatsApp-Nachricht oder **Webhook** gemeldet.
+  8.1/8.2) und anschließend auf die Geräte verteilt, wenn nötig.
+- **Einer oder Alle:** Bei kleinem Bedarf wird nur ein
+  einzelnes Gerät angesprochen (**Konzentrationsmodus**, schont die übrigen Akkus, weniger
+  Schreibzugriffe), bei größerem Bedarf wird automatisch auf alle verfügbaren
+  Geräte verteilt (**Verteilmodus** nach Prinzip "Wasserfüllung").
+- **Leistungsfähigkeit:** drei Geräte sind besser als eins, also stellt die Regelung sicher, dass alle Geräte gleichmässig
+  geladen oder entladen werden, um so lange wie möglich die volle Power 💪 des Gesamtpakets zu erhalten. 
 
 ---
 
-## 2) Möglichkeiten und Flexibilität
+## 2) Möglichkeiten und Flexibilität, Features 
 
 Was die Regelung kann:
 
@@ -130,15 +124,14 @@ Was die Regelung kann:
 - **Gewichtete Verteilung nach SOC:** Geräte mit höherem Ladestand tragen beim
   Entladen mehr bei, Geräte mit mehr freiem Platz tragen beim Laden mehr bei –
   automatisch, ohne feste Prioritäten.
-- **Einer oder Alle:** Bei kleinem Bedarf wird nur ein
-  einzelnes Gerät angesprochen (**Konzentrationsmodus**, schont die übrigen Akkus, weniger
-  Schreibzugriffe), bei größerem Bedarf wird automatisch auf alle verfügbaren
-  Geräte verteilt (**Verteilmodus** nach Prinzip "Wasserfüllung").
+- **SoC Balancing, Ausgleich** zwischen mehreren Geräten im
+  Konzentrationsmodus: Ein dauerhafter, ausreichend großer SOC-Vorsprung eines
+  anderen Geräts führt zu einem Wechsel des aktiven Geräts.
 - **Kapazitäts-Deckelung mit Nachverteilung:** Jedes Gerät ist einzeln auf sein
   `maxOutput`/`maxInputPower` begrenzt; was ein gedeckeltes Gerät nicht
   abnehmen kann, wird automatisch auf die übrigen Geräte umverteilt.
-- **Cutoffs:** Geräte unterhalb `minSoc` werden vom Entladen
-  ausgeschlossen, Geräte bei/über `maxSoc` werden vom Laden ausgeschlossen.,
+- **Cutoffs:** Gerätegrenzen der Firmware werden berücksichtigt. Geräte werden vom Entladen oder Laden 
+  ausgeschlossen, wenn die Firmware das meldet
 - **Laden vom Netz ist optional und pro Gerät einzeln freischaltbar**
   (`reverse: true/false`); Geräte mit `reverse:false` werden nie zum Laden
   herangezogen. Zur Laufzeit per KVS umschaltbar (Kapitel 13).
@@ -147,24 +140,17 @@ Was die Regelung kann:
   herangezogen, können aber weiterhin (bei `reverse:true`) laden – z. B. um
   ein Gerät gezielt fürs Laden zu reservieren. Zur Laufzeit per KVS
   umschaltbar (Kapitel 13).
-- **SoC Balancing, Ausgleich** zwischen mehreren Geräten im
-  Konzentrationsmodus: Ein dauerhafter, ausreichend großer SOC-Vorsprung eines
-  anderen Geräts führt zu einem Wechsel des aktiven Geräts.
 - **Drei Quellen für den Netzmesswert:** lokal auf einem Shelly Pro 3EM, per
   RPC von einem entfernten Shelly Pro 3EM, oder generisch von jedem Gerät mit
   einer JSON-über-HTTP-Schnittstelle (z. B. Zendure Smart Meter 3CT).
 - **Dry-Run-Modus pro Gerät:** Ein Geräteeintrag kann auf "nur lesen und
   mitrechnen, nie schreiben" gestellt werden – nützlich, um die Verteil-Logik
   mit echten Live-Daten zu testen, ohne eine reale Schreib-Aktion auszulösen.
-- **Automatische Fehlererkennung und -erholung** pro Gerät und global
-  (Verbindung, Antwortformat, Seriennummer, Schreibvorgang, Netzmesswert,
-  Watchdog), inklusive optionaler Signal-/WhatsApp/Webhook-Benachrichtigung nach
-  mehreren aufeinanderfolgenden Fehlschlägen.
 - **Debug-Logging** ein-/ausschaltbar über `CONFIG.debug`, ohne Code
   löschen/wieder einfügen zu müssen.
-- **Hub-seitiger GridReverse-Bypass:** Optional kann das Script zusätzlich
+- **Hub-seitiger GridReverse-Bypass:** Optional kann der Controller zusätzlich
   zur eigenen Regellogik den firmwareeigenen `gridReverse`-Schalter der
-  Hubs setzen und so das Netzladen auf Hardware-Ebene sperren, sobald kein
+  Hubs setzen und so das Exportieren von Energie auf Hardware-Ebene sperren, sobald kein
   Gerät mehr Kapazität hat – siehe Kapitel 6d.
 
 ---
