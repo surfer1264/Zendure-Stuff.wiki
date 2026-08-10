@@ -3,7 +3,7 @@
 **Analysierte Log-Datei:** `zerooutput_multi_kvs_2_4_0_log2.csv`  
 **Controller-Version laut Log:** 2.4.0 (Bypass) (Start-Banner um 2026-08-10T10:55:13 Uhr)  
 **Messzeitraum (erster bis letzter Zyklus im Log):** 2026-08-10 10:54:54 bis 2026-08-10 19:47:25 Uhr (0 days 08:52:31)  
-**Hinweis zum Messzeitraum:** Die ersten drei Zyklen im Log (10:54:54, 10:54:59, 10:55:04 Uhr) liegen **vor** dem im Log sichtbaren Start-Banner (10:55:13–10:55:21 Uhr). Für diese drei Zyklen liegt keine im Log bestätigte Konfiguration vor, da der Banner-Block erst danach ausgegeben wird. Alle Konfigurationsangaben in diesem Report beziehen sich auf den ab 10:55:21 Uhr aktiven Regelbetrieb.
+
 
 ---
 
