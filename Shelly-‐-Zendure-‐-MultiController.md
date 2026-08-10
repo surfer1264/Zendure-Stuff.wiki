@@ -23,7 +23,7 @@ Zendure-Geräten im lokalen Netz.
 - [Zendure Multi-Device Controller – Gesamtdokumentation  - V2.4.0](#zendure-multi-device-controller--gesamtdokumentation----v240)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [1) Zweck](#1-zweck)
-  - [2) Möglichkeiten und Flexibilität](#2-möglichkeiten-und-flexibilität)
+  - [2) Möglichkeiten und Flexibilität, Features](#2-möglichkeiten-und-flexibilität-features)
   - [3) Voraussetzungen](#3-voraussetzungen)
   - [4) Konfiguration](#4-konfiguration)
     - [4a) Plausibilitätsprüfungen (CONFIG-Validierung beim Start)](#4a-plausibilitätsprüfungen-config-validierung-beim-start)
@@ -531,6 +531,14 @@ mehr, sondern werden pro Gerät entschieden.
    zurückgehalten (Standby, 0 W). Details und Beispiel siehe Kapitel 8.11.
 
 ### 6b) Laden (vom Netz)
+
+**Achtung:** LAden vom Netz bezeichnet den Vorgang Energie über den AC-ANschluss aufzunehmen.
+Grund: Ist die Übernahme von Überschüssen (negative Werte am Smartmeter), die entweder aus den Einspeisungen
+einer Dachanlage oder den exportierten Überschüssen anderer PV/BKW-Anlagen entstehen.
+Ein aktives AC-Laden wird (ohne negative Smartmeter-Werte) wird vom Controller **nicht** angestoßen. 
+
+`reverse: true` in der Konfiguration aktiviert für dieses Gerät den Lademodus. Voraussetzung ist, dass
+"Energie exportieren" im Solarflow auch erlaubt ist
 
 ℹ️ Seit V2.3.1 wird das **Ladeziel** (`chargeTarget`) als eigenes,
 unabhängig gedämpftes Signal berechnet – aus der Ist-Leistung **nur** der
