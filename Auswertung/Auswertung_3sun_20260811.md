@@ -47,7 +47,7 @@ Beide Geräte sind laut Banner **nicht** netzladefähig ("Laden vom Netz nein");
 
 Regelgröße ist die gemessene Netzleistung ("Grid"); der Sollwert (Setpoint) beträgt laut Banner 0 W. Die Regelabweichung entspricht damit direkt dem geloggten Grid-Wert (positiv = Netzbezug, negativ = Netzeinspeisung). Die Werte "Ziel Entladen"/"Ziel Laden" sind bewusst **nicht** dargestellt.
 
-![Regelabweichung](02_regelabweichung.png)
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/2705d02a-a922-4433-973c-0618526db70f" />
 
 Das grün hinterlegte Band (±10 W) markiert die konfigurierte Hysterese als Referenzband (siehe 2.1).
 
@@ -80,7 +80,8 @@ Ergänzend (nicht nach Toleranzband, sondern als Verteilungsmaß): mittlere abso
 
 ## 2.2) Grafik: SOLL/IST-Vergleich des Regeltargets je Gerät
 
-![SOLL/IST je Gerät](02_2_soll_ist_je_geraet.png)
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/4dc317f0-e14d-495c-859b-d1fb5fca0c8c" />
+
 
 Die Soll-Kurve (grau) liegt über weite Strecken direkt unter der Ist-Kurve – die Geräte folgen der Vorgabe eng. Deutlich erkennbar sind Phasen, in denen ein Gerät auf 0 W steht, während das andere die volle Last trägt (Einzelbetrieb, s. Punkt 5).
 
@@ -90,7 +91,7 @@ Die Soll-Kurve (grau) liegt über weite Strecken direkt unter der Ist-Kurve – 
 
 Regelgröße = gemessene Ist-Leistung je Gerät (unabhängig vom Zielwert), beide Geräte im direkten Vergleich.
 
-![Regelgröße je Gerät](03_regelgroesse_je_geraet.png)
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/899686fc-b346-48e3-9be7-e21c55973a96" />
 
 Erkennbar: Carport (rot) trägt die Last überwiegend zwischen 00:49 und ca. 06:00 Uhr, danach übernimmt Schuppen (blau) den Großteil der Last bis ca. 10:00 Uhr; dies deckt sich mit dem Ausgleichs-Event um 06:03:19 Uhr (Punkt 6/10). Mehrfache kurze Überlappungen beider Kurven markieren Verteilbetrieb (beide Geräte gleichzeitig aktiv).
 
@@ -98,7 +99,7 @@ Erkennbar: Carport (rot) trägt die Last überwiegend zwischen 00:49 und ca. 06:
 
 ## 4) Grafik: SoC-Verlauf je Gerät
 
-![SoC-Verlauf je Gerät](04_soc_verlauf_je_geraet.png)
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/b7b6b7a1-8f3a-408d-90fc-ff465db5060e" />
 
 | Gerät | Start-SoC (00:49:51) | End-SoC (10:58:54) | Minimum | Maximum |
 |---|---|---|---|---|
