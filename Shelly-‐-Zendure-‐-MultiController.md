@@ -18,6 +18,7 @@ Zendure-Geräten im lokalen Netz.
 * [Betriebs Protokolle liefern](https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/Script_poller)
 
 > **Achtung:** Ihr betreibt den Controller auf eigene Gefahr ⚠️ und Verantwortung.
+> Der Betrieb entbindet Euch nicht von der Einhaltung regulatorischer Regeln
 
 ## Inhaltsverzeichnis
 - [Zendure Multi-Device Controller – Gesamtdokumentation  - V3.0.0](#zendure-multi-device-controller--gesamtdokumentation----v300)
