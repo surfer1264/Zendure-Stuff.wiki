@@ -1,4 +1,4 @@
-# Zendure Multi-Device Controller – Gesamtdokumentation  - V2.4.0
+# Zendure Multi-Device Controller – Gesamtdokumentation  - V3.0.0
 
 **Controller** zur lokalen, **cloud-unabhängigen** Regelung der Lade-/Entladeleistung
 von **einem oder mehreren** Zendure-SolarFlow-Systemen. Das Script unterstützt alle Zendure-Geräte mit
@@ -20,7 +20,7 @@ Zendure-Geräten im lokalen Netz.
 > **Achtung:** Ihr betreibt den Controller auf eigene Gefahr ⚠️ und Verantwortung.
 
 ## Inhaltsverzeichnis
-- [Zendure Multi-Device Controller – Gesamtdokumentation  - V2.4.0](#zendure-multi-device-controller--gesamtdokumentation----v240)
+- [Zendure Multi-Device Controller – Gesamtdokumentation  - V3.0.0](#zendure-multi-device-controller--gesamtdokumentation----v300)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [1) Zweck](#1-zweck)
   - [2) Möglichkeiten und Flexibilität, Features](#2-möglichkeiten-und-flexibilität-features)
@@ -262,10 +262,10 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | (**http_json**)| `gridSourceUrl` | `"http://<IP-of-your-meter>/properties/report"` | Vollständige URL des generischen JSON-Smart-Meters. **Nur** relevant, wenn `gridSource = "http_json"`. |
 | (**http_json**) | `gridSourceField` | `"total_power"` | Name des JSON-Felds mit der gesamten Netzleistung in Watt. **Nur** relevant, wenn `gridSource = "http_json"`. |
 |(**http_json**) | `gridSourceInvert` | `false` | `true`, falls das Vorzeichen von `gridSourceField` umgekehrt zur Erwartung des Scripts ist. Siehe Kapitel 5 zur Vorzeichenprüfung. |
-| **Regelverhalten** (global) | `interval` | `4000` ms | Zykluszeit der Regelschleife. Bei mehreren Geräten steigt die tatsächliche Zyklusdauer, da alle Geräte-Anfragen sequenziell laufen (siehe Kapitel 10) – bei Bedarf großzügiger wählen. |
+| **Regelverhalten** (global) | `interval` | `4000` ms | Zykluszeit der Regelschleife. Bei mehreren Geräten steigt die tatsächliche Zyklusdauer, da alle Geräte-Anfragen sequenziell laufen (siehe Kapitel 10) – bei Bedarf großzügiger wählen. ⚠️ **Seit V2.4.4** sind `watchdog` und `httpTimeout` **keine eigenen CONFIG-Felder mehr** – `watchdog` wird beim Start automatisch als `interval × 2.5` berechnet, `httpTimeout` ist im Code fest auf `5` s verdrahtet. Beides ist über `CONFIG` nicht mehr direkt einstellbar, siehe Kapitel 8.3. |
 | | `setpoint` | `0` W | Ziel-Netzleistung, auf die geregelt wird (0 = Nullregelung; negativ = leichter Export; positiv = leichter Import erlaubt). Fließt seit V2.3.1 in **beide** getrennt berechneten Ziele ein (Entladeziel und Ladeziel, siehe Kapitel 8.1/8.2), nicht mehr in ein einzelnes kombiniertes Ziel. |
-| | `hysteresis` | `10` W | Mindeständerung **pro Gerät** gegenüber dem zuletzt an dieses Gerät geschriebenen Wert, bevor ein neuer Schreibvorgang an dieses Gerät ausgelöst wird. Wird für jedes Gerät individuell geprüft. |
-| | `dampingFactor` | `0.6` | Dämpfungs-/Verstärkungsfaktor (`0 < x ≤ 1`), seit V2.3.1 gleichzeitig und unabhängig angewendet auf **zwei** getrennte Sollwerte (Entladeziel und Ladeziel), jeweils bevor diese auf die Geräte verteilt werden. Der Wert springt nicht direkt zum berechneten Ziel, sondern nähert sich ihm pro Zyklus nur um diesen Anteil der Restdifferenz an. `1.0` = keine Dämpfung. Details siehe Kapitel 8.2. |
+| | `hysteresis` | `12` W (seit V2.4.2, vorher `10` W) | Mindeständerung **pro Gerät** gegenüber dem zuletzt an dieses Gerät geschriebenen Wert, bevor ein neuer Schreibvorgang an dieses Gerät ausgelöst wird. Wird für jedes Gerät individuell geprüft. |
+| | `dampingFactor` | `0.65` (seit V2.4.2, vorher `0.6`) | Dämpfungs-/Verstärkungsfaktor (`0 < x ≤ 1`), seit V2.3.1 gleichzeitig und unabhängig angewendet auf **zwei** getrennte Sollwerte (Entladeziel und Ladeziel), jeweils bevor diese auf die Geräte verteilt werden. Der Wert springt nicht direkt zum berechneten Ziel, sondern nähert sich ihm pro Zyklus nur um diesen Anteil der Restdifferenz an. `1.0` = keine Dämpfung. Details siehe Kapitel 8.2. |
 | **Verteil-Schwellen** | `discharge.concentrateBelow` / `discharge.spreadAbove` | `600` / `800` W | Schwellen für die Umschaltung zwischen einem Gerät (Konzentration) und allen Geräten (Verteilung) beim Entladen – siehe Kapitel 7. |
 | | `charge.concentrateBelow` / `charge.spreadAbove` | `600` / `800` W |  Schwellen für die Umschaltung zwischen einem Gerät (Konzentration) und allen Geräten (Verteilung) beim Laden  |
 | | `concentrateHoldMinutes` | `3` min | Zeitlich gekoppelte Hysterese **nur** für den Wechsel von Verteil- auf Konzentrationsmodus (`spread`→`single`): Der Zielwert muss ununterbrochen (mit Einfrieren in der Totzone zwischen den Schwellen) für diese Zeit unter `concentrateBelow` bleiben, bevor gewechselt wird. Gilt gemeinsam für `discharge` und `charge`. Wird beim Start in Zyklen umgerechnet (`CONCENTRATE_HOLD_CYCLES = concentrateHoldMinutes × 60000 / interval`, siehe Kapitel 8.8). Der umgekehrte Wechsel (`single`→`spread`) bleibt davon unberührt und weiterhin sofort. |
@@ -301,7 +301,6 @@ Die Regel in folgender Tabelle beschreibt den gültigen Wertebereich. Wird dageg
 | Parameter | Regel | Korrektur bei Verstoß |
 |---|---|---|
 | `interval` | ≥ 2500 ms | auf `2500` gesetzt |
-| `watchdog` | ≥ 2.5 × `interval` | auf `2.5 × interval` gesetzt |
 | `dampingFactor` | zwischen `0.1` und `1` | auf `0.1` bzw. `1` gesetzt |
 | `concentrateBelow` (discharge/charge) | ≥ `35` | auf `35` gesetzt |
 | `spreadAbove` (discharge/charge) | ≥ `50` | auf `50` gesetzt |
@@ -317,6 +316,11 @@ Die Regel in folgender Tabelle beschreibt den gültigen Wertebereich. Wird dageg
 **Kein eigenes Logging:** Der Validierungsblock selbst gibt keine
 Korrektur-Meldungen aus – die jeweils gültigen Endwerte sind ohnehin im
 Start-Banner (Kapitel 8.7) sichtbar.
+
+**`watchdog` seit V2.4.4:** `watchdog` taucht in obiger Tabelle nicht mehr
+auf, weil es kein eigenständiger, validierbarer CONFIG-Wert mehr ist –
+er wird bei jedem Start bedingungslos als `interval × 2.5` neu berechnet
+(kein Einstellen, kein „Verstoß“ mehr möglich). Details siehe Kapitel 8.3.
 
 ### 4b) Mehrere Solarflow-Geräte einpflegen
 
@@ -656,6 +660,21 @@ zusätzlich die vollständige Antwort/Fehlermeldung (`DEBUG
 [Label]/gridReverse - res: ... | error_code: ... | error_message: ...`),
 siehe Kapitel 10.1.
 
+**Neu seit V2.4.5:** Der zuletzt bekannte `gridReverse`-Wert des Geräts wird
+zusätzlich als eigenes Feld `gridR` in die reguläre Pro-Geräte-Logzeile in
+`applyOutputs()` aufgenommen – **in jedem Zyklus**, nicht mehr nur bei einem
+fehlgeschlagenen Schreibvorgang:
+
+```
+SF2400: SOC 45% | socL 0 | gridR 2 | Ist 195 W | Soll 195 W | acMode 2 (Export)
+```
+
+`gridR` zeigt `1` (Export erlaubt), `2` (Export gesperrt) oder `n/a`, solange
+noch kein Wert vom Gerät gelesen wurde. Damit lässt sich der Bypass-Status
+jetzt fortlaufend im normalen Log verfolgen, ohne `debug: true` aktivieren zu
+müssen. Das Feldkürzel für die SoC-Sperre wurde im selben Zug von `socLimit`
+auf `socL` verkürzt, siehe Kapitel 8.10.
+
 **Nicht per KVS live-überschreibbar:** `immerBypass` und
 `chargeResetMargin` sind reine `CONFIG`-Werte (siehe Kapitel 13) – anders
 als `setpoint`, `dischargeAllowed` und `reverse` gibt es dafür aktuell
@@ -871,9 +890,21 @@ state.smoothedCharge = state.smoothedCharge + dampingFactor * (rawCharge - state
 
 ### 8.3) Watchdog / Timer
 
-Zusammengefasst: Der Watchdog ist reine **Buchhaltung** auf Script-Ebene (“ich erlaube dem nächsten Zyklus zu starten”). Der Watchdog räumt ausschließlich den logischen Zustand des Scripts auf – nichts, was tatsächlich schon a die Firmware/das Netzwerk übergeben wurde. Empfehlung. Det Timer sollte mind. doppelt sich hoch eingestellt sein, wie das `Intervall`
+Zusammengefasst: Der Watchdog ist reine **Buchhaltung** auf Script-Ebene (“ich erlaube dem nächsten Zyklus zu starten”). Der Watchdog räumt ausschließlich den logischen Zustand des Scripts auf – nichts, was tatsächlich schon an die Firmware/das Netzwerk übergeben wurde.
 
-Bei `lock()` wird ein Timer über `watchdog` ms (Standard 10 s) gestartet.
+⚠️ **Seit V2.4.4 geändert:** `watchdog` und `httpTimeout` sind **keine
+eigenen CONFIG-Felder mehr** und lassen sich nicht mehr direkt einstellen:
+
+- `watchdog` wird bei **jedem Start** bedingungslos aus `interval` abgeleitet:
+  `CONFIG.watchdog = interval × 2.5`. Wer den Watchdog-Zeitraum ändern
+  möchte, tut das also indirekt über `interval` (siehe Tabelle Kapitel 4).
+- `httpTimeout` (pro einzelnem HTTP-Call an Geräte/Grid-Meter) ist im Code
+  fest auf `5` Sekunden verdrahtet und taucht daher auch nicht mehr im
+  Start-Banner auf (siehe Kapitel 8.7). Die Signal-/Webhook-Benachrichtigungen
+  nutzen unabhängig davon weiterhin einen eigenen, ebenfalls fest verdrahteten
+  15-Sekunden-Timeout.
+
+Bei `lock()` wird ein Timer über `watchdog` ms gestartet.
 Seine Funktion: Er stellt sicher, dass das Script **auch nach einem hängenden
 HTTP-Request wieder handlungsfähig ist**. Läuft der Timer ab, ohne dass
 `unlock()` zuvor aufgerufen wurde – z. B. weil ein Gerät nicht antwortet und
@@ -884,9 +915,10 @@ starten.
 
 Da bei mehreren Geräten **sequenziell** gelesen und geschrieben wird (siehe
 8.1 und Kapitel 10), muss `watchdog` den gesamten Zyklus abdecken – Netz
-lesen + alle Geräte lesen + Verteilung + alle Schreibvorgänge. Der separate
-`httpTimeout` (pro einzelnem HTTP-Call) sollte deutlich kürzer als `watchdog`
-sein, damit jeder Einzel-Call sicher terminiert (erfolgreich oder mit Fehler),
+lesen + alle Geräte lesen + Verteilung + alle Schreibvorgänge. Der fest
+verdrahtete `httpTimeout` von 5 s (pro einzelnem HTTP-Call) ist bewusst
+deutlich kürzer als der abgeleitete `watchdog` (Faktor 2.5 × `interval`),
+damit jeder Einzel-Call sicher terminiert (erfolgreich oder mit Fehler),
 bevor der Gesamt-Watchdog überhaupt greifen könnte – so bleibt in der Praxis
 Zeit für einen sauberen, regulären Zyklusabbruch statt eines harten
 Watchdog-Resets.
@@ -899,17 +931,17 @@ neuen Tick überholt wurde. Das verhindert, dass eine verspätet eintreffende
 Antwort eines bereits abgebrochenen Zyklus noch Zustand eines **neueren**
 Zyklus überschreibt (siehe auch die „Bekannte Einschränkung" in Kapitel 11).
 
-**Empfehlung für die Timer**
+**Empfehlung für `interval`**
 
-Fūr `intervall` nicht unter 3 Sekunden gehen.
-Empfehlung für den Start
+Nicht unter 3 Sekunden gehen. Der daraus abgeleitete `watchdog`-Wert
+(`interval × 2.5`) steht danach automatisch im Start-Banner:
 
-| Anzahl Geräte|Bem.|intervall (s)|httptimeout (s)|watchdog (ms)|
+| Anzahl Geräte | Bem. | `interval` (s) | `httpTimeout` (s, fest) | `watchdog` (ms, abgeleitet) |
 |---|---|---|---|---|
-|1||3000|5|7500|
-|2||3500|5|8750|
-|3|default|4000|5|10000|
-|4||4500|5|11250|
+|1||3000|5 (fest)|7500|
+|2||3500|5 (fest)|8750|
+|3|default|4000|5 (fest)|10000|
+|4||4500|5 (fest)|11250|
 
 ### 8.4) Fehlerzähler & Benachrichtigung
 
@@ -1223,10 +1255,10 @@ Hier ist die Übersicht aller im Skript definierten Log-Ausgaben, unterteilt nac
 
 | Kategorisierung | Log-Ausgabe in der Konsole | Bedingung / Auslöser |
 | --- | --- | --- |
-| **Standard (Jeder Zyklus)** | `Grid: [Power] W | Summe Geraete: [Power] W (netzladefaehig: [Power] W) | Ziel Entladen: [Target] W | Ziel Laden: [Target] W` | **Standard in jedem erfolgreichen Zyklus** (Format seit V2.3.1). Wird am Ende der Berechnung in `calculate()` ausgegeben. `Summe Geraete` ist `sumZen` (alle verfügbaren Geräte), `netzladefaehig` ist `sumZenReverse` (nur `reverse:true`-Geräte). `Ziel Entladen`/`Ziel Laden` sind die getrennt gedämpften Werte `dischargeTarget`/`chargeTarget` (siehe Kapitel 8.1/8.2).
+| **Standard (Jeder Zyklus)** | `Grid: [Power] W | Summe Geraete: [Power] W (netzladef.: [Power] W) | Ziel Entladen: [Target] W | Ziel Laden: [Target] W` | **Standard in jedem erfolgreichen Zyklus** (Format seit V2.3.1). Wird am Ende der Berechnung in `calculate()` ausgegeben. `Summe Geraete` ist `sumZen` (alle verfügbaren Geräte), `netzladef.` ist `sumZenReverse` (nur `reverse:true`-Geräte). `Ziel Entladen`/`Ziel Laden` sind die getrennt gedämpften Werte `dischargeTarget`/`chargeTarget` (siehe Kapitel 8.1/8.2). **Seit V2.4.2** wird `[Power]` für den Grid-Wert gerundet ausgegeben (`Math.round`) statt mit Nachkommastellen.
 | **Schreibvorgang** | `[Label]: Leistung gesetzt: [Power] W (Export/Laden vom Netz/Idle, smartMode [N])` | Ein Sollwert wurde erfolgreich via HTTP-POST an das Gerät übermittelt (Abweichung ≥ Hysterese, oder `acMode`/`smartMode` haben sich geändert). `[Power]` ist der **effektiv geschriebene** Wert – bei aktiver Richtungswechsel-Bremse kann das 0 W sein, auch wenn der berechnete Zielwert ungleich 0 war (siehe Kapitel 8.11).
 | **Vorschau / Simulation** | `  [Label]: [DRYRUN] wuerde schreiben: [Power] W (Export/Laden vom Netz)` | Gerät ist auf `dryRun: true` gesetzt. Der Schreibvorgang wird nur simuliert – inkl. simuliertem Standby-Zustand (`[Power]` berücksichtigt bereits eine ggf. aktive Richtungswechsel-Bremse).
-| **Vorschau (Zeile 2)** | `  [Label]: SOC [SoC]% | socLimit [0/1/2] | Ist [Power] W | Soll [Power] W | acMode [Mode] ([ModeText]) [Cooldown haelt Standby] [DRYRUN...]` | Wird in `applyOutputs()` vor jedem möglichen Schreibvorgang für jedes Gerät in der Konsole ausgegeben. Das optionale `[Cooldown haelt Standby]` erscheint nur, wenn die Richtungswechsel-Bremse den ursprünglich berechneten Richtungswechsel für dieses Gerät in diesem Zyklus zurückhält.
+| **Vorschau (Zeile 2)** | `  [Label]: SOC [SoC]% | socL [0/1/2] | gridR [1/2/n/a] | Ist [Power] W | Soll [Power] W | acMode [Mode] ([ModeText]) [Cooldown haelt Standby] [DRYRUN...]` | Wird in `applyOutputs()` vor jedem möglichen Schreibvorgang für jedes Gerät in der Konsole ausgegeben. **Seit V2.4.5** enthält die Zeile zusätzlich `gridR` (zuletzt bekannter `gridReverse`-Wert des Geräts, siehe Kapitel 6d) – das Feldkürzel für die SoC-Sperre wurde dabei von `socLimit` auf `socL` verkürzt. Das optionale `[Cooldown haelt Standby]` erscheint nur, wenn die Richtungswechsel-Bremse den ursprünglich berechneten Richtungswechsel für dieses Gerät in diesem Zyklus zurückhält.
 | **Logik: Richtungswechsel-Bremse** | `Richtungswechsel blockiert ([N]/[Max]), halte Standby` | `CONFIG.debug: true` ist aktiv **und** `directionChangeHoldCycles` blockiert für dieses Gerät in diesem Zyklus einen Richtungswechsel (Laden↔Entladen). `[N]` ist der aktuelle Zähler, `[Max]` der konfigurierte Grenzwert. Siehe Kapitel 8.11.
 | **Logik: Moduswechsel** | `Ziel uebersteigt maxOutput von [Label] - wechsle sofort in den Mehrere-Geraete-Modus` | Das Leistungsziel ist höher als die maximale Entladeleistung des aktiven Einzelgeräts.
 | **Logik: Moduswechsel** | `Ladebedarf uebersteigt maxInputPower von [Label] - wechsle sofort in den Mehrere-Geraete-Modus` | Der Ladebedarf ist höher als die maximale Ladeleistung des aktiven Einzelgeräts.
@@ -1514,18 +1546,17 @@ anbei ein Auszug
 
 ```
 --------------------------------
-Verion 2.3.1 KVS (dev2-charge-fix)
-Zendure Multi-Device Controller gestartet
+Verion 2.4.5 (gridReverse im Log anzeigen)
+Multi-Device Controller gestartet
 Geraete    : 2
   - [dev0] SF2400 (192.168.178.143): Entladen ja, minSoc 18%, maxOutput 800 W, Laden vom Netz ja (maxInput 2400 W, maxSoc 100%)
   - [dev1] Fatamorgana (192.168.178.143): Entladen nein, minSoc 15%, maxOutput 800 W, Laden vom Netz ja (maxInput 1200 W, maxSoc 100%)  [DRYRUN]
 Grid source: local
 Interval   : 4000 ms
 Watchdog   : 10000 ms
-HTTP-Timeout: 5 s (pro Anfrage)
 Setpoint   : 0 W
-Hysteresis : 10 W (pro Geraet)
-Damping    : 0.6
+Hysteresis : 12 W (pro Geraet)
+Damping    : 0.65
 Entladen   : ein Geraet unter 600 W, verteilen ueber 800 W
 Laden      : ein Geraet unter 600 W, verteilen ueber 800 W
 Konzentrieren-Haltezeit: 3 min (45 Zyklen) - gilt fuer spread->single, discharge+charge
@@ -1536,35 +1567,36 @@ Richtungswechsel-Bremse: 2 Takt(e) (pro Geraet)
 Err.Thresh : 5
 Debug      : aktiviert
 Signal     : deaktiviert
-KVS-Feature: DEAKTIVIERT (kein Live-Override, kein Seeding)
+KVS-Feature: deaktiviert (kein Live-Override)
+Bypass immer erlauben: deaktiviert
 --------------------------------
-Synchronisiere SoC-Grenzwerte (minSoc/maxSoc) einmalig mit allen Geraeten...
+Synchronisiere SoC-Grenzwerte einmalig... 
 DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XXXXXXX","properties":{"minSoc":180,"socSet":1000}}
   SF2400: SoC-Grenzwerte synchronisiert (minSoc 18%, maxSoc 100%)
   Fatamorgana: [DRYRUN] SoC-Grenzwerte werden nicht geschrieben
 SoC-Sync abgeschlossen.
-KVS-Funktion ist deaktiviert (CONFIG.kvsEnabled = false) - KVS wird ignoriert.
+KVS-Funktion ist deaktiviert - KVS wird ignoriert.
 Starte Regelbetrieb.
 --------------------------------
 DEBUG Zyklus 1 gestartet
-Grid: 520 W | Summe Geraete: 0 W (netzladefaehig: 0 W) | Ziel Entladen: 520 W | Ziel Laden: 520 W
-  SF2400: SOC 62% | socLimit 0 | Ist 0 W | Soll 520 W | acMode 2 (Export)
-  Fatamorgana: SOC 34% | socLimit 0 | Ist 0 W | Soll 0 W | acMode 1 (Import/Idle) [DRYRUN - wird nicht geschrieben]
+Grid: 520 W | Summe Geraete: 0 W (netzladef.: 0 W) | Ziel Entladen: 520 W | Ziel Laden: 520 W
+  SF2400: SOC 62% | socL 0 | gridR 1 | Ist 0 W | Soll 520 W | acMode 2 (Export)
+  Fatamorgana: SOC 34% | socL 0 | gridR 1 | Ist 0 W | Soll 0 W | acMode 1 (Import/Idle) [DRYRUN - wird nicht geschrieben]
   Fatamorgana: [DRYRUN] wuerde schreiben: 0 W (Laden vom Netz)
 DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XXXXXXX","properties":{"acMode":2,"outputLimit":520,"inputLimit":0,"smartMode":1}}
 SF2400: Leistung gesetzt: 520 W (Export, smartMode 1)
 DEBUG Zyklus 1 abgeschlossen nach 1180.4 ms
 DEBUG Zyklus 2 gestartet
 SF2400: socLimit=2 vom Geraet gemeldet - Entladen gesperrt (Laden weiterhin moeglich)
-Grid: 480 W | Summe Geraete: 520 W (netzladefaehig: 520 W) | Ziel Entladen: 495 W | Ziel Laden: 495 W
-  SF2400: SOC 100% | socLimit 2 | Ist 520 W | Soll 0 W | acMode 1 (Import/Idle)
+Grid: 480 W | Summe Geraete: 520 W (netzladef.: 520 W) | Ziel Entladen: 495 W | Ziel Laden: 495 W
+  SF2400: SOC 100% | socL 2 | gridR 1 | Ist 520 W | Soll 0 W | acMode 1 (Import/Idle)
 DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XXXXXXX","properties":{"acMode":1,"outputLimit":0,"inputLimit":0,"smartMode":0}}
 SF2400: Leistung gesetzt: 0 W (Idle, smartMode 0)
 DEBUG Zyklus 2 abgeschlossen nach 990.7 ms
 ```
 
 ℹ️ In diesem konkreten Beispiel haben **beide** Geräte `reverse: true`
-gesetzt – deshalb sind `Summe Geraete` und `netzladefaehig` sowie
+gesetzt – deshalb sind `Summe Geraete` und `netzladef.` sowie
 `Ziel Entladen` und `Ziel Laden` hier jeweils identisch. Sobald mindestens
 ein Gerät `reverse: false` gesetzt hat, weichen diese Werte voneinander ab
 (siehe Hinweis am Dokumentanfang sowie Kapitel 6, 8.1, 8.2).
@@ -1577,6 +1609,13 @@ positiv (495 W), es wird aber niemand zum Entladen angesprochen; das
 Ladeziel ist ebenfalls positiv (495 W, kein Ladebedarf), daher geht `SF2400`
 in den Standby (`acMode 1`, 0 W, `smartMode 0` gemäß
 `standbySmartModeZero`).
+
+**`gridR` seit V2.4.5:** Beide Geräte zeigen hier durchgehend `gridR 1`
+(Export erlaubt), weil `Fatamorgana` (SOC 34%) trotz der Vollladung von
+`SF2400` in Zyklus 2 noch klar unter seinem `maxSoc` liegt – die
+`gridReverse`-Sperre (`gridR 2`) greift bei `immerBypass: false` erst, wenn
+**alle** `reverse:true`-Geräte gleichzeitig keine Lade-Kapazität mehr haben
+(siehe Kapitel 6d).
 
 **Shelly Log aus der Konsole kopieren**
 
@@ -1601,9 +1640,11 @@ entgegengewirkt: Jeder relevante Callback prüft `myCycle !== state.cycleId`
 inzwischen neueren Zyklus anzuwenden (siehe Kapitel 8.3/8.1). Damit ist die
 in der Einzelgerät-Version noch offene Einschränkung hier größtenteils
 adressiert – ausgeschlossen ist eine Restunschärfe bei sehr knapp getakteten
-`httpTimeout`/`watchdog`-Kombinationen dennoch nicht vollständig, weshalb
-`httpTimeout` deutlich kürzer als `watchdog` gewählt werden sollte (siehe
-8.3).
+`interval`/`watchdog`-Kombinationen dennoch nicht vollständig. Seit V2.4.4
+ist `httpTimeout` fest auf 5 s verdrahtet und `watchdog` wird automatisch
+als `interval × 2.5` abgeleitet (siehe 8.3) – wer hier zusätzlichen
+Sicherheitsabstand möchte, kann das nur noch indirekt über eine großzügigere
+Wahl von `interval` erreichen.
 
 ## 12) getestete Beispielkonfiguration
 Kapitel gelöscht
