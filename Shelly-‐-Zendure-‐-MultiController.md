@@ -25,6 +25,7 @@ Zendure-Geräten im lokalen Netz.
   - [1) Zweck](#1-zweck)
   - [2) Möglichkeiten und Flexibilität, Features](#2-möglichkeiten-und-flexibilität-features)
   - [3) Voraussetzungen](#3-voraussetzungen)
+    - [3.1 Shelly](#31-shelly)
   - [4) Konfiguration](#4-konfiguration)
     - [4a) Plausibilitätsprüfungen (CONFIG-Validierung beim Start)](#4a-plausibilitätsprüfungen-config-validierung-beim-start)
     - [4b) Mehrere Solarflow-Geräte einpflegen](#4b-mehrere-solarflow-geräte-einpflegen)
@@ -189,6 +190,19 @@ Was die Regelung kann:
   - Internetzugang des Shelly zum Versenden der Benachrichtigung (die
     Kernregelung selbst benötigt dafür **kein** Internet – nur der optionale
     Alarmversand).
+
+### 3.1 Shelly
+
+Die Shelly-Devices sind unterschiedlich mit Speicher ausgestattet. Dabei ist wichtig wieviel Script- und Laufzeitspeicher existiert. Dies bekommet man mit folgendem Befehl in der Browserzeile heraus
+
+`http://<host>/rpc/Script.GetStatus?id=<script_id>`
+
+Der Shelly antwortet dann (id: 2 steht hier für Script Nummer 2):
+
+`{"id":2,"running":false,"mem_free":25200,"cpu":0}`
+
+mem_free: 25200 ist wichtig !!! Dann ist alles gut.
+
 
 ---
 
