@@ -1680,8 +1680,8 @@ Der Zähler `aufeinanderfolgende Fehler` läuft hoch, solange derselbe Fehlertyp
 | `socLimit` (socL) | 0 | Normalbetrieb, keine Einschränkung |
 | | 1 | Ladesperre (Laden vom Netz gesperrt) |
 | | 2 | Entladesperre (Entladen gesperrt) |
-| `gridReverse` (gridR) | 1 | Netzladung freigegeben |
-| | 2 | Netzladung gesperrt |
+| `gridReverse` (gridR) | 1 | Netzexport freigegeben |
+| | 2 | Netzexport gesperrt |
 | `acMode` | 1 | Import/Idle |
 | | 2 | Export |
 
