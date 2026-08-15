@@ -32,8 +32,8 @@ Zendure-Geräten im lokalen Netz.
     - [4b) Mehrere Solarflow-Geräte einpflegen](#4b-mehrere-solarflow-geräte-einpflegen)
     - [4c) Testmodus: `dryRun`](#4c-testmodus-dryrun)
   - [5) Smartmeter Anbindung - Die drei Grid-Quellen im Überblick](#5-smartmeter-anbindung---die-drei-grid-quellen-im-überblick)
-    - [Eigene/weitere Smart Meter einbinden “http\_json”](#eigeneweitere-smart-meter-einbinden-http_json)
-    - [Vorzeichen bei `"http_json"` prüfen](#vorzeichen-bei-http_json-prüfen)
+    - [5.1) Eigene/weitere Smart Meter einbinden “http\_json”](#51-eigeneweitere-smart-meter-einbinden-http_json)
+    - [5.2) Vorzeichen bei `"http_json"` prüfen](#52-vorzeichen-bei-http_json-prüfen)
   - [6) Regelverhalten](#6-regelverhalten)
     - [6a) Entladen](#6a-entladen)
     - [6b) Laden (vom Netz)](#6b-laden-vom-netz)
@@ -52,14 +52,21 @@ Zendure-Geräten im lokalen Netz.
     - [8.7) Startprotokoll (Banner)](#87-startprotokoll-banner)
     - [8.8) Zeitlich gekoppelte Hysterese (spread → single)](#88-zeitlich-gekoppelte-hysterese-spread--single)
     - [8.9) Start/Stop-Hysterese (Laden \& Entladen)](#89-startstop-hysterese-laden--entladen)
-    - [8.10) Logausgaben](#810-logausgaben)
-    - [8.11) Richtungswechsel-Bremse (Beispiel)](#811-richtungswechsel-bremse-beispiel)
-    - [8.12) Bedeutung von `smartMode` (0 vs. 1)](#812-bedeutung-von-smartmode-0-vs-1)
+    - [8.10) Richtungswechsel-Bremse (Beispiel)](#810-richtungswechsel-bremse-beispiel)
+    - [8.11) Bedeutung von `smartMode` (0 vs. 1)](#811-bedeutung-von-smartmode-0-vs-1)
   - [9) Ablauf der Regelung (Diagramm)](#9-ablauf-der-regelung-diagramm)
   - [10) Hinweis: Performance, Grenzen und Status-Prüfung des Shelly](#10-hinweis-performance-grenzen-und-status-prüfung-des-shelly)
-    - [10.1) Debug](#101-debug)
   - [11) Bekannte Einschränkung](#11-bekannte-einschränkung)
-  - [12) getestete Beispielkonfiguration](#12-getestete-beispielkonfiguration)
+  - [12) Logging](#12-logging)
+    - [12.1) Start-Banner (einmalig beim Start)](#121-start-banner-einmalig-beim-start)
+    - [12.2) Zyklus-Kopfzeile ("Netzsaldo"-Zeile)](#122-zyklus-kopfzeile-netzsaldo-zeile)
+    - [12.3) Pro-Geräte-Statuszeile](#123-pro-geräte-statuszeile)
+    - [12.4) Aktionszeilen (nur bei tatsächlicher Änderung)](#124-aktionszeilen-nur-bei-tatsächlicher-änderung)
+    - [12.5) Ereigniszeilen (Zustandsänderungen)](#125-ereigniszeilen-zustandsänderungen)
+    - [12.6) Fehlermeldungen](#126-fehlermeldungen)
+    - [12.7) Sonstige Meldungen](#127-sonstige-meldungen)
+    - [12.8) Wertetabellen (Kurzreferenz)](#128-wertetabellen-kurzreferenz)
+    - [12.9) Debug](#129-debug)
   - [13) Live-Override der Regelparameter per KVS (z. B. Home Assistant)](#13-live-override-der-regelparameter-per-kvs-z-b-home-assistant)
 
 
@@ -412,7 +419,7 @@ von `[DRYRUN] wuerde schreiben: X W (Export)` bzw. `(Laden vom Netz)`.
 | **Besonderheit** | schnellste & robusteste Variante, da kein HTTP-Fehlerfall möglich | Pro 3EM bleibt unangetastet mit Standard-Firmware; Script selbst kann auf schwächerer Hardware laufen | **Vorzeichen vorher prüfen!** Nicht jeder Hersteller definiert „positiv = Bezug vom Netz" gleich – ggf. `gridSourceInvert: true` setzen |
 
 
-### Eigene/weitere Smart Meter einbinden “http_json”
+### 5.1) Eigene/weitere Smart Meter einbinden “http_json”
 
 `"http_json"` ist bewusst generisch gehalten, damit sich künftig auch andere
 Fremd-Smart-Meter ohne Codeänderung anbinden lassen – es müssen nur drei
@@ -470,7 +477,7 @@ gridSourceField: ["StatusSNS", "DVS7420", "power"],
 gridSourceInvert: false   // erstmal so lassen
 ```
 
-### Vorzeichen bei `"http_json"` prüfen
+### 5.2) Vorzeichen bei `"http_json"` prüfen
 
 Das Script erwartet durchgängig: **positiv = Import/Bezug vom Netz, negativ =
 Export ins Netz**. Bei `"local"` und `"remote"` ist das durch die
@@ -1252,33 +1259,7 @@ sein fairer Anteil eigentlich zu klein wäre.
 
 ---
 
-### 8.10) Logausgaben
-
-Hier ist die Übersicht aller im Skript definierten Log-Ausgaben, unterteilt nach ihrem Verhalten im Normalbetrieb, bei Statusänderungen, im Simulationsmodus (`dryRun`), im Debug-Modus und im Fehlerfall:
-
-| Kategorisierung | Log-Ausgabe in der Konsole | Bedingung / Auslöser |
-| --- | --- | --- |
-| **Standard (Jeder Zyklus)** | `Grid: [Power] W | Summe Geraete: [Power] W (netzladef.: [Power] W) | Ziel Entladen: [Target] W | Ziel Laden: [Target] W` | **Standard in jedem erfolgreichen Zyklus** (Format seit V2.3.1). Wird am Ende der Berechnung in `calculate()` ausgegeben. `Summe Geraete` ist `sumZen` (alle verfügbaren Geräte), `netzladef.` ist `sumZenReverse` (nur `reverse:true`-Geräte). `Ziel Entladen`/`Ziel Laden` sind die getrennt gedämpften Werte `dischargeTarget`/`chargeTarget` (siehe Kapitel 8.1/8.2). **Seit V2.4.2** wird `[Power]` für den Grid-Wert gerundet ausgegeben (`Math.round`) statt mit Nachkommastellen.
-| **Schreibvorgang** | `[Label]: Leistung gesetzt: [Power] W (Export/Laden vom Netz/Idle, smartMode [N])` | Ein Sollwert wurde erfolgreich via HTTP-POST an das Gerät übermittelt (Abweichung ≥ Hysterese, oder `acMode`/`smartMode` haben sich geändert). `[Power]` ist der **effektiv geschriebene** Wert – bei aktiver Richtungswechsel-Bremse kann das 0 W sein, auch wenn der berechnete Zielwert ungleich 0 war (siehe Kapitel 8.11).
-| **Vorschau / Simulation** | `  [Label]: [DRYRUN] wuerde schreiben: [Power] W (Export/Laden vom Netz)` | Gerät ist auf `dryRun: true` gesetzt. Der Schreibvorgang wird nur simuliert – inkl. simuliertem Standby-Zustand (`[Power]` berücksichtigt bereits eine ggf. aktive Richtungswechsel-Bremse).
-| **Vorschau (Zeile 2)** | `  [Label]: SOC [SoC]% | socL [0/1/2] | gridR [1/2/n/a] | Ist [Power] W | Soll [Power] W | acMode [Mode] ([ModeText]) [Cooldown haelt Standby] [DRYRUN...]` | Wird in `applyOutputs()` vor jedem möglichen Schreibvorgang für jedes Gerät in der Konsole ausgegeben. **Seit V2.4.5** enthält die Zeile zusätzlich `gridR` (zuletzt bekannter `gridReverse`-Wert des Geräts, siehe Kapitel 6d) – das Feldkürzel für die SoC-Sperre wurde dabei von `socLimit` auf `socL` verkürzt. Das optionale `[Cooldown haelt Standby]` erscheint nur, wenn die Richtungswechsel-Bremse den ursprünglich berechneten Richtungswechsel für dieses Gerät in diesem Zyklus zurückhält.
-| **Logik: Richtungswechsel-Bremse** | `Richtungswechsel blockiert ([N]/[Max]), halte Standby` | `CONFIG.debug: true` ist aktiv **und** `directionChangeHoldCycles` blockiert für dieses Gerät in diesem Zyklus einen Richtungswechsel (Laden↔Entladen). `[N]` ist der aktuelle Zähler, `[Max]` der konfigurierte Grenzwert. Siehe Kapitel 8.11.
-| **Logik: Moduswechsel** | `Ziel uebersteigt maxOutput von [Label] - wechsle sofort in den Mehrere-Geraete-Modus` | Das Leistungsziel ist höher als die maximale Entladeleistung des aktiven Einzelgeräts.
-| **Logik: Moduswechsel** | `Ladebedarf uebersteigt maxInputPower von [Label] - wechsle sofort in den Mehrere-Geraete-Modus` | Der Ladebedarf ist höher als die maximale Ladeleistung des aktiven Einzelgeräts.
-| **Logik: Rebalancing** | `Ausgleich: bevorzugtes Geraet wechselt zu [Label] (Vorsprung [N] Prozentpunkte)` | Ein anderes Gerät hat beim SoC einen Vorsprung, der die Schwelle `rebalance.socMargin` erreicht/übersteigt.
-| **Status: SoC-Limit (lokal)** | `[Label]: SOC-Obergrenze erreicht ([SoC]% >= [MaxSoc]%) - Laden vom Netz gesperrt` | SoC des Geräts hat das lokal konfigurierte `maxSoc` erreicht. Laden über das Netz wird gesperrt (wird nur einmalig bei Erreichen geloggt).
-| **Status: SoC-Limit (lokal)** | `[Label]: SOC wieder unter Obergrenze ([SoC]% < [MaxSoc]%) - Laden bei Bedarf wieder moeglich` | SoC ist wieder unter das lokal konfigurierte `maxSoc` gefallen (wird nur einmalig bei Unterschreitung geloggt).
-| **Status: SoC-Limit (Geraet)** | `[Label]: socLimit=1 vom Geraet gemeldet - Laden vom Netz gesperrt (Entladen weiterhin moeglich)` | Das Gerät selbst meldet über `properties.socLimit` eine Ladesperre (siehe Kapitel 8.6). Wird nur bei Änderung geloggt.
-| **Status: SoC-Limit (Geraet)** | `[Label]: socLimit=2 vom Geraet gemeldet - Entladen gesperrt (Laden weiterhin moeglich)` | Das Gerät selbst meldet über `properties.socLimit` eine Entladesperre (siehe Kapitel 8.6). Wird nur bei Änderung geloggt.
-| **Status: SoC-Limit (Geraet)** | `[Label]: socLimit wieder 0 - Laden und Entladen uneingeschraenkt moeglich` | Das Gerät meldet, dass eine zuvor aktive `socLimit`-Sperre wieder aufgehoben ist. Wird nur bei Änderung geloggt.
-| **Fehler: Abbruch** | `Kein Geraet erreichbar - Zyklus uebersprungen` | Im aktuellen Zyklus konnte keines der konfigurierten Geräte erfolgreich abgefragt werden.
-| **Fehler: Überwachung** | `FEHLER ([Label]/[Type]): [Message] - aufeinanderfolgende Fehler: [Count]` | Ein HTTP-, JSON-, Seriennummern- oder Watchdog-Fehler ist aufgetreten.
-| **KVS (Live-Overrides)** | `KVS [Key]: Wert uebernommen ([Old] -> [New])` | `kvsEnabled: true`, `debug: true` und ein KVS-Key wurde erfolgreich geändert und geladen.
-| **Debug: Zyklus-Start** | `DEBUG Zyklus [ID] gestartet` | `CONFIG.debug: true` ist aktiv beim Starten eines neuen Zyklus.
-| **Debug: Zyklus-Ende** | `DEBUG Zyklus [ID] abgeschlossen nach [MS] ms` | `CONFIG.debug: true` ist aktiv beim erfolgreichen Abschluss eines Zyklus.
-| **Debug: HTTP POST** | `DEBUG httpPost -> url: [URL] | body: [Body]` | `CONFIG.debug: true` ist aktiv vor jedem HTTP-POST-Request.
-
-### 8.11) Richtungswechsel-Bremse (Beispiel)
+### 8.10) Richtungswechsel-Bremse (Beispiel)
 
 **Warum überhaupt nötig:** Solarflows (ohne eigene smarte Umschaltrampe)
 können bei sehr schnellen Vorzeichenwechseln des Smartmeters (z. B.
@@ -1342,7 +1323,7 @@ jedes Mal sofort real umschaltet. Anders als eine reine Zeit-Sperre zählt sie
 ausschließlich **Regelzyklen mit tatsächlich angefordertem Wechsel** – pendelt
 der Zielwert zwischendurch auf 0 W zurück, beginnt die Zählung von vorn.
 
-### 8.12) Bedeutung von `smartMode` (0 vs. 1)
+### 8.11) Bedeutung von `smartMode` (0 vs. 1)
 
 Bei jedem Schreibvorgang (`/properties/write`) übermittelt das Script neben
 `acMode`, `outputLimit` und `inputLimit` immer auch ein Feld `smartMode`.
@@ -1517,7 +1498,195 @@ flowchart TD
   Geräte-Neustart verloren und beginnt bei null – keine Persistenz über einen
   Neustart hinweg.
 
-### 10.1) Debug
+
+---
+
+## 11) Bekannte Einschränkung
+
+Da HTTP-Aufrufe asynchron laufen, kann es grundsätzlich zu einer Race
+Condition zwischen einem Watchdog-Reset und einem noch laufenden
+HTTP-Callback kommen (der Callback wirkt sich ggf. auf einen bereits neu
+gestarteten Zyklus aus). Im Multi-Device-Script wird dem bereits aktiv
+entgegengewirkt: Jeder relevante Callback prüft `myCycle !== state.cycleId`
+(`debugStale()`) und verwirft veraltete Antworten, statt sie auf einen
+inzwischen neueren Zyklus anzuwenden (siehe Kapitel 8.3/8.1). Damit ist die
+in der Einzelgerät-Version noch offene Einschränkung hier größtenteils
+adressiert – ausgeschlossen ist eine Restunschärfe bei sehr knapp getakteten
+`interval`/`watchdog`-Kombinationen dennoch nicht vollständig. Seit V2.4.4
+ist `httpTimeout` fest auf 5 s verdrahtet und `watchdog` wird automatisch
+als `interval × 2.5` abgeleitet (siehe 8.3) – wer hier zusätzlichen
+Sicherheitsabstand möchte, kann das nur noch indirekt über eine großzügigere
+Wahl von `interval` erreichen.
+
+## 12) Logging 
+
+Jede Zeile im Log beginnt mit einem Zeitstempel-Präfix, das vom Shelly-System selbst gesetzt wird:
+
+```
+[YYYY-MM-DD HH:MM:SS] [Script 1] <Nachricht>
+```
+
+Dieses Präfix wird im Folgenden weggelassen und nur die eigentliche Nachricht erläutert.
+
+---
+
+### 12.1) Start-Banner (einmalig beim Start)
+
+Wird beim Skriptstart einmal komplett ausgegeben:
+
+```
+--------------------------------
+Verion 3.0.3
+Multi-Device Controller gestartet
+Geraete    : 2
+  - [dev0] SF2400Pro (192.168.169.42): Entladen ja, minSoc 10%, maxOutput 2300 W, Laden vom Netz ja (maxInput 2300 W, maxSoc 100%)
+  - [dev1] SF800Pro (192.168.69.231): Entladen ja, minSoc 25%, maxOutput 800 W, Laden vom Netz ja (maxInput 1000 W, maxSoc 100%)
+Grid source: local
+Interval   : 4000 ms
+Watchdog   : 10000 ms
+Setpoint   : 0 W
+Hysteresis : 12 W (pro Geraet)
+Damping    : 0.65
+Entladen   : ein Geraet unter 600 W, verteilen ueber 1000 W
+Laden      : ein Geraet unter 600 W, verteilen ueber 1000 W
+Konzentrieren-Haltezeit: 3 min (45 Zyklen) - gilt fuer spread->single, discharge+charge
+Ausgleich  : ab 10 Prozentpunkten Vorsprung, sofort
+Reverse Start/Stop: 35 W / 15 W
+Discharge Start/Stop: 35 W / 15 W
+Richtungswechsel-Bremse: 2 Takt(e) (pro Geraet)
+Err.Thresh : 5
+Debug      : deaktiviert
+Signal     : aktiviert (WEBHOOK)
+KVS-Feature: deaktiviert (kein Live-Override)
+Bypass immer erlauben: deaktiviert
+--------------------------------
+```
+
+Enthält die vollständige zum Startzeitpunkt aktive Konfiguration (`CONFIG`-Block). Diese Werte ändern sich während des Betriebs nicht mehr, außer bei aktivem KVS-Live-Override (`setpoint`, `dischargeAllowed`, `reverse` je Gerät).
+
+---
+
+### 12.2) Zyklus-Kopfzeile ("Netzsaldo"-Zeile)
+
+Wird **einmal pro Regelzyklus** ausgegeben (Standardintervall: 4000 ms) und definiert den Beginn eines neuen Zyklus im Log.
+
+```
+Netzsaldo: -4 W | Ist-Summe: 387 W | Regelsignal: 384 W | Ladekorrektur: 0 W
+```
+
+| Feld | Herkunft im Code | Bedeutung |
+|---|---|---|
+| **Netzsaldo** | `state.gridPower` | Aktuell gemessene Netzleistung. Negativ = Einspeisung/Überschuss, positiv = Bezug. Da der Setpoint 0 W ist, entspricht dieser Wert direkt der Regelabweichung. |
+| **Ist-Summe** | `sumZen` | Summe der tatsächlichen Ist-Leistung **aller** erreichbaren Geräte (unabhängig davon, ob sie gerade laden dürfen). |
+| **Regelsignal** | `dischargeTarget` | Geglättetes (Damping-Faktor) kombiniertes Entlade-Zielsignal für alle Geräte zusammen — **vor** der Verteilung auf einzelne Geräte. |
+| **Ladekorrektur** | `chargeTarget − dischargeTarget` | Differenz zwischen dem separat berechneten Lade-Zielsignal und dem Regelsignal. **0 W**, solange kein Gerät ladegesperrt ist (`socL 1`). Wird ungleich 0, wenn ein Gerät zwar ladegesperrt ist, aber mehr liefert als kommandiert — dann zeigt dieser Wert direkt die Korrekturgröße für die übrigen Geräte. |
+
+**Wichtig:** Ein positives Regelsignal bedeutet "aktuell entladen/exportieren", ein negatives (`Regelsignal + Ladekorrektur < 0` und unterhalb der Start-Schwelle) bedeutet "aktuell laden vom Netz". Das eigentliche Ladesignal selbst wird nicht mehr separat angezeigt, ergibt sich aber aus `Regelsignal + Ladekorrektur`.
+
+---
+
+### 12.3) Pro-Geräte-Statuszeile
+
+Wird **pro Gerät und Zyklus** direkt nach der Netzsaldo-Zeile ausgegeben (eingerückt mit zwei Leerzeichen):
+
+```
+  SF2400Pro: SOC 88% | socL 0 | gridR 1 | Ist 523 W | Soll 799 W | acMode 2 (Export)
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `SOC` | Aktueller Ladezustand des Geräts in %. `n/a`, wenn das Gerät im aktuellen Zyklus nicht erreichbar war (letzter bekannter Wert wird dann für die Regelung weiterverwendet). |
+| `socL` (socLimit) | `0` = uneingeschränkt, `1` = Ladesperre (Netzladung gesperrt, Entladen weiterhin möglich), `2` = Entladesperre (Entladen gesperrt, Laden weiterhin möglich). Wird direkt vom Gerät gemeldet. |
+| `gridR` (gridReverse) | Aktueller Wert der `gridReverse`-Eigenschaft des Geräts. `n/a`, solange noch kein Wert vom Gerät bekannt ist. |
+| `Ist` | Tatsächlich vom Gerät gemeldete aktuelle Leistung (`zenPower`), unabhängig vom kommandierten Wert. |
+| `Soll` | Für dieses Gerät im aktuellen Zyklus berechneter Ziel-Leistungswert (nach Verteilung des kombinierten Regelsignals auf die Geräte). |
+| `acMode` | `1` = Import/Idle, `2` = Export. Die Zahl gibt den intern geplanten Modus wieder, in Klammern die Klartext-Bezeichnung. |
+
+**Optionale Zusätze am Zeilenende:**
+- `[Cooldown haelt Standby]` — Richtungswechsel wurde durch die Richtungswechsel-Bremse blockiert, Gerät bleibt im Standby.
+- `[DRYRUN - wird nicht geschrieben]` — Gerät ist im Simulationsmodus (`dryRun: true`), es wird nichts an das Gerät gesendet.
+
+---
+
+### 12.4) Aktionszeilen (nur bei tatsächlicher Änderung)
+
+Diese Zeilen erscheinen **nur**, wenn tatsächlich ein Schreibvorgang an ein Gerät ausgelöst wird (nicht in jedem Zyklus):
+
+```
+SF2400Pro: Leistung gesetzt: 799 W (Export, smartMode 1)
+```
+Bestätigt einen erfolgreichen Schreibvorgang der Zielleistung. `smartMode 0` bedeutet Standby-Zwangsabschaltung (nur bei `standbySmartModeZero: true` relevant), `smartMode 1` ist der Normalbetrieb.
+
+```
+  SF800Pro: gridReverse=2 gesetzt
+  SF800Pro: gridReverse=2 fehlgeschlagen
+```
+Umschaltung der `gridReverse`-Eigenschaft (Netz-Ladefreigabe des Geräts). Wird nur bei `immerBypass: false` und Kapazitätsänderung ausgelöst (siehe Abschnitt 5).
+
+---
+
+### 12.5) Ereigniszeilen (Zustandsänderungen)
+
+Erscheinen nur bei tatsächlichem Übergang, nicht in jedem Zyklus:
+
+| Meldung | Auslöser |
+|---|---|
+| `<Geraet>: socLimit=1 vom Geraet gemeldet - Laden vom Netz gesperrt (Entladen weiterhin moeglich)` | Übergang `socL` → 1 (i. d. R. SOC erreicht `maxSoc`) |
+| `<Geraet>: socLimit=2 vom Geraet gemeldet - Entladen gesperrt (Laden weiterhin moeglich)` | Übergang `socL` → 2 (i. d. R. SOC erreicht `minSoc`) |
+| `<Geraet>: socLimit wieder 0 - Laden und Entladen uneingeschraenkt moeglich` | Übergang zurück auf `socL` = 0 |
+| `<Geraet>: SOC-Obergrenze erreicht (X% >= Y%) - Laden vom Netz gesperrt` | Interne Sperre durch das Script selbst (`maxSoc`-Schwelle), unabhängig vom geräteseitigen `socLimit` |
+| `<Geraet>: SOC wieder unter Obergrenze (X% < Y%) - Laden bei Bedarf wieder moeglich` | Gegenstück dazu |
+| `Ausgleich: bevorzugtes Geraet wechselt zu <Geraet> (Vorsprung X Prozentpunkte)` | SOC-Rebalancing zwischen den Geräten greift |
+| `Ziel ueber maxOutput von <Geraet> - wechsle sofort in den Mehrere-Geraete-Modus` | Entlade-Zielwert übersteigt die Kapazität des bevorzugten Einzelgeräts → Umschaltung auf Spread-Modus |
+| `Ladebedarf ueber maxInputPower von <Geraet> - wechsle sofort in den Mehrere-Geraete-Modus` | Analog für den Lademodus |
+| `Richtungswechsel blockiert (X/Y Takte) fuer <Geraet>` | Die Richtungswechsel-Bremse verhindert einen sofortigen Lade-/Entlade-Wechsel |
+| `Kein Geraet erreichbar - Zyklus uebersprungen` | Alle konfigurierten Geräte waren im aktuellen Zyklus nicht erreichbar; der Zyklus wird ohne Regelung beendet |
+
+---
+
+### 12.6) Fehlermeldungen
+
+Einheitliches Format für alle wiederkehrenden technischen Fehler:
+
+```
+FEHLER (<Label>/<Typ>): <Meldungstext> - aufeinanderfolgende Fehler: <N>
+```
+
+| Label/Typ | Bedeutung |
+|---|---|
+| `<Geraet>/connect` | Gerät unter der konfigurierten IP nicht erreichbar |
+| `<Geraet>/write` | Schreibvorgang (Leistung setzen) fehlgeschlagen |
+| `<Messquelle>/em` | Netzmesswert (Grid) konnte nicht gelesen werden |
+| `System/watchdog` | Ein Regelzyklus hat das Watchdog-Zeitlimit überschritten und wurde als hängengeblieben markiert |
+| `KVS/kvs` | Live-Override-Werte konnten nicht aus dem KVS gelesen werden (nur bei `kvsEnabled: true`) |
+
+Der Zähler `aufeinanderfolgende Fehler` läuft hoch, solange derselbe Fehlertyp beim selben Gerät/System in Folge auftritt, und wird bei erfolgreichem Zyklus wieder auf 0 zurückgesetzt. Ab `errorThreshold` (Banner: `Err.Thresh`) aufeinanderfolgenden Fehlern wird einmalig eine Signal-/Webhook-Benachrichtigung ausgelöst; bei Behebung erfolgt eine weitere Benachrichtigung ("Fehler behoben").
+
+---
+
+### 12.7) Sonstige Meldungen
+
+- `Sende Webhook-Benachrichtigung...` / `Webhook-Benachrichtigung erfolgreich gesendet.` — Versand externer Benachrichtigungen (nur bei `signal.enabled: true`).
+- `<Geraet>: SoC-Grenzwerte synchronisiert (minSoc X%, maxSoc Y%)` — einmalig beim Start, Übertragung der konfigurierten SOC-Grenzen an das Gerät.
+- `<Geraet>: SoC-Sync uebersprungen - ...` — SOC-Grenzwert-Synchronisierung beim Start fehlgeschlagen (Gerät nicht erreichbar, Parse-Fehler oder fehlende Seriennummer).
+- Zeilen mit vorangestelltem `DEBUG` erscheinen ausschließlich bei `debug: true` in der Konfiguration und sind nicht Teil des regulären Betriebs-Logs.
+
+---
+
+### 12.8) Wertetabellen (Kurzreferenz)
+
+| Feld | Wert | Bedeutung |
+|---|---|---|
+| `socLimit` (socL) | 0 | Normalbetrieb, keine Einschränkung |
+| | 1 | Ladesperre (Laden vom Netz gesperrt) |
+| | 2 | Entladesperre (Entladen gesperrt) |
+| `gridReverse` (gridR) | 1 | Netzladung freigegeben |
+| | 2 | Netzladung gesperrt |
+| `acMode` | 1 | Import/Idle |
+| | 2 | Export |
+
+---
+### 12.9) Debug
 
 **Befehle zur Statusprüfung** (im Browser aufrufen, `<IP>` durch die
 Shelly-Adresse ersetzen):
@@ -1545,80 +1714,7 @@ Shelly-Adresse ersetzen):
 * alle Zeilen mit "DEBUG" am Anfang werden nur mit `debug: true` ausgegeben
 * Fehlersituationen und Verworfene Zyklen werden sichtbar(er)
 
-anbei ein Auszug
-
-```
---------------------------------
-Verion 2.4.5 (gridReverse im Log anzeigen)
-Multi-Device Controller gestartet
-Geraete    : 2
-  - [dev0] SF2400 (192.168.178.143): Entladen ja, minSoc 18%, maxOutput 800 W, Laden vom Netz ja (maxInput 2400 W, maxSoc 100%)
-  - [dev1] Fatamorgana (192.168.178.143): Entladen nein, minSoc 15%, maxOutput 800 W, Laden vom Netz ja (maxInput 1200 W, maxSoc 100%)  [DRYRUN]
-Grid source: local
-Interval   : 4000 ms
-Watchdog   : 10000 ms
-Setpoint   : 0 W
-Hysteresis : 12 W (pro Geraet)
-Damping    : 0.65
-Entladen   : ein Geraet unter 600 W, verteilen ueber 800 W
-Laden      : ein Geraet unter 600 W, verteilen ueber 800 W
-Konzentrieren-Haltezeit: 3 min (45 Zyklen) - gilt fuer spread->single, discharge+charge
-Ausgleich  : ab 10 Prozentpunkten Vorsprung, sofort
-Reverse Start/Stop: 30 W / 10 W
-Discharge Start/Stop: 35 W / 15 W
-Richtungswechsel-Bremse: 2 Takt(e) (pro Geraet)
-Err.Thresh : 5
-Debug      : aktiviert
-Signal     : deaktiviert
-KVS-Feature: deaktiviert (kein Live-Override)
-Bypass immer erlauben: deaktiviert
---------------------------------
-Synchronisiere SoC-Grenzwerte einmalig... 
-DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XXXXXXX","properties":{"minSoc":180,"socSet":1000}}
-  SF2400: SoC-Grenzwerte synchronisiert (minSoc 18%, maxSoc 100%)
-  Fatamorgana: [DRYRUN] SoC-Grenzwerte werden nicht geschrieben
-SoC-Sync abgeschlossen.
-KVS-Funktion ist deaktiviert - KVS wird ignoriert.
-Starte Regelbetrieb.
---------------------------------
-DEBUG Zyklus 1 gestartet
-Grid: 520 W | Summe Geraete: 0 W (netzladef.: 0 W) | Ziel Entladen: 520 W | Ziel Laden: 520 W
-  SF2400: SOC 62% | socL 0 | gridR 1 | Ist 0 W | Soll 520 W | acMode 2 (Export)
-  Fatamorgana: SOC 34% | socL 0 | gridR 1 | Ist 0 W | Soll 0 W | acMode 1 (Import/Idle) [DRYRUN - wird nicht geschrieben]
-  Fatamorgana: [DRYRUN] wuerde schreiben: 0 W (Laden vom Netz)
-DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XXXXXXX","properties":{"acMode":2,"outputLimit":520,"inputLimit":0,"smartMode":1}}
-SF2400: Leistung gesetzt: 520 W (Export, smartMode 1)
-DEBUG Zyklus 1 abgeschlossen nach 1180.4 ms
-DEBUG Zyklus 2 gestartet
-SF2400: socLimit=2 vom Geraet gemeldet - Entladen gesperrt (Laden weiterhin moeglich)
-Grid: 480 W | Summe Geraete: 520 W (netzladef.: 520 W) | Ziel Entladen: 495 W | Ziel Laden: 495 W
-  SF2400: SOC 100% | socL 2 | gridR 1 | Ist 520 W | Soll 0 W | acMode 1 (Import/Idle)
-DEBUG httpPost -> url: http://192.168.178.143/properties/write | body: {"sn":"XXXXXXX","properties":{"acMode":1,"outputLimit":0,"inputLimit":0,"smartMode":0}}
-SF2400: Leistung gesetzt: 0 W (Idle, smartMode 0)
-DEBUG Zyklus 2 abgeschlossen nach 990.7 ms
-```
-
-ℹ️ In diesem konkreten Beispiel haben **beide** Geräte `reverse: true`
-gesetzt – deshalb sind `Summe Geraete` und `netzladef.` sowie
-`Ziel Entladen` und `Ziel Laden` hier jeweils identisch. Sobald mindestens
-ein Gerät `reverse: false` gesetzt hat, weichen diese Werte voneinander ab
-(siehe Hinweis am Dokumentanfang sowie Kapitel 6, 8.1, 8.2).
-
-Im Beispiel meldet `SF2400` in Zyklus 2 über `socLimit=2`, dass das Gerät
-selbst eine Entladesperre erreicht hat (siehe Kapitel 8.6). Da `Fatamorgana`
-ohnehin `dischargeAllowed: false` gesetzt hat, steht in diesem Zyklus kein
-entladefähiges Gerät mehr zur Verfügung – das Entladeziel bleibt zwar
-positiv (495 W), es wird aber niemand zum Entladen angesprochen; das
-Ladeziel ist ebenfalls positiv (495 W, kein Ladebedarf), daher geht `SF2400`
-in den Standby (`acMode 1`, 0 W, `smartMode 0` gemäß
-`standbySmartModeZero`).
-
-**`gridR` seit V2.4.5:** Beide Geräte zeigen hier durchgehend `gridR 1`
-(Export erlaubt), weil `Fatamorgana` (SOC 34%) trotz der Vollladung von
-`SF2400` in Zyklus 2 noch klar unter seinem `maxSoc` liegt – die
-`gridReverse`-Sperre (`gridR 2`) greift bei `immerBypass: false` erst, wenn
-**alle** `reverse:true`-Geräte gleichzeitig keine Lade-Kapazität mehr haben
-(siehe Kapitel 6d).
+**siehe Kapitel 12 Logging**
 
 **Shelly Log aus der Konsole kopieren**
 
@@ -1630,27 +1726,6 @@ in den Standby (`acMode 1`, 0 W, `smartMode 0` gemäß
 siehe: https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/Script_poller
 
 
----
-
-## 11) Bekannte Einschränkung
-
-Da HTTP-Aufrufe asynchron laufen, kann es grundsätzlich zu einer Race
-Condition zwischen einem Watchdog-Reset und einem noch laufenden
-HTTP-Callback kommen (der Callback wirkt sich ggf. auf einen bereits neu
-gestarteten Zyklus aus). Im Multi-Device-Script wird dem bereits aktiv
-entgegengewirkt: Jeder relevante Callback prüft `myCycle !== state.cycleId`
-(`debugStale()`) und verwirft veraltete Antworten, statt sie auf einen
-inzwischen neueren Zyklus anzuwenden (siehe Kapitel 8.3/8.1). Damit ist die
-in der Einzelgerät-Version noch offene Einschränkung hier größtenteils
-adressiert – ausgeschlossen ist eine Restunschärfe bei sehr knapp getakteten
-`interval`/`watchdog`-Kombinationen dennoch nicht vollständig. Seit V2.4.4
-ist `httpTimeout` fest auf 5 s verdrahtet und `watchdog` wird automatisch
-als `interval × 2.5` abgeleitet (siehe 8.3) – wer hier zusätzlichen
-Sicherheitsabstand möchte, kann das nur noch indirekt über eine großzügigere
-Wahl von `interval` erreichen.
-
-## 12) getestete Beispielkonfiguration
-Kapitel gelöscht
 
 ## 13) Live-Override der Regelparameter per KVS (z. B. Home Assistant)
 
