@@ -1,4 +1,4 @@
-# Zendure Multi-Device Controller – Gesamtdokumentation  - V3.0.0
+# Zendure Multi-Device Controller – Gesamtdokumentation  - V3.2.0
 
 **Controller** zur lokalen, **cloud-unabhängigen** Regelung der Lade-/Entladeleistung
 von **einem oder mehreren** Zendure-SolarFlow-Systemen. Das Script unterstützt alle Zendure-Geräte mit
@@ -20,8 +20,15 @@ Zendure-Geräten im lokalen Netz.
 > **Achtung:** Ihr betreibt den Controller auf eigene Gefahr ⚠️ und Verantwortung.
 > Der Betrieb entbindet Euch nicht von der Einhaltung regulatorischer Regeln
 
+> ℹ️ **Neu in 3.2.0** (Update dieser Doku von V3.0.0 auf den aktuellen Codestand):
+> - `CONFIG.immerBypass` (Boolean) wurde durch `CONFIG.gridReverseMode` (`"dynamic"` / `"always1"` / `"always2"`) ersetzt – zusätzlich zum bisherigen automatischen Modus und dem dauerhaften "immer erlaubt" gibt es jetzt auch ein dauerhaftes "immer verboten" (`"always2"`). Siehe Kapitel 4 und 6d.
+> - Die fleet-weite `gridReverse`-Sperrlogik läuft jetzt über eine eigene Funktion (`updateGridReverseLock()`), die **einmal pro Zyklus garantiert** ausgeführt wird – unabhängig davon, ob der Zyklus lädt, entlädt oder beides. Vorher war die Prüfung auf die Lade- bzw. Entladeverteilung verteilt und lief nur mit, wenn der jeweilige Pfad in diesem Zyklus überhaupt ausgeführt wurde. Siehe Kapitel 6d.
+> - Das Ladeziel (`chargeTarget`) wird jetzt zusätzlich um `excessSocLimit1` korrigiert: Liefert ein bereits ladegesperrtes Gerät (`socLimit = 1`) real mehr Leistung, als zuletzt kommandiert, wird dieser Überschuss vom Ladeziel abgezogen, statt das Regelsignal unkontrolliert zu verfälschen. Siehe Kapitel 8.1.
+>
+> Details siehe [Changelog](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/ChangLog%20MultiDevice.md).
+
 ## Inhaltsverzeichnis
-- [Zendure Multi-Device Controller – Gesamtdokumentation  - V3.0.0](#zendure-multi-device-controller--gesamtdokumentation----v300)
+- [Zendure Multi-Device Controller – Gesamtdokumentation  - V3.2.0](#zendure-multi-device-controller--gesamtdokumentation----v320)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [1) Zweck](#1-zweck)
   - [2) Möglichkeiten und Flexibilität, Features](#2-möglichkeiten-und-flexibilität-features)
@@ -85,7 +92,7 @@ Zendure-Geräten im lokalen Netz.
   - Zyklenbasierte Bremse gegen zu häufige Richtungswechsel (siehe Kapitel 8.11)
   - AC-Laden/Überschussladen aktivierbar (reverse: false)
   - Entladen pro Gerät sperrbar, um z. B. das Laden zu priorisieren (dischargeAllowed: false)
-  - Optionale Hub-seitige Zusatzsperre `gridReverse` als zweite, unabhängige Absicherung gegen Netzexport bei vollem Akku (siehe Kapitel 6d)
+  - Optionale Hub-seitige Zusatzsperre `gridReverse` als zweite, unabhängige Absicherung gegen Netzexport bei vollem Akku, wählbar zwischen automatisch, immer erlaubt oder immer gesperrt (`gridReverseMode`, siehe Kapitel 6d)
   - Benachrichtigungsfunktion aktivierbar (Signal, Whatsapp...über Callmebot), Webhook
 
 
@@ -162,7 +169,9 @@ Was die Regelung kann:
 - **Hub-seitiger GridReverse-Bypass:** Optional kann der Controller zusätzlich
   zur eigenen Regellogik den firmwareeigenen `gridReverse`-Schalter der
   Hubs setzen und so das Exportieren von Energie auf Hardware-Ebene sperren, sobald kein
-  Gerät mehr Kapazität hat – siehe Kapitel 6d.
+  Gerät mehr Kapazität hat. Über `gridReverseMode` wählbar zwischen automatischer
+  Steuerung und zwei fest verdrahteten Modi ("immer erlaubt"/"immer gesperrt") –
+  siehe Kapitel 6d.
 
 ---
 
@@ -272,7 +281,7 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | (**http_json**)| `gridSourceUrl` | `"http://<IP-of-your-meter>/properties/report"` | Vollständige URL des generischen JSON-Smart-Meters. **Nur** relevant, wenn `gridSource = "http_json"`. |
 | (**http_json**) | `gridSourceField` | `"total_power"` | Name des JSON-Felds mit der gesamten Netzleistung in Watt. **Nur** relevant, wenn `gridSource = "http_json"`. |
 |(**http_json**) | `gridSourceInvert` | `false` | `true`, falls das Vorzeichen von `gridSourceField` umgekehrt zur Erwartung des Scripts ist. Siehe Kapitel 5 zur Vorzeichenprüfung. |
-| **Regelverhalten** (global) | `interval` | `4000` ms | Zykluszeit der Regelschleife. Bei mehreren Geräten steigt die tatsächliche Zyklusdauer, da alle Geräte-Anfragen sequenziell laufen (siehe Kapitel 10) – bei Bedarf großzügiger wählen. ⚠️ **Seit V2.4.4** sind `watchdog` und `httpTimeout` **keine eigenen CONFIG-Felder mehr** – `watchdog` wird beim Start automatisch als `interval × 2.5` berechnet, `httpTimeout` ist im Code fest auf `5` s verdrahtet. Beides ist über `CONFIG` nicht mehr direkt einstellbar, siehe Kapitel 8.3. |
+| **Regelverhalten** (global) | `interval` | `4000` ms | Zykluszeit der Regelschleife. Bei mehreren Geräten steigt die tatsächliche Zyklusdauer, da alle Geräte-Anfragen sequenziell laufen (siehe Kapitel 10) – bei Bedarf großzügiger wählen. ⚠️ **Seit V2.4.4** sind `watchdog` und `httpTimeout` **keine eigenen CONFIG-Felder mehr** – `watchdog` wird beim Start automatisch als `interval × 2.5` berechnet, `httpTimeout` ist im Code fest auf `3` s verdrahtet (korrigiert – im Code steht tatsächlich `3`, nicht `5`, siehe Kapitel 8.3). Beides ist über `CONFIG` nicht mehr direkt einstellbar, siehe Kapitel 8.3. |
 | | `setpoint` | `0` W | Ziel-Netzleistung, auf die geregelt wird (0 = Nullregelung; negativ = leichter Export; positiv = leichter Import erlaubt). Fließt seit V2.3.1 in **beide** getrennt berechneten Ziele ein (Entladeziel und Ladeziel, siehe Kapitel 8.1/8.2), nicht mehr in ein einzelnes kombiniertes Ziel. |
 | | `hysteresis` | `12` W (seit V2.4.2, vorher `10` W) | Mindeständerung **pro Gerät** gegenüber dem zuletzt an dieses Gerät geschriebenen Wert, bevor ein neuer Schreibvorgang an dieses Gerät ausgelöst wird. Wird für jedes Gerät individuell geprüft. |
 | | `dampingFactor` | `0.65` (seit V2.4.2, vorher `0.6`) | Dämpfungs-/Verstärkungsfaktor (`0 < x ≤ 1`), seit V2.3.1 gleichzeitig und unabhängig angewendet auf **zwei** getrennte Sollwerte (Entladeziel und Ladeziel), jeweils bevor diese auf die Geräte verteilt werden. Der Wert springt nicht direkt zum berechneten Ziel, sondern nähert sich ihm pro Zyklus nur um diesen Anteil der Restdifferenz an. `1.0` = keine Dämpfung. Details siehe Kapitel 8.2. |
@@ -282,8 +291,8 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | **SoC Ausgleich** | `rebalance.socMargin` | `10` Prozentpunkte | Nötiger Gewichts-Vorsprung eines anderen Geräts gegenüber dem aktuell aktiven Gerät im Konzentrationsmodus, damit ein Wechsel ausgelöst wird. **Hinweis:** Dies ist das *einzige* `rebalance`-Feld – ein `holdMinutes`-Parameter existiert im `CONFIG`-Objekt nicht. Der Wechsel erfolgt **sofort**, sobald der Vorsprung erreicht ist, siehe Kapitel 6c und 8.5. |
 | **Netzladen** (global) | `reverseStartupPower` | `30` W | Mindest-Ladebedarf (aggregiert über alle `reverse:true`-Geräte, systemweit bezogen auf das seit V2.3.1 getrennt berechnete Ladeziel, siehe Kapitel 8.1/8.2), ab dem das Laden vom Netz überhaupt erst gestartet wird – Totzone gegen unnötiges Anspringen. |
 | | `reverseStopPower` | `10` W | Bedarfs-/Leistungsschwelle, unterhalb derer das Laden wieder gestoppt wird (muss ≤ `reverseStartupPower` sein – wird beim Start automatisch korrigiert). |
-| **GridReverse** (Hub-Schalter, siehe Kapitel 6d) | `immerBypass` | `false` | Hauptschalter für die Hub-seitige `gridReverse`-Steuerung. `true` = Feature deaktiviert: `gridReverse` wird beim Start einmalig auf `1` (erlaubt) gesetzt – zusammen mit dem SoC-Sync, siehe Kapitel 8.6 – und danach nie wieder verändert. `false` (Standard) = das Script schaltet `gridReverse` zur Laufzeit aktiv zwischen `1` (erlaubt) und `2` (gesperrt) um, abhängig vom Ladezustand aller `reverse:true`-Geräte. Details siehe Kapitel 6d. |
-| | `chargeResetMargin` | `5` Prozentpunkte | Nur wirksam bei `immerBypass: false`. Hysterese-Abstand unterhalb `maxSoc`: Mindestens ein `reverse:true`-Gerät muss diesen Abstand unterschreiten, damit eine zuvor gesetzte `gridReverse`-Sperre (`2`) wieder auf `1` zurückgesetzt wird. Verhindert wiederholtes Umschalten bei einem SOC, der knapp um `maxSoc` pendelt. Details siehe Kapitel 6d. |
+| **GridReverse** (Hub-Schalter, siehe Kapitel 6d) | `gridReverseMode` | `"dynamic"` | Hauptschalter für die Hub-seitige `gridReverse`-Steuerung, seit 3.2.0 ein String-Enum statt eines Booleans (ersetzt das frühere `immerBypass`). `"dynamic"` (Standard) = das Script schaltet `gridReverse` zur Laufzeit aktiv zwischen `1` (erlaubt) und `2` (gesperrt) um, abhängig vom Ladezustand aller `reverse:true`-Geräte, geprüft **einmal pro Zyklus** über `updateGridReverseLock()`. `"always1"` = Feature effektiv deaktiviert, `gridReverse` wird beim Start einmalig auf `1` (erlaubt) gesetzt – zusammen mit dem SoC-Sync, siehe Kapitel 8.6 – und danach nie wieder verändert. `"always2"` = Gegenstück: `gridReverse` wird beim Start einmalig auf `2` (gesperrt) gesetzt und danach nie wieder verändert. Details siehe Kapitel 6d. |
+| | `chargeResetMargin` | `5` Prozentpunkte | Nur wirksam bei `gridReverseMode: "dynamic"`. Hysterese-Abstand unterhalb `maxSoc`: Mindestens ein `reverse:true`-Gerät muss diesen Abstand unterschreiten, damit eine zuvor gesetzte `gridReverse`-Sperre (`2`) wieder auf `1` zurückgesetzt wird. Verhindert wiederholtes Umschalten bei einem SOC, der knapp um `maxSoc` pendelt. Details siehe Kapitel 6d. |
 | **Entladen** (global) | `dischargeStartupPower` | `35` W | Mindest-Entladebedarf (aggregiert über alle verfügbaren Geräte, systemweit bezogen auf das seit V2.3.1 getrennt berechnete Entladeziel, siehe Kapitel 8.1/8.2), ab dem das Entladen überhaupt erst gestartet wird – Pendant zu `reverseStartupPower`, aber für die Entladerichtung. Wirkt **einmalig auf Aggregatebene** in `calculate()`, nicht pro Geräteanteil. Ersetzt das frühere pro-Geräte `minOutput`. Details und Beispiel siehe Kapitel 8.9. |
 | | `dischargeStopPower` | `15` W | Leistungsschwelle **pro Gerät/Geräteanteil**, unterhalb derer dieses Gerät auf 0 W gesetzt wird (muss < `dischargeStartupPower` sein – wird beim Start automatisch korrigiert). Gilt sowohl im Konzentrations- als auch im Verteilmodus, für jedes Gerät einzeln. |
 | **AC-Richtungswechsel** (global) | `directionChangeHoldCycles` | `2` Zyklen | Anzahl aufeinanderfolgender Regelzyklen, für die ein angeforderter Richtungswechsel (`acMode`, Laden↔Entladen) an einem Gerät zunächst zurückgehalten wird, bevor er tatsächlich ausgeführt wird. Während der Zurückhaltung wird das Gerät auf Standby gesetzt (`acMode 1`, 0 W) statt sofort umzuschalten. Der Zähler läuft nur so lange, wie durchgehend ein Wechsel angefordert wird – kehrt der Zielwert zwischenzeitlich auf 0 W zurück oder stimmt die angeforderte Richtung wieder mit der zuletzt tatsächlich geschriebenen Richtung überein, wird der Zähler zurückgesetzt. `0` = Feature deaktiviert. Details und Beispiel siehe Kapitel 8.11. |
@@ -620,9 +629,13 @@ was das Script per `exportLimitLimit`/`acMode` gerade anfordert.
 | `2` | Netzexport verboten |
 
 Ob und wie das Script diesen Schalter zusätzlich zur eigenen Regellogik
-setzt, steuert `CONFIG.immerBypass` (Kapitel 4).
+setzt, steuert `CONFIG.gridReverseMode` (Kapitel 4) – bis Version 3.1.x hieß
+dieser Schalter `immerBypass` und war ein reiner Boolean; seit **3.2.0** ist
+er ein String-Enum mit drei Werten: `"dynamic"` (Standard, entspricht dem
+früheren `immerBypass: false`), `"always1"` (entspricht dem früheren
+`immerBypass: true`) und **neu** `"always2"`.
 
-**Modus `immerBypass: true`**
+**Modus `gridReverseMode: "always1"`**
 
 - Netzexport erlaubt und erwünscht!
 - Beim Start wird `gridReverse` für jedes Gerät mit `reverse: true` einmalig
@@ -632,12 +645,32 @@ setzt, steuert `CONFIG.immerBypass` (Kapitel 4).
 - Danach wird `gridReverse` **nie wieder** verändert, unabhängig vom
   Ladezustand.
 
+**Modus `gridReverseMode: "always2"` (neu seit 3.2.0)**
 
-**Modus `immerBypass: false` (Standard)**
+- Netzexport dauerhaft verboten.
+- Beim Start wird `gridReverse` für jedes Gerät mit `reverse: true` einmalig
+  auf `2` gesetzt – ebenfalls als Teil des SoC-Sync-Schreibvorgangs (siehe
+  Kapitel 8.6).
+- Danach wird `gridReverse` **nie wieder** verändert, unabhängig vom
+  Ladezustand.
+- Sinnvoll, um den firmwareseitigen Export-Schalter unabhängig von der
+  eigentlichen Regellogik dauerhaft hart zu sperren, z. B. aus
+  regulatorischen Gründen.
+
+**Modus `gridReverseMode: "dynamic"` (Standard)**
 
 - Netzexport verboten, wenn ALLE Geräte die obere Ladegrenze erreicht haben
-- `gridReverse` wird zur Laufzeit in `computeChargeWeights()` zusätzlich zur
-  normalen Lade-Verteilung aktiv umgeschaltet.
+- Die Sperr-/Freigabelogik läuft über eine eigene Funktion,
+  `updateGridReverseLock()`, die in `calculate()` **einmal pro Zyklus
+  garantiert** aufgerufen wird – direkt nachdem feststeht, dass mindestens
+  ein Gerät verfügbar ist, noch bevor Entlade-/Ladeziel berechnet werden.
+  **Neu seit 3.2.0:** Vorher (bis 3.1.x) war diese Prüfung auf
+  `computeChargeWeights()` (Sperren) und `distributeDischarge()` (Freigeben)
+  verteilt und lief nur mit, wenn der jeweilige Pfad (Laden bzw. Entladen)
+  in diesem Zyklus überhaupt ausgeführt wurde – dadurch konnte sich z. B.
+  eine fällige Freigabe verzögern, wenn ein Zyklus zufällig nur entladen
+  hat. Die zentrale Funktion reagiert jetzt in jedem Zyklus zuverlässig,
+  unabhängig davon, ob geladen, entladen oder beides gleichzeitig passiert.
 - **Sperren (`gridReverse = 2`):** sobald **kein** Gerät mit `reverse: true`
   mehr Lade-Kapazität hat – d. h. für jedes solche Gerät gilt: SOC ≥
   `maxSoc` (Gewicht 0), **oder** das Gerät meldet selbst eine Ladesperre
@@ -685,7 +718,7 @@ jetzt fortlaufend im normalen Log verfolgen, ohne `debug: true` aktivieren zu
 müssen. Das Feldkürzel für die SoC-Sperre wurde im selben Zug von `socLimit`
 auf `socL` verkürzt, siehe Kapitel 8.10.
 
-**Nicht per KVS live-überschreibbar:** `immerBypass` und
+**Nicht per KVS live-überschreibbar:** `gridReverseMode` und
 `chargeResetMargin` sind reine `CONFIG`-Werte (siehe Kapitel 13) – anders
 als `setpoint`, `dischargeAllowed` und `reverse` gibt es dafür aktuell
 keinen KVS-Key.
@@ -820,11 +853,22 @@ schaltet den Konzentrationsmodus aus, es laufen immer alle Geräte in jedem Last
    - `sumZenReverse` = Summe der Ist-Leistung **nur der Geräte mit
      `reverse: true`**, ebenfalls dedupliziert nach `ip` – Basis für das
      **Ladeziel**.
+   - **Neu seit 3.2.0 – `excessSocLimit1`:** Zusätzlich wird für jedes Gerät
+     mit gemeldeter Ladesperre (`socLimit = 1`, siehe Kapitel 8.6) und
+     bereits bekanntem zuletzt geschriebenem `outputLimit` geprüft, ob die
+     reale Ist-Leistung (`zenPower`) über diesem `outputLimit` liegt; ein
+     solcher Überschuss wird pro betroffenem Gerät aufsummiert zu
+     `excessSocLimit1`. Das fängt den Fall ab, dass ein bereits
+     ladegesperrtes Gerät real mehr Leistung durchlässt, als zuletzt
+     kommandiert (z. B. weil ein anderer Wechselrichter mehr einspeist als
+     erwartet) – ohne diese Korrektur würde das rechnerische Ladeziel dann
+     unkontrolliert verfälscht. Dieser Wert erklärt auch die
+     `Ladekorrektur`-Spalte im Log, siehe Kapitel 12.2.
    - Sind gar keine Geräte verfügbar, wird der Zyklus ohne Schreibversuch
      beendet ("Kein Geraet erreichbar").
    - **Entladeziel:** `raw = round((gridPower − setpoint) + sumZen)`,
      gedämpft auf `state.smoothedOutput` → `dischargeTarget`.
-   - **Ladeziel:** `rawCharge = round((gridPower − setpoint) + sumZenReverse)`,
+   - **Ladeziel:** `rawCharge = round((gridPower − setpoint) + sumZenReverse − excessSocLimit1)`,
      unabhängig gedämpft auf `state.smoothedCharge` → `chargeTarget`.
    - **Laden zuerst:** Ist mind. ein Gerät `reverse`-fähig und ist
      `chargeTarget < 0` und entweder bereits am Laden (`sumZenReverse < 0`)
@@ -882,7 +926,8 @@ state.smoothedCharge = state.smoothedCharge + dampingFactor * (rawCharge - state
   Unterschwingen der Regelgröße. Sie wirkt jeweils auf das **rohe**
   Entlade- bzw. Lade-Signal (`raw` aus Netzleistung + Summe **aller**
   verfügbaren Geräte, bzw. `rawCharge` aus Netzleistung + Summe **nur der
-  `reverse:true`**-Geräte), **bevor** das jeweilige Ziel auf die einzelnen
+  `reverse:true`**-Geräte, seit 3.2.0 zusätzlich korrigiert um
+  `excessSocLimit1`, siehe Kapitel 8.1), **bevor** das jeweilige Ziel auf die einzelnen
   Geräte verteilt wird – nicht auf den Ausgabewert eines einzelnen Geräts.
   Ein Gerätewechsel im Konzentrationsmodus oder eine Kapazitätsgrenze eines
   einzelnen Geräts verändert also nicht die Glättung selbst, sondern nur,
@@ -909,10 +954,12 @@ eigenen CONFIG-Felder mehr** und lassen sich nicht mehr direkt einstellen:
   `CONFIG.watchdog = interval × 2.5`. Wer den Watchdog-Zeitraum ändern
   möchte, tut das also indirekt über `interval` (siehe Tabelle Kapitel 4).
 - `httpTimeout` (pro einzelnem HTTP-Call an Geräte/Grid-Meter) ist im Code
-  fest auf `5` Sekunden verdrahtet und taucht daher auch nicht mehr im
-  Start-Banner auf (siehe Kapitel 8.7). Die Signal-/Webhook-Benachrichtigungen
-  nutzen unabhängig davon weiterhin einen eigenen, ebenfalls fest verdrahteten
-  15-Sekunden-Timeout.
+  fest auf `3` Sekunden verdrahtet (Korrektur gegenüber früheren Doku-Ständen,
+  die hier `5` s nannten – im aktuellen 3.2.0-Code steht `timeout: 3`) und
+  taucht daher auch nicht mehr im Start-Banner auf (siehe Kapitel 8.7). Die
+  Signal-/Webhook-Benachrichtigungen nutzen unabhängig davon weiterhin einen
+  eigenen, ebenfalls fest verdrahteten Timeout von `8` Sekunden (ebenfalls
+  korrigiert, vorher fälschlich als 15 s dokumentiert).
 
 Bei `lock()` wird ein Timer über `watchdog` ms gestartet.
 Seine Funktion: Er stellt sicher, dass das Script **auch nach einem hängenden
@@ -926,7 +973,7 @@ starten.
 Da bei mehreren Geräten **sequenziell** gelesen und geschrieben wird (siehe
 8.1 und Kapitel 10), muss `watchdog` den gesamten Zyklus abdecken – Netz
 lesen + alle Geräte lesen + Verteilung + alle Schreibvorgänge. Der fest
-verdrahtete `httpTimeout` von 5 s (pro einzelnem HTTP-Call) ist bewusst
+verdrahtete `httpTimeout` von 3 s (pro einzelnem HTTP-Call) ist bewusst
 deutlich kürzer als der abgeleitete `watchdog` (Faktor 2.5 × `interval`),
 damit jeder Einzel-Call sicher terminiert (erfolgreich oder mit Fehler),
 bevor der Gesamt-Watchdog überhaupt greifen könnte – so bleibt in der Praxis
@@ -948,10 +995,10 @@ Nicht unter 3 Sekunden gehen. Der daraus abgeleitete `watchdog`-Wert
 
 | Anzahl Geräte | Bem. | `interval` (s) | `httpTimeout` (s, fest) | `watchdog` (ms, abgeleitet) |
 |---|---|---|---|---|
-|1||3000|5 (fest)|7500|
-|2||3500|5 (fest)|8750|
-|3|default|4000|5 (fest)|10000|
-|4||4500|5 (fest)|11250|
+|1||3000|3 (fest)|7500|
+|2||3500|3 (fest)|8750|
+|3|default|4000|3 (fest)|10000|
+|4||4500|3 (fest)|11250|
 
 ### 8.4) Fehlerzähler & Benachrichtigung
 
@@ -1081,10 +1128,12 @@ Properties des Zendure-Geräts:
 - `maxSoc` (Script) → `socSet`-Property (Zendure, ×10, z. B. 100 % →
   `1000`)
 
-Ist zusätzlich `CONFIG.immerBypass: true` (Standard) und das jeweilige
-Gerät `reverse: true`, wird `gridReverse: 1` in **demselben**
-`properties/write`-Aufruf mitgeschickt (ein HTTP-Request statt zwei) –
-siehe Kapitel 6d.
+Ist zusätzlich `CONFIG.gridReverseMode` auf `"always1"` oder `"always2"`
+gesetzt, wird `gridReverse` (entsprechend `1` bzw. `2`) in **demselben**
+`properties/write`-Aufruf mitgeschickt (ein HTTP-Request statt zwei) – bei
+`gridReverseMode: "dynamic"` (Standard) wird beim Sync **kein**
+`gridReverse`-Wert mitgeschickt, da dieser Modus `gridReverse` ausschließlich
+zur Laufzeit über `updateGridReverseLock()` steuert. Details siehe Kapitel 6d.
 
 **Laufzeit-Rückmeldung über `socLimit`:** Zusätzlich liest `readDevice()` in
 **jedem** Regelzyklus das vom Gerät selbst zurückgemeldete Feld
@@ -1409,8 +1458,9 @@ flowchart TD
     F --> G{"Mind. 1 Geraet verfuegbar?"}
     G -->|"nein"| G1["Zyklus ueberspringen, unlock"]
     G -->|"ja"| H["Summe Geraete berechnen, dedupliziert nach IP: sumZen (alle verfuegbaren) und sumZenReverse (nur reverse:true)"]
-    H --> I1["Entladeziel: raw = Grid - Setpoint + sumZen, gedaempft -> dischargeTarget"]
-    H --> I2["Ladeziel: rawCharge = Grid - Setpoint + sumZenReverse, unabhaengig gedaempft -> chargeTarget"]
+    H --> H1["updateGridReverseLock(): gridReverse fleet-weit sperren/freigeben (nur bei gridReverseMode=dynamic)"]
+    H1 --> I1["Entladeziel: raw = Grid - Setpoint + sumZen, gedaempft -> dischargeTarget"]
+    H1 --> I2["Ladeziel: rawCharge = Grid - Setpoint + sumZenReverse - excessSocLimit1, unabhaengig gedaempft -> chargeTarget"]
 
     I2 --> L1{"Mind. 1 Geraet mit reverse:true?"}
     L1 -->|"nein"| M2["chargeOutput: alle Geraete 0 W"]
@@ -1513,7 +1563,7 @@ inzwischen neueren Zyklus anzuwenden (siehe Kapitel 8.3/8.1). Damit ist die
 in der Einzelgerät-Version noch offene Einschränkung hier größtenteils
 adressiert – ausgeschlossen ist eine Restunschärfe bei sehr knapp getakteten
 `interval`/`watchdog`-Kombinationen dennoch nicht vollständig. Seit V2.4.4
-ist `httpTimeout` fest auf 5 s verdrahtet und `watchdog` wird automatisch
+ist `httpTimeout` fest auf 3 s verdrahtet und `watchdog` wird automatisch
 als `interval × 2.5` abgeleitet (siehe 8.3) – wer hier zusätzlichen
 Sicherheitsabstand möchte, kann das nur noch indirekt über eine großzügigere
 Wahl von `interval` erreichen.
@@ -1536,7 +1586,7 @@ Wird beim Skriptstart einmal komplett ausgegeben:
 
 ```
 --------------------------------
-Verion 3.0.3
+Verion 3.2.0 (gridReverseMode: dynamic/always1/always2)
 Multi-Device Controller gestartet
 Geraete    : 2
   - [dev0] SF2400Pro (192.168.169.42): Entladen ja, minSoc 10%, maxOutput 2300 W, Laden vom Netz ja (maxInput 2300 W, maxSoc 100%)
@@ -1558,7 +1608,7 @@ Err.Thresh : 5
 Debug      : deaktiviert
 Signal     : aktiviert (WEBHOOK)
 KVS-Feature: deaktiviert (kein Live-Override)
-Bypass immer erlauben: deaktiviert
+gridReverse-Modus: dynamic
 --------------------------------
 ```
 
@@ -1621,7 +1671,7 @@ Bestätigt einen erfolgreichen Schreibvorgang der Zielleistung. `smartMode 0` be
   SF800Pro: gridReverse=2 gesetzt
   SF800Pro: gridReverse=2 fehlgeschlagen
 ```
-Umschaltung der `gridReverse`-Eigenschaft (Netz-Ladefreigabe des Geräts). Wird nur bei `immerBypass: false` und Kapazitätsänderung ausgelöst (siehe Abschnitt 5).
+Umschaltung der `gridReverse`-Eigenschaft (Netz-Ladefreigabe des Geräts). Wird nur bei `gridReverseMode: "dynamic"` und Kapazitätsänderung ausgelöst, zentral geprüft über `updateGridReverseLock()` (siehe Kapitel 6d).
 
 ---
 
