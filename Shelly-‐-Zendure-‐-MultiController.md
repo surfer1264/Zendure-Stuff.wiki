@@ -2007,28 +2007,27 @@ KVS-Validierung im Script selbst, siehe Kapitel 4):
 
 ```yaml
 template:
-  - number:
-      - name: "Zendure Setpoint"
-        unique_id: zdmc_setpoint
-        min: -1000
-        max: 1000
-        step: 10
-        unit_of_measurement: "W"
-        icon: mdi:transmission-tower
-        set_value:
-          - action: rest_command.zdmc_set_setpoint
-            data:
-              value: "{{ value }}"
+- number:
+  - name: "Zendure Setpoint"
+    unique_id: zdmc_setpoint
+    state: "{{ states('input_number.regler_sollwert') | float(0) }}"
+    min: -50
+    max: 50
+    step: 5
+    unit_of_measurement: "W"
+    icon: mdi:transmission-tower
+    set_value:
+      - action: rest_command.zdmc_set_setpoint
+        data:
+          value: "{{ value }}"
+      - action: input_number.set_value
+        target:
+          entity_id: input_number.regler_sollwert
+        data:
+          value: "{{ value }}"
 ```
 
-Die Entity landet als normale Zahlen-/Schieberegler-Karte im Dashboard, ganz
-ohne `input_number`-Helfer und ohne `automation:`-Block. **Hinweis:** Da
-bewusst kein `state`-Template angegeben ist, läuft die Entity im
-optimistischen Modus (Standardverhalten bei fehlendem `state`) – der
-angezeigte Wert ist der zuletzt eingestellte, ohne Rückmeldung, ob der
-Shelly ihn tatsächlich übernommen hat, und ohne Vorbelegung (`initial`)
-direkt nach einem HA-Neustart, bis einmal am Regler gezogen wurde. Der
-zuletzt per KVS gesetzte Wert im Shelly bleibt davon unberührt.
+Die Helfer Entität `input_number.regler_sollwert` persisitiert den Wert. (vorher anlegen). 
 
 **KVS Store im Shelly**
 
