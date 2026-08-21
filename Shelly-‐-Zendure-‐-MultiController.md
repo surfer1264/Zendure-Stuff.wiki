@@ -224,6 +224,11 @@ mem_free: 25200 ist wichtig !!! Dann ist alles gut.
 
 ## 4) Konfiguration
 
+Der Konfigurator: 
+
+[Konfigurator](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Controller/zendure-config-wizard.html)
+
+
 > **Wichtig** Im laufenden Betrieb des Controllers findet KEINE Synchronisation von Einstellugnen mit dem Solarflow statt. Beim Start des Controllers werden lediglich die SOC-Limits einmalig synchroniert. Die Veränderung von Einstellungen auf dem Solarflow (Zendure App) kann den Betrieb des Controllers beeinflussen.
 
 [Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs.js)
