@@ -75,6 +75,13 @@ Zendure-Geräten im lokalen Netz.
     - [12.8) Wertetabellen (Kurzreferenz)](#128-wertetabellen-kurzreferenz)
     - [12.9) Debug](#129-debug)
   - [13) Live-Override der Regelparameter per KVS (z. B. Home Assistant)](#13-live-override-der-regelparameter-per-kvs-z-b-home-assistant)
+    - [13.1) Wofür ist KVS gut?](#131-wofür-ist-kvs-gut)
+    - [13.2) ⚠️ Gefahr: Flash-Verschleiß](#132-️-gefahr-flash-verschleiß)
+    - [13.3) Wie hält die Implementierung Zugriffe gering?](#133-wie-hält-die-implementierung-zugriffe-gering)
+    - [13.4) Live-überschreibbare Werte](#134-live-überschreibbare-werte)
+    - [13.5) Nutzung per Kommandozeile (curl)](#135-nutzung-per-kommandozeile-curl)
+    - [13.6) Nutzung über Home Assistant](#136-nutzung-über-home-assistant)
+    - [13.7) KVS Store im Shelly](#137-kvs-store-im-shelly)
 
 
 
@@ -1783,120 +1790,123 @@ siehe: https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/Scrip
 
 ## 13) Live-Override der Regelparameter per KVS (z. B. Home Assistant)
 
-**KVS = Key-Value Store**
-
-...ist gedacht für User, die Einfluss auf die Regelparameter nehmen wollen, ohne die Shelly Konfiguration im Script erneuern zu müssen, sozusagen "online" "on the fly"
+**KVS = Key-Value-Store** – ein kleiner, eingebauter Speicher im Shelly.
 
 [Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs.js)
 
-Ein globaler Wert plus zwei Werte **pro Gerät** lassen sich **ohne Neustart
-und ohne Code-Änderung** von außen überschreiben – über den eingebauten
-Key-Value-Store (KVS) des Shelly. Das Script liest die passenden Keys zu
-Beginn jedes Zyklus und übernimmt gültige Werte sofort in `CONFIG`; ist KVS
-nicht erreichbar oder ein Key ungültig (außerhalb des Gültigkeitsbereichs),
-bleibt der zuletzt gültige Wert unverändert – die Regelung läuft immer
-unbeeinflusst weiter. 
+### 13.1) Wofür ist KVS gut?
 
-**Zwei zusätzliche Steuerparameter im Script (`CONFIG`, nicht per KVS überschreibbar)**
+Damit lassen sich einzelne Regelparameter **von außen** ändern – z. B. per
+curl-Befehl oder aus Home Assistant –, **während das Script läuft**. Kein
+Neustart, keine Code-Änderung, kein neuer Deploy.
 
-Neben den drei live-überschreibbaren Werten unten gibt es zwei Schalter, die
-das KVS-Feature selbst steuern. Diese werden **nur im Script** (`CONFIG`-Block,
-siehe auch Kapitel 4) gesetzt, nicht per `KVS.Set` von außen:
+Typischer Einsatz: ein Gerät kurzfristig vom Entladen ausschließen, den
+Sollwert nachjustieren, oder die `minSoc`-Grenze eines Geräts live ändern –
+z. B. per Schalter im Home-Assistant-Dashboard.
+
+Ist ein Wert im KVS ungültig oder der KVS nicht erreichbar, bleibt einfach
+der zuletzt gültige Wert stehen – die Regelung läuft immer weiter.
+
+### 13.2) ⚠️ Gefahr: Flash-Verschleiß
+
+> Der KVS liegt im **Flash-Speicher** des Shelly – der verträgt nur eine
+> begrenzte Anzahl an Schreibzyklen. Betroffen sind ausschließlich
+> **Schreibvorgänge** (`KVS.Set`); Lesen schadet dem Flash nicht.
+>
+> **Kritisch wird es, wenn etwas regelmäßig automatisch schreibt** – z. B.
+> sekündlich per Polling oder bei jedem Sensor-Update – statt nur bei
+> echter Bedienung durch dich.
+>
+> **Daher:**
+> - `KVS.Set` nur bei echter Nutzer-Interaktion auslösen (siehe Beispiele
+>   unten), nie zyklisch/automatisch.
+> - `kvsForceReseed` nur kurz auf `true` setzen, einmal neu starten lassen,
+>   danach sofort wieder auf `false` – sonst schreibt jeder künftige
+>   Neustart (Redeploy, Stromausfall, Watchdog) unnötig alle Keys neu.
+> - Feature ungenutzt? `kvsEnabled: false` setzen – dann passiert gar nichts.
+
+### 13.3) Wie hält die Implementierung Zugriffe gering?
+
+**Schreiben (`KVS.Set`):** Das Script selbst schreibt nur **einmal beim
+Start** (Seeding) – und nur für Keys, die noch fehlen. Während des
+laufenden Betriebs schreibt das Script **nie** von sich aus in den KVS.
+Jeder weitere Schreibvorgang kommt ausschließlich von außen (dein
+curl-Aufruf, deine Home-Assistant-Automation).
+
+**Lesen (`KVS.GetMany`):** Das Script liest **nicht** in jedem
+Regelzyklus neu. Es liest nur:
+- einmal beim Start, und
+- danach **ereignisgesteuert**: Der Shelly meldet über einen
+  `Shelly.addStatusHandler` jede Änderung am KVS. Erst dann liest das
+  Script per `KVS.GetMany` neu ein.
+
+Es wird also **kein Polling** betrieben – wie oft gelesen wird, hängt
+allein davon ab, wie oft sich wirklich ein Wert ändert, nicht vom
+Regelintervall.
+
+### 13.4) Live-überschreibbare Werte
+
+| KVS-Key | überschreibt | Gültigkeitsbereich | Besonderheit |
+|---|---|---|---|
+| `zdmc_setpoint` | `CONFIG.setpoint` | -50…50 (W) | – |
+| `zdmc_devN_dischargeAllowed` | `CONFIG.devices[N].dischargeAllowed` | `0` / `1` | – |
+| `zdmc_devN_reverse` | `CONFIG.devices[N].reverse` | `0` / `1` | – |
+| `zdmc_devN_minSoc` | `CONFIG.devices[N].minSoc` | 10…100 (%) | Löst zusätzlich sofort einen Schreibvorgang **am Zendure-Gerät selbst** aus – die Hardware-Schutzgrenze wird live mitaktualisiert. |
+
+`N` = Array-Index des Geräts, siehe `[devN]` im Start-Banner (Kapitel 8.7).
+`hysteresis` und `dampingFactor` bleiben reine `CONFIG`-Werte, nicht per
+KVS überschreibbar.
+
+**Zwei Schalter im Script, die das Feature selbst steuern** (nur im
+`CONFIG`-Block gesetzt, nicht per KVS):
 
 | CONFIG-Parameter | Standard | Wirkung |
 |---|---|---|
-| `kvsEnabled` | `false` | Hauptschalter für das gesamte Feature. `false` (Standard) deaktiviert `KVS.GetMany` pro Zyklus und das Seeding beim Start komplett – alle drei Werte unten sind dann fest auf die CONFIG-Werte eingefroren, ein `KVS.Set` von außen bleibt wirkungslos. Muss explizit auf `true` gesetzt werden, wenn die Live-Overrides (z. B. via Home Assistant) genutzt werden sollen. |
-| `kvsForceReseed` | `false` | Nur relevant bei `kvsEnabled: true`. Steuert das Verhalten beim **Start**: `false` (Standard) befüllt nur fehlende Keys mit den CONFIG-Werten, vorhandene (auch live gesetzte) Werte bleiben unangetastet. `true` überschreibt bei **jedem** Start **alle** Keys mit den aktuellen CONFIG-Werten – z. B. nützlich, um nach einer CONFIG-Änderung einen alten Override gezielt zurückzusetzen. Danach unbedingt wieder auf `false` stellen, siehe Warnhinweis unten. |
+| `kvsEnabled` | `false` | Hauptschalter. `false` deaktiviert das Feature komplett – alle Werte bleiben fest auf CONFIG eingefroren. |
+| `kvsForceReseed` | `false` | Nur bei `kvsEnabled: true` relevant. `true` überschreibt bei **jedem** Start alle Keys mit CONFIG – siehe Warnhinweis oben. |
 
-**Die drei live-überschreibbaren Werte:**
+### 13.5) Nutzung per Kommandozeile (curl)
 
-| KVS-Key | überschreibt | Gültigkeitsbereich |
-|---|---|---|
-| `zdmc_setpoint` | `CONFIG.setpoint` | -50 ...50 (W) |
-| `zdmc_devN_dischargeAllowed` | `CONFIG.devices[N].dischargeAllowed` | `0` oder `1` – `N` = Array-Index des Geräts (siehe `[devN]` im Start-Banner, Kapitel 8.7). Ein Key pro Gerät, z. B. `zdmc_dev0_dischargeAllowed`, `zdmc_dev1_dischargeAllowed`, ... |
-| `zdmc_devN_reverse` | `CONFIG.devices[N].reverse` | `0` oder `1` – `N` = Array-Index des Geräts (siehe `[devN]` im Start-Banner, Kapitel 8.7). Ein Key pro Gerät, z. B. `zdmc_dev0_reverse`, `zdmc_dev1_reverse`, ... |
-
-`hysteresis` und `dampingFactor` sind reine `CONFIG`-Werte und aktuell
-**nicht** per KVS überschreibbar.
-
-> ⚠️ **Warnhinweis: Schreibvorgänge in den KVS-Speicher des Shelly**
->
-> Der KVS ist **Flash-gestützt** – der interne Speicherchip des Shelly
-> verträgt nur eine begrenzte Anzahl an Schreibzyklen. Das betrifft
-> ausschließlich **Schreibvorgänge** (`KVS.Set`), **nicht** Lesevorgänge:
->
-> - **Lesen** (`KVS.GetMany`) passiert **jeden Zyklus** (alle paar Sekunden)
->   – das belastet den Flash-Speicher **nicht**.
-> - **Geschrieben** wird vom Script selbst nur **einmal beim Start**
->   (Seeding, siehe Kapitel 4/8.6): normalerweise nur für tatsächlich
->   fehlende Keys, bei `kvsForceReseed: true` dagegen bei **jedem** Neustart
->   für **alle** Keys neu.
-> - Der eigentliche Verschleiß entsteht durch **externe** Schreibvorgänge,
->   z. B. aus Home Assistant. Gelegentliche, bewusste Bedienung (Klick auf
->   einen Switch/Regler) ist unkritisch – problematisch wird es erst, wenn
->   eine Automation **regelmäßig** (z. B. sekündlich per Polling oder bei
->   jedem Sensor-Update) automatisch schreibt, statt nur bei tatsächlicher
->   Nutzer-Interaktion.
->
-> **Empfehlungen:**
-> - `kvsForceReseed` nur kurzzeitig auf `true` setzen, einmal neu starten
->   lassen, danach **wieder auf `false`** zurückstellen – sonst schreibt
->   **jeder** künftige Neustart (Redeploy, Stromausfall, Watchdog-Reset, ...)
->   unnötig alle Keys neu.
-> - Home-Assistant-Automationen so bauen, dass `KVS.Set` nur bei
->   tatsächlicher Nutzer-Interaktion feuert (siehe Beispiele unten,
->   optimistische `switch`/`number`-Entities) – nicht zyklisch/gepollt.
-> - Wird das Feature gar nicht genutzt: `kvsEnabled: false` setzen (siehe
->   oben) – dann entfällt auch der lesende Aufruf pro Zyklus vollständig.
->
-> Unabhängig davon gilt: Die Werte im KVS bleiben auch bei gestopptem
-> Script erhalten. Ein normaler Neustart (`kvsForceReseed: false`)
-> überschreibt sie **nicht** – sie bilden weiterhin die Grundlage der
-> Regelung.
-
-**Anwendungsbeispiel 1: Sollwert per curl setzen**
-
-Ganz ohne Home Assistant testbar, direkt im LAN gegen die Shelly-eigene
-RPC-API:
+Direkt im LAN gegen die Shelly-eigene RPC-API, ganz ohne Home Assistant:
 
 ```bash
-curl -X POST "http://<shelly-ip>/rpc/KVS.Set" \
-  -H "Content-Type: application/json" \
+# Sollwert setzen
+curl -X POST "http://<shelly-ip>/rpc/KVS.Set" -H "Content-Type: application/json" \
   -d '{"key":"zdmc_setpoint","value":-50}'
+
+# Geraet 1: Entladen sperren / wieder freigeben
+curl -X POST "http://<shelly-ip>/rpc/KVS.Set" -H "Content-Type: application/json" \
+  -d '{"key":"zdmc_dev1_dischargeAllowed","value":0}'
+curl -X POST "http://<shelly-ip>/rpc/KVS.Set" -H "Content-Type: application/json" \
+  -d '{"key":"zdmc_dev1_dischargeAllowed","value":1}'
+
+# Geraet 1: Laden vom Netz erlauben / sperren
+curl -X POST "http://<shelly-ip>/rpc/KVS.Set" -H "Content-Type: application/json" \
+  -d '{"key":"zdmc_dev1_reverse","value":1}'
+curl -X POST "http://<shelly-ip>/rpc/KVS.Set" -H "Content-Type: application/json" \
+  -d '{"key":"zdmc_dev1_reverse","value":0}'
+
+# Geraet 1: minSoc auf 25% setzen
+curl -X POST "http://<shelly-ip>/rpc/KVS.Set" -H "Content-Type: application/json" \
+  -d '{"key":"zdmc_dev1_minSoc","value":25}'
 ```
 
-Kontrolle, ob der Wert angekommen ist:
+Kontrolle, ob ein Wert angekommen ist:
 
 ```bash
 curl "http://<shelly-ip>/rpc/KVS.Get?key=zdmc_setpoint"
 ```
 
-Spätestens im nächsten Regelzyklus wird der neue Sollwert übernommen
-(sichtbar auch im Shelly-Log).
+Spätestens im nächsten Regelzyklus wird der neue Wert übernommen (sichtbar
+auch im Shelly-Log).
 
-**Anwendungsbeispiel 1b: Ein Gerät gezielt vom Entladen ausschließen**
+### 13.6) Nutzung über Home Assistant
 
-Den Array-Index `N` des gewünschten Geräts vorher im Start-Banner ablesen
-(`[devN]`-Präfix vor dem Label, Kapitel 8.7). Beispiel: Gerät mit Index `1`
-(z. B. "SF800") soll nicht mehr entladen, aber weiter laden dürfen:
+Zwei Bausteine reichen: ein `rest_command` (schickt den `KVS.Set`-Aufruf)
+plus eine `switch`- oder `number`-Template-Entity (löst ihn bei Bedienung
+aus). Kein Helfer, keine Automation nötig.
 
-```bash
-curl -X POST "http://<shelly-ip>/rpc/KVS.Set" \
-  -H "Content-Type: application/json" \
-  -d '{"key":"zdmc_dev1_dischargeAllowed","value":0}'
-```
-
-Wieder freigeben:
-
-```bash
-curl -X POST "http://<shelly-ip>/rpc/KVS.Set" \
-  -H "Content-Type: application/json" \
-  -d '{"key":"zdmc_dev1_dischargeAllowed","value":1}'
-```
-
-**In Home Assistant** eignet sich dafür ein `rest_command` + `switch`
-(Top-Level-Key `template:`) Duo – ohne separaten Helfer und ohne Automation,
-da der Switch selbst den Aufruf in `turn_on`/`turn_off` auslöst:
+**Beispiel: Schalter für `dischargeAllowed` (Gerät 1)**
 
 ```yaml
 rest_command:
@@ -1912,81 +1922,16 @@ template:
         unique_id: zdmc_dev1_discharge_allowed
         turn_on:
           - action: rest_command.zdmc_set_dev1_discharge_allowed
-            data:
-              value: 1
+            data: { value: 1 }
         turn_off:
           - action: rest_command.zdmc_set_dev1_discharge_allowed
-            data:
-              value: 0
+            data: { value: 0 }
 ```
 
-Den Switch als normale Schalter-/Button-Karte ins Dashboard legen – ein
-Klick löst sofort den KVS-Aufruf aus, keine zusätzliche Automation nötig.
-Für weitere Geräte das Duo duplizieren und `dev1`/`SF800` durch den
-jeweiligen Index/Namen ersetzen (Key, `rest_command`-Name und Switch-Entity
-konsistent halten). **Hinweis:** Da bewusst kein `state`-Template angegeben
-ist, läuft der Switch optimistisch (Standardverhalten bei fehlendem
-`state`) – er zeigt an, was zuletzt geklickt wurde, ohne Rückmeldung, ob
-der Shelly den Wert tatsächlich übernommen hat.
+Bewusst kein `state`-Template: Der Schalter läuft optimistisch – er zeigt,
+was zuletzt geklickt wurde, ohne Rückmeldung vom Shelly.
 
-**Anwendungsbeispiel 1c: Laden vom Netz (`reverse`) für ein Gerät umschalten**
-
-Funktioniert analog zu 1b, nur mit `zdmc_devN_reverse` statt
-`zdmc_devN_dischargeAllowed`. Beispiel: Gerät mit Index `1` (z. B. "SF800")
-soll zusätzlich gezielt aus dem Netz laden dürfen:
-
-```bash
-curl -X POST "http://<shelly-ip>/rpc/KVS.Set" \
-  -H "Content-Type: application/json" \
-  -d '{"key":"zdmc_dev1_reverse","value":1}'
-```
-
-Wieder sperren:
-
-```bash
-curl -X POST "http://<shelly-ip>/rpc/KVS.Set" \
-  -H "Content-Type: application/json" \
-  -d '{"key":"zdmc_dev1_reverse","value":0}'
-```
-
-**In Home Assistant** dasselbe `rest_command` + `switch`-Duo wie in 1b,
-nur mit eigenem Key/Namen:
-
-```yaml
-rest_command:
-  zdmc_set_dev1_reverse:
-    url: "http://<shelly-ip>/rpc/KVS.Set"
-    method: POST
-    content_type: "application/json"
-    payload: '{"key":"zdmc_dev1_reverse","value":{{ value }}}'
-
-template:
-  - switch:
-      - name: "Zendure SF800 Laden vom Netz erlaubt"
-        unique_id: zdmc_dev1_reverse
-        turn_on:
-          - action: rest_command.zdmc_set_dev1_reverse
-            data:
-              value: 1
-        turn_off:
-          - action: rest_command.zdmc_set_dev1_reverse
-            data:
-              value: 0
-```
-
-Auch hier gilt: optimistischer Switch (kein `state`-Template), Hinweise wie
-in Beispiel 1b.
-
-**Anwendungsbeispiel 2: Home Assistant**
-
-Wie in Beispiel 1b: kein separater Helfer und keine Automation nötig. Die
-globale Regelgröße `setpoint` bekommt eine `number`-Template-Entity, die den
-passenden `rest_command` direkt in ihrer eigenen `set_value`-Aktion aufruft.
-Die beiden Geräte-Schalter `dischargeAllowed` und `reverse` sind boolesch
-und daher über `switch`-Entities abgedeckt (Beispiel 1b/1c).
-
-1️⃣ `rest_command` anlegen (in `configuration.yaml`, Top-Level-Key
-`rest_command:`):
+**Beispiel: Zahlenfeld für `setpoint`**
 
 ```yaml
 rest_command:
@@ -1995,40 +1940,34 @@ rest_command:
     method: POST
     content_type: "application/json"
     payload: '{"key":"zdmc_setpoint","value":{{ value }}}'
-```
 
-`value` ist dabei kein Zufallsname – `rest_command` reicht jedes zusätzliche
-Datenfeld aus dem Aktionsaufruf 1:1 als Template-Variable in den `payload`
-durch (siehe Schritt 2, `data: value: ...`).
-
-2️⃣ `number`-Template-Entity anlegen (Top-Level-Key `template:`), mit
-sinnvollen Slider-Grenzen (die eigentliche Absicherung bleibt aber die
-KVS-Validierung im Script selbst, siehe Kapitel 4):
-
-```yaml
 template:
-- number:
-  - name: "Zendure Setpoint"
-    unique_id: zdmc_setpoint
-    state: "{{ states('input_number.regler_sollwert') | float(0) }}"
-    min: -50
-    max: 50
-    step: 5
-    unit_of_measurement: "W"
-    icon: mdi:transmission-tower
-    set_value:
-      - action: rest_command.zdmc_set_setpoint
-        data:
-          value: "{{ value }}"
-      - action: input_number.set_value
-        target:
-          entity_id: input_number.regler_sollwert
-        data:
-          value: "{{ value }}"
+  - number:
+      - name: "Zendure Setpoint"
+        unique_id: zdmc_setpoint
+        state: "{{ states('input_number.regler_sollwert') | float(0) }}"
+        min: -50
+        max: 50
+        step: 5
+        unit_of_measurement: "W"
+        set_value:
+          - action: rest_command.zdmc_set_setpoint
+            data: { value: "{{ value }}" }
+          - action: input_number.set_value
+            target: { entity_id: input_number.regler_sollwert }
+            data: { value: "{{ value }}" }
 ```
 
-Die Helfer Entität `input_number.regler_sollwert` persisitiert den Wert. (vorher anlegen). 
+`input_number.regler_sollwert` vorher als Helfer anlegen – er speichert
+den zuletzt gesetzten Wert dauerhaft.
 
-**KVS Store im Shelly**
+**Weitere Parameter genauso, nur Key/Grenzen anpassen:**
+
+| Parameter | KVS-Key | Entity-Typ | Grenzen |
+|---|---|---|---|
+| Laden vom Netz | `zdmc_devN_reverse` | `switch` (wie oben) | `0` / `1` |
+| minSoc | `zdmc_devN_minSoc` | `number` (wie oben) | `min: 10`, `max: 100`, `step: 5`, `%` |
+
+### 13.7) KVS Store im Shelly
 
 ![alt text](image.png)
