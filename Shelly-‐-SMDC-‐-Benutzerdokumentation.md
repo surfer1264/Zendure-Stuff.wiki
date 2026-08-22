@@ -10,7 +10,7 @@
 
 Stell dir vor, du hast einen Stromzähler und einen oder mehrere Zendure-Speicher zuhause. Der Controller schaut sich **laufend an**, wie viel Strom dein Haus gerade vom Netz bezieht oder ins Netz einspeist – und steuert deine Zendure-Geräte automatisch so, dass **möglichst wenig Strom** teuer eingekauft oder ungenutzt ins Netz abgegeben wird.
 
-- Er lädt deine Speicher, wenn Überschuss da ist (z. B. Solarstrom oder günstiger Netzstrom, falls du das erlaubst).
+- Er lädt deine Speicher, wenn Überschuss da ist (z. B. Solarstrom von der Dachanlage oder anderen Speichern, falls du das erlaubst).
 - Er entlädt deine Speicher, wenn dein Haus gerade Strom braucht.
 - Hast du **mehrere** Geräte, verteilt er die Arbeit automatisch fair unter ihnen – bei kleinem Bedarf nutzt er nur eins (schont die Akkus), bei großem Bedarf alle gemeinsam.
 - Alles läuft **lokal auf einem kleinen Shelly-Gerät** – ohne Cloud, ohne Internet, ohne App. Funktioniert also auch, wenn dein Internet mal ausfällt.
