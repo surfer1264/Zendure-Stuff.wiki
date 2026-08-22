@@ -1,4 +1,4 @@
-# Zendure Multi-Device Controller – Kurzanleitung für Nutzer
+# Shelly Multi-Device Controller – Kurzanleitung für Nutzer
 
 > Diese Anleitung ist die **schlanke, verständliche Kurzversion** der vollständigen technischen Dokumentation. Sie erklärt, was der Controller tut, wie du ihn einrichtest und wie du die wichtigsten Alltagsfragen selbst beantwortest – ohne Technik-Details, die du im Alltag nicht brauchst.
 >
