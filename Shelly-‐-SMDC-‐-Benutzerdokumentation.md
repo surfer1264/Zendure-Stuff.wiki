@@ -39,7 +39,7 @@ Stell dir vor, du hast einen Stromzähler und einen oder mehrere Zendure-Speiche
 Lade das Script herunter (Link siehe unten, GitHub-Projekt) und öffne es in einem Text-Editor. Optional gibt es auch einen [Konfigurationsassistenten im Browser](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Controller/zendure-config-wizard.html), der dir beim Ausfüllen hilft.
 
 ### Schritt 2 – Dein(e) Zendure-Gerät(e) eintragen
-Mit dem [Konfigurationsassistenten im Browser](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Controller/zendure-config-wizard.html) hast DU schon alles wesentliche erledigt. Du kannst Schritt 2 überspringen.
+Mit dem [Konfigurationsassistenten im Browser](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Controller/zendure-config-wizard.html) hast Du schon alles Wesentliche erledigt. Du kannst Schritt 2 und 3 überspringen.
 
 Ganz oben im Script findest du für jedes Gerät einen Block wie diesen – hier trägst du deine eigenen Werte ein:
 
