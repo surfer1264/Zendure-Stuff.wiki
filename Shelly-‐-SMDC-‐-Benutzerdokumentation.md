@@ -92,6 +92,10 @@ Bei `"http_json"` rufst du die angegebene Adresse einmal im Browser auf, suchst 
 ### Schritt 4 – Hochladen und starten
 Lade das Script über die Shelly-Weboberfläche (Bereich "Scripts") hoch, speichere und starte es. Der Controller synchronisiert beim ersten Start einmalig deine `minSoc`/`maxSoc`-Werte mit den Geräten und beginnt danach automatisch mit der Regelung – standardmäßig alle 4 Sekunden ein neuer Regelzyklus.
 
+>**Achtung**
+> "Es kann nur einen geben"
+> HEMS ausschalten, kein zHA, keinen anderen Regler
+
 ⭐ **Das reicht für den Start.** Alle weiteren Einstellungen (siehe Tabelle in der Vollversion) sind sinnvoll voreingestellt und lassen sich später bei Bedarf feinjustieren.
 
 ---
