@@ -36,9 +36,11 @@ Stell dir vor, du hast einen Stromzähler und einen oder mehrere Zendure-Speiche
 ## 3) Einrichtung in 4 Schritten
 
 ### Schritt 1 – Script besorgen
-Lade das Script herunter (Link siehe oben, GitHub-Projekt) und öffne es in einem Text-Editor. Optional gibt es auch einen [Konfigurationsassistenten im Browser](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Controller/zendure-config-wizard.html), der dir beim Ausfüllen hilft.
+Lade das Script herunter (Link siehe unten, GitHub-Projekt) und öffne es in einem Text-Editor. Optional gibt es auch einen [Konfigurationsassistenten im Browser](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Controller/zendure-config-wizard.html), der dir beim Ausfüllen hilft.
 
 ### Schritt 2 – Dein(e) Zendure-Gerät(e) eintragen
+Mit dem [Konfigurationsassistenten im Browser](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Controller/zendure-config-wizard.html) hast DU schon alles wesentliche erledigt. Du kannst Schritt 2 überspringen.
+
 Ganz oben im Script findest du für jedes Gerät einen Block wie diesen – hier trägst du deine eigenen Werte ein:
 
 ```js
@@ -198,3 +200,6 @@ FEHLER (<Gerät>/connect): Geraet nicht erreichbar - aufeinanderfolgende Fehler:
 - 🛠️ [Konfigurationsassistent](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Controller/zendure-config-wizard.html)
 - 💬 Fragen & Austausch: [GitHub Discussions](https://github.com/surfer1264/Zendure-Stuff/discussions)
 - 🐛 Probleme melden: [GitHub Issues](https://github.com/surfer1264/Zendure-Stuff/issues)
+- [bis Version 3.x.x Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs.js)
+- [ab Version 4.x.x Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs_mini.js) Minifyer eingesetzt
+
