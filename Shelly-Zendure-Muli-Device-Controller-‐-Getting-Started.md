@@ -1,17 +1,22 @@
 # Getting Started – in 10 Minuten startklar
 
 Diese Kurzanleitung deckt nur das ab, was für einen **funktionierenden ersten
-Lauf** nötig ist. Alles Weitere (mehrere Geräte, Signal-/WhatsApp-Meldungen, 
-KVS-Live-Override, Debug, Feinabstimmung) ist bewusst ausgeklammert und wird
+Lauf** nötig ist. 
+Einen perfekten EINstieg erhälst Du hier 
+[Benutzerdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-SMDC-‐-Benutzerdokumentation)
+
+Alles Weitere (mehrere Geräte, Signal-/WhatsApp-Meldungen, KVS-Live-Override, Debug, Feinabstimmung) ist bewusst ausgeklammert und wird
 in der [Gesamtdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController)
 verlinkt.
+
+
 
 ---
 
 ## Checkliste, bevor du anfängst (~1 Min)
 
 - [ ] Shelly Gen2/3/4 mit Script-Engine vorhanden [Kapitel 3](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#3-voraussetzungen)
-- [ ] Zendure-Gerät(e) im selben LAN, feste IP-Adresse bekannt
+- [ ] Zendure-Gerät(e) im selben LAN, feste IP-Adresse bekannt, nur zenSDK fähige Geräte (ab SF800)
 - [ ] **Wichtig:** Zendure-Gerät(e) in der Zendure-App aus dem **HEMS**
       (Home Energy Management System) entfernt – sonst sendet die Cloud
       parallel eigene Steuerbefehle und kollidiert mit dem Script
@@ -22,38 +27,30 @@ verlinkt.
 
 ## Schritt 1 – Script installieren (~2 Min)
 
-1. [Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs.js)
-2. Im Shelly Web-UI: **Scripts → Add Script**
-3. Code einfügen, **Save**
-4. Noch **nicht** starten – erst nach Schritt 2.
+1. [bis Version 3.x.x Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs.js)
+2. [ab Version 4.x.x Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs_mini.js) Minifyer eingesetzt
+3. Im Shelly Web-UI: **Scripts → Add Script**
+4. Code einfügen, **Save**
+5. Noch **nicht** starten – erst nach Schritt 2.
 
 ---
 
 ## Schritt 2 – Minimalkonfiguration (~5 Min)
+
+Der Konfigurator hilft zur Ersteinrichtung (Empfehlung). Weiter dann mit Schritt 3,
+
+[Konfigurator](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Controller/zendure-config-wizard.html)
+
+
 
 ### 2a) Geräteblock
 
 Vollständiger Geräteeintrag (ein Feld pro Zeile, Kommentar dahinter) – pro
 Zendure-Gerät ein solcher Block in `CONFIG.devices[]`:
 
-```js
-   {
-      ip: "192.168.178.xxx",    // Zendure IP address
-      label: "SF2400",          // short name, used in logs/messages
-
-      minSoc: 18,               // no discharge below this SOC (%)
-      maxSoc: 100,               // no charging from grid at/above this SOC (%)
-      dischargeAllowed: true,   // may this device discharge/export at all? (KVS-live-overridable)
-      reverse: true,            // may this device charge from the grid? (KVS-live-overridable)
-      maxInputPower: 2400,       // max charge power from grid (W)
-      maxOutput: 800,          // max discharge/export power (W)
-      
-      dryRun: false              // only simulation; true = read + calculate only, never write
-   },
-```
-
 Für den ersten Lauf reicht es, `ip` korrekt zu setzen – die übrigen Werte
-oben sind bereits sinnvolle, geräte-typische Startwerte. Mehrere Geräte:
+oben sind bereits sinnvolle, geräte-typische Startwerte. 
+Mehrere Geräte:
 Block kopieren, mit Komma trennen [Kapitel 4b](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#4b-mehrere-solarflow-geräte-einpflegen).
 
 ### 2b) Smartmeter
