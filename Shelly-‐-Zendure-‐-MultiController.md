@@ -299,11 +299,11 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | **Verteil-Schwellen** | `discharge.concentrateBelow` / `discharge.spreadAbove` | `600` / `800` W | Schwellen für die Umschaltung zwischen einem Gerät (Konzentration) und allen Geräten (Verteilung) beim Entladen – siehe Kapitel 7. |
 | | `charge.concentrateBelow` / `charge.spreadAbove` | `600` / `800` W |  Schwellen für die Umschaltung zwischen einem Gerät (Konzentration) und allen Geräten (Verteilung) beim Laden  |
 | | `concentrateHoldMinutes` | `3` min | Zeitlich gekoppelte Hysterese **nur** für den Wechsel von Verteil- auf Konzentrationsmodus (`spread`→`single`): Der Zielwert muss ununterbrochen (mit Einfrieren in der Totzone zwischen den Schwellen) für diese Zeit unter `concentrateBelow` bleiben, bevor gewechselt wird. Gilt gemeinsam für `discharge` und `charge`. Wird beim Start in Zyklen umgerechnet (`CONCENTRATE_HOLD_CYCLES = concentrateHoldMinutes × 60000 / interval`, siehe Kapitel 8.8). Der umgekehrte Wechsel (`single`→`spread`) bleibt davon unberührt und weiterhin sofort. |
-| **SoC Ausgleich** | `rebalance.socMargin` | `10` Prozentpunkte | Nötiger Gewichts-Vorsprung eines anderen Geräts gegenüber dem aktuell aktiven Gerät im Konzentrationsmodus, damit ein Wechsel ausgelöst wird. **Hinweis:** Dies ist das *einzige* `rebalance`-Feld – ein `holdMinutes`-Parameter existiert im `CONFIG`-Objekt nicht. Der Wechsel erfolgt **sofort**, sobald der Vorsprung erreicht ist, siehe Kapitel 6c und 8.5. |
-| **Netzladen** (global) | `reverseStartupPower` | `30` W | Mindest-Ladebedarf (aggregiert über alle `reverse:true`-Geräte, systemweit bezogen auf das seit V2.3.1 getrennt berechnete Ladeziel, siehe Kapitel 8.1/8.2), ab dem das Laden vom Netz überhaupt erst gestartet wird – Totzone gegen unnötiges Anspringen. |
-| | `reverseStopPower` | `10` W | Bedarfs-/Leistungsschwelle, unterhalb derer das Laden wieder gestoppt wird (muss ≤ `reverseStartupPower` sein – wird beim Start automatisch korrigiert). |
+| **SoC Ausgleich** | `rebalance.socMargin` | `5` Prozentpunkte | Nötiger Gewichts-Vorsprung eines anderen Geräts gegenüber dem aktuell aktiven Gerät im Konzentrationsmodus, damit ein Wechsel ausgelöst wird. **Hinweis:** Dies ist das *einzige* `rebalance`-Feld – ein `holdMinutes`-Parameter existiert im `CONFIG`-Objekt nicht. Der Wechsel erfolgt **sofort**, sobald der Vorsprung erreicht ist, siehe Kapitel 6c und 8.5. |
+| **Netzladen** (global) | `reverseStartupPower` | `35` W | Mindest-Ladebedarf (aggregiert über alle `reverse:true`-Geräte, systemweit bezogen auf das seit V2.3.1 getrennt berechnete Ladeziel, siehe Kapitel 8.1/8.2), ab dem das Laden vom Netz überhaupt erst gestartet wird – Totzone gegen unnötiges Anspringen. |
+| | `reverseStopPower` | `15` W | Bedarfs-/Leistungsschwelle, unterhalb derer das Laden wieder gestoppt wird (muss ≤ `reverseStartupPower` sein – wird beim Start automatisch korrigiert). |
 | **GridReverse** (Hub-Schalter, siehe Kapitel 6d) | `gridReverseMode` | `"dynamic"` | Hauptschalter für die Hub-seitige `gridReverse`-Steuerung, seit 3.2.0 ein String-Enum statt eines Booleans (ersetzt das frühere `immerBypass`). `"dynamic"` (Standard) = das Script schaltet `gridReverse` zur Laufzeit aktiv zwischen `1` (erlaubt) und `2` (gesperrt) um, abhängig vom Ladezustand aller `reverse:true`-Geräte, geprüft **einmal pro Zyklus** über `updateGridReverseLock()`. `"always1"` = Feature effektiv deaktiviert, `gridReverse` wird beim Start einmalig auf `1` (erlaubt) gesetzt – zusammen mit dem SoC-Sync, siehe Kapitel 8.6 – und danach nie wieder verändert. `"always2"` = Gegenstück: `gridReverse` wird beim Start einmalig auf `2` (gesperrt) gesetzt und danach nie wieder verändert. Details siehe Kapitel 6d. |
-| | `chargeResetMargin` | `5` Prozentpunkte | Nur wirksam bei `gridReverseMode: "dynamic"`. Hysterese-Abstand unterhalb `maxSoc`: Mindestens ein `reverse:true`-Gerät muss diesen Abstand unterschreiten, damit eine zuvor gesetzte `gridReverse`-Sperre (`2`) wieder auf `1` zurückgesetzt wird. Verhindert wiederholtes Umschalten bei einem SOC, der knapp um `maxSoc` pendelt. Details siehe Kapitel 6d. |
+| | `chargeResetMargin` | `10` Prozentpunkte | Nur wirksam bei `gridReverseMode: "dynamic"`. Hysterese-Abstand unterhalb `maxSoc`: Mindestens ein `reverse:true`-Gerät muss diesen Abstand unterschreiten, damit eine zuvor gesetzte `gridReverse`-Sperre (`2`) wieder auf `1` zurückgesetzt wird. Verhindert wiederholtes Umschalten bei einem SOC, der knapp um `maxSoc` pendelt. Details siehe Kapitel 6d. |
 | **Entladen** (global) | `dischargeStartupPower` | `35` W | Mindest-Entladebedarf (aggregiert über alle verfügbaren Geräte, systemweit bezogen auf das seit V2.3.1 getrennt berechnete Entladeziel, siehe Kapitel 8.1/8.2), ab dem das Entladen überhaupt erst gestartet wird – Pendant zu `reverseStartupPower`, aber für die Entladerichtung. Wirkt **einmalig auf Aggregatebene** in `calculate()`, nicht pro Geräteanteil. Ersetzt das frühere pro-Geräte `minOutput`. Details und Beispiel siehe Kapitel 8.9. |
 | | `dischargeStopPower` | `15` W | Leistungsschwelle **pro Gerät/Geräteanteil**, unterhalb derer dieses Gerät auf 0 W gesetzt wird (muss < `dischargeStartupPower` sein – wird beim Start automatisch korrigiert). Gilt sowohl im Konzentrations- als auch im Verteilmodus, für jedes Gerät einzeln. |
 | **AC-Richtungswechsel** (global) | `directionChangeHoldCycles` | `2` Zyklen | Anzahl aufeinanderfolgender Regelzyklen, für die ein angeforderter Richtungswechsel (`acMode`, Laden↔Entladen) an einem Gerät zunächst zurückgehalten wird, bevor er tatsächlich ausgeführt wird. Während der Zurückhaltung wird das Gerät auf Standby gesetzt (`acMode 1`, 0 W) statt sofort umzuschalten. Der Zähler läuft nur so lange, wie durchgehend ein Wechsel angefordert wird – kehrt der Zielwert zwischenzeitlich auf 0 W zurück oder stimmt die angeforderte Richtung wieder mit der zuletzt tatsächlich geschriebenen Richtung überein, wird der Zähler zurückgesetzt. `0` = Feature deaktiviert. Details und Beispiel siehe Kapitel 8.11. |
@@ -330,7 +330,7 @@ Die Regel in folgender Tabelle beschreibt den gültigen Wertebereich. Wird dageg
 
 | Parameter | Regel | Korrektur bei Verstoß |
 |---|---|---|
-| `interval` | ≥ 2500 ms | auf `2500` gesetzt |
+| `interval` | ≥ 3000 ms | auf `3000` gesetzt |
 | `dampingFactor` | zwischen `0.1` und `1` | auf `0.1` bzw. `1` gesetzt |
 | `concentrateBelow` (discharge/charge) | ≥ `35` | auf `35` gesetzt |
 | `spreadAbove` (discharge/charge) | ≥ `50` | auf `50` gesetzt |
@@ -339,9 +339,12 @@ Die Regel in folgender Tabelle beschreibt den gültigen Wertebereich. Wird dageg
 | `dischargeStopPower` | ≥ `0` | auf `0` gesetzt |
 | `dischargeStartupPower` vs. `dischargeStopPower` | `dischargeStartupPower` > `dischargeStopPower` | `dischargeStartupPower = dischargeStopPower + 10` |
 | `directionChangeHoldCycles` | zwischen `0` und `20` | auf `0` bzw. `20` gesetzt |
-|`setpoint` | -50 < `setpoint `< 50 | -50 = `setpoint `= 50|
-|`hysterese` |  5 < `hysterese `< 50 | 5 = `hysterese `= 50|
-|`socMargin` |  3 < `socMargin `< 25 | 3 = `socMargin `= 25|
+|`setpoint` | -40 < `setpoint `< 40 | -40 = `setpoint `= 40|
+|`hysterese` |  5 < `hysterese `< 40 | 5 = `hysterese `= 40|
+|`socMargin` |  5 < `socMargin `< 25 | 5 = `socMargin `= 25|
+|`minSoc` |  10 < `minSoc `< 100 | 10 = `minSoc`= 100|
+|`chargeResetMargin` |  10 < `chargeResetMargin` < 25 | 10 = `chargeResetMargin`= 25|
+
 
 **Kein eigenes Logging:** Der Validierungsblock selbst gibt keine
 Korrektur-Meldungen aus – die jeweils gültigen Endwerte sind ohnehin im
