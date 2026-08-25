@@ -85,7 +85,7 @@ Der Controller braucht einen laufenden Netz-Messwert. Trage dazu bei `gridSource
 | einen **separaten** Shelly Pro 3EM im Netzwerk als Zähler nutzt | `"remote"` (zusätzlich `gridSourceIp` eintragen) |
 | einen anderen Zähler nutzt (z. B. Zendure Smart Meter, Tasmota, …) | `"http_json"` (zusätzlich `gridSourceUrl` und `gridSourceField` eintragen) |
 
-Bei `"http_json"` rufst du die angegebene Adresse einmal im Browser auf, suchst dort das Feld mit der Gesamtleistung (z. B. `total_power`) und trägst dessen Namen bei `gridSourceField` ein.
+Bei `"http_json"` rufst du die angegebene Adresse einmal im Browser auf, suchst dort das Feld mit der Gesamtleistung (z. B. `total_power`) und trägst dessen Namen bei `gridSourceField` ein. **Achtung:** bei geschachtelten JSON-Strukturen (mehrere öffnende geschweifte Klammern), siehe Kapitel 5.1 für ein konkretes Beispiel (Tasmota).
 
 **Vorzeichen prüfen:** Schalte kurz einen größeren Verbraucher ein und schau im Log nach, ob der angezeigte Netzwert **positiver** wird (Bezug steigt). Wird er stattdessen negativer, setze `gridSourceInvert: true`.
 
