@@ -207,3 +207,9 @@ FEHLER (<Gerät>/connect): Geraet nicht erreichbar - aufeinanderfolgende Fehler:
 - [bis Version 3.x.x Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs.js)
 - [ab Version 4.x.x Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs_mini.js) Minifyer eingesetzt
 
+## 9) Live Erfahrungen
+
+- https://github.com/surfer1264/Zendure-Stuff/wiki/Auswertung_3sun_20260811
+- https://github.com/surfer1264/Zendure-Stuff/wiki/Auswertung_zenrix_20260808
+- https://github.com/surfer1264/Zendure-Stuff/wiki/Auswertung_zenrix_20260810
+- https://github.com/surfer1264/Zendure-Stuff/wiki/Auswertung_surfer1264_20260826
