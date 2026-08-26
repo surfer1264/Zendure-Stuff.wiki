@@ -115,7 +115,8 @@ IST-Leistung beider Geräte über den gesamten Log-Zeitraum (positiv = Entladen/
 
 ## 4) SoC-Verlauf je Gerät
 
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/06951466-c074-4b56-9664-c891a7818f6f" />
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/50772ff3-6ccb-4892-a81c-f5a146226751" />
+
 
 | Gerät | Start | Minimum | Maximum | Ende |
 |---|---|---|---|---|
