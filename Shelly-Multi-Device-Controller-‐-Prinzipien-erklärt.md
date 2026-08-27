@@ -3,7 +3,7 @@ Der Shelly Multi Device Controller (**SMDC**) folgt folgenden Designprinzipien, 
 - Stabilität
 - Nulleinspeisung
 - Effizienz
-
+- Erhalt der Leistungsfähigkeit des Gesamtsystems
 
 
 ## 1️⃣ Stabilität
