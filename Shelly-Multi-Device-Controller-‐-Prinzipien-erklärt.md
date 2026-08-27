@@ -67,13 +67,53 @@ Konzepte zu Regelung
 
 ## 3️⃣ Effizienz
 
-- Once Only Prinzip
+- **Once Only Prinzip**
   - wenn ein Solarflow die Last tragen kann dann soll er es tun.
   - DC/AC Verluste sind hoch im niedrigen Lastbereich 
   - DC/DC Verluste sind im Vergleich dazu verschwindend gering
 
+anbei die Effizienzmessungen eins Users "Henry"zu SF2400AC/SF2400AC+
 
+<img width="500"  alt="image" src="https://github.com/user-attachments/assets/64942191-ba03-436f-9582-b6ec166a02ec" />
+<img width="500"  alt="image" src="https://github.com/user-attachments/assets/9b038226-c432-4a96-b412-89cfb0218224" />
 
+**Beispiel:**
+
+**Fall 1:**
+- drei Solarflows mit PV
+- je 200W PV Eingang
+- Hauslast 300W
+
+**Wie aufteilen?**
+Häufige Erwartung
+- PV von allen drei nutzen, Rest in den Speicher 
+
+| Position         | Dev1 | Dev2 | Dev3 | Hauslast |
+|------------------|-----:|-----:|-----:|---------:|
+| Summe PV         |  200 |  200 |  200 |      600 |
+| in Speicher      |   70 |   70 |   70 |      210 |
+| WR-Verlust       |   30 |   30 |   30 |       90 |
+| Hauseinspeisung  |  100 |  100 |  100 |      300 |
+
+von 600W PV/DC gehen 300W AC direkt ins Haus mit einem Aufwand von 390W DC, nur 210W DC gehen in den Speicher.
+
+**Fall 2:**
+- drei Solarflows mit PV
+- je 200W PV Eingang
+- Hauslast 900W
+
+**Wie aufteilen?**
+Häufige Erwartung
+- PV von allen drei nutzen, Rest in den Speicher 
+
+| Position         | Dev1 | Dev2 | Dev3 | Hauslast |
+|------------------|-----:|-----:|-----:|---------:|
+| Summe PV         |  200 |  200 |  200 |      600 |
+| aus Speicher     |  130 |  130 |   130|      390 |
+| WR-Verlust       |   30 |   30 |   30 |       90 |
+| Hauseinspeisung  |  300 |  300 |  300 |      900 |
+
+600W PV/DC + 300W Akku/DC gehen ins Haus. Dafür müssen 990W aufgewendet werden, um die WR Verluste auszugleichen
 
 
 
