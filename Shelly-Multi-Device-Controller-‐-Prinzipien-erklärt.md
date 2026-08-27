@@ -1,8 +1,9 @@
 Der Shelly Multi Device Controller (**SMDC**) folgt folgenden Designprinzipien, die in Folge erläutert werden. Die Reihenfolge gibt dabei auch eine Priorisierung vor, ist also nicht zufällig gewählt
 
 - Stabilität
-- Effizienz
 - Nulleinspeisung
+- Effizienz
+
 
 
 ## 1️⃣ Stabilität
@@ -28,6 +29,40 @@ gestartet (schützt den Shelly vor Überlastung)
   - die beste Meldung ist **keine** Meldung
 
 Das neueste Konzept ist: "Frage die Solarflows nur dann, wenn sich der Gridwert (Smartmeter) zu weit weg bewegt von seinem Sollwert (meist NULL)". Dies entlastet massiv die jeweiligen Endpunkte im Shelly und den Solarflows. Im Tagesbetrieb werden bis zu 40% weniger Anfragen gestellt, Im Nachbetrieb bis zu 60% weniger Anfragen, ganz ohne Einfluss auf Regelgeschwindigkeit.
+
+## 2️⃣ Nulleinspeisung und Nullbezug
+
+- Nulleinspeisung - nichts ins Netz abgeben
+- Nullbezig - nichts aus dem Netz beziehen
+
+Defacto kann der Controller beides.
+
+Die Verbraucher takten immer schneller als die Regelhardware (Solarflows) reagieren kann (3 Sek Reaktionszeit). Der Gridwert (Smartmeter) pendelt daher ständig auf und ab
+
+Die Regelhardware müsste doppelt so schnell reagieren können, um jede Änderung just in time auszugleichem. Das kann sie aber nicht
+
+Konzepte zu Regelung
+- Sollwert kann konfiguriert werden
+  - Sollwert ins Plus (z.B: 20W) verschiebt das Pendeln in den Plus-Bereich (Nulleinspeisung)
+  - Sollwert ins Negative (z.B. -20W) verschiebt das Pendeln in den Negativ-Bereich (Nullbezug)
+- Hyysterese (oder Deadband) 
+  - ein Band, das um den SOllwert gelegt wird, in dem KEINE Regelaktionen stattfinden
+  - Sollwert 0W und Hysterese 12W bedeutet zwischen -12W und +12W findet keine Regelaktion statt
+  - entlastet massiv die Endpunkte der Solarflows
+  - verhindert das die Solarflows dieses Flattern des Gridwertes versuchen nachzuvollziehen, was ihnen nie gelingt
+- Damping (Standard 0,65)
+  - das Sollwertabweichung wird nie 1:1 durchgereicht, weil das für massives Überschwingen der Regelwerte sorgt, ein Pendeln zwischen -1000W und +1000W ist möglich
+  - Was bedeutet Damping = 0,65?
+    - eine Sollwertabweichung von 100W wird nur mit Faktor 0,65 (65W) weitergegeben
+    - nach drei Takten (falls sich der Verbrauch nicht ändert) betrögt die Abweichung vom Sollwert exakt 4,2% (oder 4,2W im gegeb. Beispiel)
+    - Damping trägt massiv zur Beruhigung der Regelaktivitäten bei
+    - Damping hoch => Beschleunigung aber unruhig; Damping runter => Verlangsamung aber viel ruhiger, die Regelung springt nicht jeder Änderung hinterher
+
+
+
+
+
+
 
 
 
