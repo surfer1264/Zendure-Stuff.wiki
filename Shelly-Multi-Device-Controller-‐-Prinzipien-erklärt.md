@@ -51,6 +51,7 @@ Konzepte zu Regelung
   - Sollwert 0W und Hysterese 12W bedeutet zwischen -12W und +12W findet keine Regelaktion statt
   - entlastet massiv die Endpunkte der Solarflows
   - verhindert das die Solarflows dieses Flattern des Gridwertes versuchen nachzuvollziehen, was ihnen nie gelingt
+  - 12W ist ein sehr guter Kompromiss zwischen Genauigkeit, Regellast, Schreibhäufigkeit auf die Solarflows, immer die 3 Sekunden Reaktionszeit der Solarflows im Kopf behalten
 - **Damping** (Standard 0,65)
   - das Sollwertabweichung wird nie 1:1 durchgereicht, weil das für massives Überschwingen der Regelwerte sorgt, ein Pendeln zwischen -1000W und +1000W ist möglich
   - Was bedeutet Damping = 0,65?
@@ -59,6 +60,11 @@ Konzepte zu Regelung
     - Damping trägt massiv zur Beruhigung der Regelaktivitäten bei
     - Damping hoch => Beschleunigung aber unruhig; Damping runter => Verlangsamung aber viel ruhiger, die Regelung springt nicht jeder Änderung hinterher
     - der Controller validiert Damping zw. 0.1 und 1 (andere Werte sind nicht zugelassen) - be careful!!
+- Das Regelintervall (Standard 4000 ms)
+  - bestimmt die Taktrate des Reglers
+  - Die Reaktionszeit der Solarflows ist größer 3 Sekunden, ein schnellerer Takt macht also gar keinen Sinn.
+  - ein zu enger Takt bei vielen Solarflows sorgt im Zweifel für Überlastung. Der Watchdog sorgt für das Aussetzen des nächsten Taktes, unter diesen Aspekten sind stabile 4500ms besser, als ständige verschobene 4000ms Intervalle (
+
 
 
 
