@@ -68,12 +68,12 @@ Konzepte zu Regelung
 ## 3️⃣ Effizienz
 
 - **Once Only Prinzip**
-  - wenn ein Solarflow die Last tragen kann dann soll er es tun.
+  - wenn ein Solarflow die Last (Laden oder Entladen) tragen kann, dann soll er es tun.
   - DC/AC Verluste sind hoch im niedrigen Lastbereich 
   - DC/DC Verluste sind im Vergleich dazu verschwindend gering
 - **volle PV Nutzung**
 
-anbei die Effizienzmessungen eins Users "Henry"zu SF2400AC/SF2400AC+
+anbei die Effizienzmessungen eines Users "Henry"zu SF2400AC/SF2400AC+
 
 <img width="500"  alt="image" src="https://github.com/user-attachments/assets/64942191-ba03-436f-9582-b6ec166a02ec" />
 <img width="500"  alt="image" src="https://github.com/user-attachments/assets/9b038226-c432-4a96-b412-89cfb0218224" />
