@@ -65,8 +65,7 @@ Konzepte zu Regelung
     - Damping hoch => Beschleunigung aber unruhig; Damping runter => Verlangsamung aber viel ruhiger, die Regelung springt nicht jeder Änderung hinterher
     - der Controller validiert Damping zw. 0.1 und 1 (andere Werte sind nicht zugelassen) - be careful!!
 
-
-
+## 3️⃣ Effizienz
 
 
 
