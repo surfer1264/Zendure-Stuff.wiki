@@ -10,7 +10,7 @@ Der Shelly Multi Device Controller (**SMDC**) folgt folgenden Designprinzipien, 
 Herausforderungen sind:
 - asynchrone Request 
   - Antworten kommen irgendwann oder nie
-  - begrenzte Aufnahmefähigkeit des Shelly Environments (der "Briefkasten" zum Versenden von Requests ist voll)
+  - begrenzte Aufnahmefähigkeit des Shelly Environments (der "Briefkasten" zum Versenden von Requests ist voll und das führt unweigerlich zum Absturz)
 
 Der Anspruch ist:
 - 24/7 (läuft immer)
