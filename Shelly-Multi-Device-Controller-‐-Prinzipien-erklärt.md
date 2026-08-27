@@ -40,7 +40,7 @@ Defacto kann der Controller beides.
 
 Die Verbraucher takten immer schneller als die Regelhardware (Solarflows) reagieren kann (3 Sek Reaktionszeit). Der Gridwert (Smartmeter) pendelt daher ständig auf und ab um den geplanten Sollwert. Auch ohne Regelung würde man eine ständiges Flattern beobachten können.
 
-Die Regelhardware müsste doppelt so schnell reagieren können, um jede Änderung just in time auszugleichem. Das kann sie aber nicht
+Die **Regelhardware **müsste doppelt so schnell reagieren können, um jede Änderung just in time auszugleichen. Das kann sie aber nicht.
 
 Konzepte zu Regelung
 - Das **Regelintervall** (Standard 4000 ms)
