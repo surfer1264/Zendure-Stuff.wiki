@@ -43,6 +43,10 @@ Die Verbraucher takten immer schneller als die Regelhardware (Solarflows) reagie
 Die Regelhardware müsste doppelt so schnell reagieren können, um jede Änderung just in time auszugleichem. Das kann sie aber nicht
 
 Konzepte zu Regelung
+- Das **Regelintervall** (Standard 4000 ms)
+  - bestimmt die Taktrate des Reglers
+  - Die Reaktionszeit der Solarflows ist größer 3 Sekunden, ein schnellerer Takt macht also gar keinen Sinn.
+  - ein zu enger Takt bei vielen Solarflows sorgt im Zweifel für Überlastung. Der Watchdog sorgt für das Aussetzen des nächsten Taktes, unter diesen Aspekten sind stabile 4500ms besser, als ständige verschobene 4000ms Intervalle (siehe Gesamtdoku für mehr Hinweise)
 - **Sollwert** (Standard 0W)
   - Sollwert ins Plus (z.B: 20W) verschiebt das Pendeln in den Plus-Bereich (Nulleinspeisung)
   - Sollwert ins Negative (z.B. -20W) verschiebt das Pendeln in den Negativ-Bereich (Nullbezug)
@@ -60,10 +64,6 @@ Konzepte zu Regelung
     - Damping trägt massiv zur Beruhigung der Regelaktivitäten bei
     - Damping hoch => Beschleunigung aber unruhig; Damping runter => Verlangsamung aber viel ruhiger, die Regelung springt nicht jeder Änderung hinterher
     - der Controller validiert Damping zw. 0.1 und 1 (andere Werte sind nicht zugelassen) - be careful!!
-- Das Regelintervall (Standard 4000 ms)
-  - bestimmt die Taktrate des Reglers
-  - Die Reaktionszeit der Solarflows ist größer 3 Sekunden, ein schnellerer Takt macht also gar keinen Sinn.
-  - ein zu enger Takt bei vielen Solarflows sorgt im Zweifel für Überlastung. Der Watchdog sorgt für das Aussetzen des nächsten Taktes, unter diesen Aspekten sind stabile 4500ms besser, als ständige verschobene 4000ms Intervalle (
 
 
 
