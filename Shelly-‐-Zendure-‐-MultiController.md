@@ -1,4 +1,4 @@
-# Zendure Multi-Device Controller – Gesamtdokumentation  - V3.2.0
+# Zendure Multi-Device Controller – Gesamtdokumentation  - V4.0.0
 
 **Controller** zur lokalen, **cloud-unabhängigen** Regelung der Lade-/Entladeleistung
 von **einem oder mehreren** Zendure-SolarFlow-Systemen. Das Script unterstützt alle Zendure-Geräte mit
@@ -27,7 +27,7 @@ Zendure-Geräten im lokalen Netz.
 > Details siehe [Changelog](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/ChangLog%20MultiDevice.md).
 
 ## Inhaltsverzeichnis
-- [Zendure Multi-Device Controller – Gesamtdokumentation  - V3.2.0](#zendure-multi-device-controller--gesamtdokumentation----v320)
+- [Zendure Multi-Device Controller – Gesamtdokumentation  - V4.0.0](#zendure-multi-device-controller--gesamtdokumentation----v400)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [1) Zweck](#1-zweck)
   - [2) Möglichkeiten und Flexibilität, Features](#2-möglichkeiten-und-flexibilität-features)
