@@ -38,7 +38,7 @@ Das neueste Konzept (**Skipmode**) ist: "Frage die Solarflows nur dann, wenn sic
 
 Defacto kann der Controller beides.
 
-Die Verbraucher takten immer schneller als die Regelhardware (Solarflows) reagieren kann (3 Sek Reaktionszeit). Der Gridwert (Smartmeter) pendelt daher ständig auf und ab
+Die Verbraucher takten immer schneller als die Regelhardware (Solarflows) reagieren kann (3 Sek Reaktionszeit). Der Gridwert (Smartmeter) pendelt daher ständig auf und ab um den geplanten Sollwert. Auch ohne Regelung würde man eine ständiges Flattern beobachten können.
 
 Die Regelhardware müsste doppelt so schnell reagieren können, um jede Änderung just in time auszugleichem. Das kann sie aber nicht
 
