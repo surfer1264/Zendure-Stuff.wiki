@@ -102,17 +102,10 @@ Pro Gerät muss ich 110W für 80W Einspeisung aufwänden => Effizienz: 72%
 
 **Der Controller** verfolgt einen anderen Ansatz
 
-**Fall 1:**
-- drei Solarflows mit PV
-- je 200W PV Eingang
-- Hauslast 240W
-
-**Wie aufteilen?**
-
 | Position         | Dev1 | Dev2 | Dev3 | Hauslast |
 |------------------|-----:|-----:|-----:|---------:|
 | Summe PV         |  200 |  200 |  200 |      600 |
-| in Speicher      |  200 |  200 |  -70 |      330 |
+| in/aus Speicher  |  200 |  200 |  -70 |      330 |
 | WR-Verlust       |    0 |    0 |   30 |       30 |
 | Hauseinspeisung  |    0 |    0 |   240|      240 |
 
