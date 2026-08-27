@@ -118,8 +118,10 @@ Man braucht nur die beiden Fälle nebeneinander legen
 - Bedienung der Nulleinspeisung ohne Einschränkung
 
 Daher ist es völlig ok, wenn (im Beispiel)
-**Zwei Geräte "LADEN"**
-**während ein Gerät am "ENTLADEN" ist**, und dabei die Akkus nutzt.
+**Zwei Geräte "LADEN"**, 
+**während ein Gerät am "ENTLADEN" ist**, und dabei die Akkus nutzt. (Das sorgt bei vielen immer wieder für Verwirrung).
+
+Ontop kommt das Konzept des **"SoC-Balancings"** dazu, das sicherstellt, dass die Akkustände nicht zu weit auseinanderlaufen, d.h. der Controller selbst sorgt für einen Wechsel, in dem (beispielhaft Dev1 oder Dev2) übernimmt, wenn der SoC-Abstand einen definierten Schwellwert überschreitet. 
 
 Die Analogie ist anwendbar für die reinen AC-Lader...Ladelast wird erst aufgeteilt, wenn ein Gerät die Last nicht bewätltigen kann.
 
