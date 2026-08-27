@@ -1,9 +1,15 @@
 Der Shelly Multi Device Controller (**SMDC**) folgt folgenden Designprinzipien, die in Folge erläutert werden. Die Reihenfolge gibt dabei auch eine Priorisierung vor, ist also nicht zufällig gewählt
 
-- Stabilität
-- Nulleinspeisung
-- Effizienz
-- Erhalt der Leistungsfähigkeit des Gesamtsystems
+- Stabilität first !✅ 
+- Nulleinspeisung second!✅ 
+- Effizienz third! ✅ 
+  - systemweiter Bypass (new) ❗ 
+- Erhalt der Leistungsfähigkeit des Gesamtsystems (SoC-Balancing) ✅ 
+- Schnittstellenfähig ❗(kann in externe Automatisierungen einbezogen werden)
+
+Legende:
+- ✅ erledigt
+- ❗ Arbeitsfeld
 
 
 ## 1️⃣ Stabilität
@@ -157,12 +163,37 @@ Das ist die erste Regelung, die **Bypass als Systemweite Funktion** versteht und
     - Geräte mit niedrigerem Füllstand erhalten den größeren Ladeanteil (AC-Lader)
   - gehen Solarflows an die Leistungsgrenzen, wird der verbleibende Lastanteil auf die anderen Geräte (so möglich) verteilt (besonders bei Kombis SF800/SF2400 relevant).
 
+## 5️⃣ flexible Schnittstelle
+
+Aktuell ist der Controller mit folgender Schnittstelle versehen 
+Der Shelly-KVS kann von außen (per Curl, RPC-Calls) angesprochen werden. (siehe Gesamtdokumentation)
+
+On-the-fly kann verändert werden:
+
+systemweit
+- Sollwert ✅
+
+gerätespezifisch
+- minimale SoC Einstellung ✅
+- Laden erlauben/verbieten ✅
+- Entladen erlauben/verbieten ✅
+
+Geplant ist:
+- zentraler Ein/Ausschalter des gesamten Regelwerkes
+- AC-Ladeleistung (für manuelles Laden der Solarflows)
+
+Nicht geplant sind:
+- integrierte Preisfunktionen
+- integrierte Timerfunktionen
+
+
 ## Fazit
 
 1️⃣ Ohne Stabilität geht gar nichts!
 2️⃣ Die Null soll stehen "
 3️⃣ Höchste Effizienz sorgt für maximalen Nutzen im Haushalt !
 4️⃣ Idealerweise steht die kombinierte Leistung bis zur unteren Ladegrenze gemeinsam zur Verfügung !
+5️⃣ Der SMDC kann in externe Automatisierungen eingebunden werden.
 
 
 
