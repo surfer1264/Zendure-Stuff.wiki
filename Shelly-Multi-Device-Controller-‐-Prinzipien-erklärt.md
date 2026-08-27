@@ -130,14 +130,14 @@ Die Analogie ist anwendbar für die reinen AC-Lader...Ladelast wird erst aufgete
 
 **Spezialfall Bypass**
 
-Wenn
-- Geräte die Ladegrenze (meist 100%) erreicht haben, und
-- Überschuss exportieren dürfen, und
+**Wenn**
+- Geräte, die die Ladegrenze (meist 100%) erreicht haben, **und**
+- Überschuss exportieren dürfen, **und**
 - AC Laden dürfen
-Dann
+**Dann**
 - können sich die Solarflows gegenseitig beim Laden der Akkus unterstützen
 
-Beispiel:
+**Beispiel**:
 - 3 Solarflows, zwei bei 100%, einer bei 60%: Der mögliche Überschuss der beiden 100%er kann als Ladebefehl an den 60%er abgegeben werden
 
 So verpufft keine PV-Leistung.
