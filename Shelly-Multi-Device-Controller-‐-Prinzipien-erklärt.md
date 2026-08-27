@@ -32,6 +32,7 @@ Das neueste Konzept ist: "Frage die Solarflows nur dann, wenn sich der Gridwert 
 
 ## 2️⃣ Nulleinspeisung und Nullbezug
 
+**Begriffe**
 - Nulleinspeisung - nichts ins Netz abgeben
 - Nullbezig - nichts aus dem Netz beziehen
 
@@ -42,21 +43,22 @@ Die Verbraucher takten immer schneller als die Regelhardware (Solarflows) reagie
 Die Regelhardware müsste doppelt so schnell reagieren können, um jede Änderung just in time auszugleichem. Das kann sie aber nicht
 
 Konzepte zu Regelung
-- Sollwert kann konfiguriert werden
+- **Sollwert** (Standard 0W)
   - Sollwert ins Plus (z.B: 20W) verschiebt das Pendeln in den Plus-Bereich (Nulleinspeisung)
   - Sollwert ins Negative (z.B. -20W) verschiebt das Pendeln in den Negativ-Bereich (Nullbezug)
-- Hyysterese (oder Deadband) 
+- **Hyysterese** (oder Deadband, Standard 12W) 
   - ein Band, das um den SOllwert gelegt wird, in dem KEINE Regelaktionen stattfinden
   - Sollwert 0W und Hysterese 12W bedeutet zwischen -12W und +12W findet keine Regelaktion statt
   - entlastet massiv die Endpunkte der Solarflows
   - verhindert das die Solarflows dieses Flattern des Gridwertes versuchen nachzuvollziehen, was ihnen nie gelingt
-- Damping (Standard 0,65)
+- **Damping** (Standard 0,65)
   - das Sollwertabweichung wird nie 1:1 durchgereicht, weil das für massives Überschwingen der Regelwerte sorgt, ein Pendeln zwischen -1000W und +1000W ist möglich
   - Was bedeutet Damping = 0,65?
     - eine Sollwertabweichung von 100W wird nur mit Faktor 0,65 (65W) weitergegeben
-    - nach drei Takten (falls sich der Verbrauch nicht ändert) betrögt die Abweichung vom Sollwert exakt 4,2% (oder 4,2W im gegeb. Beispiel)
+    - nach drei Takten (falls sich der Verbrauch nicht ändert) beträgt die Abweichung vom Sollwert exakt 4,2% (oder 4,2W im gegeb. Beispiel)
     - Damping trägt massiv zur Beruhigung der Regelaktivitäten bei
     - Damping hoch => Beschleunigung aber unruhig; Damping runter => Verlangsamung aber viel ruhiger, die Regelung springt nicht jeder Änderung hinterher
+    - der Controller validiert Damping zw. 0.1 und 1 (andere Werte sind nicht zugelassen) - be careful!!
 
 
 
