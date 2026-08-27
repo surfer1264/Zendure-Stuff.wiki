@@ -145,5 +145,24 @@ So verpufft keine PV-Leistung.
 
 Das ist die erste Regelung, die **Bypass als Systemweite Funktion** versteht und nicht als Gerätespezifische Funktion 
 
+## 4️⃣ Erhalt der Leistungsfähigkeit des Gesamtsystems
+
+- **dynamische Lastverteilung nach "Wasserstand"** ✅
+  - der Controller sorgt dafür, dass die Gesamtleistung des Systems so lange wie möglich erhalten bleibt, dies bedeutet die Regelung beachtet die Kapazitäten der Akkustapel kontinuierlich.
+  - Single Betrieb
+    - Das Gerät mit dem größten SoC wird im "Single"-Betrieb zum Entladen herangezogen
+    - Das Gerät mit dem niedrigsten SoC wird im "Single"-Betrieb zum Laden herangezogen
+  - Split Betrieb (alle Solarflows arbeiten zusammen)
+    - Geräte mit höherem Füllstand müssen mehr liefern (entladen)
+    - Geräte mit niedrigerem Füllstand erhalten den größeren Ladeanteil (AC-Lader)
+  - gehen Solarflows an die Leistungsgrenzen, wird der verbleibende Lastanteil auf die anderen Geräte (so möglich) verteilt (besonders bei Kombis SF800/SF2400 relevant).
+
+## Fazit
+
+1️⃣ Ohne Stabilität geht gar nichts!
+2️⃣ Die Null soll stehen "
+3️⃣ Höchste Effizienz sorgt für maximalen Nutzen im Haushalt !
+4️⃣ Idealerweise steht die kombinierte Leistung bis zur unteren Ladegrenze gemeinsam zur Verfügung !
+
 
 
