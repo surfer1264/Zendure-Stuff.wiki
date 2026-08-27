@@ -112,14 +112,14 @@ Pro Gerät muss ich 110W für 80W Einspeisung aufwänden => Effizienz: 72%
 Ich wende 270W auf für 240W Einspeisung (Effizienz: 88%)
 
 Man braucht nur die beiden Fälle nebeneinander legen 
-- Gleiche PV Leistung
+
 - Es landet mehr im Speicher
-- weniger Verluste entstehen 
-- gleicher Bedienung der Nulleinspeisung
+- Weniger Verluste entstehen
+- Bedienung der Nulleinspeisung ohne Einschränkung
 
 Daher ist es völlig ok, wenn (im Beispiel)
-Zwei Geräte "LADEN"
-während ein Gerät am "ENTLADEN" ist, und dabei die Akkus nutzt.
+**Zwei Geräte "LADEN"**
+**während ein Gerät am "ENTLADEN" ist**, und dabei die Akkus nutzt.
 
 Die Analogie ist anwendbar für die reinen AC-Lader...Ladelast wird erst aufgeteilt, wenn ein Gerät die Last nicht bewätltigen kann.
 
