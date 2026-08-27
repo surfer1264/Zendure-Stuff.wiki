@@ -134,6 +134,7 @@ Die Analogie ist anwendbar für die reinen AC-Lader...Ladelast wird erst aufgete
 - Geräte, die die Ladegrenze (meist 100%) erreicht haben, **und**
 - Überschuss exportieren dürfen, **und**
 - AC Laden dürfen
+
 **Dann**
 - können sich die Solarflows gegenseitig beim Laden der Akkus unterstützen
 
