@@ -71,6 +71,7 @@ Konzepte zu Regelung
   - wenn ein Solarflow die Last tragen kann dann soll er es tun.
   - DC/AC Verluste sind hoch im niedrigen Lastbereich 
   - DC/DC Verluste sind im Vergleich dazu verschwindend gering
+- **volle PV Nutzung**
 
 anbei die Effizienzmessungen eins Users "Henry"zu SF2400AC/SF2400AC+
 
@@ -82,7 +83,7 @@ anbei die Effizienzmessungen eins Users "Henry"zu SF2400AC/SF2400AC+
 **Fall 1:**
 - drei Solarflows mit PV
 - je 200W PV Eingang
-- Hauslast 300W
+- Hauslast 240W
 
 **Wie aufteilen?**
 Häufige Erwartung
@@ -91,30 +92,59 @@ Häufige Erwartung
 | Position         | Dev1 | Dev2 | Dev3 | Hauslast |
 |------------------|-----:|-----:|-----:|---------:|
 | Summe PV         |  200 |  200 |  200 |      600 |
-| in Speicher      |   70 |   70 |   70 |      210 |
+| in Speicher      |   90 |   90 |   90 |      270 |
 | WR-Verlust       |   30 |   30 |   30 |       90 |
-| Hauseinspeisung  |  100 |  100 |  100 |      300 |
+| Hauseinspeisung  |   80 |   80 |   80 |      240 |
 
-von 600W PV/DC gehen 300W AC direkt ins Haus mit einem Aufwand von 390W DC, nur 210W DC gehen in den Speicher.
+von 600W PV/DC gehen 330W DC direkt ins Haus, von denen 240W AC ankommen (DC/AC), 270W DC gehen in den Speicher.
+Pro Gerät muss ich 110W für 80W Einspeisung aufwänden => Effizienz: 72%
 
-**Fall 2:**
+
+**Der Controller** verfolgt einen anderen Ansatz
+
+**Fall 1:**
 - drei Solarflows mit PV
 - je 200W PV Eingang
-- Hauslast 900W
+- Hauslast 240W
 
 **Wie aufteilen?**
-Häufige Erwartung
-- PV von allen drei nutzen, Rest in den Speicher 
 
 | Position         | Dev1 | Dev2 | Dev3 | Hauslast |
 |------------------|-----:|-----:|-----:|---------:|
 | Summe PV         |  200 |  200 |  200 |      600 |
-| aus Speicher     |  130 |  130 |   130|      390 |
-| WR-Verlust       |   30 |   30 |   30 |       90 |
-| Hauseinspeisung  |  300 |  300 |  300 |      900 |
+| in Speicher      |  200 |  200 |  -70 |      330 |
+| WR-Verlust       |    0 |    0 |   30 |       30 |
+| Hauseinspeisung  |    0 |    0 |   240|      240 |
 
-600W PV/DC + 300W Akku/DC gehen ins Haus. Dafür müssen 990W aufgewendet werden, um die WR Verluste auszugleichen
+Ich wende 270W auf für 240W Einspeisung (Effizienz: 88%)
 
+Man braucht nur die beiden Fälle nebeneinander legen 
+- Gleiche PV Leistung
+- Es landet mehr im Speicher
+- weniger Verluste entstehen 
+- gleicher Bedienung der Nulleinspeisung
+
+Daher ist es völlig ok, wenn (im Beispiel)
+Zwei Geräte "LADEN"
+während ein Gerät am "ENTLADEN" ist, und dabei die Akkus nutzt.
+
+Die Analogie ist anwendbar für die reinen AC-Lader...Ladelast wird erst aufgeteilt, wenn ein Gerät die Last nicht bewätltigen kann.
+
+
+---
+
+**Spezialfall Bypass**
+Wenn
+- Geräte die Ladegrenze (meist 100%) erreicht haben, und
+- Überschuss exportieren dürfen, und
+- AC Laden dürfen
+Dann
+- können sich die Solarflows gegenseitig beim Laden der Akkus unterstützen
+
+Beispiel:
+- 3 Solarflows, zwei bei 100%, einer bei 60%: Der mögliche Überschuss der beiden 100%er kann als Ladebefehl an den 60%er abgegeben werden
+
+So verpufft keine PV-Leistung
 
 
 
