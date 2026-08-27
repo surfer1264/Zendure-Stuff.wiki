@@ -67,6 +67,11 @@ Konzepte zu Regelung
 
 ## 3️⃣ Effizienz
 
+- Once Only Prinzip
+  - wenn ein Solarflow die Last tragen kann dann soll er es tun.
+  - DC/AC Verluste sind hoch im niedrigen Lastbereich 
+  - DC/DC Verluste sind im Vergleich dazu verschwindend gering
+
 
 
 
