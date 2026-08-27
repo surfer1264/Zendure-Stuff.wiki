@@ -15,8 +15,8 @@ Legende:
 ## 1️⃣ Stabilität
 
 Herausforderungen sind:
-- asynchrone Request 
-  - Antworten kommen irgendwann oder nie
+- asynchrone Request, die Kommunikation mit den Solarflows erfolgt ausschließlich über asynchrone REST-Calls
+  - Das Senden und Empfangen ist also entkoppelt, Antworten kommen irgendwann oder auch nie
   - begrenzte Aufnahmefähigkeit des Shelly Environments (der "Briefkasten" zum Versenden von Requests ist voll und das führt unweigerlich zum Absturz)
 
 Der Anspruch ist:
