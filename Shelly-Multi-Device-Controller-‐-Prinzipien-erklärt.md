@@ -54,8 +54,8 @@ Konzepte zu Regelung
   - ein Band, das um den SOllwert gelegt wird, in dem KEINE Regelaktionen stattfinden
   - Sollwert 0W und Hysterese 12W bedeutet zwischen -12W und +12W findet keine Regelaktion statt
   - entlastet massiv die Endpunkte der Solarflows
-  - verhindert das die Solarflows dieses Flattern des Gridwertes versuchen nachzuvollziehen, was ihnen nie gelingt
-  - 12W ist ein sehr guter Kompromiss zwischen Genauigkeit, Regellast, Schreibhäufigkeit auf die Solarflows, immer die 3 Sekunden Reaktionszeit der Solarflows im Kopf behalten
+  - verhindert, das die Solarflows das Flattern des Gridwertes versuchen nachzuvollziehen, was ihnen eh nie gelingt
+  - 12W ist ein sehr guter Kompromiss zwischen Genauigkeit, Regellast, Schreibhäufigkeit auf die Solarflows, (immer die 3 Sekunden Reaktionszeit der Solarflows im Kopf behalten)
 - **Damping** (Standard 0,65)
   - das Sollwertabweichung wird nie 1:1 durchgereicht, weil das für massives Überschwingen der Regelwerte sorgt, ein Pendeln zwischen -1000W und +1000W ist möglich
   - Was bedeutet Damping = 0,65?
