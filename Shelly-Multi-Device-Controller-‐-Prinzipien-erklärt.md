@@ -14,21 +14,21 @@ Herausforderungen sind:
   - begrenzte Aufnahmefähigkeit des Shelly Environments (der "Briefkasten" zum Versenden von Requests ist voll und das führt unweigerlich zum Absturz)
 
 Der Anspruch ist:
-- **24/7 (läuft immer)**
+- **24/7 (läuft immer)** ✅ 
   - Requests werden seriell versendet (schützt den "Briefkasten")  
   - der Watchdog (ein Buchhalter) überwacht das Regelintervall. Werden die Arbeiten in einem Intervall nicht abgeschlossen, wird kein neues Intervall 
 gestartet (schützt den Shelly vor Überlastung)
   - alte Antworten werden einfach verworfen
     - asynchron heißt "der Brief ist raus" ..."schauen wir mal wann die Antwort kommt"
     - der Controller stellt sicher (über einen Zähler) dass nur passende Antworten im intervall verarbeitet werden, Antworten aus alten Intervallen werden einfach verworfen
-- **TakeOver und Fehlertoleranz** - ein nicht verfügbares Gerät wird sofort ersetzt, d.h. seine Lasten werden von anderen Geräten übernommen
+- **TakeOver und Fehlertoleranz** ✅ - ein nicht verfügbares Gerät wird sofort ersetzt, d.h. seine Lasten werden von anderen Geräten übernommen
   - WLAN-Aussetzer oder andere Probleme machen Solarflows ggf. nicht verfügbar, Das erkennt der Controller sofort und nimmt das Gerät sofort aus der Lastverteilung, merkt man nicht, steht aber im Log
-- **Transparent** "Sag Bescheid wenn's schlimm ist, ansonsten halt die Klappe" - ein Kommunikationsmodul informiert sofort über Ausnahmesituationen
+- **Transparent** ✅  "Sag Bescheid wenn's schlimm ist, ansonsten halt die Klappe" - ein Kommunikationsmodul informiert sofort über Ausnahmesituationen
   - Fehler in der Kommunikation kommen häufiger vor als man denkt (httpGetError), sind aber meist unkritisch, eine serielle Häufung kann aber kritisch sein
   - je Fehlertyp gibt es einen Fehlerzähler (`errorThreshold`). Wenn dieser Wert überschritten ist, geht eine Meldung raus (an Whatsapp/Signal oder als Webhook), die Fehlerbehebung (meist magische Selbstheilung) wird  auch berichtet
   - die beste Meldung ist **keine** Meldung
 
-Das neueste Konzept (**Skipmode**) ist: "Frage die Solarflows nur dann, wenn sich der Gridwert (Smartmeter) zu weit weg bewegt von seinem Sollwert (meist NULL)". Dies entlastet massiv die jeweiligen Endpunkte im Shelly und den Solarflows. Im Tagesbetrieb werden bis zu 40% weniger Anfragen gestellt, Im Nachtbetrieb bis zu 60% weniger Anfragen, ganz ohne Einfluss auf Regelgeschwindigkeit.
+Das neueste Konzept (**Skipmode**) ✅  ist: "Frage die Solarflows nur dann, wenn sich der Gridwert (Smartmeter) zu weit weg bewegt von seinem Sollwert (meist NULL)". Dies entlastet massiv die jeweiligen Endpunkte im Shelly und den Solarflows. Im Tagesbetrieb werden bis zu 40% weniger Anfragen gestellt, Im Nachtbetrieb bis zu 60% weniger Anfragen, ganz ohne Einfluss auf Regelgeschwindigkeit.
 
 ## 2️⃣ Nulleinspeisung und Nullbezug
 
@@ -43,20 +43,20 @@ Die Verbraucher takten immer schneller als die Regelhardware (Solarflows) reagie
 Die **Regelhardware** müsste doppelt so schnell reagieren können, um jede Änderung just in time auszugleichen. Das kann sie aber nicht.
 
 Konzepte zu Regelung
-- Das **Regelintervall** (Standard 4000 ms)
+- Das **Regelintervall** (Standard 4000 ms) ✅ 
   - bestimmt die Taktrate des Reglers
   - Die Reaktionszeit der Solarflows ist größer 3 Sekunden, ein schnellerer Takt macht also gar keinen Sinn.
   - ein zu enger Takt bei vielen Solarflows sorgt im Zweifel für Überlastung. Der Watchdog sorgt für das Aussetzen des nächsten Taktes, unter diesen Aspekten sind stabile 4500ms besser, als ständige verschobene 4000ms Intervalle (siehe Gesamtdoku für mehr Hinweise)
-- **Sollwert** (Standard 0W)
+- **Sollwert** ✅ (Standard 0W)
   - Sollwert ins Plus (z.B: 20W) verschiebt das Pendeln in den Plus-Bereich (Nulleinspeisung)
   - Sollwert ins Negative (z.B. -20W) verschiebt das Pendeln in den Negativ-Bereich (Nullbezug)
-- **Hyysterese** (oder Deadband, Standard 12W) 
+- **Hyysterese** ✅ (oder Deadband, Standard 12W) 
   - ein Band, das um den SOllwert gelegt wird, in dem KEINE Regelaktionen stattfinden
   - Sollwert 0W und Hysterese 12W bedeutet zwischen -12W und +12W findet keine Regelaktion statt
   - entlastet massiv die Endpunkte der Solarflows
   - verhindert, das die Solarflows das Flattern des Gridwertes versuchen nachzuvollziehen, was ihnen eh nie gelingt
   - 12W ist ein sehr guter Kompromiss zwischen Genauigkeit, Regellast, Schreibhäufigkeit auf die Solarflows, (immer die 3 Sekunden Reaktionszeit der Solarflows im Kopf behalten)
-- **Damping** (Standard 0,65)
+- **Damping** ✅ (Standard 0,65)
   - das Sollwertabweichung wird nie 1:1 durchgereicht, weil das für massives Überschwingen der Regelwerte sorgt, ein Pendeln zwischen -1000W und +1000W ist möglich
   - Was bedeutet Damping = 0,65?
     - eine Sollwertabweichung von 100W wird nur mit Faktor 0,65 (65W) weitergegeben
@@ -67,11 +67,11 @@ Konzepte zu Regelung
 
 ## 3️⃣ Effizienz
 
-- **Once Only Prinzip**
+- **Once Only Prinzip** ✅ 
   - wenn ein Solarflow die Last (Laden oder Entladen) tragen kann, dann soll er es tun.
   - DC/AC Verluste sind hoch im niedrigen Lastbereich 
   - DC/DC Verluste sind im Vergleich dazu verschwindend gering
-- **volle PV Nutzung**
+- **volle PV Nutzung** ✅ 
 
 anbei die Effizienzmessungen eines Users "Henry"zu SF2400AC/SF2400AC+
 
@@ -128,7 +128,7 @@ Die Analogie ist anwendbar für die reinen AC-Lader...Ladelast wird erst aufgete
 
 ---
 
-**Spezialfall Bypass**
+**Spezialfall Bypass** ✅ 
 
 **Wenn**
 - Geräte, die die Ladegrenze (meist 100%) erreicht haben, **und**
@@ -142,6 +142,8 @@ Die Analogie ist anwendbar für die reinen AC-Lader...Ladelast wird erst aufgete
 - 3 Solarflows, zwei bei 100%, einer bei 60%: Der mögliche Überschuss der beiden 100%er kann als Ladebefehl an den 60%er abgegeben werden
 
 So verpufft keine PV-Leistung.
+
+Das ist die erste Regelung, die **Bypass als Systemweite Funktion** versteht und nicht als Gerätespezifische Funktion 
 
 
 
