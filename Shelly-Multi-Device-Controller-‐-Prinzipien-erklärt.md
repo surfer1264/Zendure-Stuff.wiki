@@ -171,6 +171,9 @@ Das ist die erste Regelung, die **Bypass als Systemweite Funktion** versteht und
     - Geräte mit niedrigerem Füllstand erhalten den größeren Ladeanteil (AC-Lader)
   - gehen Solarflows an die Leistungsgrenzen, wird der verbleibende Lastanteil auf die anderen Geräte (so möglich) verteilt (besonders bei Kombis SF800/SF2400 relevant).
 
+
+<img width="1000"  alt="image" src="https://github.com/user-attachments/assets/793a615a-4380-4bd2-9dc8-f89417190bbd" />
+
 ## 5️⃣ flexible Schnittstelle
 
 Aktuell ist der Controller mit folgender Schnittstelle versehen 
