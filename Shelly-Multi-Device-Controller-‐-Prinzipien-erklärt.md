@@ -1,11 +1,13 @@
+# Insight Shelly-Multi-Device Controller) Prinzipien
+
 Der Shelly Multi Device Controller (**SMDC**) folgt folgenden Designprinzipien, die in Folge erläutert werden. Die Reihenfolge gibt dabei auch eine Priorisierung vor, ist also nicht zufällig gewählt
 
-- Stabilität first !✅ 
-- Nulleinspeisung second!✅ 
-- Effizienz third! ✅ 
-  - systemweiter Bypass (new) ❗ 
-- Erhalt der Leistungsfähigkeit des Gesamtsystems (SoC-Balancing) ✅ 
-- Schnittstellenfähig ❗(kann in externe Automatisierungen einbezogen werden)
+- ✅ Stabilität first ! 
+- ✅ Nulleinspeisung second! 
+- ✅ Effizienz third!
+  - ✅ systemweiter Bypass (new)
+- ✅ Erhalt der Leistungsfähigkeit des Gesamtsystems (SoC-Balancing)
+- ❗Schnittstellenfähig (kann in externe Automatisierungen einbezogen werden)
 
 Legende:
 - ✅ erledigt
@@ -46,6 +48,8 @@ Defacto kann der Controller beides.
 
 Die Verbraucher takten immer schneller als die Regelhardware (Solarflows) reagieren kann (3 Sek Reaktionszeit). Der Gridwert (Smartmeter) pendelt daher ständig auf und ab um den geplanten Sollwert. Auch ohne Regelung würde man eine ständiges Flattern beobachten können.
 
+![alt text](image-1.png)
+
 Die **Regelhardware** müsste doppelt so schnell reagieren können, um jede Änderung just in time auszugleichen. Das kann sie aber nicht.
 
 Konzepte zu Regelung
@@ -79,7 +83,7 @@ Konzepte zu Regelung
   - DC/DC Verluste sind im Vergleich dazu verschwindend gering
 - **volle PV Nutzung** ✅ 
 
-anbei die Effizienzmessungen eines Users "Henry"zu SF2400AC/SF2400AC+
+anbei die Effizienzmessungen von unserem User "Henry" zu SF2400AC/SF2400AC+
 
 <img width="500"  alt="image" src="https://github.com/user-attachments/assets/64942191-ba03-436f-9582-b6ec166a02ec" />
 <img width="500"  alt="image" src="https://github.com/user-attachments/assets/9b038226-c432-4a96-b412-89cfb0218224" />
@@ -197,3 +201,12 @@ Nicht geplant sind:
 
 
 
+## Weiterführende Links
+
+- 📖 [Vollständige technische Dokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController)
+- 🧭 [Getting-Started-Wiki](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Muli-Device-Controller-‐-Getting-Started)
+- 🛠️ [Konfigurationsassistent](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Controller/zendure-config-wizard.html)
+- 💬 Fragen & Austausch: [GitHub Discussions](https://github.com/surfer1264/Zendure-Stuff/discussions)
+- 🐛 Probleme melden: [GitHub Issues](https://github.com/surfer1264/Zendure-Stuff/issues)
+- [bis Version 3.x.x Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs.js)
+- [ab Version 4.x.x Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs_mini.js) Minifyer eingesetzt
