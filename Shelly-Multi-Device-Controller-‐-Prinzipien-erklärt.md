@@ -42,7 +42,7 @@ Das neueste Konzept (**Skipmode**) ✅  ist: "Frage die Solarflows nur dann, wen
 
 **Begriffe**
 - Nulleinspeisung - nichts ins Netz abgeben
-- Nullbezig - nichts aus dem Netz beziehen
+- Nullbezug - nichts aus dem Netz beziehen
 
 Defacto kann der Controller beides.
 
@@ -52,7 +52,8 @@ Die Verbraucher takten immer schneller als die Regelhardware (Solarflows) reagie
 
 Die **Regelhardware** müsste doppelt so schnell reagieren können, um jede Änderung just in time auszugleichen. Das kann sie aber nicht.
 
-Konzepte zu Regelung
+Konzepte zu Regelung, die vom Controller umgesetzt sind: 
+
 - Das **Regelintervall** (Standard 4000 ms) ✅ 
   - bestimmt die Taktrate des Reglers
   - Die Reaktionszeit der Solarflows ist größer 3 Sekunden, ein schnellerer Takt macht also gar keinen Sinn.
@@ -61,18 +62,19 @@ Konzepte zu Regelung
   - Sollwert ins Plus (z.B: 20W) verschiebt das Pendeln in den Plus-Bereich (Nulleinspeisung)
   - Sollwert ins Negative (z.B. -20W) verschiebt das Pendeln in den Negativ-Bereich (Nullbezug)
 - **Hyysterese** ✅ (oder Deadband, Standard 12W) 
-  - ein Band, das um den SOllwert gelegt wird, in dem KEINE Regelaktionen stattfinden
-  - Sollwert 0W und Hysterese 12W bedeutet zwischen -12W und +12W findet keine Regelaktion statt
+  - ein Band, das um den Sollwert gelegt wird, in dem KEINE Regelaktionen stattfinden
+  - Sollwert 0W und Hysterese 12W bedeutet: zwischen -12W und +12W findet keine Regelaktion statt.
   - entlastet massiv die Endpunkte der Solarflows
-  - verhindert, das die Solarflows das Flattern des Gridwertes versuchen nachzuvollziehen, was ihnen eh nie gelingt
+  - verhindert, das die Solarflows das Flattern des Gridwertes nachvollziehen, was ihnen eh nie gelingt.
   - 12W ist ein sehr guter Kompromiss zwischen Genauigkeit, Regellast, Schreibhäufigkeit auf die Solarflows, (immer die 3 Sekunden Reaktionszeit der Solarflows im Kopf behalten)
 - **Damping** ✅ (Standard 0,65)
   - das Sollwertabweichung wird nie 1:1 durchgereicht, weil das für massives Überschwingen der Regelwerte sorgt, ein Pendeln zwischen -1000W und +1000W ist möglich
   - Was bedeutet Damping = 0,65?
-    - eine Sollwertabweichung von 100W wird nur mit Faktor 0,65 (65W) weitergegeben
+    - eine Sollwertabweichung von 100W wird nur mit Faktor 0,65 (65W) weitergegeben.
     - nach drei Takten (falls sich der Verbrauch nicht ändert) beträgt die Abweichung vom Sollwert exakt 4,2% (oder 4,2W im gegeb. Beispiel)
     - Damping trägt massiv zur Beruhigung der Regelaktivitäten bei
-    - Damping hoch => Beschleunigung aber unruhig; Damping runter => Verlangsamung aber viel ruhiger, die Regelung springt nicht jeder Änderung hinterher
+    - Damping hoch => Beschleunigung aber im Zweifel seht unruhig mit heftigem Überschwingen; 
+    - Damping runter => Verlangsamung aber viel ruhiger, die Regelung springt nicht jeder (kurzfristigen) Änderung hinterher.
     - der Controller validiert Damping zw. 0.1 und 1 (andere Werte sind nicht zugelassen) - be careful!!
 
 ## 3️⃣ Effizienz
@@ -81,7 +83,7 @@ Konzepte zu Regelung
   - wenn ein Solarflow die Last (Laden oder Entladen) tragen kann, dann soll er es tun.
   - DC/AC Verluste sind hoch im niedrigen Lastbereich 
   - DC/DC Verluste sind im Vergleich dazu verschwindend gering
-- **volle PV Nutzung** ✅ 
+- **volle PV Nutzung** ✅ immer
 
 anbei die Effizienzmessungen von unserem User "Henry" zu SF2400AC/SF2400AC+
 
@@ -100,14 +102,15 @@ Häufige Erwartung
 - PV von allen drei nutzen, Rest in den Speicher 
 
 | Position         | Dev1 | Dev2 | Dev3 | Hauslast |
-|------------------|-----:|-----:|-----:|---------:|
-| Summe PV         |  200 |  200 |  200 |      600 |
-| in Speicher      |   90 |   90 |   90 |      270 |
-| WR-Verlust       |   30 |   30 |   30 |       90 |
-| Hauseinspeisung  |   80 |   80 |   80 |      240 |
+|------------------|------:|------:|------:|----------:|
+| Summe PV         |   200 |   200 |   200 |       600 |
+| in Speicher      |    90 |    90 |    90 |       270 |
+| WR-Verlust       |    30 |    30 |    30 |        90 |
+| Hauseinspeisung  |    80 |    80 |    80 |       240 |
+| Modus            | Entladen|Entladen|Entladen||
 
-von 600W PV/DC gehen 330W DC direkt ins Haus, von denen 240W AC ankommen (DC/AC), 270W DC gehen in den Speicher.
-Pro Gerät muss ich 110W für 80W Einspeisung aufwänden => Effizienz: 72%
+von 600W PV/DC gehen 330W DC direkt ins Haus, von denen 240W AC ankommen im Haus (DC/AC), 270W DC gehen in den Speicher.
+Pro Gerät müssen 110W für 80W Einspeisung aufgewändet werden => Effizienz: 72%
 
 
 **Der Controller** verfolgt einen anderen Ansatz
@@ -118,18 +121,19 @@ Pro Gerät muss ich 110W für 80W Einspeisung aufwänden => Effizienz: 72%
 | in/aus Speicher  |  200 |  200 |  -70 |      330 |
 | WR-Verlust       |    0 |    0 |   30 |       30 |
 | Hauseinspeisung  |    0 |    0 |   240|      240 |
+| Modus            | Laden|Laden|Entladen||
 
-Ich wende 270W auf für 240W Einspeisung (Effizienz: 88%)
+ES werden in einem Gerät 270W für 240W Einspeisung (Effizienz: 88%) benötigt.
 
-Man braucht nur die beiden Fälle nebeneinander legen 
+Man braucht nur die beiden Fälle nebeneinander legen:
 
-- Es landet mehr im Speicher
-- Weniger Verluste entstehen
-- Bedienung der Nulleinspeisung ohne Einschränkung
+- Es landet mehr im Speicher!
+- Weniger Verluste entstehen!
+- Bedienung der Nulleinspeisung ohne Einschränkung!
 
 Daher ist es völlig ok, wenn (im Beispiel)
 **Zwei Geräte "LADEN"**, 
-**während ein Gerät am "ENTLADEN" ist**, und dabei die Akkus nutzt. (Das sorgt bei vielen immer wieder für Verwirrung).
+**während ein Gerät am "ENTLADEN" ist**, und dabei die Akkus nutzt. (Das sorgt bei vielen immer wieder für totale Verwirrung, ist aber aus Effizienzsicht total logisch.)
 
 Ontop kommt das Konzept des **"SoC-Balancings"** dazu, das sicherstellt, dass die Akkustände nicht zu weit auseinanderlaufen, d.h. der Controller selbst sorgt für einen Wechsel, in dem (beispielhaft Dev1 oder Dev2) übernimmt, wenn der SoC-Abstand einen definierten Schwellwert überschreitet. 
 
