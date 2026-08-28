@@ -1,4 +1,4 @@
-# Insight Shelly-Multi-Device Controller) Prinzipien
+# Insight Shelly-Multi-Device Controller Prinzipien
 
 Der Shelly Multi Device Controller (**SMDC**) folgt folgenden Designprinzipien, die in Folge erläutert werden. Die Reihenfolge gibt dabei auch eine Priorisierung vor, ist also nicht zufällig gewählt
 
