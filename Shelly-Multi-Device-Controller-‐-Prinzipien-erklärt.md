@@ -79,27 +79,37 @@ Konzepte zu Regelung, die vom Controller umgesetzt sind:
 
 ## 3️⃣ Effizienz
 
+Henry hat uns hier die wunderbaren Effizienzkurven gebaut für SF2400AC/SF2400AC+. So ähnlich sieht das beie allen Solarflows aus.
+Untehalb 20 bis 30% Auslastung geht der Wirkungsgrad in den Keller.
+
+<img width="1000"  alt="image" src="https://github.com/user-attachments/assets/64942191-ba03-436f-9582-b6ec166a02ec" />
+<img width="1000"  alt="image" src="https://github.com/user-attachments/assets/9b038226-c432-4a96-b412-89cfb0218224" />
+
+Wichtig: 
+- DC/AC Verluste (PV-Haus oder Akku-Akku) sind hoch im niedrigen Lastbereich 
+- DC/DC Verluste (PV-Akku) sind im Vergleich dazu verschwindend gering
+
+
+
+Der Controller setzt daher um:
+
 - **Once Only Prinzip** ✅ 
-  - wenn ein Solarflow die Last (Laden oder Entladen) tragen kann, dann soll er es tun.
-  - DC/AC Verluste sind hoch im niedrigen Lastbereich 
-  - DC/DC Verluste sind im Vergleich dazu verschwindend gering
-- **volle PV Nutzung** ✅ immer
-
-anbei die Effizienzmessungen von unserem User "Henry" zu SF2400AC/SF2400AC+
-
-<img width="500"  alt="image" src="https://github.com/user-attachments/assets/64942191-ba03-436f-9582-b6ec166a02ec" />
-<img width="500"  alt="image" src="https://github.com/user-attachments/assets/9b038226-c432-4a96-b412-89cfb0218224" />
+  - wenn ein Solarflow die Last (Laden oder Entladen) tragen kann, dann soll er es tun, bis an seine eigene Lastgrenze
+  - erst wenn EINER nicht mehr reicht, kommen ALLE in Spiel (**Alle für Einen** Haushalt)
+  - Vermieden wird dabei ein wildes Zu-/Abschalten, hier gibt es eine spezielle Deathzone, die das verhindert
+  - Ein Cooldowntimer (mind. 3 Takte) verhindert ein zu schnelles Wechseln der Richtung (Laden/Entladen), das ist besonders Wichtig, weil es immer die Überschwinger in einer Regelung gibt bei großen Lastwechseln. Ohne die Cooldowntakte würde der Controller sofort z.b. von Entladen aud Laden wechseln. Diese Überschwinger sind aber Fehlsignale, die mit den Cooldowntakten ausgesessen werden.
+  
+**Anbei eine beispielhafte Betrachtung zum Wirkungsgrad (etwas plakativ)**
 
 **Beispiel:**
 
-**Fall 1:**
-- drei Solarflows mit PV
+- drei Solarflows mit PV Eingang
 - je 200W PV Eingang
-- Hauslast 240W
+- Hauslast aktuell 240W
 
 **Wie aufteilen?**
-Häufige Erwartung
-- PV von allen drei nutzen, Rest in den Speicher 
+Ganz häufige Erwartung ist
+- auf jeden Fall erst PV von allen drei nutzen, Rest in den Speicher !
 
 | Position         | Dev1 | Dev2 | Dev3 | Hauslast |
 |------------------|------:|------:|------:|----------:|
@@ -109,11 +119,11 @@ Häufige Erwartung
 | Hauseinspeisung  |    80 |    80 |    80 |       240 |
 | Modus            | Entladen|Entladen|Entladen||
 
-von 600W PV/DC gehen 330W DC direkt ins Haus, von denen 240W AC ankommen im Haus (DC/AC), 270W DC gehen in den Speicher.
-Pro Gerät müssen 110W für 80W Einspeisung aufgewändet werden => Effizienz: 72%
+von 600W PV/DC gehen 330W DC direkt zu den Wechselrichtern, von denen nur 240W AC im Haus ankommen  (DC/AC), der Rest (270W DC) geht in den Speicher.
+Pro Gerät müssen also 110W für 80W Einspeisung aufgewändet werden => Wirkungsgrad: 72%
 
 
-**Der Controller** verfolgt einen anderen Ansatz
+**Der Controller** verfolgt das **OnceOnly Prinzip** einen anderen Ansatz
 
 | Position         | Dev1 | Dev2 | Dev3 | Hauslast |
 |------------------|-----:|-----:|-----:|---------:|
@@ -123,7 +133,7 @@ Pro Gerät müssen 110W für 80W Einspeisung aufgewändet werden => Effizienz: 7
 | Hauseinspeisung  |    0 |    0 |   240|      240 |
 | Modus            | Laden|Laden|Entladen||
 
-ES werden in einem Gerät 270W für 240W Einspeisung (Effizienz: 88%) benötigt.
+Es werden in einem Gerät 270W für 240W Einspeisung (Effizienz: 88%) benötigt. Die anderen beiden laden verlsutfrei(arm) ihre Akkus
 
 Man braucht nur die beiden Fälle nebeneinander legen:
 
@@ -133,9 +143,13 @@ Man braucht nur die beiden Fälle nebeneinander legen:
 
 Daher ist es völlig ok, wenn (im Beispiel)
 **Zwei Geräte "LADEN"**, 
-**während ein Gerät am "ENTLADEN" ist**, und dabei die Akkus nutzt. (Das sorgt bei vielen immer wieder für totale Verwirrung, ist aber aus Effizienzsicht total logisch.)
+**während ein Gerät am "ENTLADEN" ist, und dabei die Akkus nutzt.** (Das sorgt bei vielen immer wieder für totale Verwirrung, ist aber aus Effizienzsicht total logisch.)
 
 Ontop kommt das Konzept des **"SoC-Balancings"** dazu, das sicherstellt, dass die Akkustände nicht zu weit auseinanderlaufen, d.h. der Controller selbst sorgt für einen Wechsel, in dem (beispielhaft Dev1 oder Dev2) übernimmt, wenn der SoC-Abstand einen definierten Schwellwert überschreitet. 
+Das kann man an der folgenden Grafik schön sehen. Hier wechseln sich zwei Systeme im Single-Betrieb brav ab.
+
+<img width="1000"  alt="image" src="https://github.com/user-attachments/assets/793a615a-4380-4bd2-9dc8-f89417190bbd" />
+
 
 Die Analogie ist anwendbar für die reinen AC-Lader...Ladelast wird erst aufgeteilt, wenn ein Gerät die Last nicht bewätltigen kann.
 
@@ -152,12 +166,13 @@ Die Analogie ist anwendbar für die reinen AC-Lader...Ladelast wird erst aufgete
     - Geräte mit niedrigerem Füllstand erhalten den größeren Ladeanteil (AC-Lader)
   - gehen Solarflows an die Leistungsgrenzen, wird der verbleibende Lastanteil auf die anderen Geräte (so möglich) verteilt (besonders bei Kombis SF800/SF2400 relevant).
 
-
-<img width="1000"  alt="image" src="https://github.com/user-attachments/assets/793a615a-4380-4bd2-9dc8-f89417190bbd" />
+Auch hier kommt das Konzept des **"SoC-Balancings"** sehr zum Tragen, das sicherstellt, dass die Akkustände nicht zu weit auseinanderlaufen, d.h. der Controller selbst sorgt für einen Wechsel, in dem (beispielhaft Dev1 oder Dev2) übernimmt, wenn der SoC-Abstand einen definierten Schwellwert überschreitet. der der den Controller nutzt wird am Morgen feststellen, dass die Akkustapel ziemlich gleiche Akkustände haben.
 
 ---
 
 **Spezialfall Bypass** ✅ 
+
+Das ist die erste Regelung, die **Bypass als Systemweite Funktion** versteht und nicht nur als gerätespezifische Funktion.
 
 **Wenn**
 - Geräte, die die Ladegrenze (meist 100%) erreicht haben, **und**
@@ -172,17 +187,12 @@ Die Analogie ist anwendbar für die reinen AC-Lader...Ladelast wird erst aufgete
 
 So verpufft keine PV-Leistung.
 
-Das ist die erste Regelung, die **Bypass als Systemweite Funktion** versteht und nicht als gerätespezifische Funktion.
-
-Der Controller managed die die Einstellungen der Solarflows.
+Der Controller verwaltet die Einstellungen der Solarflows.
 
 Konfiguriert werden kann:
 - Export/Bypass immer verbieten (Solarflows liefern nur Hausbedarf, unterstützen sich aber nicht gegenseitig)
 - Export/Bypass immer erlauben (Solarflows liefern alles, was die Panele hergeben)
 - Export/Bypass dynamisch steuern (Mischung aus Erlauben und Verbieten, solange die Akkus und der Haushalt davon profitieren)
-
-
-
 
 
 ## 5️⃣ flexible Schnittstelle
