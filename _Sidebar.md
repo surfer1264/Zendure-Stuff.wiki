@@ -58,5 +58,4 @@
 * [Links rund um das Thema](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
 
 ## [zum Wiki Akku&Co](https://github.com/surfer1264/ZendureWiki/wiki)
-
 ## [zum Wiki NodeRed Einstieg](https://github.com/surfer1264/Zendure_and_NodeRed/wiki)
