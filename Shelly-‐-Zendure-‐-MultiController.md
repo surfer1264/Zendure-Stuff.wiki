@@ -20,12 +20,11 @@ Zendure-Geräten im lokalen Netz.
 > Der Betrieb entbindet Euch nicht von der Einhaltung regulatorischer Regeln
 
 > ℹ️ **Neu in 4.3.0** (Update dieser Doku vom Stand 3.2.0/V4.0.0 auf den aktuellen Codestand):
-> - **Sparmodus / adaptives Polling (`CONFIG.idleSkip`)** – neu. Bleibt der berechnete Output über mehrere Zyklen innerhalb der Schreib-Hysterese um den zuletzt geschriebenen Wert, setzt der Controller den **Geräte-Poll** für eine begrenzte Zeit aus. Der **Netzmesswert wird weiterhin in jedem Zyklus gelesen**, Lastwechsel werden also unverändert sofort erkannt. Siehe Kapitel 8.12.
-> - **Bypass-Überschuss-Korrektur neu implementiert.** Das frühere `excessSocLimit1` (Abzug vom Ladeziel, 3.2.0) existiert nicht mehr. Stattdessen ermittelt `applyBypassExcessCorrection()` pro Zyklus, ob ladegesperrte Geräte (`socLimit = 1`) real mehr liefern als ihnen **in diesem Zyklus zugeteilt** wurde, und legt diesen Überschuss auf die übrigen Geräte um. Siehe Kapitel 6e.
-> - **`gridReverse`-Fleet-Logik vereinfacht und entkoppelt.** Sperren/Freigeben hängt jetzt ausschließlich am geräteseitig gemeldeten `socLimit` bzw. am SOC-Abstand zu `maxSoc` – und gilt **fleet-weit für alle Geräte, unabhängig von `reverse`**. `gridReverse` ist eine reine Geräteeinstellung „Netzexport erlaubt/verboten" und hat mit der Ladefähigkeit (`reverse`) nichts zu tun. Siehe Kapitel 6d.
-> - **Geänderte Standardwerte:** `errorThreshold` 5 → **6**, `directionChangeHoldCycles` 2 → **4**, `signal.typ` Standard jetzt `"WEBHOOK"`.
-> - **Korrigiert gegenüber früheren Doku-Ständen:** `httpTimeout` ist fest **4 s** (nicht 3 s), `dampingFactor` wird auf **0.4 … 1** geklemmt (nicht 0.1 … 1).
-> - **Speicheroptimierungen** in der Startphase (lazy erzeugtes Banner, sofortige Freigabe der Roh-Antworten, Freigabe des Einmal-Codes nach dem Start). Siehe Kapitel 8.7 und 10.
+> * **Sparmodus / adaptives Polling (`CONFIG.idleSkip`)** – neu. Bleibt der berechnete Output über mehrere Zyklen innerhalb der Schreib-Hysterese um den zuletzt geschriebenen Wert, setzt der Controller den **Geräte-Poll** für eine begrenzte Zeit aus. Der **Netzmesswert wird weiterhin in jedem Zyklus gelesen**, Lastwechsel werden also unverändert sofort erkannt. Siehe Kapitel 8.12.
+> * **`gridReverse`-Fleet-Logik vereinfacht und entkoppelt.** Sperren/Freigeben hängt jetzt ausschließlich am geräteseitig gemeldeten `socLimit` bzw. am SOC-Abstand zu `maxSoc` – und gilt **fleet-weit für alle Geräte, unabhängig von `reverse`**. `gridReverse` ist eine reine Geräteeinstellung „Netzexport erlaubt/verboten" und hat mit der Ladefähigkeit (`reverse`) nichts zu tun. Siehe Kapitel 6d.
+> * **Geänderte Standardwerte:** `errorThreshold` 5 → **6**, `directionChangeHoldCycles` 2 → **4**, `signal.typ` Standard jetzt `"WEBHOOK"`.
+> * **Korrigiert gegenüber früheren Doku-Ständen:** `httpTimeout` ist fest **4 s** (nicht 3 s), `dampingFactor` wird auf **0.4 … 1** geklemmt (nicht 0.1 … 1).
+> * **Speicheroptimierungen** in der Startphase (lazy erzeugtes Banner, sofortige Freigabe der Roh-Antworten, Freigabe des Einmal-Codes nach dem Start). Siehe Kapitel 8.7 und 10.
 >
 > Details siehe [Changelog](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/ChangLog%20MultiDevice.md).
 
