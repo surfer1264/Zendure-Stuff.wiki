@@ -52,10 +52,11 @@
   * [Das Daten Nullen-Problem](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-für-Zendure)
     * [Energiewerte für HA-Dashboard](https://github.com/surfer1264/Zendure-Stuff/wiki/yaml-Profi-Tricks-f%C3%BCr-Zendure#anlegen-der-integralsensoren)
     * [outputhome Nullen](https://github.com/surfer1264/Zendure-Stuff/wiki/Spezialbehandlung-Nullen-von-OutputHomePower)
-    * [Weitere Sensoren](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)   
-  * [Übersicht der verwendeten Sensoren ](https://github.com/surfer1264/Zendure-Stuff/wiki/%C3%9Cbersicht-der-Sensoren-in-meiner-HA-Konfiguration)
+    * [Weitere Sensoren](https://github.com/surfer1264/Zendure-Stuff/wiki/Weitere-Sensoren)
+  * [Übersicht der verwendeten Sensoren](https://github.com/surfer1264/Zendure-Stuff/wiki/%C3%9Cbersicht-der-Sensoren-in-meiner-HA-Konfiguration)
 
 * [Links rund um das Thema](https://github.com/surfer1264/Zendure-Stuff/wiki/Linksammlung)
 
-# [zum Wiki Akku&Co](https://github.com/surfer1264/ZendureWiki/wiki)
-# [zum Wiki NodeRed Einstieg](https://github.com/surfer1264/Zendure_and_NodeRed/wiki)
+## [zum Wiki Akku&Co](https://github.com/surfer1264/ZendureWiki/wiki)
+
+## [zum Wiki NodeRed Einstieg](https://github.com/surfer1264/Zendure_and_NodeRed/wiki)
