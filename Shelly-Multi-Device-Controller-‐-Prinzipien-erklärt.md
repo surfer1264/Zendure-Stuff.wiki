@@ -166,26 +166,31 @@ Die Analogie ist anwendbar für die reinen AC-Lader...Ladelast wird erst aufgete
     - Geräte mit niedrigerem Füllstand erhalten den größeren Ladeanteil (AC-Lader)
   - gehen Solarflows an die Leistungsgrenzen, wird der verbleibende Lastanteil auf die anderen Geräte (so möglich) verteilt (besonders bei Kombis SF800/SF2400 relevant).
 
-Auch hier kommt das Konzept des **"SoC-Balancings"** sehr zum Tragen, das sicherstellt, dass die Akkustände nicht zu weit auseinanderlaufen, d.h. der Controller selbst sorgt für einen Wechsel, in dem (beispielhaft Dev1 oder Dev2) übernimmt, wenn der SoC-Abstand einen definierten Schwellwert überschreitet. der der den Controller nutzt wird am Morgen feststellen, dass die Akkustapel ziemlich gleiche Akkustände haben.
+Auch hier kommt das Konzept des **"SoC-Balancings"** sehr zum Tragen, das sicherstellt, dass die Akkustände nicht zu weit auseinanderlaufen, d.h. der Controller selbst sorgt für einen Wechsel, in dem (beispielhaft Dev1 oder Dev2) übernimmt, wenn der SoC-Abstand einen definierten Schwellwert überschreitet. Wer den Controller nutzt wird am Morgen feststellen, dass die Akkustapel ziemlich gleiche Akkustände haben.
+
 
 ---
 
 **Spezialfall Bypass** ✅ 
 
+**Achtung:** "Export erlaubt" bedeutet die Solaflows befinden sich im Bypass und leiten ihre komplette PV-Leistung ins Netz.  
+
 Das ist die erste Regelung, die **Bypass als Systemweite Funktion** versteht und nicht nur als gerätespezifische Funktion.
+
+Folgendes unterstützt der Controller im Modus "dynamic"
 
 **Wenn**
 - Geräte, die die Ladegrenze (meist 100%) erreicht haben, **und**
-- Überschuss exportieren dürfen, **und**
+- Überschuss exportieren dürfen, **und** 
 - AC Laden dürfen
 
 **Dann**
-- können sich die Solarflows gegenseitig beim Laden der Akkus unterstützen
+- können sich die Solarflows **gegenseitig beim Laden** der Akkus unterstützen.
 
 **Beispiel**:
 - 3 Solarflows, zwei bei 100%, einer bei 60%: Der mögliche Überschuss der beiden 100%er kann als Ladebefehl an den 60%er abgegeben werden
 
-So verpufft keine PV-Leistung.
+So verpufft keine PV-Leistung. Sind alle Akkustapel bei 100%, wird der Export "Verboten" für ALLE Solarflows und erst bei Unterschreiten einer SoC-Grenze wieder aufgehoben.
 
 Der Controller verwaltet die Einstellungen der Solarflows.
 
@@ -194,6 +199,9 @@ Konfiguriert werden kann:
 - Export/Bypass immer erlauben (Solarflows liefern alles, was die Panele hergeben)
 - Export/Bypass dynamisch steuern (Mischung aus Erlauben und Verbieten, solange die Akkus und der Haushalt davon profitieren)
 
+
+**Achtung** 
+Einige Solarflows verhalten sich schon **Vor der Bypass-Schaltung** zickig (SF2400Pro)....Diese fangen an die PV und oder AC-Ladeleistung zu drosseln. Das ist schon ein unregelbarer Zustand der Solarflows. Der Controller kann das (noch) nicht übersteuern. **Auswirkung: Hier wird für ganz kurze Zeit im Zweifel die Nulleinspeisung durchbrochen**
 
 ## 5️⃣ flexible Schnittstelle
 
@@ -221,11 +229,11 @@ Nicht geplant sind:
 
 ## Fazit
 
-1️⃣ Ohne Stabilität geht gar nichts!
-2️⃣ Die Null soll stehen "
-3️⃣ Höchste Effizienz sorgt für maximalen Nutzen im Haushalt !
-4️⃣ Idealerweise steht die kombinierte Leistung bis zur unteren Ladegrenze gemeinsam zur Verfügung !
-5️⃣ Der SMDC kann in externe Automatisierungen eingebunden werden.
+- 1️⃣ Ohne Stabilität geht gar nichts!
+- 2️⃣ Die Null soll stehen "
+- 3️⃣ Höchste Effizienz sorgt für maximalen Nutzen im Haushalt !
+- 4️⃣ Idealerweise steht die kombinierte Leistung bis zur unteren Ladegrenze gemeinsam zur Verfügung !
+- 5️⃣ Der SMDC kann in externe Automatisierungen eingebunden werden.
 
 
 
