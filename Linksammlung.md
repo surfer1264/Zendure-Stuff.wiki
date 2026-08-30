@@ -1,4 +1,3 @@
-
 ## Offizielle Zendure Schnittstelle
 
 [Zendure Operating System v1.0.0](https://github.com/Zendure/developer-device-data-report)
