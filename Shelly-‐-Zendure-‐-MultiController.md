@@ -1,4 +1,4 @@
-# Zendure Multi-Device Controller – Gesamtdokumentation  - V4.3.0
+# Zendure Multi-Device Controller – Gesamtdokumentation  - V5.0.0
 
 **Controller** zur lokalen, **cloud-unabhängigen** Regelung der Lade-/Entladeleistung
 von **einem oder mehreren** Zendure-SolarFlow-Systemen. Das Script unterstützt alle Zendure-Geräte mit
@@ -19,17 +19,9 @@ Zendure-Geräten im lokalen Netz.
 > **Achtung:** Ihr betreibt den Controller auf eigene Gefahr ⚠️ und Verantwortung.
 > Der Betrieb entbindet Euch nicht von der Einhaltung regulatorischer Regeln
 
-> ℹ️ **Neu in 4.3.0** (Update dieser Doku vom Stand 3.2.0/V4.0.0 auf den aktuellen Codestand):
-> * **Sparmodus / adaptives Polling (`CONFIG.idleSkip`)** – neu. Bleibt der berechnete Output über mehrere Zyklen innerhalb der Schreib-Hysterese um den zuletzt geschriebenen Wert, setzt der Controller den **Geräte-Poll** für eine begrenzte Zeit aus. Der **Netzmesswert wird weiterhin in jedem Zyklus gelesen**, Lastwechsel werden also unverändert sofort erkannt. Siehe Kapitel 8.12.
-> * **`gridReverse`-Fleet-Logik vereinfacht und entkoppelt.** Sperren/Freigeben hängt jetzt ausschließlich am geräteseitig gemeldeten `socLimit` bzw. am SOC-Abstand zu `maxSoc` – und gilt **fleet-weit für alle Geräte, unabhängig von `reverse`**. `gridReverse` ist eine reine Geräteeinstellung „Netzexport erlaubt/verboten" und hat mit der Ladefähigkeit (`reverse`) nichts zu tun. Siehe Kapitel 6d.
-> * **Geänderte Standardwerte:** `errorThreshold` 5 → **6**, `directionChangeHoldCycles` 2 → **4**, `signal.typ` Standard jetzt `"WEBHOOK"`.
-> * **Korrigiert gegenüber früheren Doku-Ständen:** `httpTimeout` ist fest **4 s** (nicht 3 s), `dampingFactor` wird auf **0.4 … 1** geklemmt (nicht 0.1 … 1).
-> * **Speicheroptimierungen** in der Startphase (lazy erzeugtes Banner, sofortige Freigabe der Roh-Antworten, Freigabe des Einmal-Codes nach dem Start). Siehe Kapitel 8.7 und 10.
->
-> Details siehe [Changelog](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/ChangLog%20MultiDevice.md).
 
 ## Inhaltsverzeichnis
-- [Zendure Multi-Device Controller – Gesamtdokumentation  - V4.3.0](#zendure-multi-device-controller--gesamtdokumentation----v430)
+- [Zendure Multi-Device Controller – Gesamtdokumentation  - V5.0.0](#zendure-multi-device-controller--gesamtdokumentation----v500)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [1) Zweck](#1-zweck)
   - [2) Möglichkeiten und Flexibilität, Features](#2-möglichkeiten-und-flexibilität-features)
@@ -81,6 +73,8 @@ Zendure-Geräten im lokalen Netz.
     - [13.1) Wofür ist KVS gut?](#131-wofür-ist-kvs-gut)
     - [13.2) ⚠️ Gefahr: Flash-Verschleiß](#132-️-gefahr-flash-verschleiß)
     - [13.3) Wie hält die Implementierung Zugriffe gering?](#133-wie-hält-die-implementierung-zugriffe-gering)
+      - [13.3.1) Wann schreibt das Script welche KVS-Werte?](#1331-wann-schreibt-das-script-welche-kvs-werte)
+      - [13.3.2) Wann liest das Script?](#1332-wann-liest-das-script)
     - [13.4) Live-überschreibbare Werte](#134-live-überschreibbare-werte)
     - [13.5) Nutzung per Kommandozeile (curl)](#135-nutzung-per-kommandozeile-curl)
     - [13.6) Nutzung über Home Assistant](#136-nutzung-über-home-assistant)
@@ -287,6 +281,7 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | | `reverse` | `false` | Darf dieses Gerät gezielt aus dem Netz geladen werden? Geräte mit `false` erhalten in der Lade-Gewichtung immer 0 und werden nie herangezogen. Zur Laufzeit per KVS umschaltbar, siehe Kapitel 13. |
 | | `maxSoc` | 100 % | Obergrenze für das Laden aus dem Netz **dieses Geräts**: ab diesem SOC wird der Ladezweig für dieses Gerät gesperrt (Gewicht 0). Pendant zum globalen `maxSoc` der Einzelgerät-Version, jetzt pro Gerät. Wird zusätzlich beim Start als `socSet` an die Geräte-Firmware synchronisiert (siehe Kapitel 8.6). |
 | | `maxInputPower` | z. B. 1200–2400 W | Maximale Ladeleistung vom Netz für dieses Gerät. |
+| | `inputLimit` | `0` W | Feste Ladeleistung für **manuelles** AC-Laden dieses Geräts, `0` = aus. Wird beim Start auf `0 … maxInputPower` geklemmt. **Kein Bestandteil der Regelung** – der Wert wirkt nur, wenn das Gerät vorher aus der Lastverteilung genommen wurde (`reverse: false` **und** `dischargeAllowed: false`). Zur Laufzeit per KVS umschaltbar, siehe Kapitel 13.4. |
 | | `dryRun` | `false` | `true` = Gerät wird normal gelesen und fließt vollständig in Gewichtung/Verteilung ein, aber es wird **nie tatsächlich beschrieben**. Siehe Kapitel 4c. |
 | **Netzquelle** (global) | `gridSource` | `"local"` | Betriebsart der Netzleistungsmessung: `"local"` = Script läuft direkt auf dem Shelly Pro 3EM; `"remote"` = Script läuft auf einem beliebigen anderen Shelly-Gerät und liest den Pro 3EM per RPC über das Netzwerk aus; `"http_json"` = Script liest die Netzleistung generisch per HTTP GET von einem beliebigen JSON-Smart-Meter. Details siehe Kapitel 5. |
 | (**remote**)| `gridSourceIp` | – | IP-Adresse des Shelly Pro 3EM. **Nur** relevant, wenn `gridSource = "remote"`. |
@@ -314,7 +309,7 @@ Die folgende Tabelle bündelt sämtliche Parameter.
 | **Sparmodus / adaptives Polling** (global, siehe Kapitel 8.12) | `idleSkip.enabled` | `true` | Hauptschalter. `false` = Funktion komplett aus, jeder Zyklus fragt wie früher alle Geräte per HTTP ab. |
 | | `idleSkip.cyclesUnchanged` | `4` | So viele **aufeinanderfolgende Voll-Poll-Zyklen** muss der berechnete Output pro Gerät innerhalb der Schreib-Hysterese um den zuletzt geschriebenen Wert bleiben (und die Richtung gleich), bevor der Geräte-Poll ausgesetzt wird. |
 | | `idleSkip.maxSkipSeconds` | `44` s | Maximales Alter der Gerätedaten (SOC/`socLimit`/Ist-Leistung) während des Aussetzens. Wird beim Start in Zyklen umgerechnet (`IDLE_SKIP_CYCLES`). Danach erfolgt zwingend wieder ein Voll-Poll. |
-| **KVS** (Live-Override, siehe Kapitel 13) | `kvsEnabled` | `false` | Hauptschalter für das gesamte KVS-Live-Override-Feature. `false` = kein `KVS.GetMany`-Aufruf mehr pro Zyklus, kein Seeding beim Start – alle Live-Override-Parameter (`setpoint`, pro Gerät `dischargeAllowed`, `reverse`, `minSoc`) bleiben dann fest auf den CONFIG-Werten, ein `KVS.Set` von außen hat keine Wirkung mehr. |
+| **KVS** (Live-Override, siehe Kapitel 13) | `kvsEnabled` | `false` | Hauptschalter für das gesamte KVS-Live-Override-Feature. `false` = kein Seeding, kein initiales Einlesen und kein Status-Handler beim Start – alle Live-Override-Parameter (`setpoint`, pro Gerät `dischargeAllowed`, `reverse`, `minSoc`, `inputLimit`) bleiben dann fest auf den CONFIG-Werten, ein `KVS.Set` von außen hat keine Wirkung mehr. Ein zyklisches `KVS.GetMany` gab es nie – gelesen wird ausschließlich beim Start und ereignisgesteuert, siehe Kapitel 13.3. |
 | | `kvsForceReseed` | `false` | Nur relevant bei `kvsEnabled: true`. `true` = bei **jedem** Skriptstart werden alle `zdmc_*`-KVS-Keys mit den aktuellen CONFIG-Werten überschrieben, bereits live per KVS gesetzte Werte gehen dabei verloren. ⚠️ Siehe Warnhinweis in Kapitel 13. |
 | | `debug` | `false` | Ausführliches Logging der Schreib-Anfragen (exakte URL/Body, vollständige Fehlerantwort) sowie Zyklus-Timing-Meldungen. Für Diagnosezwecke temporär aktivieren, im Normalbetrieb `false` lassen. |
 | **Signal / WhatsApp** (CallMeBot) | `signal.enabled` | `false` | Aktiviert/deaktiviert Benachrichtigungen insgesamt. |
@@ -789,8 +784,8 @@ auf `socL` verkürzt, siehe Kapitel 12.3.
 
 **Nicht per KVS live-überschreibbar:** `gridReverseMode` und
 `chargeResetMargin` sind reine `CONFIG`-Werte (siehe Kapitel 13) – anders
-als `setpoint`, `dischargeAllowed`, `reverse` und `minSoc` gibt es dafür
-aktuell keinen KVS-Key.
+als `setpoint`, `dischargeAllowed`, `reverse`, `minSoc` und `inputLimit` gibt
+es dafür aktuell keinen KVS-Key.
 
 ### 6e) Bypass-Überschuss-Korrektur (`socLimit = 1`)
 
@@ -1344,8 +1339,9 @@ Reihenfolge beim Start:
 
 > ⚠️ **Für Selbst-Erweiterer:** Die in Schritt 6 freigegebenen Funktionen sind
 > nach dem Start **nicht mehr aufrufbar**. Wer eigene Laufzeitpfade ergänzt,
-> darf sie nicht verwenden. `syncMinSocDevice()` ist bewusst **nicht** in der
-> Liste, weil es der KVS-Live-Override zur Laufzeit braucht (Kapitel 13.4).
+> darf sie nicht verwenden. `syncMinSocDevice()` und `syncInputLimitDevice()`
+> sind bewusst **nicht** in der Liste, weil der KVS-Live-Override sie zur
+> Laufzeit braucht (Kapitel 13.4).
 
 ### 8.8) Zeitlich gekoppelte Hysterese (spread → single)
 
@@ -1945,7 +1941,7 @@ Sparmodus  : aktiviert (ab 4 gleichen Zyklen, max. 11 Zyklen aussetzen / 44 s)
 --------------------------------
 ```
 
-Enthält die vollständige zum Startzeitpunkt aktive Konfiguration (`CONFIG`-Block). Diese Werte ändern sich während des Betriebs nicht mehr, außer bei aktivem KVS-Live-Override (`setpoint`, `dischargeAllowed`, `reverse`, `minSoc` je Gerät).
+Enthält die vollständige zum Startzeitpunkt aktive Konfiguration (`CONFIG`-Block). Diese Werte ändern sich während des Betriebs nicht mehr, außer bei aktivem KVS-Live-Override (`setpoint` sowie `dischargeAllowed`, `reverse`, `minSoc` und `inputLimit` je Gerät).
 
 **Zeilen, die nur unter bestimmten Bedingungen erscheinen:**
 
@@ -1953,7 +1949,7 @@ Enthält die vollständige zum Startzeitpunkt aktive Konfiguration (`CONFIG`-Blo
 - Bei `kvsEnabled: true` folgen vor der Abschlusszeile zusätzlich:
 
 ```
-KVS-Live-Override: setpoint/dev{n}_dischargeAllowed/dev{n}_reverse/dev{n}_minSoc (Keys: zdmc_*)
+KVS-Keys   : zdmc_*
 KVS-Force-Reseed  : aus (Standard, empfohlen)
 ```
 
@@ -2186,8 +2182,9 @@ curl-Befehl oder aus Home Assistant –, **während das Script läuft**. Kein
 Neustart, keine Code-Änderung, kein neuer Deploy.
 
 Typischer Einsatz: ein Gerät kurzfristig vom Entladen ausschließen, den
-Sollwert nachjustieren, oder die `minSoc`-Grenze eines Geräts live ändern –
-z. B. per Schalter im Home-Assistant-Dashboard.
+Sollwert nachjustieren, die `minSoc`-Grenze eines Geräts live ändern – oder
+seit 4.5.0 ein aus der Lastverteilung genommenes Gerät gezielt mit einer
+festen Leistung aus dem Netz laden (`inputLimit`, siehe 13.4).
 
 Ist ein Wert im KVS ungültig oder der KVS nicht erreichbar, bleibt einfach
 der zuletzt gültige Wert stehen – die Regelung läuft immer weiter.
@@ -2220,46 +2217,125 @@ curl-Aufruf, deine Home-Assistant-Automation).
 
 **Lesen (`KVS.GetMany`):** Das Script liest **nicht** in jedem
 Regelzyklus neu. Es liest nur:
-- einmal beim Start, und
+- zweimal beim Start (einmal für das Seeding, einmal für die Overrides), und
 - danach **ereignisgesteuert**: Der Shelly meldet über einen
-  `Shelly.addStatusHandler` jede Änderung am KVS. Erst dann liest das
-  Script per `KVS.GetMany` neu ein.
+  `Shelly.addStatusHandler` jede Änderung am KVS (`sys.kvs_rev`). Erst dann
+  liest das Script per `KVS.GetMany` neu ein.
 
 Es wird also **kein Polling** betrieben – wie oft gelesen wird, hängt
 allein davon ab, wie oft sich wirklich ein Wert ändert, nicht vom
 Regelintervall.
 
+#### 13.3.1) Wann schreibt das Script welche KVS-Werte?
+
+Maßgeblich sind die beiden CONFIG-Schalter `kvsEnabled` und
+`kvsForceReseed`. Der Startzeitpunkt liegt **nach** dem SoC-Sync und
+**vor** dem Start des Regel-Timers (Reihenfolge siehe Kapitel 8.7).
+
+| Zeitpunkt | `kvsEnabled: false` | `kvsEnabled: true`, `kvsForceReseed: false` (Standard) | `kvsEnabled: true`, `kvsForceReseed: true` |
+|---|---|---|---|
+| Start, vor dem Regelbetrieb | **kein KVS-Zugriff**, weder lesend noch schreibend. Log: `KVS-Seed uebersprungen - kvsEnabled: false` / `KVS-Funktion ist deaktiviert - KVS wird ignoriert.` | 1× `KVS.GetMany`, danach `KVS.Set` **nur für fehlende Keys** – bestehende Live-Overrides bleiben erhalten | 1× `KVS.GetMany`, danach `KVS.Set` für **alle** Keys – bestehende Live-Overrides werden überschrieben |
+| Laufender Regelbetrieb | – | **nie** | **nie** |
+| Bei KVS-Änderung von außen | – | nur **Lesen** (`KVS.GetMany`) | nur **Lesen** (`KVS.GetMany`) |
+| Bei Skript-Neustart | – | erneut nur fehlende Keys (im Normalfall: keine) | erneut **alle** Keys |
+
+Geschrieben werden immer genau diese Keys – insgesamt `1 + 4 × Geräteanzahl`
+(bei zwei Geräten also 9):
+
+| Key | geschriebener Wert | Wertebereich der Quelle |
+|---|---|---|
+| `zdmc_setpoint` | `CONFIG.setpoint` | −40 … 40 W |
+| `zdmc_devN_dischargeAllowed` | `1`, außer `dischargeAllowed: false` → `0` | `0` / `1` |
+| `zdmc_devN_reverse` | `1` bei `reverse: true`, sonst `0` | `0` / `1` |
+| `zdmc_devN_minSoc` | `CONFIG.devices[N].minSoc` | 10 … 99 % |
+| `zdmc_devN_inputLimit` | `CONFIG.devices[N].inputLimit` | 0 … `maxInputPower` |
+
+> ℹ️ Geschrieben wird der **normalisierte** CONFIG-Wert, also der Stand
+> *nach* der Klemmung beim Start (Kapitel 4a) – nicht zwingend das, was
+> wörtlich im CONFIG-Block steht. Beispiel: `setpoint: -60` im CONFIG landet
+> als `-40` im KVS.
+
+> ℹ️ Schlägt das einleitende `KVS.GetMany` fehl, wird das Seeding komplett
+> übersprungen (`KVS-Seed uebersprungen - KVS.GetMany nicht verfuegbar`) –
+> es wird dann **kein einziger** Key geschrieben. Das anschließende Einlesen
+> der Overrides läuft trotzdem.
+
+Nach dem Start sind `seedKvsDefaults()` und `seedKvsDefaultsStep()` auf
+`null` gesetzt und damit freigegeben (Kapitel 8.7, Schritt 6) – ein
+nachträgliches Seeding zur Laufzeit ist konstruktiv ausgeschlossen.
+
+#### 13.3.2) Wann liest das Script?
+
+| Auslöser | `kvsEnabled: false` | `kvsEnabled: true` |
+|---|---|---|
+| Seeding beim Start | – | 1× `KVS.GetMany` |
+| Initiales Einlesen beim Start | – | 1× `KVS.GetMany` (`Lade initiale KVS-Overrides...`) |
+| Änderung an einem beliebigen KVS-Key | – | 1× `KVS.GetMany` je Änderung, ausgelöst über `sys.kvs_rev` |
+| Regelzyklus | – | **kein** Zugriff |
+
+Der Status-Handler wird nur bei `kvsEnabled: true` überhaupt registriert
+(`KVS Event-Listener aktiv.`).
+
+> ⚠️ **Der Status-Handler läuft asynchron zum Regelzyklus.** Startet zwischen
+> dem `KVS.GetMany` und dessen Antwort ein neuer Regelzyklus, verwirft das
+> Skript die Antwort als veraltet (`cycleId`-Prüfung, mit `debug: true`
+> sichtbar als `DEBUG readKvsOverrides -> verworfen`). Der Override wird dann
+> **stillschweigend nicht übernommen** und erst beim nächsten KVS-Ereignis
+> nachgezogen. Bleibt eine Änderung wirkungslos: denselben Wert noch einmal
+> setzen.
+
+> ⚠️ Die von `minSoc`/`inputLimit` ausgelösten Geräte-Schreibvorgänge
+> (siehe 13.4) laufen ebenfalls außerhalb des Zyklus und können mit den
+> POSTs aus `writeAllDevices()` zusammentreffen. Deshalb: KVS-Werte
+> bedienen, nicht takten.
+
 ### 13.4) Live-überschreibbare Werte
 
 | KVS-Key | überschreibt | Gültigkeitsbereich | Besonderheit |
 |---|---|---|---|
-| `zdmc_setpoint` | `CONFIG.setpoint` | -50…50 (W) | – |
+| `zdmc_setpoint` | `CONFIG.setpoint` | -40…40 (W) | – |
 | `zdmc_devN_dischargeAllowed` | `CONFIG.devices[N].dischargeAllowed` | `0` / `1` | – |
-| `zdmc_devN_reverse` | `CONFIG.devices[N].reverse` | `0` / `1` | – |
-| `zdmc_devN_minSoc` | `CONFIG.devices[N].minSoc` | 10…100 (%) | Löst zusätzlich sofort einen Schreibvorgang **am Zendure-Gerät selbst** aus – die Hardware-Schutzgrenze wird live mitaktualisiert. |
+| `zdmc_devN_reverse` | `CONFIG.devices[N].reverse` | `0` / `1` | `1` = Laden aus dem Netz erlaubt |
+| `zdmc_devN_minSoc` | `CONFIG.devices[N].minSoc` | 10…99 (%) | Löst zusätzlich sofort einen Schreibvorgang **am Zendure-Gerät selbst** aus (`syncMinSocDevice()`) – die Hardware-Schutzgrenze wird live mitaktualisiert. |
+| `zdmc_devN_inputLimit` | `CONFIG.devices[N].inputLimit` | 0…`maxInputPower` (W) | **Seit 4.5.0.** Reine Zusatz-Schnittstelle für manuelles AC-Laden, **kein** Bestandteil der Regelung. Löst bei Änderung sofort `syncInputLimitDevice()` aus – ein POST, der **ausschließlich** `inputLimit` ans Gerät schreibt. `0` = aus. |
 
 `N` = Array-Index des Geräts, siehe `[devN]` im Start-Banner (Kapitel 8.7).
 `hysteresis` und `dampingFactor` bleiben reine `CONFIG`-Werte, nicht per
-KVS überschreibbar. Ebenso `gridReverseMode`, `chargeResetMargin` und der
-gesamte `idleSkip`-Block.
-
-> ℹ️ **Unterschiedliche Wertebereiche beachten:** Der beim Start aus
-> `CONFIG` übernommene `setpoint` wird auf **−40 … 40 W** geklemmt
-> (Kapitel 4a), ein per KVS gesetzter Wert dagegen auf **−50 … 50 W**
-> geprüft. Über KVS sind also etwas größere Sollwerte erreichbar als über
-> den CONFIG-Block.
+KVS überschreibbar. Ebenso `gridReverseMode`, `chargeResetMargin`, der
+gesamte `idleSkip`-Block sowie alle Kapazitätsgrenzen (`maxOutput`,
+`maxInputPower`, `maxSoc`).
 
 > ℹ️ Ungültige oder außerhalb des Bereichs liegende KVS-Werte werden
 > **ignoriert**, der zuletzt gültige Wert bleibt stehen. Mit `debug: true`
 > wird das jeweils protokolliert (`KVS <key>: ... - ignoriert`).
 
-**Zwei Schalter im Script, die das Feature selbst steuern** (nur im
+**Besonderheiten zu `inputLimit`**
+
+Der Wert wird gegen `CONFIG.devices[N].maxInputPower` geprüft (siehe Konfigurationsblock) – und
+`maxInputPower` ist selbst **nicht** per KVS überschreibbar. Die Werte, die an die Schnittstelle gegeben werden sind also analog extern zu validieren.
+
+**Benutzung von `inputLimit`**
+
+> ⚠️ **Voraussetzung:** Das Gerät muss vorher aus der Lastverteilung
+> genommen werden (`zdmc_devN_reverse` = `0` **und**
+> `zdmc_devN_dischargeAllowed` = `0`). Sonst rechnet die Regelung weiter mit
+> dem Gerät und überschreibt `inputLimit` beim nächsten eigenen
+> Schreibvorgang – `planWrite()` setzt `inputLimit` immer mit
+> (`0` bei Export/Standby, `|Zielwert|` beim geregelten Laden).
+
+
+> ℹ️ `syncInputLimitDevice()` schreibt nur `inputLimit`, nicht `acMode`.
+> Steht das Gerät noch auf `acMode 2` (Export), lädt es trotz gesetztem
+> Limit nicht. Nach dem Herausnehmen aus der Verteilung steht es auf
+> `acMode 1` – dann greift der Wert.
+
+**die KVS-Schalter: Zwei Schalter, die das Feature selbst steuern** (nur im
 `CONFIG`-Block gesetzt, nicht per KVS):
 
 | CONFIG-Parameter | Standard | Wirkung |
 |---|---|---|
-| `kvsEnabled` | `false` | Hauptschalter. `false` deaktiviert das Feature komplett – alle Werte bleiben fest auf CONFIG eingefroren. |
-| `kvsForceReseed` | `false` | Nur bei `kvsEnabled: true` relevant. `true` überschreibt bei **jedem** Start alle Keys mit CONFIG – siehe Warnhinweis oben. |
+| `kvsEnabled` | `false` | Hauptschalter. `false` deaktiviert das Feature komplett – kein Seeding, kein Einlesen, kein Status-Handler. Alle Live-Override-Parameter (`setpoint`, je Gerät `dischargeAllowed`, `reverse`, `minSoc`, `inputLimit`) bleiben fest auf den CONFIG-Werten, ein `KVS.Set` von außen hat keine Wirkung. |
+| `kvsForceReseed` | `false` | Nur bei `kvsEnabled: true` relevant. `true` überschreibt bei **jedem** Start alle Keys mit CONFIG – siehe Warnhinweis oben und die Matrix in 13.3.1. |
 
 ### 13.5) Nutzung per Kommandozeile (curl)
 
@@ -2285,6 +2361,15 @@ curl -X POST "http://<shelly-ip>/rpc/KVS.Set" -H "Content-Type: application/json
 # Geraet 1: minSoc auf 25% setzen
 curl -X POST "http://<shelly-ip>/rpc/KVS.Set" -H "Content-Type: application/json" \
   -d '{"key":"zdmc_dev1_minSoc","value":25}'
+
+# Geraet 1: manuelles AC-Laden mit 500 W starten
+# (vorher reverse=0 und dischargeAllowed=0 setzen, siehe 13.4)
+curl -X POST "http://<shelly-ip>/rpc/KVS.Set" -H "Content-Type: application/json" \
+  -d '{"key":"zdmc_dev1_inputLimit","value":500}'
+
+# Geraet 1: manuelles AC-Laden beenden
+curl -X POST "http://<shelly-ip>/rpc/KVS.Set" -H "Content-Type: application/json" \
+  -d '{"key":"zdmc_dev1_inputLimit","value":0}'
 ```
 
 Kontrolle, ob ein Wert angekommen ist:
@@ -2293,8 +2378,10 @@ Kontrolle, ob ein Wert angekommen ist:
 curl "http://<shelly-ip>/rpc/KVS.Get?key=zdmc_setpoint"
 ```
 
-Spätestens im nächsten Regelzyklus wird der neue Wert übernommen (sichtbar
-auch im Shelly-Log).
+Der neue Wert wird **sofort** übernommen: Der Shelly meldet die KVS-Änderung
+über den Status-Handler, das Script liest daraufhin neu ein – unabhängig vom
+Regelintervall. Im Shelly-Log erscheint dazu
+`KVS-Aenderung erkannt (Rev: N) - Lade Overrides...`.
 
 ### 13.6) Nutzung über Home Assistant
 
@@ -2363,6 +2450,17 @@ den zuletzt gesetzten Wert dauerhaft.
 |---|---|---|---|
 | Laden vom Netz | `zdmc_devN_reverse` | `switch` (wie oben) | `0` / `1` |
 | minSoc | `zdmc_devN_minSoc` | `number` (wie oben) | `min: 10`, `max: 100`, `step: 5`, `%` |
+| Manuelles AC-Laden | `zdmc_devN_inputLimit` | `number` (wie oben) | `min: 0`, `max: maxInputPower des Geräts`, `step: 50`, `W` |
+
+> ⚠️ **Drei Stellen, die zusammenpassen müssen.** Bei `inputLimit` existiert
+> die Obergrenze dreifach: im `CONFIG`-Block (`maxInputPower`), im
+> `input_number`-Helfer und in der `number`-Template-Entity. Helfer und
+> Template-Entity halten ihren Zustand **unabhängig voneinander** – eine
+> Änderung am Helfer wandert nicht automatisch in die Template-Entity und
+> umgekehrt. Weicht eine der drei Grenzen ab, werden die überschüssigen
+> Werte im Script kommentarlos verworfen. Nach einer Änderung von
+> `maxInputPower` daher immer alle drei angleichen und Home Assistant neu
+> laden.
 
 ### 13.7) KVS Store im Shelly
 
