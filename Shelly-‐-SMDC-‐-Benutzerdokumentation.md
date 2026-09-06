@@ -200,7 +200,7 @@ FEHLER (<Gerät>/connect): Geraet nicht erreichbar - aufeinanderfolgende Fehler:
 ## 8) Weiterführende Links
 
 - 📖 [Vollständige technische Dokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController)
-- 🧭 [Getting-Started-Wiki](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Muli-Device-Controller-‐-Getting-Started)
+- 🧭 [Getting-Started-Wiki](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/readme.md)
 - 🛠️ [Konfigurationsassistent](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Controller/zendure-config-wizard.html)
 - 💬 Fragen & Austausch: [GitHub Discussions](https://github.com/surfer1264/Zendure-Stuff/discussions)
 - 🐛 Probleme melden: [GitHub Issues](https://github.com/surfer1264/Zendure-Stuff/issues)
