@@ -1,7 +1,7 @@
 # Zendure Multi-Device Controller – Gesamtdokumentation  - V5.0.0
 
 <a href="https://ko-fi.com/surfer1264">
-  <img width="800" alt="image" src="https://github.com/user-attachments/assets/73f858ad-fb66-4f07-8d15-da2ff328c756" />
+  <img width="400" alt="image" src="https://github.com/user-attachments/assets/73f858ad-fb66-4f07-8d15-da2ff328c756" />
 </a>
 
 **Controller** zur lokalen, **cloud-unabhängigen** Regelung der Lade-/Entladeleistung
