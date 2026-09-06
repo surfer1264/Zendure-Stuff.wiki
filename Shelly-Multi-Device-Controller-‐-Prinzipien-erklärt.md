@@ -11,7 +11,7 @@ Der Shelly Multi Device Controller (**SMDC**) folgt folgenden Designprinzipien, 
 
 Legende:
 - ✅ erledigt
-- ❗ Arbeitsfeld
+- ✅ Arbeitsfeld
 
 
 ## 1️⃣ Stabilität
@@ -217,10 +217,8 @@ gerätespezifisch
 - minimale SoC Einstellung ✅
 - Laden erlauben/verbieten ✅
 - Entladen erlauben/verbieten ✅
+- AC-Ladeleistung (für manuelles Laden der Solarflows) ✅
 
-Geplant ist:
-- zentraler Ein/Ausschalter des gesamten Regelwerkes
-- AC-Ladeleistung (für manuelles Laden der Solarflows)
 
 Nicht geplant sind:
 - integrierte Preisfunktionen
