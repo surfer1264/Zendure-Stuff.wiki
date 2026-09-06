@@ -1,4 +1,4 @@
-* [Shelly-Zendure-Suite](https://github.com/surfer1264/Zendure-Stuff/wiki/Simple-Zendure-Shelly-Cloudless-System-(S%E2%80%90Z%E2%80%90S%E2%80%90C%E2%80%90S))
+
 # Getting Started – in 10 Minuten startklar
 
 Diese Kurzanleitung deckt nur das ab, was für einen **funktionierenden ersten
