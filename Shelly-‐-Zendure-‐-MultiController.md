@@ -237,8 +237,9 @@ Der Konfigurator:
 
 > **Wichtig** Im laufenden Betrieb des Controllers findet KEINE Synchronisation von Einstellugnen mit dem Solarflow statt. Beim Start des Controllers werden lediglich die SOC-Limits einmalig synchroniert. Die Veränderung von Einstellungen auf dem Solarflow (Zendure App) kann den Betrieb des Controllers beeinflussen.
 
-- [bis Version 3.x.x Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs.js)
-- [ab Version 4.x.x Script herunterladen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs_mini.js) Minifyer eingesetzt
+1. [ab Version 4.x.x Source](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs_src.js) ohne Minifyer
+2. [ab Version 4.x.x Minified](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/zerooutput_multi_kvs_mini.js) Minifyer eingesetzt
+
 
 ℹ️ INFO: [Wie das mit den Scripte im Shelly funktioniert](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen#wie-das-mit-den-scripten-funktioniert)
 
