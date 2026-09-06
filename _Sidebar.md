@@ -15,7 +15,6 @@
 * [Shelly-Zendure-Suite](https://github.com/surfer1264/Zendure-Stuff/wiki/Simple-Zendure-Shelly-Cloudless-System-(S‐Z‐S‐C‐S))
   * [Shelly Zendure Akku WatchDog](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
   * [Simple Monitor](https://github.com/surfer1264/Zendure-Stuff/wiki/Einfacher-Datenmonitor)
-  * [Shelly-Zendure-Control](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Dynamic-Output-Controller-(SZ‐DOC))
   * [Shelly-Zendure-MultiController](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController)
     * [Getting Started](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Muli-Device-Controller-‐-Getting-Started)
     * [Benutzerdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-SMDC-‐-Benutzerdokumentation)
