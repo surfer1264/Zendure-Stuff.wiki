@@ -10,5 +10,6 @@ Rufe die Shelly-Cloud-Umgebung auf und folge den Anweisungen entsprechend der Bi
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/4cf57245-f1e7-4b2b-bd77-070d5bdc1326" />
 
-DebugLog
+**DebugLog**
+
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/c476e36d-4a36-4ddd-98f3-3aac6eb04814" />
