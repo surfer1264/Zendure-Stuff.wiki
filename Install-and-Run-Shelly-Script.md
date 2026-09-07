@@ -12,4 +12,6 @@ Rufe die Shelly-Cloud-Umgebung auf und folge den Anweisungen entsprechend der Bi
 
 **DebugLog**
 
+Unterhalb des Scriptfensters, sieht man die Console des Shelly-Devices. Dort werden die Logausgaben des jeweiligen Scriptes ausgegeben.
+
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/c476e36d-4a36-4ddd-98f3-3aac6eb04814" />
