@@ -38,7 +38,7 @@ _Prinzip_: **Install** - **Run** - **Forget**
 * **Laden & Entladen**
 * stellt Schnittstelle für Automatisierung bereit
 * bringt HTML Konfigurator mit
-* [Shelly-Zendure-Multi-Controller](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController)
+* [Shelly-Zendure-Multi-Controller](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/readme.md)
 
 _**ToDo:**_
 
