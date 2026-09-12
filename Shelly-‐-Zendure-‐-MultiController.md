@@ -442,7 +442,7 @@ von `[DRYRUN] wuerde schreiben: X W (Export)` bzw. `(Laden vom Netz)`.
 |---|---|---|---|
 | **Wo läuft das Script?** | zwingend **auf dem Shelly Pro 3EM** selbst | auf **jedem** Shelly Gen2/3-Gerät | auf **jedem** Shelly Gen2/3-Gerät |
 | **Messquelle** | `Shelly.getComponentStatus("em:X")` – interner Gerätespeicher | HTTP RPC `/rpc/EM.GetStatus` eines Shelly Pro 3EM | HTTP GET auf eine beliebige, frei konfigurierbare JSON-URL |
-| **Unterstützte Geräte** | nur der Pro 3EM, auf dem das Script selbst läuft | ausschließlich Shelly Pro 3EM (Standard-Firmware, unverändert) | **beliebige** Smart Meter mit flachem JSON über HTTP GET, z. B. Zendure Smart Meter 3CT, **Shelly 3EM (ohnePro)* |
+| **Unterstützte Geräte** | nur der Pro 3EM, auf dem das Script selbst läuft | ausschließlich Shelly Pro 3EM (Standard-Firmware, unverändert) | **beliebige** Smart Meter mit flachem JSON über HTTP GET, z. B. Zendure Smart Meter 3CT, **Shelly 3EM (ohnePro)** |
 | **Relevante Config-Felder** | `gridSourceEmId` | `gridSourceIp`, `gridSourceEmId` | `gridSourceUrl`, `gridSourceField`, `gridSourceInvert` |
 | **Feldname der Leistung** | fest `total_act_power` (Shelly-intern) | fest `total_act_power` | frei konfigurierbar über `gridSourceField` (z. B. `"total_power"` beim 3CT) |
 | **Latenz** | keine – synchroner, lokaler Zugriff, kein Netzwerk-Roundtrip | ein zusätzlicher HTTP-Call pro Zyklus | ein zusätzlicher HTTP-Call pro Zyklus |
@@ -485,6 +485,15 @@ gridSourceUrl: "http://<IP-des-Geraets>/properties/report",
 gridSourceField: "total_power",
 gridSourceInvert: false   // erstmal so lassen, dann pruefen (siehe unten)
 ```
+
+**Shelly 3EM (ohne Pro) (flache JSON-Struktur, keine Verschachtelung):**
+```
+gridSource: "http_json",
+gridSourceUrl: "http://<IP-des-3EM>/status",
+gridSourceField: "total_power",
+gridSourceInvert: false   // ggf. auf true, falls Vorzeichen beim Test verkehrt herum ist
+```
+
 
 **Beispiel Tasmota (verschachtelte JSON-Struktur):**
 
