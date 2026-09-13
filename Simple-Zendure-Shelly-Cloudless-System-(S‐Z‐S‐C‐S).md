@@ -80,6 +80,10 @@ _**ToDo:**_
 * Fertig
 * Optional: Nachrichtenmodul für Status und Warnmeldungen (Whatsapp/Signal)
 
+## 4 Einen Konfigurator für alle drei Tools
+
+[NEU der Multi-Tool-Konfigurator](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Multiconfigurator/zendure-multi-configurator.html)
+
 ## Fazit
 
 * Alles lokal
