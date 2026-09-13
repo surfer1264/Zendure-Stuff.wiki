@@ -52,7 +52,7 @@ _**ToDo:**_
 ## 2. ZenDash der Monitor
 
 * **Live-Dashboard** - der Regelung
-* [Dashboard](https://github.com/surfer1264/Zendure-Stuff/blob/main/zendash/readme.md)
+* [Dashboard](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zendash/readme.md)
 * EIngriff in die Regelung möglich, minSOc, Sollwert, AC Laden
 
 _**ToDo:**_
