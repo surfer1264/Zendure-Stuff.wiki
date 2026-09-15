@@ -3,8 +3,7 @@
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/0267db3d-7941-472e-87de-e134ada66dea" />
 
 * Ihr habt **EINEN** oder **MEHRERE** Solarflow (SF800, oder neuer)!
-* Ihr habt einen Shelly 3EMPro oder REST-API-fähigen Smart-Meter (Zendure D0/CT.....)!
-* Ihr findet die Zendure Cloud unzuverlässig!
+* Ihr habt einen Shelly 3EMPro oder REST-API-fähigen Smart-Meter (Zendure D0/CT.....)
 * Lokale Regelung wäre cool!
 * Aufwand wollt Ihr auch nicht! (minimal)
 * Ihr wollt simple to use?
