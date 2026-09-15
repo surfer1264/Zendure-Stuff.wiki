@@ -37,7 +37,6 @@ _Prinzip_: **Install** - **Run** - **Forget**
 * mit **Dämpfung**
 * **Laden & Entladen**
 * stellt Schnittstelle für Automatisierung bereit
-* bringt HTML Konfigurator mit
 * [Shelly-Zendure-Multi-Controller](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/readme.md)
 
 _**ToDo:**_
@@ -69,7 +68,6 @@ _**ToDo:**_
 * Meldung von **Akku voll**
 * **Warnmeldungen**, wenn Zellspannungen zu tief oder Gerätetemperatur zu hoch
 * [Shelly Zendure Akku WatchDog](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
-* EIN Script unterstützt EINEN Solarflow, für mehrere Solarflows muss das Script mehrfach (entsprechend konfiguriert) laufen
 
 _**ToDo:**_
 
