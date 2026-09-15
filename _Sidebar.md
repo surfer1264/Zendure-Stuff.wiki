@@ -19,7 +19,7 @@
     * [Prinzipien](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Multi-Device-Controller-‐-Prinzipien-erklärt)
   * [Dashboard](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zendash/readme.md)
   * [Shelly Zendure Akku WatchDog](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
-  * [Multi-Tool-COnfigurator](https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/Multiconfigurator)
+  * [Multi-Tool-Configurator](https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/Multiconfigurator)
   * [Inside Development](https://github.com/surfer1264/Zendure-Stuff/wiki/Multi-Controller-Development-%E2%80%90-Inside-%E2%80%90)
   * [How to Install Shelly Script](https://github.com/surfer1264/Zendure-Stuff/wiki/Install-and-Run-Shelly-Script)
   * [Simple Monitor](https://github.com/surfer1264/Zendure-Stuff/wiki/Einfacher-Datenmonitor)
