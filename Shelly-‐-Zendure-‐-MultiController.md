@@ -2417,6 +2417,8 @@ zuletzt geklickten Wert.
 
 **Einbindung in `configuration.yaml`:**
 
+https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/yaml/configuration.yaml
+
 ```yaml
 template: !include_dir_merge_list templates/
 rest_command: !include rest_commands.yaml
@@ -2444,6 +2446,8 @@ teilen sich denselben Poll – nicht ein HTTP-Request je Parameter:
     #     devN_inputLimit, devN_dischargeAllowed, devN_reverse
 ```
 
+https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/yaml/rest.yaml
+
 **2) `rest_commands.yaml` – ein generischer Befehl für alle Keys**, Key und
 Wert werden beim Aufruf als Parameter übergeben statt je Parameter einen
 eigenen `rest_command` zu pflegen:
@@ -2455,6 +2459,8 @@ zdmc_kvs_set:
   content_type: "application/json"
   payload: '{"key":"{{ key }}","value":{{ value }}}'
 ```
+
+https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/yaml/rest_commands.yaml
 
 **3) `kvs.yaml` (unter `templates/`) – `number`/`switch`-Entities.** `state`
 liest direkt den zugehörigen Sensor aus 1); `set_value`/`turn_on`/`turn_off`
@@ -2481,6 +2487,8 @@ geänderten:
       - action: homeassistant.update_entity
         target: { entity_id: sensor.zdmc_dischargefixed }
 ```
+
+https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/yaml/template/kvs.yaml
 
 Schalter (`switch`) folgen demselben Muster, nur mit `turn_on`/`turn_off`
 statt `set_value` und Werten `1`/`0`.
