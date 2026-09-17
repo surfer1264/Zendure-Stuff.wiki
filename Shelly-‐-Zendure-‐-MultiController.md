@@ -2252,12 +2252,13 @@ Maßgeblich sind die beiden CONFIG-Schalter `kvsEnabled` und
 | Bei KVS-Änderung von außen | – | nur **Lesen** (`KVS.GetMany`) | nur **Lesen** (`KVS.GetMany`) |
 | Bei Skript-Neustart | – | erneut nur fehlende Keys (im Normalfall: keine) | erneut **alle** Keys |
 
-Geschrieben werden immer genau diese Keys – insgesamt `1 + 4 × Geräteanzahl`
-(bei zwei Geräten also 9):
+Geschrieben werden immer genau diese Keys – insgesamt `2 + 4 × Geräteanzahl`
+(bei zwei Geräten also 10):
 
 | Key | geschriebener Wert | Wertebereich der Quelle |
 |---|---|---|
 | `zdmc_setpoint` | `CONFIG.setpoint` | −40 … 40 W |
+| `zdmc_dischargeFixed` | `CONFIG.dischargeFixed` | `0` oder `≥ dischargeStartupPower` W |
 | `zdmc_devN_dischargeAllowed` | `1`, außer `dischargeAllowed: false` → `0` | `0` / `1` |
 | `zdmc_devN_reverse` | `1` bei `reverse: true`, sonst `0` | `0` / `1` |
 | `zdmc_devN_minSoc` | `CONFIG.devices[N].minSoc` | 10 … 99 % |
@@ -2307,6 +2308,7 @@ Der Status-Handler wird nur bei `kvsEnabled: true` überhaupt registriert
 | KVS-Key | überschreibt | Gültigkeitsbereich | Besonderheit |
 |---|---|---|---|
 | `zdmc_setpoint` | `CONFIG.setpoint` | -40…40 (W) | – |
+| `zdmc_dischargeFixed` | `CONFIG.dischargeFixed` | `0` oder `≥ dischargeStartupPower` (W), keine Obergrenze | Globaler Fix-Sollwert für die Entladung. `0` = aus (normale Netzsaldo-Regelung). Ist der Wert aktiv (`> 0`), ersetzt er im Entladepfad die Netzsaldo-basierte Berechnung **komplett** – der Ladepfad (`chargeTarget`) bleibt unberührt. Löst **keinen** Schreibvorgang am Zendure-Gerät aus, reiner Software-Override der Regelung. In der Zyklus-Kopfzeile (Kapitel 12.2) am Suffix `[FIX]` hinter dem Regelsignal erkennbar. |
 | `zdmc_devN_dischargeAllowed` | `CONFIG.devices[N].dischargeAllowed` | `0` / `1` | – |
 | `zdmc_devN_reverse` | `CONFIG.devices[N].reverse` | `0` / `1` | `1` = Laden aus dem Netz erlaubt |
 | `zdmc_devN_minSoc` | `CONFIG.devices[N].minSoc` | 10…99 (%) | Löst zusätzlich sofort einen Schreibvorgang **am Zendure-Gerät selbst** aus (`syncMinSocDevice()`) – die Hardware-Schutzgrenze wird live mitaktualisiert. |
@@ -2359,6 +2361,14 @@ Direkt im LAN gegen die Shelly-eigene RPC-API, ganz ohne Home Assistant:
 curl -X POST "http://<shelly-ip>/rpc/KVS.Set" -H "Content-Type: application/json" \
   -d '{"key":"zdmc_setpoint","value":-50}'
 
+# Fix-Entladeleistung aktivieren (ersetzt die Netzsaldo-Regelung im Entladepfad)
+curl -X POST "http://<shelly-ip>/rpc/KVS.Set" -H "Content-Type: application/json" \
+  -d '{"key":"zdmc_dischargeFixed","value":800}'
+
+# Fix-Entladeleistung wieder ausschalten (zurueck zur Netzsaldo-Regelung)
+curl -X POST "http://<shelly-ip>/rpc/KVS.Set" -H "Content-Type: application/json" \
+  -d '{"key":"zdmc_dischargeFixed","value":0}'
+
 # Geraet 1: Entladen sperren / wieder freigeben
 curl -X POST "http://<shelly-ip>/rpc/KVS.Set" -H "Content-Type: application/json" \
   -d '{"key":"zdmc_dev1_dischargeAllowed","value":0}'
@@ -2398,82 +2408,108 @@ Regelintervall. Im Shelly-Log erscheint dazu
 
 ### 13.6) Nutzung über Home Assistant
 
-Zwei Bausteine reichen: ein `rest_command` (schickt den `KVS.Set`-Aufruf)
-plus eine `switch`- oder `number`-Template-Entity (löst ihn bei Bedienung
-aus). Kein Helfer, keine Automation nötig.
+**Drei Bausteine, sauber getrennt:** ein gemeinsam genutzter REST-Sensor-Block
+(liest alle `zdmc_*`-Keys **in einem einzigen HTTP-Request**), genau **ein**
+generischer `rest_command` (schreibt beliebige Keys) und darauf aufbauende
+`number`-/`switch`-Template-Entities. Kein `input_number`-Helfer nötig – der
+Zustand kommt als echte Rückmeldung vom Shelly, nicht optimistisch aus dem
+zuletzt geklickten Wert.
 
-**Beispiel: Schalter für `dischargeAllowed` (Gerät 1)**
-
-```yaml
-rest_command:
-  zdmc_set_dev1_discharge_allowed:
-    url: "http://<shelly-ip>/rpc/KVS.Set"
-    method: POST
-    content_type: "application/json"
-    payload: '{"key":"zdmc_dev1_dischargeAllowed","value":{{ value }}}'
-
-template:
-  - switch:
-      - name: "Zendure SF800 Entladen erlaubt"
-        unique_id: zdmc_dev1_discharge_allowed
-        turn_on:
-          - action: rest_command.zdmc_set_dev1_discharge_allowed
-            data: { value: 1 }
-        turn_off:
-          - action: rest_command.zdmc_set_dev1_discharge_allowed
-            data: { value: 0 }
-```
-
-Bewusst kein `state`-Template: Der Schalter läuft optimistisch – er zeigt,
-was zuletzt geklickt wurde, ohne Rückmeldung vom Shelly.
-
-**Beispiel: Zahlenfeld für `setpoint`**
+**Einbindung in `configuration.yaml`:**
 
 ```yaml
-rest_command:
-  zdmc_set_setpoint:
-    url: "http://<shelly-ip>/rpc/KVS.Set"
-    method: POST
-    content_type: "application/json"
-    payload: '{"key":"zdmc_setpoint","value":{{ value }}}'
-
-template:
-  - number:
-      - name: "Zendure Setpoint"
-        unique_id: zdmc_setpoint
-        state: "{{ states('input_number.regler_sollwert') | float(0) }}"
-        min: -50
-        max: 50
-        step: 5
-        unit_of_measurement: "W"
-        set_value:
-          - action: rest_command.zdmc_set_setpoint
-            data: { value: "{{ value }}" }
-          - action: input_number.set_value
-            target: { entity_id: input_number.regler_sollwert }
-            data: { value: "{{ value }}" }
+template: !include_dir_merge_list templates/
+rest_command: !include rest_commands.yaml
+rest: !include rest.yaml
 ```
 
-`input_number.regler_sollwert` vorher als Helfer anlegen – er speichert
-den zuletzt gesetzten Wert dauerhaft.
+**1) `rest.yaml` – ein `resource:`-Block für alle Keys.** Ein einzelner
+`KVS.GetMany?match=zdmc_*`-Aufruf liefert alle Live-Override-Werte auf
+einmal; darunter ein `sensor:`-Eintrag pro Key, der seinen Wert per Jinja
+`selectattr()` aus der gemeinsamen Antwort herausfiltert. Alle Sensoren
+teilen sich denselben Poll – nicht ein HTTP-Request je Parameter:
 
-**Weitere Parameter genauso, nur Key/Grenzen anpassen:**
+```yaml
+- resource: "http://192.168.178.117/rpc/KVS.GetMany?match=zdmc_*"
+  scan_interval: 600
+  timeout: 10
+  sensor:
+    - name: "ZDMC dischargeFixed"
+      unique_id: zdmc_kvs_dischargefixed
+      unit_of_measurement: "W"
+      value_template: >
+        {% set m = value_json['items'] | selectattr('key','eq','zdmc_dischargeFixed') | list %}
+        {{ m[0].value if m else none }}
+    # ... je ein weiterer sensor:-Eintrag für setpoint, devN_minSoc,
+    #     devN_inputLimit, devN_dischargeAllowed, devN_reverse
+```
 
-| Parameter | KVS-Key | Entity-Typ | Grenzen |
-|---|---|---|---|
-| Laden vom Netz | `zdmc_devN_reverse` | `switch` (wie oben) | `0` / `1` |
-| minSoc | `zdmc_devN_minSoc` | `number` (wie oben) | `min: 10`, `max: 100`, `step: 5`, `%` |
-| Manuelles AC-Laden | `zdmc_devN_inputLimit` | `number` (wie oben) | `min: 0`, `max: maxInputPower des Geräts`, `step: 50`, `W` |
+**2) `rest_commands.yaml` – ein generischer Befehl für alle Keys**, Key und
+Wert werden beim Aufruf als Parameter übergeben statt je Parameter einen
+eigenen `rest_command` zu pflegen:
 
-> ⚠️ **Drei Stellen, die zusammenpassen müssen.** Bei `inputLimit` existiert
-> die Obergrenze dreifach: im `CONFIG`-Block (`maxInputPower`), im
-> `input_number`-Helfer und in der `number`-Template-Entity. Helfer und
-> Template-Entity halten ihren Zustand **unabhängig voneinander** – eine
-> Änderung am Helfer wandert nicht automatisch in die Template-Entity und
-> umgekehrt. Weicht eine der drei Grenzen ab, werden die überschüssigen
-> Werte im Script kommentarlos verworfen. Nach einer Änderung von
-> `maxInputPower` daher immer alle drei angleichen und Home Assistant neu
-> laden.
+```yaml
+zdmc_kvs_set:
+  url: "http://192.168.178.117/rpc/KVS.Set"
+  method: POST
+  content_type: "application/json"
+  payload: '{"key":"{{ key }}","value":{{ value }}}'
+```
+
+**3) `kvs.yaml` (unter `templates/`) – `number`/`switch`-Entities.** `state`
+liest direkt den zugehörigen Sensor aus 1); `set_value`/`turn_on`/`turn_off`
+ruft den generischen `rest_command` aus 2) mit dem passenden Key auf, wartet
+1 s und stößt danach per `homeassistant.update_entity` einen Re-Poll des
+betroffenen Sensors an. Da alle Sensoren denselben `resource:`-Block teilen,
+aktualisiert dieser eine Aufruf **alle** zehn Werte neu, nicht nur den
+geänderten:
+
+```yaml
+- number:
+  - name: "Zendure Fixed"
+    unique_id: zdmc_dischargefixed
+    state: "{{ states('sensor.zdmc_dischargefixed') | float(0) }}"
+    availability: "{{ states('sensor.zdmc_dischargefixed') not in ['unknown','unavailable'] }}"
+    min: 0
+    max: 1600
+    step: 20
+    unit_of_measurement: "W"
+    set_value:
+      - action: rest_command.zdmc_kvs_set
+        data: { key: zdmc_dischargeFixed, value: "{{ value | int }}" }
+      - delay: "00:00:01"
+      - action: homeassistant.update_entity
+        target: { entity_id: sensor.zdmc_dischargefixed }
+```
+
+Schalter (`switch`) folgen demselben Muster, nur mit `turn_on`/`turn_off`
+statt `set_value` und Werten `1`/`0`.
+
+**Aktuell konfigurierte Entities (Stand `kvs.yaml`):**
+
+| Parameter | KVS-Key | HA `unique_id` | Typ | Grenzen laut `kvs.yaml` |
+|---|---|---|---|---|
+| Sollwert | `zdmc_setpoint` | `zdmc_setpoint` | `number` | −40…40 W, Schritt 5 |
+| Fix-Entladeleistung | `zdmc_dischargeFixed` | `zdmc_dischargefixed` | `number` | 0…1600 W, Schritt 20 |
+| dev0 minSoc | `zdmc_dev0_minSoc` | `zdmc_dev0_minsoc` | `number` | 10…90 %, Schritt 1 |
+| dev1 minSoc | `zdmc_dev1_minSoc` | `zdmc_dev1_minsoc` | `number` | 10…90 %, Schritt 1 |
+| dev0 AC-Laden (inputLimit) | `zdmc_dev0_inputLimit` | `zdmc_dev0_inputlimit` | `number` | 0…1000 W, Schritt 50 |
+| dev1 AC-Laden (inputLimit) | `zdmc_dev1_inputLimit` | `zdmc_dev1_inputlimit` | `number` | 0…1000 W, Schritt 50 |
+| dev0 Entladen erlaubt | `zdmc_dev0_dischargeAllowed` | `zdmc_dev0_discharge_allowed` | `switch` | 0/1 |
+| dev1 Entladen erlaubt | `zdmc_dev1_dischargeAllowed` | `zdmc_dev1_discharge_allowed` | `switch` | 0/1 |
+| dev0 Laden erlaubt (reverse) | `zdmc_dev0_reverse` | `zdmc_dev0_charge_allowed` | `switch` | 0/1 |
+| dev1 Laden erlaubt (reverse) | `zdmc_dev1_reverse` | `zdmc_dev1_charge_allowed` | `switch` | 0/1 |
+
+> ℹ️ **Zwei Zeitachsen, nicht verwechseln.** Übernommen wird ein per
+> `KVS.Set` gesetzter Wert im Script **sofort** (Status-Handler auf
+> `sys.kvs_rev`, Kapitel 13.3.2) – unabhängig davon, ob der Aufruf von HA,
+> curl oder sonstwo kommt. Die **Anzeige** in Home Assistant hinkt dagegen
+> dem `scan_interval` von 600 s (10 min) hinterher, außer der Wert wurde
+> über genau diese `number`/`switch`-Entity gesetzt (dann erzwingt der
+> `homeassistant.update_entity`-Schritt einen sofortigen Re-Poll aller zehn
+> Sensoren). Wird ein Key extern (curl, ein anderes KVS-Tool) geändert,
+> zeigt HA bis zu 10 Minuten den alten Wert.
+
 
 ### 13.7) KVS Store im Shelly
 
