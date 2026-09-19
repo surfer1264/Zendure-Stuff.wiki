@@ -16,7 +16,7 @@ _Prinzip_: **Install** - **Run** - **Forget**
 ## Voraussetzungen
 
 * idealerweise ein Shelly Pro3EM oder Smartmeter der per REST-API angesprochen werden kann
-* irgendeinen PC/Laptop/NAS mit einer Python-Umgebung
+* irgendeinen PC/Laptop/NAS mit einer Python-Umgebung, wenn man das Dashboard nutzen will !!! (nur dann braucht man Python)
   * https://www.python.org/downloads/
 * IP-Adresse Eurer Solarflows
 * Idealerweise einen API-Key von Callmebot (keine Pflicht) für die Benachrichtigungsfunktion (Signal oder Whatsapp)
