@@ -59,17 +59,17 @@ _Prinzip_: **Install** - **Run** - **Forget**
 
 ## 4 Setup
 
-Unterschiedliche Setups sind möglich, wenn man alle drei Tools einsetzen möchte. Ich stelle hier zwei Szenarien vor:
+Unterschiedliche Setups sind möglich, wenn man alle drei Tools einsetzen möchte. Ich stelle hier die zwei wesentlichen Szenarien vor:
 
 ### Shelly-3EMPro ist verfügbar 
 
-Für alle drei Tools, wird man zwei Shelly's brauchen (den 3EM Pro inbegriffen).
+Für alle drei Tools wird man zwei Shelly's benötigen (den 3EM Pro inbegriffen).
 
 <img width="350" alt="IMG_1246" src="https://github.com/user-attachments/assets/c8821089-7e87-437f-ad29-6715f1554cfb" />
 
 ### Ein Smartmeter eines anderen Herstellers wird genutzt
 
-Für alle drei Tools, wird man auch hier zwei Shelly's brauchen.
+Für alle drei Tools wird man auch hier zwei Shelly's benötigen.
 
 <img width="600" alt="IMG_1247" src="https://github.com/user-attachments/assets/4758a842-f361-47d7-8260-c23fc1ae1bde" />
 
