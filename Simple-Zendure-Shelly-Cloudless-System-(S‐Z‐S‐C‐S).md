@@ -87,6 +87,10 @@ Ein Konfigurator hilft die Tools sauber auf Eure Infrastruktur abzustimmen. Beso
 
 [NEU Install Exe](https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/install)
 
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/ab8665bd-aeda-48f5-9fc7-2b6ae432a1d5" />
+
+**Achtung:** Der Konfigurator ersetzt nicht den Blick in die Dokumentation.  
+
 ## Fazit
 
 * Alles lokal
