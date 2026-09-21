@@ -57,13 +57,7 @@ _Prinzip_: **Install** - **Run** - **Forget**
 
 * braucht nur ein Shelly-Device 
 
-## 4 Einen Konfigurator für alle drei Tools
-
-[NEU Multi Language Multi-Tool-Konfigurator](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Multiconfigurator/zendure-multi-configurator_multilang_only.html)
-
-[NEU Install Exe](https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/install)
-
-## Setup
+## 4 Setup
 
 Unterschiedliche Setups sind möglich, wenn man alle drei Tools einsetzen möchte. Ich stelle hier zwei Szenarien vor:
 
@@ -71,15 +65,27 @@ Unterschiedliche Setups sind möglich, wenn man alle drei Tools einsetzen möcht
 
 Für alle drei Tools, wird man zwei Shelly's brauchen (den 3EM Pro inbegriffen).
 
-<img width="400" alt="IMG_1246" src="https://github.com/user-attachments/assets/c8821089-7e87-437f-ad29-6715f1554cfb" />
+<img width="350" alt="IMG_1246" src="https://github.com/user-attachments/assets/c8821089-7e87-437f-ad29-6715f1554cfb" />
 
 ### Ein Smartmeter eines anderen Herstellers wird genutzt
 
 Für alle drei Tools, wird man auch hier zwei Shelly's brauchen.
 
-<img width="400" alt="IMG_1247" src="https://github.com/user-attachments/assets/4758a842-f361-47d7-8260-c23fc1ae1bde" />
+<img width="600" alt="IMG_1247" src="https://github.com/user-attachments/assets/4758a842-f361-47d7-8260-c23fc1ae1bde" />
 
+### Dashboard
 
+Während für den Controller und den Watchdog nur ein Shelly-Script benötigt wird, braucht man für das Dashboard einen Webproxy (in Python realisiert). Dieser kann auf jeder HW-Plattform / Betriebssystem-Plattform eingerichtet werden. (Raspi, Windows, Linux, HA Green, diverse NAS-Systeme, Synology) 
+
+Python lässt sich leicht auf allen Plattformen nach installieren.
+
+## 5 Einen Konfigurator für alle drei Tools
+
+Ein Konfigurator hilft die Tools sauber auf Eure Infrastruktur abzustimmen. Besonders hilfreich ist die neue "Exe", die durch die Konfiguration führt und die Shelly Scripte auf die jeweiligen Ziel-Shelly-Geräte lädt-
+
+[NEU Multi Language Multi-Tool-Konfigurator](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Multiconfigurator/zendure-multi-configurator_multilang_only.html)
+
+[NEU Install Exe](https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/install)
 
 ## Fazit
 
