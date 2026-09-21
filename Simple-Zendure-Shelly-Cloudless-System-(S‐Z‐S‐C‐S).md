@@ -2,7 +2,7 @@
 
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/0267db3d-7941-472e-87de-e134ada66dea" />
 
-* Ihr habt **EINEN** oder **MEHRERE** Solarflow (SF800, oder neuer)!
+* Ihr habt **EINEN** oder **MEHRERE** Solarflow (SF800, oder neuer, zenSDK tauglich)!
 * Ihr habt einen Shelly 3EMPro oder REST-API-fähigen Smart-Meter (Zendure D0/CT.....)
 * Lokale Regelung wäre cool!
 * Aufwand wollt Ihr auch nicht! (minimal)
@@ -18,18 +18,18 @@ _Prinzip_: **Install** - **Run** - **Forget**
 * idealerweise ein Shelly Pro3EM oder Smartmeter der per REST-API angesprochen werden kann
 * irgendeinen PC/Laptop/NAS mit einer Python-Umgebung, wenn man das Dashboard nutzen will !!! (nur dann braucht man Python)
   * https://www.python.org/downloads/
-* IP-Adresse Eurer Solarflows
+* IP-Adresse Eurer Solarflows und Shelly-Geräte
 * Idealerweise einen API-Key von Callmebot (keine Pflicht) für die Benachrichtigungsfunktion (Signal oder Whatsapp)
 
 **Drei Dinge braucht man dann**
 
-1. Regelung
-2. grafischen Monitor / Dashboard
-3. Nachrichtenmodul und Zustandsüberwachung (Whatsapp/Signal)
+1. Den Controller - die Regelmaschine für Eure Solarflow-FLotte
+2. Dashboard - für eine einfache Visualisierung
+3. Watchdog - Nachrichtenmodul und Zustandsüberwachung (Whatsapp/Signal)
 
 **Drei Tools - völlig unabhängig voneinander.** - **Cloudless**
 
-## 1. Die Regelung
+## 1. Der Controller - Die Regelung
 
 * regelt auf **Sollwert**
 * mit **Hysterese**
@@ -38,28 +38,15 @@ _Prinzip_: **Install** - **Run** - **Forget**
 * stellt Schnittstelle für Automatisierung bereit
 * [Shelly-Zendure-Multi-Controller](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/readme.md)
 
-_**ToDo:**_
+* braucht nur ein Shelly-Device 
 
-* Shelly Script Download
-* IP Adresse eintragen
-* Script in den Shelly laden
-* Script starten
-* Fertig
-* Optional: Nachrichtenmodul für Fehlermeldungen (Whatsapp/Signal)
-
-## 2. ZenDash der Monitor
+## 2. Dashboard - Visualisierung
 
 * **Live-Dashboard** - der Regelung
 * [Dashboard](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zendash/readme.md)
-* EIngriff in die Regelung möglich, minSOc, Sollwert, AC Laden
+* Eingriff in die Regelung möglich, minSOc, Sollwert, AC Laden, Festwert
 
-_**ToDo:**_
-
-* Script Download
-* IP Adresse eintragen
-* Python Umgebung installieren (easy)
-* Script starten
-* Fertig
+* braucht nur ein Shelly-Device aber auch einen Python-Proxy auf extra HW (jeder PC, NAS, HA Green, Raspi....)
 
 ## 3. Der Nachrichtendienst und Akku-WatchDog
 
@@ -68,20 +55,31 @@ _**ToDo:**_
 * **Warnmeldungen**, wenn Zellspannungen zu tief oder Gerätetemperatur zu hoch
 * [Shelly Zendure Akku WatchDog](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
 
-_**ToDo:**_
-
-* Shelly Script Download
-* IP Adresse eintragen
-* Script in den Shelly laden
-* Script starten
-* Fertig
-* Optional: Nachrichtenmodul für Status und Warnmeldungen (Whatsapp/Signal)
+* braucht nur ein Shelly-Device 
 
 ## 4 Einen Konfigurator für alle drei Tools
 
 [NEU Multi Language Multi-Tool-Konfigurator](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Multiconfigurator/zendure-multi-configurator_multilang_only.html)
 
 [NEU Install Exe](https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/install)
+
+## Setup
+
+Unterschiedliche Setups sind möglich, wenn man alle drei Tools einsetzen möchte. Ich stelle hier zwei Szenarien vor:
+
+### Shelly-3EMPro ist verfügbar 
+
+Für alle drei Tools, wird man zwei Shelly's brauchen (den 3EM Pro inbegriffen).
+
+<img width="400" alt="IMG_1246" src="https://github.com/user-attachments/assets/c8821089-7e87-437f-ad29-6715f1554cfb" />
+
+### Ein Smartmeter eines anderen Herstellers wird genutzt
+
+Für alle drei Tools, wird man auch hier zwei Shelly's brauchen.
+
+<img width="400" alt="IMG_1247" src="https://github.com/user-attachments/assets/4758a842-f361-47d7-8260-c23fc1ae1bde" />
+
+
 
 ## Fazit
 
