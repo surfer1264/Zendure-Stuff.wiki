@@ -36,7 +36,9 @@ _Prinzip_: **Install** - **Run** - **Forget**
 * mit **Dämpfung**
 * **Laden & Entladen**
 * stellt Schnittstelle für Automatisierung bereit
-* [Shelly-Zendure-Multi-Controller](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/readme.md)
+* [Doku - Der Einstieg](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-%E2%80%90-SMDC-%E2%80%90-Benutzerdokumentation)
+* [Doku - Alle Details](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-%E2%80%90-Zendure-%E2%80%90-MultiController)
+* [Doku - Getting Started für die Schnellen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/readme.md)
 
 * braucht nur ein Shelly-Device 
 
