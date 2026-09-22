@@ -55,7 +55,8 @@ _Prinzip_: **Install** - **Run** - **Forget**
 * zwei **Tagesmeldungen** (Morgens/Abends)
 * Meldung von **Akku voll**
 * **Warnmeldungen**, wenn Zellspannungen zu tief oder Gerätetemperatur zu hoch
-* [Shelly Zendure Akku WatchDog](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/WatchdogZenSDK/readme.md)
+* [Doku - Ausführlich](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen) 
+* [Doku - Gettimg Started für die Schnellen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/WatchdogZenSDK/readme.md)
 
 * braucht nur ein Shelly-Device 
 
