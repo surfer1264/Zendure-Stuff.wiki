@@ -89,7 +89,13 @@ Ein Konfigurator hilft die Tools sauber auf Eure Infrastruktur abzustimmen. Beso
 
 [NEU Install Exe](https://github.com/surfer1264/Zendure-Stuff/releases/latest)
 
+**Alternativ (ohne Shelly Upload Funktion) der Web-Configurator PUR**
+
+[Multi Language Multi-Tool-Konfigurator ohne Shelly-Upload](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Multiconfigurator/zendure-multi-configurator_multilang.html)
+
+
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/7f1e6fed-1995-4765-a45f-63fc71d5820d" />
+
 
 
 **Achtung:** Der Konfigurator ersetzt nicht den Blick in die Dokumentation.  
