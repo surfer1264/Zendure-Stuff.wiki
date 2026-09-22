@@ -232,7 +232,7 @@ Speicher-Peak bestimmt. Siehe auch Kapitel 10.
 
 Der Konfigurator: 
 
-- [Konfigurator](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Controller/zendure-config-wizard.html)
+- [Konfigurator](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Multiconfigurator/zendure-multi-configurator_multilang.html)
 
 
 > **Wichtig** Im laufenden Betrieb des Controllers findet KEINE Synchronisation von Einstellugnen mit dem Solarflow statt. Beim Start des Controllers werden lediglich die SOC-Limits einmalig synchroniert. Die Veränderung von Einstellungen auf dem Solarflow (Zendure App) kann den Betrieb des Controllers beeinflussen.
