@@ -135,7 +135,7 @@ Wenn Ihr einen anderen Messenger nutzt, schaut auf [Callmebot](https://www.callm
 
 - für alle zenSDK Hubs (ab SF800 aufwärts)
   - **NEU:** Multi-Device-Variante (beliebig viele Geräte, Sammel-Status, Robustheits-Features) 
-    - [Multi-Variante](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/AkkuWatchDogMulti/zenSDKWatchDog_mini.js)
+    - [Multi-Variante](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/WatchDogZenSDK/zenSDKWatchDog_mini.js)
 
 - SF1200/2000:
   - [nur Warnung, ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/AkkuWatchDogMulti/Shelly_Akku_Volt)
