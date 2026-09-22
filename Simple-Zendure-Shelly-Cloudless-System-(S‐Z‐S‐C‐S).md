@@ -83,8 +83,6 @@ Python lässt sich leicht auf allen Plattformen nach installieren.
 
 Ein Konfigurator hilft die Tools sauber auf Eure Infrastruktur abzustimmen. Besonders hilfreich ist die neue "Exe", die durch die Konfiguration führt und die Shelly Scripte auf die jeweiligen Ziel-Shelly-Geräte lädt-
 
-[NEU Multi Language Multi-Tool-Konfigurator](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Multiconfigurator/zendure-multi-configurator_multilang_only.html)
-
 [NEU Install Exe](https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/install)
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/ab8665bd-aeda-48f5-9fc7-2b6ae432a1d5" />

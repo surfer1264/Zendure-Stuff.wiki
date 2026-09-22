@@ -40,8 +40,7 @@ verlinkt.
 
 Der Konfigurator hilft zur Ersteinrichtung (Empfehlung). Weiter dann mit Schritt 3,
 
-[Konfigurator](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Controller/zendure-config-wizard.html)
-
+[Konfigurator](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script//Multiconfigurator/zendure-multi-configurator_multilang.html)
 
 
 ### 2a) Geräteblock
