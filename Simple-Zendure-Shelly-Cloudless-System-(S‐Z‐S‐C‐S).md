@@ -21,11 +21,12 @@ _Prinzip_: **Install** - **Run** - **Forget**
 * IP-Adresse Eurer Solarflows und Shelly-Geräte
 * Idealerweise einen API-Key von Callmebot (keine Pflicht) für die Benachrichtigungsfunktion (Signal oder Whatsapp)
 
-**Drei Dinge braucht man dann**
+**vier Dinge braucht man dann**
 
 1. Den Controller - die Regelmaschine für Eure Solarflow-FLotte
 2. Dashboard - für eine einfache Visualisierung
 3. Watchdog - Nachrichtenmodul und Zustandsüberwachung (Whatsapp/Signal)
+4. Configurator - macht Einrichten zum Kinderspiel.
 
 **Drei Tools - völlig unabhängig voneinander.** - **Cloudless**
 
