@@ -89,7 +89,8 @@ Ein Konfigurator hilft die Tools sauber auf Eure Infrastruktur abzustimmen. Beso
 
 [NEU Install Exe](https://github.com/surfer1264/Zendure-Stuff/releases/latest)
 
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/ab8665bd-aeda-48f5-9fc7-2b6ae432a1d5" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/7f1e6fed-1995-4765-a45f-63fc71d5820d" />
+
 
 **Achtung:** Der Konfigurator ersetzt nicht den Blick in die Dokumentation.  
 
