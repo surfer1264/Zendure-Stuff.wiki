@@ -85,13 +85,20 @@ Python lässt sich leicht auf allen Plattformen nach installieren.
 
 ## 5 Einen Konfigurator für alle drei Tools
 
-Ein Konfigurator hilft die Tools sauber auf Eure Infrastruktur abzustimmen. Besonders hilfreich ist die neue "Exe", die durch die Konfiguration führt und die Shelly Scripte auf die jeweiligen Ziel-Shelly-Geräte lädt-
+**Der Installer**
 
-[NEU Install Exe](https://github.com/surfer1264/Zendure-Stuff/releases/latest)
+Ein Konfigurator hilft die Tools sauber auf Deine Infrastruktur abzustimmen. Besonders hilfreich ist die neue "Exe", die durch die Konfiguration führt und die Shelly Scripte auf die jeweiligen Ziel-Shelly-Geräte lädt.
+
+[diverse Installer hier runterladen](https://github.com/surfer1264/Zendure-Stuff/releases/latest) (macOS, Windows, Windows-x86 (32Bit))
+
+oder [Windows-Exe:](https://github.com/surfer1264/Zendure-Stuff/releases/latest/download/zendure_local_helper-windows.exe) direkt.
+
+Der **Installer** startet den Web-Configurator automatisch im Browser — **dann ist auch zusätzlich das direkte Hochladen und die Speicherprüfung freigeschaltet**
 
 **Alternativ (ohne Shelly Upload Funktion) der Web-Configurator PUR**
 
 [Multi Language Multi-Tool-Konfigurator ohne Shelly-Upload](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Multiconfigurator/zendure-multi-configurator_multilang.html)
+
 
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/7f1e6fed-1995-4765-a45f-63fc71d5820d" />
