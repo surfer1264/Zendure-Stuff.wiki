@@ -15,20 +15,25 @@ _Prinzip_: **Install** - **Run** - **Forget**
 
 ## Voraussetzungen
 
-* idealerweise ein Shelly Pro3EM oder Smartmeter der per REST-API angesprochen werden kann
+* **zwei Shelly-Geräte** – einer davon idealerweise ein Shelly Pro3EM, alternativ ein Smartmeter, der per REST-API angesprochen werden kann
 * irgendeinen PC/Laptop/NAS mit einer Python-Umgebung, wenn man das Dashboard nutzen will !!! (nur dann braucht man Python)
   * https://www.python.org/downloads/
 * IP-Adresse Eurer Solarflows und Shelly-Geräte
-* Idealerweise einen API-Key von Callmebot (keine Pflicht) für die Benachrichtigungsfunktion (Signal oder Whatsapp)
+* Idealerweise einen API-Key von Callmebot (keine Pflicht) für die Benachrichtigungsfunktion (Signal oder Whatsapp) – alternativ geht auch ein Webhook, z. B. nach Home Assistant
 
 **vier Dinge braucht man dann**
 
-1. Den Controller - die Regelmaschine für Eure Solarflow-FLotte
-2. Dashboard - für eine einfache Visualisierung
-3. Watchdog - Nachrichtenmodul und Zustandsüberwachung (Whatsapp/Signal)
+1. Den Controller - die Regelmaschine für Eure Solarflow-Flotte
+2. Dashboard - für eine einfache Visualisierung und Eingriffe in die Regelung
+3. Watchdog - Nachrichtenmodul und Zustandsüberwachung (Whatsapp/Signal/Webhook)
 4. Configurator - macht Einrichten zum Kinderspiel.
 
-**Drei Tools - völlig unabhängig voneinander.** - **Cloudless**
+**Drei Funktionen auf zwei Shellys** - frei kombinierbar - **Cloudless**
+
+| Shelly | Script | Funktionen |
+|---|---|---|
+| **Controller-Shelly** | `zerooutput_multi_kvs` | Controller (Regelung) + KVS für live änderbare Einstellungen |
+| **Dashboard-Shelly** | `zendash_watch` | zenDash-API (Daten fürs Dashboard) + Watchdog – ein gemeinsames Script, beide Funktionen einzeln abschaltbar |
 
 ## 1. Der Controller - Die Regelung
 
@@ -36,62 +41,72 @@ _Prinzip_: **Install** - **Run** - **Forget**
 * mit **Hysterese**
 * mit **Dämpfung**
 * **Laden & Entladen**
-* stellt Schnittstelle für Automatisierung bereit
+* stellt Schnittstelle für Automatisierung bereit (KVS)
 * [Doku - Der Einstieg](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-%E2%80%90-SMDC-%E2%80%90-Benutzerdokumentation)
 * [Doku - Alle Details](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-%E2%80%90-Zendure-%E2%80%90-MultiController)
 * [Doku - Getting Started für die Schnellen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/readme.md)
 
-* braucht nur ein Shelly-Device 
+* läuft allein auf dem **Controller-Shelly** (bei einem Pro3EM direkt auf diesem)
 
 ## 2. Dashboard - Visualisierung
 
 * **Live-Dashboard** - der Regelung
-* [Dashboard](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zendash/readme.md)
-* Eingriff in die Regelung möglich, minSOc, Sollwert, AC Laden, Festwert
+* Eingriff in die Regelung möglich: minSoc, Sollwert, AC Laden, Festwert
+* **manuelles Laden mit Auto-Stop** – ist der Akku voll, schaltet das Script selbstständig in die Regelung zurück (auch bei geschlossenem Dashboard)
+* [Doku - Dashboard](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zendash/readme.md)
+* [Doku - zenDash-API + Watchdog (Shelly-Script)](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zendash_watch_API_ZenSDK/readme.md)
 
-* braucht nur ein Shelly-Device aber auch einen Python-Proxy auf extra HW (jeder PC, NAS, HA Green, Raspi....)
+* die Daten liefert die **zenDash-API** im Script `zendash_watch` auf dem **Dashboard-Shelly**
+* **Hinweis:** Die Dashboard-Doku nennt als Shelly-Script noch das frühere Einzelscript `zendash_api_mini.js`. An dessen Stelle tritt `zendash_watch_mini.js` – die Schnittstelle zum Dashboard ist unverändert, Dashboard-Seite und Python-Proxy bleiben, wie sie sind
+* dazu einen Python-Proxy auf extra HW (jeder PC, NAS, HA Green, Raspi....)
 
 ## 3. Der Nachrichtendienst und Akku-WatchDog
 
 * zwei **Tagesmeldungen** (Morgens/Abends)
 * Meldung von **Akku voll**
 * **Warnmeldungen**, wenn Zellspannungen zu tief oder Gerätetemperatur zu hoch
-* [Doku - Ausführlich](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen) 
-* [Doku - Gettimg Started für die Schnellen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/WatchdogZenSDK/readme.md)
+* Meldung, wenn ein **Solarflow nicht erreichbar** ist – und Entwarnung, sobald er wieder da ist
+* Versand per **Signal**, **WhatsApp** oder **Webhook**
+* [Doku - Getting Started für die Schnellen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zendash_watch_API_ZenSDK/readme.md)
+* [Hintergrund - Akkudaten auslesen](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
 
-* braucht nur ein Shelly-Device 
+* läuft im selben Script wie die zenDash-API auf dem **Dashboard-Shelly** – je Solarflow einstellbar, ob er überwacht wird
 
 ## 4 Setup
 
-Unterschiedliche Setups sind möglich, wenn man alle drei Tools einsetzen möchte. Ich stelle hier die zwei wesentlichen Szenarien vor:
+Für alle drei Funktionen braucht man **immer zwei Shellys**: den Controller-Shelly und den Dashboard-Shelly. zenDash-API und Watchdog teilen sich dabei ein gemeinsames Script – das spart Speicher und entlastet die Solarflows, weil jedes Gerät nur einmal abgefragt wird.
 
-### Shelly-3EMPro ist verfügbar 
+### Shelly-3EMPro ist verfügbar
 
-Für alle drei Tools wird man zwei Shelly's benötigen (den 3EM Pro inbegriffen).
+Der Pro3EM ist gleichzeitig der Controller-Shelly. Dazu kommt ein zweiter Shelly als Dashboard-Shelly – insgesamt also zwei Shellys (den 3EM Pro inbegriffen).
 
 <img width="350" alt="IMG_1246" src="https://github.com/user-attachments/assets/c8821089-7e87-437f-ad29-6715f1554cfb" />
 
 ### Ein Smartmeter eines anderen Herstellers wird genutzt
 
-Für alle drei Tools wird man auch hier zwei Shelly's benötigen.
+Der Controller läuft auf einem beliebigen Shelly und liest den Smartmeter übers Netzwerk. Dazu kommt der Dashboard-Shelly – auch hier also zwei Shellys.
 
 <img width="600" alt="IMG_1247" src="https://github.com/user-attachments/assets/4758a842-f361-47d7-8260-c23fc1ae1bde" />
 
 ### Dashboard
 
-Während für den Controller und den Watchdog nur ein Shelly-Script benötigt wird, braucht man für das Dashboard einen Webproxy (in Python realisiert). Dieser kann auf jeder HW-Plattform / Betriebssystem-Plattform eingerichtet werden. (Raspi, Windows, Linux, HA Green, diverse NAS-Systeme, Synology) 
+Während Controller, zenDash-API und Watchdog reine Shelly-Scripte sind, braucht man für die Dashboard-Seite zusätzlich einen Webproxy (in Python realisiert). Dieser kann auf jeder HW-Plattform / Betriebssystem-Plattform eingerichtet werden. (Raspi, Windows, Linux, HA Green, diverse NAS-Systeme, Synology)
 
 Python lässt sich leicht auf allen Plattformen nach installieren.
 
-## 5 Einen Konfigurator für alle drei Tools
+## 5 Einen Konfigurator für alle drei Funktionen
 
 **Der Installer**
 
-Ein Konfigurator hilft die Tools sauber auf Deine Infrastruktur abzustimmen. Besonders hilfreich ist die neue "Exe", die durch die Konfiguration führt und die Shelly Scripte auf die jeweiligen Ziel-Shelly-Geräte lädt.
+Ein Konfigurator hilft, die Tools sauber auf Deine Infrastruktur abzustimmen. Besonders hilfreich ist der Installer, der durch die Konfiguration führt und die Shelly-Scripte direkt auf die beiden Ziel-Shellys lädt.
 
 [diverse Installer hier runterladen](https://github.com/surfer1264/Zendure-Stuff/releases/latest) (macOS, Windows, Windows-x86 (32Bit))
 
-oder [Windows-Exe:](https://github.com/surfer1264/Zendure-Stuff/releases/latest/download/zendure_local_helper-windows.exe) direkt.
+oder [Windows-Exe](https://github.com/surfer1264/Zendure-Stuff/releases/latest/download/zendure_local_helper-windows.exe) direkt.
+
+oder [Windows-Exe 32Bit](https://github.com/surfer1264/Zendure-Stuff/releases/latest/download/zendure_local_helper-windows-x86.exe) direkt.
+
+oder [macOS](https://github.com/surfer1264/Zendure-Stuff/releases/latest/download/zendure_local_helper-macos) direkt.
 
 Der **Installer** startet den Web-Configurator automatisch im Browser — **dann ist auch zusätzlich das direkte Hochladen und die Speicherprüfung freigeschaltet**
 
@@ -99,13 +114,20 @@ Der **Installer** startet den Web-Configurator automatisch im Browser — **dann
 
 [Multi Language Multi-Tool-Konfigurator ohne Shelly-Upload](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Multiconfigurator/zendure-multi-configurator_multilang.html)
 
+**Was der Configurator erledigt:**
 
+* fragt Geräte, Netzquelle und Benachrichtigungen **nur einmal** ab und erstellt daraus die Konfiguration für **beide Shellys**
+* merkt sich die **IP-Adressen beider Shellys** in den Konfigurationen – beim nächsten Update einfach die bestehende Konfiguration einlesen, nichts muss neu eingegeben werden
+* zeigt die **Regelparameter** des Controllers (Sollwert, Hysterese, Verteilung auf die Geräte) vorausgefüllt zur Kontrolle
+* zeigt am Ende die **aktuellen Versionen** von Controller, zenDash-API und Watchdog
+* lädt die fertigen Scripte mit einem Klick auf den **richtigen Shelly** (nur mit Installer)
+* [Doku - Configurator](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Multiconfigurator/readme.md)
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/7f1e6fed-1995-4765-a45f-63fc71d5820d" />
 
+**Achtung:** Der Konfigurator ersetzt nicht den Blick in die Dokumentation.
 
-
-**Achtung:** Der Konfigurator ersetzt nicht den Blick in die Dokumentation.  
+**Umstieg von älteren Versionen:** Früher waren zenDash-API und Watchdog zwei getrennte Scripte. Nach dem Einrichten des gemeinsamen Scripts die alten Scripte stoppen und deren Autostart ausschalten – sonst laufen sie parallel weiter. Details in der [Doku zu zenDash-API + Watchdog](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zendash_watch_API_ZenSDK/readme.md).
 
 ## Fazit
 
