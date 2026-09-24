@@ -180,6 +180,7 @@ Was die Regelung kann:
 - **Shelly-Gen2/3/4-Geräten** mit Script-Engine und ausreichendem Script-Speicher
   - Shelly 3EMPro - erfolgreich getestet
   - Shelly 3EM-63W Gen3 - erfolgreich getestet
+  - Shelly 3EM 3ct63 - erfolgreich getestet
   - Shelly 1PM Gen4 - erfolgreich getestet
   - Shelly PM1Plus - erfolgreich getestet (Vorgänger von 1PM Gen3)
   - Shelly Plus PlugS - erfolgreich getestet
@@ -190,7 +191,9 @@ Was die Regelung kann:
   - Shelly 3EMPro (beste Wahl, weil der lokal ohne Netzwerkrequest ausgelesen wird , wenn der Controller zeigleich auf dem Shelly läuft)
   - Zendure D0
   - Zendure CT
-  - alle **REST API** fähigen Smartmeter, **Tasmota**….  
+  - Tasmota
+  - alle Shelly 3EM (mit und ohne Pro)
+  - alle **REST API** fähigen Smartmeter, **Ecotracker**….  
 - Ein oder mehrere **Zendure-Geräte** im selben lokalen Netz, jeweils mit
   **fester/bekannter IP-Adresse**. (Nur zenSDK fähige Geräte)
 - **HEMS-Kopplung entfernen:** Alle Zendure-Geräte müssen in der Zendure-App
