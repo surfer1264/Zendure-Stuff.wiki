@@ -186,6 +186,7 @@ Was die Regelung kann:
   - Shelly Plus PlugS - erfolgreich getestet
   - Shelly PlugS Gen3 - **nicht** erfolgreich getestet (out of memory)
   - Shelly 1PM Gen3 - **nicht** erfolgreich getestet (out of memory)
+  - Shelly Mini gen3 - **nicht** erfolgreich getestet (out of memory)
 - Einen **Smartmeter** für den aktuellen Netz-Leistungswert (siehe **Kapitel 5** für Details
   je Betriebsart).
   - Shelly 3EMPro (beste Wahl, weil der lokal ohne Netzwerkrequest ausgelesen wird , wenn der Controller zeigleich auf dem Shelly läuft)
