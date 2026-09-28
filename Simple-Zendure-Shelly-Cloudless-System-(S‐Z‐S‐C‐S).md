@@ -25,6 +25,7 @@ _Prinzip_: **Install** - **Run** - **Forget**
 * **zwei Shelly-Geräte** – einer davon idealerweise ein Shelly Pro3EM, alternativ ein Smartmeter, der per REST-API angesprochen werden kann
 * irgendeinen PC/Laptop/NAS mit einer Python-Umgebung, wenn man das Dashboard nutzen will !!! (nur dann braucht man Python)
   * https://www.python.org/downloads/
+  * mittlerweile gibts aber auch eine Exe, um das Dashboard zu nutzen, Install and Run!
 * IP-Adresse Eurer Solarflows und Shelly-Geräte
 * Idealerweise einen API-Key von Callmebot (keine Pflicht) für die Benachrichtigungsfunktion (Signal oder Whatsapp) – alternativ geht auch ein Webhook, z. B. nach Home Assistant
 
@@ -100,6 +101,8 @@ Der Controller läuft auf einem beliebigen Shelly und liest den Smartmeter über
 Während Controller, zenDash-API und Watchdog reine Shelly-Scripte sind, braucht man für die Dashboard-Seite zusätzlich einen Webproxy (in Python realisiert). Dieser kann auf jeder HW-Plattform / Betriebssystem-Plattform eingerichtet werden. (Raspi, Windows, Linux, HA Green, diverse NAS-Systeme, Synology)
 
 Python lässt sich leicht auf allen Plattformen nach installieren.
+
+Mittlerweile kann man aber eine ausführbare Exe laden und das Dasboard nutzen (ohne spezifische Python Umgebung)
 
 ## 5 Einen Konfigurator für alle drei Funktionen
 
