@@ -25,18 +25,15 @@ _Prinzip_: **Install** - **Run** - **Forget**
 * **zwei Shelly-Geräte** – einer davon idealerweise ein Shelly Pro3EM, alternativ ein Smartmeter, der per REST-API angesprochen werden kann
 * irgendeinen PC/Laptop/NAS mit einer Python-Umgebung, wenn man das Dashboard nutzen will !!! (nur dann braucht man Python)
   * https://www.python.org/downloads/
-  * mittlerweile gibts aber auch eine Exe, um das Dashboard zu nutzen, Install and Run! => siehe Punkt 5
+  * Mittlerweile gibts aber auch eine Exe, um das Dashboard zu nutzen, Install and Run! => siehe Punkt 5.
 * IP-Adresse Eurer Solarflows und Shelly-Geräte
-* Idealerweise einen API-Key von Callmebot (keine Pflicht) für die Benachrichtigungsfunktion (Signal oder Whatsapp) – alternativ geht auch ein Webhook, z. B. nach Home Assistant
+* (Optional) Idealerweise einen API-Key von Callmebot für die Benachrichtigungsfunktion (Signal oder Whatsapp, Webhook) 
 
-**vier Dinge braucht man dann**
+**Drei Funktionen auf zwei Shellys** - frei kombinierbar - **Cloudless**
 
 1. Den Controller - die Regelmaschine für Eure Solarflow-Flotte
 2. Dashboard - für eine einfache Visualisierung und Eingriffe in die Regelung
 3. Watchdog - Nachrichtenmodul und Zustandsüberwachung (Whatsapp/Signal/Webhook)
-4. Configurator - der Installer macht Einrichten zum Kinderspiel.
-
-**Drei Funktionen auf zwei Shellys** - frei kombinierbar - **Cloudless**
 
 | Shelly | Script | Funktionen |
 |---|---|---|
