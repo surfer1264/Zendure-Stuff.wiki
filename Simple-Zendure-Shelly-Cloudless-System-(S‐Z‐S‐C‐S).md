@@ -25,7 +25,7 @@ _Prinzip_: **Install** - **Run** - **Forget**
 * **zwei Shelly-Geräte** – einer davon idealerweise ein Shelly Pro3EM, alternativ ein Smartmeter, der per REST-API angesprochen werden kann
 * irgendeinen PC/Laptop/NAS mit einer Python-Umgebung, wenn man das Dashboard nutzen will !!! (nur dann braucht man Python)
   * https://www.python.org/downloads/
-  * mittlerweile gibts aber auch eine Exe, um das Dashboard zu nutzen, Install and Run!
+  * mittlerweile gibts aber auch eine Exe, um das Dashboard zu nutzen, Install and Run! => siehe Punkt 5
 * IP-Adresse Eurer Solarflows und Shelly-Geräte
 * Idealerweise einen API-Key von Callmebot (keine Pflicht) für die Benachrichtigungsfunktion (Signal oder Whatsapp) – alternativ geht auch ein Webhook, z. B. nach Home Assistant
 
@@ -34,7 +34,7 @@ _Prinzip_: **Install** - **Run** - **Forget**
 1. Den Controller - die Regelmaschine für Eure Solarflow-Flotte
 2. Dashboard - für eine einfache Visualisierung und Eingriffe in die Regelung
 3. Watchdog - Nachrichtenmodul und Zustandsüberwachung (Whatsapp/Signal/Webhook)
-4. Configurator - macht Einrichten zum Kinderspiel.
+4. Configurator - der Installer macht Einrichten zum Kinderspiel.
 
 **Drei Funktionen auf zwei Shellys** - frei kombinierbar - **Cloudless**
 
@@ -67,6 +67,14 @@ _Prinzip_: **Install** - **Run** - **Forget**
 * die Daten liefert die **zenDash-API** im Script `zendash_watch` auf dem **Dashboard-Shelly**
 * **Hinweis:** Die Dashboard-Doku nennt als Shelly-Script noch das frühere Einzelscript `zendash_api_mini.js`. An dessen Stelle tritt `zendash_watch_mini.js` – die Schnittstelle zum Dashboard ist unverändert, Dashboard-Seite und Python-Proxy bleiben, wie sie sind
 * dazu einen Python-Proxy auf extra HW (jeder PC, NAS, HA Green, Raspi....)
+
+Mittlerweile gibt es den 
+
+| Dashboard-Proxy | für |
+|---|---|
+| **[⬇️ zendure_proxy-windows.exe](https://github.com/surfer1264/Zendure-Stuff/releases/latest/download/zendure_proxy-windows.exe)** | Windows 64 Bit |
+| **[⬇️ zendure_proxy-macos](https://github.com/surfer1264/Zendure-Stuff/releases/latest/download/zendure_proxy-macos)** | macOS |
+
 
 ## 3. Der Nachrichtendienst und Akku-WatchDog
 
@@ -104,21 +112,26 @@ Python lässt sich leicht auf allen Plattformen nach installieren.
 
 Mittlerweile kann man aber eine ausführbare Exe laden und das Dasboard nutzen (ohne spezifische Python Umgebung)
 
-## 5 Einen Konfigurator für alle drei Funktionen
+## 5 Einen Konfigurator (Installer) für alle drei Funktionen
 
 **Der Installer**
 
 Ein Konfigurator hilft, die Tools sauber auf Deine Infrastruktur abzustimmen. Besonders hilfreich ist der Installer, der durch die Konfiguration führt und die Shelly-Scripte direkt auf die beiden Ziel-Shellys lädt.
 
-[diverse Installer hier runterladen](https://github.com/surfer1264/Zendure-Stuff/releases/latest) (macOS, Windows, Windows-x86 (32Bit))
+| INSTALLER/Configurator | für |
+|---|---|
+| **[⬇️ zendure_local_helper-windows.exe](https://github.com/surfer1264/Zendure-Stuff/releases/latest/download/zendure_local_helper-windows.exe)** | Windows 64 Bit |
+| **[⬇️ zendure_local_helper-windows-x86](https://github.com/surfer1264/Zendure-Stuff/releases/latest/download/zendure_local_helper-windows-x86.exe)** | Windows 32 Bit |
+| **[⬇️ zendure_local_helper-macos](https://github.com/surfer1264/Zendure-Stuff/releases/latest/download/zendure_local_helper-macos)** | macOS |
 
-oder [Windows-Exe](https://github.com/surfer1264/Zendure-Stuff/releases/latest/download/zendure_local_helper-windows.exe) direkt.
-
-oder [Windows-Exe 32Bit](https://github.com/surfer1264/Zendure-Stuff/releases/latest/download/zendure_local_helper-windows-x86.exe) direkt.
-
-oder [macOS](https://github.com/surfer1264/Zendure-Stuff/releases/latest/download/zendure_local_helper-macos) direkt.
+| Dashboard-Proxy | für |
+|---|---|
+| **[⬇️ zendure_proxy-windows.exe](https://github.com/surfer1264/Zendure-Stuff/releases/latest/download/zendure_proxy-windows.exe)** | Windows 64 Bit |
+| **[⬇️ zendure_proxy-macos](https://github.com/surfer1264/Zendure-Stuff/releases/latest/download/zendure_proxy-macos)** | macOS |
 
 Der **Installer** startet den Web-Configurator automatisch im Browser — **dann ist auch zusätzlich das direkte Hochladen und die Speicherprüfung freigeschaltet**
+
+Der **Dashboard-Proxy** startet das Dashboard automatisch im Browser.
 
 **Alternativ (ohne Shelly Upload Funktion) der Web-Configurator PUR**
 
