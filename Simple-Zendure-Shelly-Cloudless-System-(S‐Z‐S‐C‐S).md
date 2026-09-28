@@ -1,5 +1,12 @@
 # Simple Zendure Shelly Cloudless System
 
+**Spend me a Coffee!**
+
+<a href="https://ko-fi.com/surfer1264">
+  <img width="400" alt="image" src="https://github.com/user-attachments/assets/73f858ad-fb66-4f07-8d15-da2ff328c756" />
+</a>
+
+
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/0267db3d-7941-472e-87de-e134ada66dea" />
 
 * Ihr habt **EINEN** oder **MEHRERE** Solarflow (SF800, oder neuer, zenSDK tauglich)!
