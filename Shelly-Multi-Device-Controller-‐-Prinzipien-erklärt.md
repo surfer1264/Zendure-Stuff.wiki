@@ -5,7 +5,7 @@ Der Shelly Multi Device Controller (**SMDC**) folgt folgenden Designprinzipien, 
 - ✅ Stabilität first ! 
 - ✅ Nulleinspeisung second! 
 - ✅ Effizienz third!
-  - ✅ systemweiter Bypass (new)
+- ✅ systemweiter Bypass (new)
 - ✅ Erhalt der Leistungsfähigkeit des Gesamtsystems (SoC-Balancing)
 - ✅ Schnittstellenfähig (kann in externe Automatisierungen einbezogen werden)
 
@@ -201,7 +201,7 @@ Konfiguriert werden kann:
 
 
 **Achtung** 
-Einige Solarflows verhalten sich schon **Vor der Bypass-Schaltung** zickig (SF2400Pro)....Diese fangen an die PV und oder AC-Ladeleistung zu drosseln. Das ist schon ein unregelbarer Zustand der Solarflows. Der Controller kann das (noch) nicht übersteuern. **Auswirkung: Hier wird für ganz kurze Zeit im Zweifel die Nulleinspeisung durchbrochen**
+Einige Solarflows verhalten sich schon **Vor der Bypass-Schaltung** zickig (SF2400Pro)....Diese fangen an die PV und oder AC-Ladeleistung zu drosseln. Das ist schon ein unregelbarer Zustand der Solarflows. Der Controller kann das nicht übersteuern. **Auswirkung: Hier wird für ganz kurze Zeit im Zweifel die Nulleinspeisung durchbrochen**
 
 ## 5️⃣ flexible Schnittstelle
 
