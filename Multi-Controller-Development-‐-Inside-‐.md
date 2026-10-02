@@ -9,7 +9,7 @@ Der **Shelly-Multi-Controller**
 * konfigurierbar bis zum Abwinken - höchste Flexibilität.
 
 **Warum ist das so? Weil:**
-* Der „*Shelly-Multi-Controller** wird mit KI-Support entwickelt. (_Claude_ von Antropic)
+* Der „*Shelly-Multi-Controller** wird mit KI-Support entwickelt. (_Claude_ von Antropic), aber unter höchster **Kontrolle** und KnowHow
 
 **Mein Skill**
 * gelernter Elektromonteur
