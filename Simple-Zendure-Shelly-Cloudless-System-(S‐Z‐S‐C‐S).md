@@ -34,6 +34,7 @@ Ausführliche Anleitung: **[Configurator](https://github.com/surfer1264/Zendure-
 
 Lies diese Prinzipien, an die sich das Projekt hält:
 
+[Prinzioien](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Multi-Device-Controller-%E2%80%90-Prinzipien-erkl%C3%A4rt)
 
 
 
