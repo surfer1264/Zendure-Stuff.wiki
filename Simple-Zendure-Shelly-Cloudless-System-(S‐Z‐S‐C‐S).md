@@ -22,9 +22,11 @@ _Prinzip_: **Install** – **Run** – **Forget**
 
 ## 👉 So startest du
 
-1. **Helfer herunterladen** (siehe [Downloads](#downloads)) und starten. Der Configurator öffnet sich im Browser.
+1. **Helfer/Installer herunterladen** (siehe [Downloads](#downloads)) und starten. Der Configurator öffnet sich im Browser.
 2. **„Neu konfigurieren“** wählen und die Fragen zu deinen Speichern, deinem Smartmeter und den Benachrichtigungen beantworten.
 3. Am Ende **„⚡ Direkt hochladen“** – die Scripte landen fertig eingerichtet auf deinen beiden Shellys.
+
+Nach 10 Minuten läuft Deine Regelung!
 
 Ausführliche Anleitung: **[Configurator](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Multiconfigurator/readme.md)**
 
