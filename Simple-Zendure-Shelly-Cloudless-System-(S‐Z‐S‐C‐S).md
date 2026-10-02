@@ -34,7 +34,11 @@ Ausführliche Anleitung: **[Configurator](https://github.com/surfer1264/Zendure-
 
 Lies diese Prinzipien, an die sich das Projekt hält:
 
-[Prinzioien](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Multi-Device-Controller-%E2%80%90-Prinzipien-erkl%C3%A4rt)
+[Prinzipien](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Multi-Device-Controller-%E2%80%90-Prinzipien-erkl%C3%A4rt)
+
+und wie ich Qualität sicherstelle
+
+[Insight Development](https://github.com/surfer1264/Zendure-Stuff/wiki/Multi-Controller-Development-%E2%80%90-Inside-%E2%80%90)
 
 
 
