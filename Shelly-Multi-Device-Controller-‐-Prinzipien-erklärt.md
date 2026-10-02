@@ -9,9 +9,6 @@ Der Shelly Multi Device Controller (**SMDC**) folgt folgenden Designprinzipien, 
 - ✅ Erhalt der Leistungsfähigkeit des Gesamtsystems (SoC-Balancing)
 - ✅ Schnittstellenfähig (kann in externe Automatisierungen einbezogen werden)
 
-Legende:
-- ✅ erledigt
-- ✅ Arbeitsfeld
 
 
 ## 1️⃣ Stabilität
