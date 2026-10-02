@@ -30,6 +30,13 @@ Nach 10 Minuten läuft Deine Regelung!
 
 Ausführliche Anleitung: **[Configurator](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Multiconfigurator/readme.md)**
 
+## Du bist Dir noch unsicher?
+
+Lies diese Prinzipien, an die sich das Projekt hält:
+
+
+
+
 ---
 
 ## Was du brauchst
