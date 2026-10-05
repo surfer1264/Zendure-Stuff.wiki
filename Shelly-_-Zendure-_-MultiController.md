@@ -1,4 +1,4 @@
-# Zendure Multi-Device Controller – Gesamtdokumentation  - V5.1.1
+# Zendure Multi-Device Controller – Gesamtdokumentation  - V5.1.3
 
 **Spend me a Coffee!**
 
@@ -18,7 +18,7 @@ Infrastruktur (Server, Cloud, App) außer dem Shelly selbst und den
 Zendure-Geräten im lokalen Netz.
 
 * [Getting Started hier](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Muli-Device-Controller-‐-Getting-Started)
-* [Changelog](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/ChangLog%20MultiDevice.md)
+* [Changelog](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/CHANGELOG.md)
 * Support über meinen Github Account ([Issues](https://github.com/surfer1264/Zendure-Stuff/issues) bei Problemen, [Discussion](https://github.com/surfer1264/Zendure-Stuff/discussions) für Austausch, Anforderungen, Analysen)
 * [Betriebs Protokolle liefern](https://github.com/surfer1264/Zendure-Stuff/tree/main/shelly_script/Script_poller)
 
@@ -27,7 +27,7 @@ Zendure-Geräten im lokalen Netz.
 
 
 ## Inhaltsverzeichnis
-- [Zendure Multi-Device Controller – Gesamtdokumentation  - V5.1.1](#zendure-multi-device-controller--gesamtdokumentation----v511)
+- [Zendure Multi-Device Controller – Gesamtdokumentation  - V5.1.3](#zendure-multi-device-controller--gesamtdokumentation----v513)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [1) Zweck](#1-zweck)
   - [2) Möglichkeiten und Flexibilität, Features](#2-möglichkeiten-und-flexibilität-features)
@@ -866,18 +866,28 @@ und Entlade-Output:
    Netzsaldo im nächsten Zyklus von selbst aus.
 3. Der Gesamtüberschuss wird **anteilig** (proportional zum jeweiligen
    Soll-Anteil) von den übrigen, **nicht** gesperrten Geräten abgezogen.
-4. Ein Anteil darf dabei **negativ** werden – dann wirkt er als Ladebefehl
-   für dieses Gerät.
+4. Ein Anteil wird dabei **nie negativ** (seit 5.1.2): Fällt er unter
+   `dischargeStopPower`, wird das Gerät auf 0 W gesetzt. Ein verbleibender
+   Überschuss geht zunächst in den Export und wird im Folgezyklus vom
+   regulären **Ladepfad** übernommen – `rawCharge` wird negativ, da
+   `sumZenReverse` Geräte mit `socLimit = 1` ausschließt. Dort gelten alle
+   Laderegeln: nur `reverse: true`, Gewicht `maxSoc − SOC` (das leerere Gerät
+   lädt mehr), Deckel `maxInputPower`, Start/Stop-Schwellen und
+   Konzentration/Verteilung. Gibt es kein ladefähiges Gerät, bleibt es beim
+   Export (sofern `gridReverse` ihn erlaubt, Kapitel 6d).
+   ℹ️ Bis 5.1.1 konnte ein Anteil negativ werden und wirkte dann direkt als
+   Ladebefehl – auch bei `reverse: false`, ohne Deckel und verteilt nach
+   Entlade-Gewicht (das vollere Gerät lud mehr).
 5. **Sonderfall:** Entlädt gerade kein nicht-gesperrtes Gerät aktiv
    (`poolTotal ≤ 0`), greift die Korrektur nicht und der Output bleibt
-   unverändert. Das fängt der reguläre Regelkreis im nächsten Zyklus ab, da
+   unverändert. Das fängt der reguläre Ladepfad im nächsten Zyklus ab, da
    `sumZenReverse` Geräte mit `socLimit = 1` ohnehin ausschließt.
 
 **Zustandslos:** Kein Timer, kein Merker, keine Glättung – die Korrektur ist
 eine reine Funktion der Ist-/Soll-Werte genau dieses einen Zyklus und wird
 jeden Zyklus neu berechnet.
 
-**Im Log** erscheint bei aktiver Korrektur:
+**Im Log** erscheint in **jedem** Zyklus, in dem die Korrektur greift:
 
 ```
 Bypass-Korrektur: 240 W Ueberschuss von gesperrten Geraeten auf uebrige Geraete umgelegt
@@ -997,10 +1007,11 @@ praktisch immer alle Geräte laufen (ineffizient).
 
 1. **Timer** löst alle `interval` ms (Standard 4 s) `update()` aus.
 2. `update()` prüft `state.busy`:
-   - Läuft ein vorheriger Zyklus noch → der Zyklus wird stillschweigend
-     übersprungen. **Korrigiert:** Frühere Doku-Stände nannten hier eine
-     Logmeldung „Vorheriger Zyklus laeuft noch" – die gibt der Code nicht
-     (mehr) aus, der Fall ist im Log nicht sichtbar.
+   - Läuft ein vorheriger Zyklus noch → der Takt wird übersprungen. Seit
+     5.1.3 erscheint dazu die Logzeile
+     `Takt uebersprungen - Zyklus N laeuft noch seit X ms` (Kapitel 12.7).
+     Hängt der Zyklus dauerhaft, greift nach `interval × 2.5` der Watchdog
+     (Kapitel 8.3).
    - Andernfalls: `lock()` setzt `state.busy = true`, erhöht `state.cycleId`
      und startet einen Watchdog-Timer (`watchdog` ms, siehe 8.3).
 3. `readGridPower()` ermittelt den aktuellen Netz-Leistungswert – je nach
@@ -1844,7 +1855,7 @@ DEBUG Sparmodus: Geraete-Poll ausgesetzt (7 Zyklen verbleibend, Netzmessung aktu
 ```mermaid
 flowchart TD
     A(["Timer-Tick alle CONFIG.interval ms: update()"]) --> B{"Vorheriger Zyklus noch aktiv? (state.busy)"}
-    B -->|"ja"| B1["Tick stillschweigend verwerfen"]
+    B -->|"ja"| B1["Takt verwerfen, Log: Takt uebersprungen"]
     B -->|"nein"| C["lock(): cycleId + 1, Watchdog starten (interval x 2.5)"]
     C --> D["Netzleistung lesen (local / remote / http_json)"]
     D --> E{"Erfolgreich?"}
@@ -1889,7 +1900,7 @@ flowchart TD
     Q --> V["dischargeOutput je Geraet (Anteil unter dischargeStopPower wird 0)"]
     R --> V
 
-    V --> BP["Bypass-Korrektur: Ueberschuss von socLimit=1-Geraeten anteilig von uebrigen abziehen (kann negativ werden)"]
+    V --> BP["Bypass-Korrektur: Ueberschuss von socLimit=1-Geraeten anteilig von uebrigen abziehen (nie negativ, Rest uebernimmt Ladepfad im Folgezyklus)"]
     M --> BP
     BP --> Z1["Pro Geraet: chargeOutput != 0? -> chargeOutput, sonst dischargeOutput"]
     Z1 --> SP["Sparmodus bewerten: Output je Geraet in Hysterese und Richtung gleich? -> Skip starten (nur nach Voll-Poll) bzw. beenden"]
@@ -2043,7 +2054,7 @@ Wird beim Skriptstart einmal komplett ausgegeben:
 
 ```
 --------------------------------
-Version 5.1.1
+Version 5.1.3
 Multi-Device Controller gestartet
 Geraete    : 2
   - [dev0] SF2400Pro (192.168.169.42): Entladen ja, minSoc 10%, maxOutput 2300 W, Laden vom Netz ja (maxInput 2300 W, maxSoc 100%)
@@ -2180,7 +2191,7 @@ Erscheinen nur bei tatsächlichem Übergang, nicht in jedem Zyklus:
 | `<Geraet>: SOC-Obergrenze erreicht (X% >= Y%) - Laden vom Netz gesperrt` | Interne Sperre durch das Script selbst (`maxSoc`-Schwelle), unabhängig vom geräteseitigen `socLimit` |
 | `<Geraet>: SOC wieder unter Obergrenze (X% < Y%) - Laden bei Bedarf wieder moeglich` | Gegenstück dazu |
 | `Ausgleich: bevorzugtes Geraet wechselt zu <Geraet> (Vorsprung X Prozentpunkte)` | SOC-Rebalancing zwischen den Geräten greift |
-| `Bypass-Korrektur: X W Ueberschuss von gesperrten Geraeten auf uebrige Geraete umgelegt` | Ein Gerät mit `socLimit = 1` liefert real mehr als zugeteilt; der Überschuss wurde anteilig von den übrigen Geräten abgezogen (Kapitel 6e) |
+| `Bypass-Korrektur: X W Ueberschuss von gesperrten Geraeten auf uebrige Geraete umgelegt` | Ein Gerät mit `socLimit = 1` liefert real mehr als zugeteilt; der Überschuss wurde anteilig von den übrigen Geräten abgezogen (Kapitel 6e). Erscheint – abweichend von den übrigen Zeilen dieser Tabelle – in **jedem** Zyklus, in dem die Korrektur greift |
 | `Sparmodus: Output seit X Zyklen in Hysterese (Y W) - setze Polling fuer Z Zyklen aus` | Ein Sparmodus-Zeitraum beginnt, der Geräte-Poll wird ausgesetzt (Kapitel 8.12) |
 | `Sparmodus beendet: Output verlaesst die Hysterese (Y W) oder Richtungswechsel` | Früherabbruch des Sparmodus, ab dem nächsten Zyklus wird wieder voll gepollt |
 | `Kein Geraet erreichbar - Zyklus uebersprungen` | Alle konfigurierten Geräte waren im aktuellen Zyklus nicht erreichbar; der Zyklus wird ohne Regelung beendet |
@@ -2231,6 +2242,14 @@ Ein daraus folgender Fehler (z. B. `connect`) wird zusätzlich regulär gezählt
 ---
 
 ### 12.7) Sonstige Meldungen
+
+- `Takt uebersprungen - Zyklus N laeuft noch seit X ms` — Der Timer hat
+  einen neuen Takt ausgelöst, während der vorherige Zyklus N noch nicht
+  fertig war (z. B. weil ein Gerät langsam antwortet). Der Takt wird
+  verworfen. Vereinzelt ist das unkritisch; tritt die Zeile häufig auf, ist
+  `interval` für die Anzahl der Geräte zu knapp (Kapitel 4b). Bleibt der
+  Zyklus ganz hängen, folgt nach `interval × 2.5` die Watchdog-Fehlermeldung
+  (Kapitel 12.6).
 
 **Start- und Benachrichtigungs-Meldungen**
 
