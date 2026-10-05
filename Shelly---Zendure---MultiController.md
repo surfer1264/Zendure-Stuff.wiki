@@ -1,4 +1,4 @@
-# Zendure Multi-Device Controller – Gesamtdokumentation  - V5.1.3
+# Zendure Multi-Device Controller – Gesamtdokumentation  - V5.1.4
 
 **Spend me a Coffee!**
 
@@ -27,7 +27,7 @@ Zendure-Geräten im lokalen Netz.
 
 
 ## Inhaltsverzeichnis
-- [Zendure Multi-Device Controller – Gesamtdokumentation  - V5.1.3](#zendure-multi-device-controller--gesamtdokumentation----v513)
+- [Zendure Multi-Device Controller – Gesamtdokumentation  - V5.1.4](#zendure-multi-device-controller--gesamtdokumentation----v514)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [1) Zweck](#1-zweck)
   - [2) Möglichkeiten und Flexibilität, Features](#2-möglichkeiten-und-flexibilität-features)
@@ -351,6 +351,7 @@ optional und mit sinnvollen Standardwerten vorbelegt.
 | `dischargeFixed` | `0` | Fix-Entladeleistung. Wird nach dem CONFIG-Block fest auf `0` gesetzt und ist **nur per KVS** (`zdmc_dischargeFixed`) wirksam, siehe Kapitel 13.4 |
 | `standbyHoldCycles` | `15` | Mindestanzahl Standby-Zyklen in Folge, bevor `smartMode 0` geschrieben wird (nur bei `standbySmartModeZero: true`), siehe Kapitel 8.11 |
 | `SPREAD_TRIGGER_CYCLES` | `1` | Entprellung `single` → `spread`: gewechselt wird erst, wenn die Bedingung **zwei Zyklen in Folge** erfüllt ist, siehe Kapitel 7 |
+| `dischargeResetMargin` | `3` | Entlade-Hysterese in Prozentpunkten: Ein Gerät, das bis `minSoc` entladen hat, darf erst ab `minSoc + dischargeResetMargin` wieder entladen (seit 5.1.4), siehe Kapitel 8.6. Steht hinter dem CONFIG-Block; wer einen anderen Wert will, kann den Key zusätzlich im CONFIG-Block setzen. Mindestens `1` (= Verhalten der Firmware) |
 
 ### 4a) Plausibilitätsprüfungen (CONFIG-Validierung beim Start)
 
@@ -583,7 +584,8 @@ mehr, sondern werden pro Gerät entschieden.
 
 1. Nur Geräte mit `dischargeAllowed: true` (Standard), ohne aktive,
    vom Gerät selbst gemeldete Entladesperre (`socLimit = 2`, siehe Kapitel
-   8.6), ohne laufende SOC-Kalibrierung (`socStatus = 1`, Kapitel 8.6)
+   8.6), ohne laufende SOC-Kalibrierung (`socStatus = 1`, Kapitel 8.6),
+   ohne aktive Entlade-Hysterese (Kapitel 8.6)
    **und** ohne bereits im selben Zyklus zugewiesene Ladeleistung
    (`chargeExclude`, s. o.) nehmen überhaupt teil; alle anderen bekommen
    automatisch Gewicht 0 und werden nie zum Entladen herangezogen –
@@ -1364,6 +1366,31 @@ Vorschau-Zeile in `applyOutputs()` (siehe Kapitel 12.3). Dieser Mechanismus
 ist unabhängig von den lokal konfigurierten `minSoc`/`maxSoc`-Grenzen aus
 Kapitel 4 – beide Sperren wirken parallel und additiv.
 
+**Entlade-Hysterese (seit 5.1.4):** Die Firmware hebt `socLimit = 2` bereits
+bei `minSoc + 1` % wieder auf. Lädt PV ein leer gelaufenes Gerät gerade so
+weit nach, würde es sofort wieder entladen, nach wenigen Wattstunden erneut
+`minSoc` erreichen und in den Standby gehen – das Gerät flattert an der
+Grenze. Deshalb merkt sich der Controller pro Gerät eine Entladesperre
+(`ds.dischargeLocked`):
+
+- **gesetzt**, sobald das Gerät `socLimit = 2` meldet oder SOC ≤ `minSoc` ist,
+- **aufgehoben** erst bei SOC ≥ `minSoc + dischargeResetMargin` (Standard
+  `3`, Kapitel 4 „Interne Werte“) – unabhängig davon, wann die Firmware ihre
+  Sperre aufhebt.
+
+Solange die Sperre aktiv ist, bekommt das Gerät beim Entladen Gewicht 0.
+Laden bleibt davon unberührt. Der Akku wird weiterhin bis `minSoc` genutzt,
+verzögert wird nur das **Wiedereinschalten**.
+
+Beispiel (`minSoc` 15 %, Margin 3): Entladen bis 15 % → Sperre → PV lädt
+auf 16 % (Firmware gibt frei) und 17 % → weiterhin gesperrt → ab 18 % wieder
+Entladen.
+
+ℹ️ Nach einem Neustart des Skripts ist die Sperre zunächst aufgehoben. Ein
+Gerät, das zu diesem Zeitpunkt zwischen `minSoc + 1` und `minSoc + Margin − 1`
+steht, darf deshalb einmalig sofort entladen, bis es wieder `minSoc`
+erreicht.
+
 **SOC-Kalibrierung (`socStatus`):** `readDevice()` liest zusätzlich
 `properties.socStatus`. Meldet ein Gerät `socStatus = 1` (SOC-Kalibrierung
 läuft), wird es sowohl aus der Entlade- als auch aus der Lade-Gewichtung
@@ -1893,7 +1920,7 @@ flowchart TD
     FX2 --> J1
     X1 --> J1{"dischargeTarget >= 0 UND (bereits am Entladen ODER Bedarf ab dischargeStartupPower)?"}
     J1 -->|"nein"| M["dischargeOutput: alle Geraete 0 W"]
-    J1 -->|"ja"| K["Gewicht = SOC - minSoc (0 bei dischargeAllowed:false, socLimit=2, socStatus=1, chargeExclude, nicht erreichbar)"]
+    J1 -->|"ja"| K["Gewicht = SOC - minSoc (0 bei dischargeAllowed:false, socLimit=2, Entladesperre bis minSoc + dischargeResetMargin, socStatus=1, chargeExclude, nicht erreichbar)"]
     K --> O{"Modus Entladen: single->spread ueber spreadAbove ODER maxOutput des aktiven Geraets ueberschritten, 2 Zyklen in Folge; spread->single erst nach Haltezeit unter concentrateBelow"}
     O -->|"single"| Q["Sticky-Geraet: hoechstes Gewicht, Wechsel ab socMargin; gedeckelt auf maxOutput"]
     O -->|"spread"| R["Wasserfuellung, gedeckelt an maxOutput"]
@@ -2054,7 +2081,7 @@ Wird beim Skriptstart einmal komplett ausgegeben:
 
 ```
 --------------------------------
-Version 5.1.3
+Version 5.1.4
 Multi-Device Controller gestartet
 Geraete    : 2
   - [dev0] SF2400Pro (192.168.169.42): Entladen ja, minSoc 10%, maxOutput 2300 W, Laden vom Netz ja (maxInput 2300 W, maxSoc 100%)
