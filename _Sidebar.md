@@ -13,7 +13,7 @@
   * [Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-3EM-Pro-einbauen)
 
 * [Shelly-Zendure-Suite](https://github.com/surfer1264/Zendure-Stuff/wiki/Simple-Zendure-Shelly-Cloudless-System-(S‐Z‐S‐C‐S))
-  * [Shelly-Zendure-MultiController](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController)
+  * [Shelly-Zendure-MultiController](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly---Zendure---MultiController)
     * [Getting Started](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/readme.md)
     * [Benutzerdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-SMDC-‐-Benutzerdokumentation)
     * [Prinzipien](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Multi-Device-Controller-‐-Prinzipien-erklärt)
