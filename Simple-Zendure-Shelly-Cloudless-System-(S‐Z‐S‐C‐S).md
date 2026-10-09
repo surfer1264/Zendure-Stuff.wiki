@@ -9,7 +9,7 @@
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/0267db3d-7941-472e-87de-e134ada66dea" />
 
 * Du hast **einen** oder **mehrere** SolarFlow (SF800 oder neuer, zenSDK-fähig)?
-* Du hast einen Shelly Pro 3EM oder ein anderes Smartmeter mit lokaler Schnittstelle?, siehe [Kompatibil?](#Shelly und Smartmeter)
+* Du hast einen Shelly Pro 3EM oder ein anderes Smartmeter mit lokaler Schnittstelle?, siehe [Kompatibil?](#Shelly-und-Smartmeter)
 * Du willst eine lokale Regelung – ohne Cloud?
 * Du willst wenig Aufwand und etwas, das einfach funktioniert?
 * Home Assistant & Co. sind (noch) keine Option für dich?
