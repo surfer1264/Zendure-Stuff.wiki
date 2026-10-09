@@ -152,7 +152,7 @@ Nutzt du das Dashboard, hol dir nach einem Update auch den neuen Dashboard-Proxy
 
 ## 3) Shelly und Smartmeter
 
-- **Shelly-Gen2/3/4-Geräten** mit Script-Engine und ausreichendem Script-Speicher
+- **Shelly-Gen2/4-Geräten** mit Script-Engine und ausreichendem Script-Speicher
   - Shelly 3EMPro - erfolgreich getestet
   - Shelly 3EM-63W Gen3 - erfolgreich getestet
   - Shelly 3EM 3ct63 - erfolgreich getestet
