@@ -150,7 +150,7 @@ Nutzt du das Dashboard, hol dir nach einem Update auch den neuen Dashboard-Proxy
 
 **Achtung:** Der Configurator ersetzt nicht den Blick in die Dokumentation – vor allem bei den Regelparametern.
 
-## 3) Shelly und Smartmeter
+## Shelly und Smartmeter
 
 - **Shelly-Gen2/4-Geräten** mit Script-Engine und ausreichendem Script-Speicher
   - Shelly 3EMPro - erfolgreich getestet
