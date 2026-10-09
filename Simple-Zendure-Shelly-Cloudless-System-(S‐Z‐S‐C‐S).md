@@ -170,18 +170,15 @@ Nutzt du das Dashboard, hol dir nach einem Update auch den neuen Dashboard-Proxy
   - Tasmota
   - alle Shelly 3EM (mit und ohne Pro)
   - alle **REST API** fähigen Smartmeter, **Ecotracker**….  
-- Ein oder mehrere **Zendure-Geräte** im selben lokalen Netz, jeweils mit
-  **fester/bekannter IP-Adresse**. (Nur zenSDK fähige Geräte)
 - **HEMS-Kopplung entfernen:** Alle Zendure-Geräte müssen in der Zendure-App
   **aus dem HEMS (Home Energy Management System)** entfernt werden, da sonst
   die App/Cloud parallel eigene Steuerbefehle sendet und mit diesem Script
   kollidiert.
 
-
-
 ## Fazit
 
 * Alles lokal
+* Flexibel
 * keine Cloud
 * keine Ausreden mehr: „Mein System geht nicht, die Cloud ist wieder kaputt“
 * für alle Hubs mit zenSDK
