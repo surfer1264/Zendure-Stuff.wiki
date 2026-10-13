@@ -502,7 +502,7 @@ gridSourceInvert: false, // ggf. nach Test auf true setzen
 Voraussetzung ist lediglich, dass das Gerät auf einen einfachen HTTP GET ein
 **JSON-Objekt** zurückgibt (keine Authentifizierung) und darin ein Feld mit der **gesamten** Netzleistung in Watt enthalten ist. Das Feld selbst herausfinden geht am einfachsten, indem man die URL im Browser aufruft und die Antwort durchsucht.
 
-**Beispiel Zendure Smart Meter 3CT (flache JSON-Struktur, keine Verschachtelung):**
+**Beispiel Zendure Smart Meter 3CT / Zendure D0 = (flache JSON-Struktur, keine Verschachtelung):**
 
 Befehl im Browser absetzen: `http://<IP>/properties/report` liefert
 
