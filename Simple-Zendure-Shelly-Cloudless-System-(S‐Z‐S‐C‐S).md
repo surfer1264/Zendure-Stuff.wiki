@@ -71,7 +71,7 @@ Auf jedem Shelly läuft **genau ein Script**. Shellys haben wenig Script-Speiche
 * **Laden & Entladen**, verteilt auf alle SolarFlow
 * Einstellungen im laufenden Betrieb änderbar (KVS) – aus dem Dashboard oder z. B. aus Home Assistant
 
-📖 [Getting Started](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/readme.md) · [Benutzerdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-%E2%80%90-SMDC-%E2%80%90-Benutzerdokumentation) · [Alle Details](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly---Zendure---MultiController)
+📖 [Getting Started](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/readme.md) · [Benutzerdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-%E2%80%90-SMDC-%E2%80%90-Benutzerdokumentation) · [Alle Details](https://surfer1264.github.io/Zendure-Stuff/Controller/gesamtdoku/)
 
 
 ### 2. Das Dashboard – der Überblick

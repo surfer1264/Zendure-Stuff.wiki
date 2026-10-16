@@ -234,7 +234,7 @@ Nicht geplant sind:
 
 ## Weiterführende Links
 
-- 📖 [Vollständige technische Dokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController)
+- 📖 [Vollständige technische Dokumentation](https://surfer1264.github.io/Zendure-Stuff/Controller/gesamtdoku/)
 - 🧭 [Getting-Started-Wiki](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Zendure-Muli-Device-Controller-‐-Getting-Started)
 - 🛠️ [Konfigurationsassistent](https://raw.githack.com/surfer1264/Zendure-Stuff/main/shelly_script/Multiconfigurator/zendure-multi-configurator_multilang.html)
 - 💬 Fragen & Austausch: [GitHub Discussions](https://github.com/surfer1264/Zendure-Stuff/discussions)

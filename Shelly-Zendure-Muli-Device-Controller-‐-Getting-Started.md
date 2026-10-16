@@ -4,10 +4,10 @@
 Diese Kurzanleitung deckt nur das ab, was für einen **funktionierenden ersten
 Lauf** nötig ist. 
 Einen perfekten EINstieg erhälst Du hier 
-[Benutzerdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-SMDC-‐-Benutzerdokumentation)
+[Benutzerdokumentation](https://surfer1264.github.io/Zendure-Stuff/Controller/benutzerdoku/)
 
 Alles Weitere (mehrere Geräte, Signal-/WhatsApp-Meldungen, KVS-Live-Override, Debug, Feinabstimmung) ist bewusst ausgeklammert und wird
-in der [Gesamtdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController)
+in der [Gesamtdokumentation](https://surfer1264.github.io/Zendure-Stuff/Controller/gesamtdoku/)
 verlinkt.
 
 
@@ -16,7 +16,7 @@ verlinkt.
 
 ## Checkliste, bevor du anfängst (~1 Min)
 
-- [ ] Shelly Gen2/3/4 mit Script-Engine vorhanden [Kapitel 3](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#3-voraussetzungen)
+- [ ] Shelly Gen2/3/4 mit Script-Engine vorhanden [Kapitel 3](https://surfer1264.github.io/Zendure-Stuff/Controller/gesamtdoku/#3-voraussetzungen)
 - [ ] Zendure-Gerät(e) im selben LAN, feste IP-Adresse bekannt, nur zenSDK fähige Geräte (ab SF800)
 - [ ] **Wichtig:** Zendure-Gerät(e) in der Zendure-App aus dem **HEMS**
       (Home Energy Management System) entfernt – sonst sendet die Cloud
@@ -51,7 +51,7 @@ Zendure-Gerät ein solcher Block in `CONFIG.devices[]`:
 Für den ersten Lauf reicht es, `ip` korrekt zu setzen – die übrigen Werte
 oben sind bereits sinnvolle, geräte-typische Startwerte. 
 Mehrere Geräte:
-Block kopieren, mit Komma trennen [Kapitel 4b](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#4b-mehrere-solarflow-geräte-einpflegen).
+Block kopieren, mit Komma trennen [Kapitel 4b](https://surfer1264.github.io/Zendure-Stuff/Controller/gesamtdoku/#4b-mehrere-solarflow-geräte-einpflegen).
 
 ### 2b) Smartmeter
 
@@ -60,7 +60,7 @@ Block kopieren, mit Komma trennen [Kapitel 4b](https://github.com/surfer1264/Zen
 - **`"local"`** (Standard) – das Script läuft direkt auf einem **Shelly Pro
   3EM**, keine Änderung nötig.
 - **Anderer Smartmeter oder Script läuft auf einem anderen Shelly?** Dann
-  reicht `"local"` **nicht** – bitte im Detail in [Kapitel 5](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#5-smartmeter-anbindung---die-drei-grid-quellen-im-überblick)
+  reicht `"local"` **nicht** – bitte im Detail in [Kapitel 5](https://surfer1264.github.io/Zendure-Stuff/Controller/gesamtdoku/#5-smartmeter-anbindung---die-drei-grid-quellen-im-überblick)
   nachschauen (`"remote"` für einen entfernten Pro 3EM, `"http_json"` für
   generische JSON-Smartmeter wie das Zendure Smart Meter 3CT).
 
@@ -68,7 +68,7 @@ Block kopieren, mit Komma trennen [Kapitel 4b](https://github.com/surfer1264/Zen
 Entweder die Standardwerte (erstmal) verwenden (für den Start Gut Genug), oder
 
 `discharge`/`charge` → `concentrateBelow`/`spreadAbove` nach Faustformel
-[Kapitel 7b](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#7b-empfehlung-für-ersteinstellung) folgen:
+[Kapitel 7b](https://surfer1264.github.io/Zendure-Stuff/Controller/gesamtdoku/#7b-empfehlung-für-ersteinstellung) folgen:
 
 - `spreadAbove` ≈ Nennleistung eines Geräts (z. B. 800 W für ein SF800, 2400
   W für ein SF2400)
@@ -79,7 +79,7 @@ Entweder die Standardwerte (erstmal) verwenden (für den Start Gut Genug), oder
 ## Schritt 3 – Starten & prüfen (~2 Min)
 
 1. Script **Start** + **„Run on startup"** aktivieren
-2. Log öffnen, Start-Banner prüfen [Kapitel 8.7](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#87-startprotokoll-banner) –
+2. Log öffnen, Start-Banner prüfen [Kapitel 8.7](https://surfer1264.github.io/Zendure-Stuff/Controller/gesamtdoku/#87-startprotokoll-banner) –
    zeigt alle aktiven Werte auf einen Blick
 3. Läuft die Zeile `Grid: ... | Kombiniertes Ziel (gedaempft): ...`
    regelmäßig durch? ✅ Fertig.
@@ -88,10 +88,10 @@ Entweder die Standardwerte (erstmal) verwenden (für den Start Gut Genug), oder
 
 ## Danach optional vertiefen
 
-- Mehrere Geräte einpflegen – [Kapitel 4b](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#4b-mehrere-solarflow-geräte-einpflegen)
-- Testmodus `dryRun` – [Kapitel 4c](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#4c-testmodus-dryrun)
-- Signal-/WhatsApp-Benachrichtigung – [Kapitel 8.5](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#85-signal-benachrichtigung-callmebot--inkl-whatsapp)
-- Live-Override der Regelparameter per KVS (z. B. Home Assistant) – [Kapitel 13](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-Zendure-‐-MultiController#13-live-override-der-regelparameter-per-kvs-z-b-home-assistant)
+- Mehrere Geräte einpflegen – [Kapitel 4b](https://surfer1264.github.io/Zendure-Stuff/Controller/gesamtdoku/#4b-mehrere-solarflow-geräte-einpflegen)
+- Testmodus `dryRun` – [Kapitel 4c](https://surfer1264.github.io/Zendure-Stuff/Controller/gesamtdoku/#4c-testmodus-dryrun)
+- Signal-/WhatsApp-Benachrichtigung – [Kapitel 8.5](https://surfer1264.github.io/Zendure-Stuff/Controller/gesamtdoku/#85-signal-benachrichtigung-callmebot--inkl-whatsapp)
+- Live-Override der Regelparameter per KVS (z. B. Home Assistant) – [Kapitel 13](https://surfer1264.github.io/Zendure-Stuff/Controller/gesamtdoku/#13-live-override-der-regelparameter-per-kvs-z-b-home-assistant)
 
 ---
 

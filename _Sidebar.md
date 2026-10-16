@@ -13,9 +13,9 @@
   * [Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-3EM-Pro-einbauen)
 
 * [Shelly-Zendure-Suite](https://github.com/surfer1264/Zendure-Stuff/wiki/Simple-Zendure-Shelly-Cloudless-System-(S‐Z‐S‐C‐S))
-  * [Shelly-Zendure-MultiController](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly---Zendure---MultiController)
+  * [Shelly-Zendure-MultiController](https://surfer1264.github.io/Zendure-Stuff/Controller/gesamtdoku/)
     * [Getting Started](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/readme.md)
-    * [Benutzerdokumentation](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-‐-SMDC-‐-Benutzerdokumentation)
+    * [Benutzerdokumentation](https://surfer1264.github.io/Zendure-Stuff/Controller/benutzerdoku/)
     * [Prinzipien](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Multi-Device-Controller-‐-Prinzipien-erklärt)
   * [Dashboard](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/zendash/readme.md)
   * [Shelly Zendure Akku WatchDog](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-Script-Akkudaten-auslesen)
