@@ -12,7 +12,7 @@
   * [Zellspannungen mit MQTT-Explorer überwachen](https://github.com/surfer1264/Zendure-Stuff/wiki/MQTT-Explorer-an-Zendure-anbinden)
   * [Shelly 3EM Pro Einbauskizze](https://github.com/surfer1264/Zendure-Stuff/wiki/Shelly-3EM-Pro-einbauen)
 
-* [Shelly-Zendure-Suite](https://github.com/surfer1264/Zendure-Stuff/wiki/Simple-Zendure-Shelly-Cloudless-System-(S‐Z‐S‐C‐S))
+* [Shelly-Zendure-Suite](https://surfer1264.github.io/Zendure-Stuff/szscs/)
   * [Shelly-Zendure-MultiController](https://surfer1264.github.io/Zendure-Stuff/Controller/gesamtdoku/)
     * [Getting Started](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/Controller/readme.md)
     * [Benutzerdokumentation](https://surfer1264.github.io/Zendure-Stuff/Controller/benutzerdoku/)

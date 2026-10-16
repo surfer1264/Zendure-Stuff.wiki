@@ -1,6 +1,6 @@
 ## Simple Zendure Shelly Cloudless System
 
-[Simple Zendure Shelly Cloudless System](https://github.com/surfer1264/Zendure-Stuff/wiki/Simple-Zendure-Shelly-Cloudless-System-(S‐Z‐S‐C‐S))
+[Simple Zendure Shelly Cloudless System](https://surfer1264.github.io/Zendure-Stuff/szscs/)
 
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/0267db3d-7941-472e-87de-e134ada66dea" />
 
