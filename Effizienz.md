@@ -38,7 +38,7 @@ Für die Umsetzung braucht man diverse Entitäten:
 
 ## Verbrauchssensoren
 
-[utility.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/effizienz/utility.yaml)
+[utility.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/archiv/ha/effizienz/utility.yaml)
 
 - Die Datei `utility.yaml` im Konfigurationsverzeichnis anlegen.
 - Einen Eintrag in der `configuration.yaml` erstellen mit  `utility_meter: !include utility.yaml`
@@ -75,7 +75,7 @@ je
 
 Aus den Verbrauchssensoren werden die Wirkungsgrad-Sensoren errechnet/abgeleitet. (Template Sensoren)
 
-[template.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/effizienz/template.yaml)
+[template.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/archiv/ha/effizienz/template.yaml)
 
 - Die Datei `template.yaml` im Konfigurationsverzeichnis anlegen.
 - Einen Eintrag in der `configuration.yaml` erstellen mit  `template: !include template.yaml`
@@ -148,7 +148,7 @@ Kurz vor Ablauf der Stunde wird hier der Systemwirkungsgrad (Stunde) in dem neue
 
 ## Darstellung
 
-[Dashboard](https://github.com/surfer1264/Zendure-Stuff/blob/main/effizienz/dashboard1)
+[Dashboard](https://github.com/surfer1264/Zendure-Stuff/blob/main/archiv/ha/effizienz/dashboard1)
 
 Fügt den Dashboard Code in eine neue Dashboard Datei ein. Bis auf das Gauge Diagramm links unten sollte nicht viel anzupassen sein.
 

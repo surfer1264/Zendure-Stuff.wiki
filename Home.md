@@ -27,4 +27,4 @@ Meine Anlage:
 * Steuerung über HA Green
 
 
-![Meine Anlage](https://github.com/surfer1264/Zendure-Stuff/blob/main/meineAnlage.jpeg)
+![Meine Anlage](https://github.com/surfer1264/Zendure-Stuff/blob/main/archiv/ha/meineAnlage.jpeg)

@@ -60,7 +60,7 @@ Achtung: die Werte (z.B. Soc) sind hier nur Testwerte und nicht synchron mit der
 
 ### Code
 
-https://github.com/surfer1264/Zendure-Stuff/blob/main/Battery_Card/custom-battery-card
+https://github.com/surfer1264/Zendure-Stuff/blob/main/archiv/ha/Battery_Card/custom-battery-card
 
 
 ### Konfiguration

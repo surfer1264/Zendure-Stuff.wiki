@@ -60,7 +60,7 @@ Im Shelly Device muss eine MQTT-Verbindung zum Zendure-Server hergestellt werden
 
 D:\Uspace\git\Zendure-Stuff\shelly_script\AkkuWatchDogMulti
 
-- [fertiges Script für Shelly zum Abfragen der Credentials](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/AkkuWatchDogMulti/GetSecretfromZendure), (⚠️ die Shelly Devices sollen direkt im WLAN/LAN hängen, nicht versteckt hinter irgendwelchen Power-LAN Repeatern, das ist eine häufige Fehlerquelle beim Request der Credentials).
+- [fertiges Script für Shelly zum Abfragen der Credentials](https://github.com/surfer1264/Zendure-Stuff/blob/main/archiv/shelly_script/AkkuWatchDogMulti/GetSecretfromZendure), (⚠️ die Shelly Devices sollen direkt im WLAN/LAN hängen, nicht versteckt hinter irgendwelchen Power-LAN Repeatern, das ist eine häufige Fehlerquelle beim Request der Credentials).
 
 Für dieses Script braucht Ihr die **Seriennummer** Eures Hubs und die **EMail-Adresse** mit der Euer Hub registriert ist. Die Daten sind im Script an entsprechender Stelle zu ersetzen.
 
@@ -135,15 +135,15 @@ Wenn Ihr einen anderen Messenger nutzt, schaut auf [Callmebot](https://www.callm
 
 - für alle zenSDK Hubs (ab SF800 aufwärts)
   - **NEU:** Multi-Device-Variante (beliebig viele Geräte, Sammel-Status, Robustheits-Features) 
-    - [Multi-Variante](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/WatchdogZenSDK/zenSDKWatchDog_mini.js)
+    - [Multi-Variante](https://github.com/surfer1264/Zendure-Stuff/blob/main/archiv/shelly_script/WatchdogZenSDK/zenSDKWatchDog_mini.js)
 
 - SF1200/2000:
-  - [nur Warnung, ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/AkkuWatchDogMulti/Shelly_Akku_Volt)
-  - [Warnung- und Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/AkkuWatchDogMulti/Shelly_Akku_Volt_Status)
+  - [nur Warnung, ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/archiv/shelly_script/AkkuWatchDogMulti/Shelly_Akku_Volt)
+  - [Warnung- und Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/archiv/shelly_script/AkkuWatchDogMulti/Shelly_Akku_Volt_Status)
 
 - Hyper: (Überwachung der Gerätetemperatur des Hyper ist ontop dabei)
-  - [nur Warnung, ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/AkkuWatchDogMulti/Shelly_Akku_Volt_Hyper_Temp)
-  - [Warnung- und Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/shelly_script/AkkuWatchDogMulti/Shelly_Volt_Akku_Hyper_Temp_Status)
+  - [nur Warnung, ohne Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/archiv/shelly_script/AkkuWatchDogMulti/Shelly_Akku_Volt_Hyper_Temp)
+  - [Warnung- und Statusmeldungen](https://github.com/surfer1264/Zendure-Stuff/blob/main/archiv/shelly_script/AkkuWatchDogMulti/Shelly_Volt_Akku_Hyper_Temp_Status)
 
 ### Konfiguration (Multi-Device-Variante)
 

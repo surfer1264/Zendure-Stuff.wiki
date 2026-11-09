@@ -93,7 +93,7 @@ Die folgende yaml-Definition wird
 - entweder direkt in die `configuration.yaml` aufgenommen hinter den Bereich `template:` 
 - oder als `template.yaml` abgelegt und mit einem template-include-Statement in die `configuration.yaml` integriert. `template: !include_dir_merge_list templates/` (Ich nutze diesen Weg)
 
-[Download P1_Sensor_externer_Sollwert.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/yaml/P1_Sensor_externer_Sollwert)
+[Download P1_Sensor_externer_Sollwert.yaml](https://github.com/surfer1264/Zendure-Stuff/blob/main/archiv/ha/yaml/P1_Sensor_externer_Sollwert)
 
 ```yaml
 
